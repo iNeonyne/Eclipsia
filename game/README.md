@@ -82,7 +82,7 @@ one corrupted remnant with a telegraphed strike.
 | `scripts/sanctuary.gd` | Golden shrine landmark, interact ring; rest heals/repairs and saves (via Main) |
 | `scripts/hud.gd` | HP, cooldowns, crystal form, objective, messages, debug overlay (FPS / frame ms / tick) |
 | `scripts/touch_controls.gd` | Left virtual joystick + ATK/DASH/SKILL/SK2/SK3/FORM/ULT/USE buttons (multi-touch; mouse emulates touch on desktop; disabled during dialogue) |
-| `scripts/autotest.gd` | Deterministic headless checks (`--autotest`) |
+| `tools/playthrough_ch1_3d.gd` | Full Ch1 headless playthrough (cycle6; dead 2D autotest/playthrough deleted) |
 | `assets/` | Staged by the assets agent (not part of the code skeleton) |
 | `export_presets.cfg` | Owned by the toolchain/export agent |
 
@@ -131,8 +131,10 @@ story flow.
 # Play (desktop):
 <blazium> --path .
 
-# Deterministic autotest — prints AUTOTEST PASS/FAIL, exit code 0/1:
-<blazium> --headless --path . -- --autotest
+# Full Ch1 playthrough — prints PLAYTHROUGH PASS/FAIL, exit code 0/1:
+<blazium> --headless --path . -s tools/playthrough_ch1_3d.gd
+# Autowork suite:
+<blazium> --headless --path . --aw-dir=res://tests/gdscript
 ```
 
 > The `godot` commands and `tools/run_headless.sh` wiring from the

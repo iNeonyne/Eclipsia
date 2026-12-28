@@ -1,8 +1,8 @@
 # Eclipsia Studio — Org and Leads
 
 > Companion to `00-CHARTER.md`. Role playbooks: `~/workspace/workflows/roles/`
-> (18 roles, 01–18). Topic playbooks: `~/workspace/workflows/` (89 topics,
-> 01–89) + `tools/` (31 tool files). Finder: `find_playbook.py` (88 routes)
+> (18 roles, 01–18). Topic playbooks: `~/workspace/workflows/` (120 topics,
+> 01–120) + `tools/` (31 tool files). Finder: `find_playbook.py` (120 routes)
 > / `ROUTER.md`; overlaps: `BOUNDARIES.md` (one owner per subject).
 > Neonyne is director and does not control agents: the coordinator decides
 > count, roles, tickets, and parallelism, and reports one digest.
@@ -63,6 +63,10 @@ topics 01, 03, 06, 20, 21, 26, 32, 41 (asset pipeline, with C/E),
 69 (modular building kit), 72 (weather/day-night system, with D/E),
 75 (puzzle design, with B), 79 (town restoration), 80 (secrets/collectibles),
 85 (traversal verbs, with B), 86 (wildlife), 89 (festivals, with D),
+90 (traps/hazards, with B), 91 (breakables, with B), 95 (sanctuary system),
+97 (locks/keys/doors/shortcuts), 99 (surface response, with B/D),
+102 (sky/horizon/atmosphere), 107 (map discovery/fog, with D),
+108 (celestial cycle), 111 (navmesh authoring, with B),
 21 expanded (macro world/sanctuary spacing; 60 speed lock with B).
 
 ### Lead B — Combat / Gameplay + AI / Boss
@@ -77,7 +81,14 @@ with D), 48 (balance), 49 (skills/skill trees), 50 (iso arenas, with A),
 70 (shard-forms production, with C), 71 (inventory/items, with D),
 73 (corruption system, with C/D), 75 (puzzle verbs, with A),
 76 (status/elements/poise), 77 (targeting/soft lock), 78 (cooking/rest, with D),
-85 (traversal verbs, with A), 87 (dynamic events), 88 (minigames/trials).
+85 (traversal verbs, with A), 87 (dynamic events), 88 (minigames/trials),
+90 (traps/hazards, with A), 91 (breakables, with A), 92 (death/respawn),
+93 (crafting/alchemy, with D), 96 (healing/recovery),
+98 (objective types/failure, with D), 99 (surface response, with A/D),
+100 (projectiles/area attacks), 101 (drops/pickups/rewards),
+103 (encounter spawning/aggro/reset), 106 (floating combat
+feedback, with D), 110 (enemy variants/elites), 111 (navmesh, with A),
+116 (event bus), 118 (pooling, with E).
 
 The **Balance Designer** (role 18, added 2026-12-27 at Neonyne's direction)
 sits in Lead B's team and owns whole-game balance coherence (playbook 48):
@@ -117,7 +128,11 @@ staging), 59 (lore/worldbuilding/canon continuity, with E), 62 (chapter/arc
 structure), 63 (character arcs/antagonists), 64 (scene-writing craft),
 65 (branching/consequence/endings), 66 (narrative systems, with E),
 78 (cooking/food/rest, with B), 81 (factions/standing),
-82 (vendors/shops/services), 83 (front-end/game flow).
+82 (vendors/shops/services), 83 (front-end/game flow),
+89 (festivals, with A), 93 (crafting/alchemy, with B), 94 (replay/NG+),
+98 (objective types/failure, with B), 99 (surface response, with A/B),
+105 (screen transitions/loading), 106 (floating combat feedback,
+with B), 107 (map discovery/fog, with A), 109 (audio spaces).
 
 ### Lead E — Performance / Release / QA / Docs
 Owns evidence and shipping readiness: independent test/QC, playtest
@@ -130,7 +145,11 @@ topics 08, 22, 23, 27, 28, 29, 35, 37, 38, 40 (coding, with B),
 41 (import validation, with A/C), 52 (rendering), 56 (content/data
 validation, with Coordinator), 57 (CI/headless automation),
 58 (QC decision system), 59 (canon continuity check, with D),
-68 (post-launch chapter pipeline), 84 (dev tools/debug gyms).
+68 (post-launch chapter pipeline), 84 (dev tools/debug gyms),
+104 (fault recovery/safe fallback), 112 (visual regression/goldens),
+113 (memory/stutter), 114 (content lint), 115 (tick budgets/
+staggering), 117 (spatial partitioning/queries), 118 (pooling,
+with B), 119 (deterministic fixed-tick/replay).
 
 ## 3. Mapping the 18 roles
 

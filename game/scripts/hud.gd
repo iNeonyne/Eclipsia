@@ -51,7 +51,8 @@ const COOLDOWN_ROWS: Array = [
 	[&"dash", "DASH", Color(0.35, 0.85, 0.90)],
 	[&"skill_dawnbrand", "Dawnbrand", Color(1.0, 0.78, 0.25)],
 ]
-const VOLUME_BUSES: Array[StringName] = [&"Master", &"Music", &"SFX", &"Ambience"]
+const VOLUME_BUSES: Array[StringName] = [&"Master", &"Music", &"SFX",
+	&"UI", &"Ambience"] ## 14 §5.2: every named bus gets a slider
 ## Candidate portrait wired by integrator 2026-12-27 (was null after the
 ## art reset, leaving an empty black box in Main). Candidate, not final:
 ## independent QC owed. Single asset; HP state is frame tint + label.
@@ -583,9 +584,13 @@ func set_volume(bus: StringName, linear: float) -> void:
 	var index := AudioServer.get_bus_index(bus)
 	if index >= 0:
 		# Perceptual mapping: square the 0..1 UI value before dB.
+		# Slider 1.0 = audit bus gain (Ambience -5 dB), matching
+		# AudioWiring.set_volume; the old fallback stomped it to 0.
 		AudioServer.set_bus_mute(index, value <= 0.001)
 		if value > 0.001:
-			AudioServer.set_bus_volume_db(index, linear_to_db(value * value))
+			AudioServer.set_bus_volume_db(index,
+				linear_to_db(value * value)
+				+ float(AudioWiring.BUS_GAIN_DB.get(String(bus), 0.0)))
 	volume_changed.emit(bus, value)
 
 
@@ -596,8 +601,10 @@ func _initial_volume(bus: StringName) -> float:
 	var index := AudioServer.get_bus_index(bus)
 	if index < 0 or AudioServer.is_bus_mute(index):
 		return 1.0 if index < 0 else 0.0
-	return clampf(sqrt(db_to_linear(AudioServer.get_bus_volume_db(index))),
-		0.0, 1.0)
+	# Relative to audit bus gain, so Ambience at -5 dB reads 1.0.
+	var relative_db := AudioServer.get_bus_volume_db(index) \
+		- float(AudioWiring.BUS_GAIN_DB.get(String(bus), 0.0))
+	return clampf(sqrt(db_to_linear(relative_db)), 0.0, 1.0)
 
 
 func _audio_manager() -> Node:

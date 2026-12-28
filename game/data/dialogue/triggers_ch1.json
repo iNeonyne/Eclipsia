@@ -392,7 +392,8 @@
    "repeat": "once_until_choice",
    "play_window": "ch1",
    "retire_at": "chapter1_close",
-   "skip": "skip_as_defer_never_strands"
+   "skip": "skip_as_defer_never_strands",
+   "quest_guard": "SecondBowlQuest.can_start_sequence/can_offer authoritative (quest state; flags alone never start this)"
   },
   {
    "sequence_id": "sq_second_bowl_progress",
@@ -404,7 +405,8 @@
     "alba"
    ],
    "requires_flags": [
-    "flag_first_meal_done"
+    "flag_first_meal_done",
+    "flag_region_west_open"
    ],
    "forbids_flags": [],
    "sets_on_finish": [],
@@ -413,7 +415,8 @@
    "retire_at": "chapter1_close",
    "skip": "single_line_only",
    "conditional": true,
-   "play_mode": "start_line_only"
+   "play_mode": "start_line_only",
+   "quest_guard": "SecondBowlQuest.select_progress_line authoritative; conditional bundle, start_line only"
   },
   {
    "sequence_id": "sq_second_bowl_millow",
@@ -424,13 +427,17 @@
     "elyra",
     "repairer"
    ],
-   "requires_flags": [],
+   "requires_flags": [
+    "flag_first_meal_done",
+    "flag_region_west_open"
+   ],
    "forbids_flags": [],
    "sets_on_finish": [],
    "repeat": "once",
    "play_window": "ch1",
    "retire_at": "chapter1_close",
-   "skip": "apply_on_finish_even_if_skipped"
+   "skip": "apply_on_finish_even_if_skipped",
+   "quest_guard": "SecondBowlQuest.can_start_sequence authoritative (active+pot/deliveries/cart/staging not flag-expressible)"
   },
   {
    "sequence_id": "sq_second_bowl_ford",
@@ -441,13 +448,17 @@
     "elyra",
     "trader"
    ],
-   "requires_flags": [],
+   "requires_flags": [
+    "flag_first_meal_done",
+    "flag_region_west_open"
+   ],
    "forbids_flags": [],
    "sets_on_finish": [],
    "repeat": "once",
    "play_window": "ch1",
    "retire_at": "chapter1_close",
-   "skip": "apply_on_finish_even_if_skipped"
+   "skip": "apply_on_finish_even_if_skipped",
+   "quest_guard": "SecondBowlQuest.can_start_sequence authoritative (active+pot/deliveries/cart/staging not flag-expressible)"
   },
   {
    "sequence_id": "sq_second_bowl_cart",
@@ -458,13 +469,17 @@
     "elyra",
     "trader"
    ],
-   "requires_flags": [],
+   "requires_flags": [
+    "flag_first_meal_done",
+    "flag_region_west_open"
+   ],
    "forbids_flags": [],
    "sets_on_finish": [],
    "repeat": "once",
    "play_window": "ch1",
    "retire_at": "chapter1_close",
-   "skip": "apply_on_finish_even_if_skipped"
+   "skip": "apply_on_finish_even_if_skipped",
+   "quest_guard": "SecondBowlQuest.can_start_sequence authoritative (active+pot/deliveries/cart/staging not flag-expressible)"
   },
   {
    "sequence_id": "sq_second_bowl_complete",
@@ -477,7 +492,10 @@
     "repairer",
     "trader"
    ],
-   "requires_flags": [],
+   "requires_flags": [
+    "flag_first_meal_done",
+    "flag_region_west_open"
+   ],
    "forbids_flags": [],
    "sets_on_finish": [
     "state_sq_west_second_bowl_complete",
@@ -487,7 +505,12 @@
    "play_window": "ch1",
    "retire_at": "chapter1_close",
    "skip": "allowed_after_first_viewing",
-   "reward": "codex_west_alba_soup+journal, once only via reward_granted; never in ch2+"
+   "reward": "codex_west_alba_soup+journal, once only via reward_granted; never in ch2+",
+   "quest_guard": "SecondBowlQuest.can_start_sequence authoritative (active+cart_home+npc staging not flag-expressible)",
+   "flag_reader_waivers": {
+    "state_sq_west_second_bowl_complete": "derived_mirror of quest state==complete, synced by SaveGame (66 4.1); no dialogue reader by design",
+    "flag_shared_table_set": "future:world_table_staging - set-never-read in code today (QUEST-01); SaveGame mirrors it on complete, world reader owed"
+   }
   },
   {
    "sequence_id": "sq_second_bowl_abandon_reaccept",
@@ -498,7 +521,10 @@
     "elyra",
     "alba"
    ],
-   "requires_flags": [],
+   "requires_flags": [
+    "flag_first_meal_done",
+    "flag_region_west_open"
+   ],
    "forbids_flags": [],
    "sets_on_finish": [],
    "repeat": "repeat_conditional_line",
@@ -506,7 +532,8 @@
    "retire_at": "chapter1_close",
    "skip": "single_line_only",
    "conditional": true,
-   "play_mode": "start_line_only"
+   "play_mode": "start_line_only",
+   "quest_guard": "SecondBowlQuest.select_abandon_line/select_reaccept_line authoritative; conditional bundle, start_line only"
   }
  ]
 }

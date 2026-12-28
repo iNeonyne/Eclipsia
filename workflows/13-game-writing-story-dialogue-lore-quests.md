@@ -1096,7 +1096,7 @@ canon §36.5; this section owns the plant craft. Reveal rationing: 59.
    mortal rescues. The shielding fits her character in retrospect
    without being telegraphed.
 
-Gates FS1–FS5 **NOT RUN**: guess gate (fresh players don't confidently
+Gates FH1–FH5 **NOT RUN**: guess gate (fresh players don't confidently
 name Aevon-as-creator or Nia's death early), retrospect gate (≥3
 traces recalled with innocent readings), miss gate (skipping optional
 content stays fair), ledger gate (no orphans/unresolved herrings/cap

@@ -1,5 +1,7 @@
 # 39 — Agents Working in Parallel: Decomposition, Coordination, Integration
 
+> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+
 > Eclipsia Studio Playbook. How the coordinator + 5 leads + subagents work
 > at the same time without colliding, duplicating, or producing volume that
 > never becomes a finished game. Researched 2026-12-27 in four parallel
@@ -933,3 +935,206 @@ Numbers must not be quoted without their caveats.
 writer cap per lead, QC/integration WIP caps, token budget per ticket
 class, and whether local worktrees are adopted for coupled code — all to
 be set from §13 metrics after the first measured cycles.*
+
+---
+
+## 18. Autonomous game-design workflow (added 2026-12-28)
+
+**Verdict:** automate production + verification, never direction/taste.
+Evidence supports agents executing bounded, verifiable tickets; it does
+not support autonomous game direction, story quality, or "fun" judgement.
+Neonyne keeps identity/canon, publish/spend, device/listening/feel
+verdicts, resume-after-stop. Design intent lives in 09; this section owns
+the autonomous loop mechanics. Token caps: 74. Roadmap/gates: 10.
+
+### 18.1 What evidence says [Sourced]
+- Structured SOP roles + artefacts (MetaGPT) and executable feedback beat
+  free-form agent chat; gains are on short coding tasks, tokens rise, UI
+  work weak — relevant warning for iso ARPG. ChatDev: prototype-grade.
+- DAG planner + controller + state manager (VillagerAgent, Minecraft)
+  beat loose coordination; gains plateau ~4 agents, resource competition
+  at 8. Ticket graphs + disjoint scopes, not ever-larger swarms.
+- Tool interface > personas: SWE-agent's purpose-built search/edit/test
+  interface beat shell-only by 10.7 pts (SWE-bench Lite). Invest in
+  Blazium headless commands, logs, captures, harnesses before new roles.
+- Critics need external evidence: intrinsic self-correction can degrade
+  reasoning. Critic loops work grounded in tests/validators/captures/
+  checkable rubrics, not another LLM's opinion.
+- Simulated play finds measurable defects (stuck spots, exploits,
+  unreachable content, coverage, difficulty estimates); it does not
+  capture feel, story impact, readability, or fun. LLM self-play noisy +
+  expensive: bug-hunting instrument, never final balancing.
+- Hype check: GameGPT-style genre-template generation lacks convincing
+  benchmark/ablation/cost proof — architecture inspiration only. MAST:
+  41–86.7% failure across 7 multi-agent systems (repetition,
+  reasoning–action mismatch, ignored specs, shallow verification).
+
+### 18.2 The autonomous cycle [Proposal]
+1. **Ticket contract first:** objective, pillar/spec link, allowed +
+   forbidden paths/tools, output format, evidence required, budget,
+   exit condition, rollback. Out-of-scope discoveries queue as tickets,
+   never done opportunistically — drift is only measurable vs written
+   scope. Missing canon/spec = clarification gate: escalate, never invent.
+2. **Planner → executor → independent verifier**, joined by structured
+   tickets, acceptance criteria, dependency DAG, state ledger (§§3,6).
+   Maker never QCs own work; LLM judge only with binary rubric calibrated
+   against independent labels, never sole gate for visual/final status.
+3. **Executable gates, binary PASS/HOLD:** deterministic first (Blazium
+   import/run, Autowork, save/quest golden JSON, nav/softlock bots,
+   combat TTK/damage sims, perf monitors), then real-renderer screenshot
+   goldens at fixed seed/resolution/time with small diff tolerance,
+   baselines on same renderer. Two suites: capability (new Ch1 behaviour)
+   + regression (must stay ~100%); start 20–50 goldens from real
+   failures; every escaped bug becomes a permanent regression case.
+   Never edit tests/acceptance/goldens to make a run pass.
+4. **Checkpoint/resume:** durable state outside context — `state.json` +
+   progress log + immutable acceptance list (agents flip only `passes`).
+   Atomic write (temp→rename) per ticket: run ID, status, halt reason,
+   tokens/time, files changed, next step. Commit per accepted ticket =
+   rollback. Resume: read progress + log, smoke test first, pick ONE
+   failing item. Idempotency keys on side-effecting steps.
+5. **Four hard budgets, harness-enforced not model-judged:** cumulative
+   tokens, per-turn cap, step/tool cap, wall-clock cap; check before
+   each call with worst-case reserve. Token-reserve gate: never start a
+   ticket unless reserve ≥ build + independent QC + digest; ~70% spend
+   = no new tickets; ~90% = checkpoint + stop cleanly. Max 2–3 repair
+   rounds; stop/escalate after 3 failed tactics, repeated near-identical
+   calls, or an interval with no new evidence. Kill switch checked
+   between tool calls. (Neonyne's 10M-token reserve is this gate.)
+6. **Human-in-loop by risk tier:** reversible = run free + log; bounded
+   = run + sample review; irreversible = pause. Approval hash-bound to
+   exact action, saved in state (no idle process waiting); resume
+   re-verifies hash.
+7. **Observability, lightweight:** one JSONL trace per run (agent,
+   ticket, tool calls, duration, tokens, retries, tests, approvals,
+   halt reason) + per-cycle metrics (accepted tickets, cost/accepted,
+   retry rate, regression pass rate). Alert on changes (looping, context
+   growth, papered-over errors); redact secrets. Plain files + git
+   before any framework/SaaS.
+8. **Simulated personas as instruments:** scripted/deterministic bots
+   first; LLM personas second, paired with game state + captures,
+   reporting defects/metrics only.
+
+### 18.3 Reject list
+Autonomous creative director; genre-template game generation; large
+free-chat swarms debating taste; LLM judges declaring art/story/feel/fun
+final; self-play balancing without human calibration + scalar objective;
+unbounded reflection/consensus/reviewer loops; unbounded "loop until
+done" with model self-judging completion/budget; one giant session with
+in-memory-only state; cherry-picked pass@k; exact 0% pixel-diff across
+renderers; headless-blank screenshots as visual proof; all agents with
+all tools/paths.
+
+**Gates AU1–AU5 NOT RUN:** ticket-contract audit (scope/evidence/budget
+present), checkpoint-resume drill (kill mid-cycle, resume clean),
+budget-gate drill (reserve stops new tickets), golden-suite regression
+(capability + regression pass rates recorded), simulated-play defect
+yield (bot-found vs human-found). Numbers above labelled sourced/
+proposal; calibrate from cycle metrics (§13).
+
+Sources (2026-12-28): https://arxiv.org/abs/2310.08067 ·
+https://arxiv.org/abs/2406.05720 · https://arxiv.org/html/2405.15793 ·
+https://zi-yue-1129.github.io/ai-wiki/engineering/agents/metagpt/ ·
+https://rillor.com/insights/why-multi-agent-llm-systems-fail ·
+https://lyte-code.com/applied-ai/ai-c4-05-critic-and-refiner/ ·
+https://manalens.dev/blog/ai-automated-playtesting ·
+https://engineeringpath.vercel.app/ai-eng/agent-engineering/long-running-agents/ ·
+https://ai.nal.co.jp/en/articles/agents-long-running-and-guardrails ·
+https://www.codestreaks.com/guides/how-to-test-ai-agents ·
+https://mr-rwdy.com/posts/orchestration-guardrails-and-tracing-keeping-agents-on-track ·
+https://github.com/youichi-uda/godot-qa
+
+## 19. Vibe-coding B pilot (Neonyne approved 2026-12-28, one cycle)
+
+**Pilot, not permanent:** run items 1–14 below for one studio cycle,
+report metrics (§19.4) in that cycle's digest, then keep/tune/drop by
+evidence. No new Playbook; 39 owns lane/promotion/WIP/isolation mechanics,
+09 §13C design/slice intent, 74 §10.1 cost/fresh-context/research-stop.
+Pure vibe coding (accept AI output unreviewed) is for disposable spikes
+only; reviewed + tested + explained AI work is studio production.
+
+### 19.1 Two lanes + promotion gate
+1. **Lane label on every ticket:** `Vibe Spike` (fast prototype/tool/
+   variant, disposable, timeboxed, may not merge into production) or
+   `Studio Production` (spec → ticket → small chunk → test/capture →
+   independent review → integrator). Unlabelled = not Ready.
+2. **Promotion gate:** a spike becomes production only after reuse/
+   duplicate check, spec + acceptance written, tests/capture added,
+   independent review, and a named rollback point. Otherwise delete it
+   (hash/reference-verified, reported) or keep it labelled reference.
+   "Worked in the demo" never promotes save/quest/combat/streaming code.
+
+### 19.2 Slice focus, senses, traceability
+3. **One playable slice focus (B, not hard freeze):** until Briarford
+   wake → ford → first fight → sanctuary → Alba meal → Second Bowl is
+   walked without teleports and proven on device, new production scope
+   needs an offsetting cut. Research/model variants continue only if
+   they unblock that slice or Neonyne directs them (override anytime).
+4. **Agent senses harness before more agents:** one standard packet per
+   gameplay ticket — deterministic input replay / walked route, real
+   Blazium capture contact sheet, state/flag dump, draw calls/
+   primitives/frame time, log scan, PASS/FAIL/NOT RUN summary. Agents
+   coding blind is the main game-specific failure. No MCP/network
+   editor service without separate security review + Neonyne go.
+5. **Tiered traceability:** production tickets carry requirement IDs
+   `R1…Rn`, each mapped to a test/capture/evidence line. Spike tickets
+   use the short form only: question, timebox, keep/kill signal, expiry.
+
+### 19.3 Flow: WIP, frozen proof, isolation, freshness, reuse, tests
+6. **WIP cap by review capacity, not agent capacity (pilot numbers):**
+   research ≤4 parallel; code production 2–3 lanes unless truly disjoint
+   systems; art/model parallel by part with one integrator. Unreviewed
+   queue growing = stop spawning, integrate/review first.
+7. **Frozen-tree integration windows:** integration/QC runs on a frozen
+   tree/hash; no lane edits shared surfaces during proof; every digest
+   names tree/build identity. Count drift invalidates the proof.
+8. **Isolation pilot:** code lanes prefer isolated worktree/lane folder,
+   integrator merges one at a time with a semantic-conflict check after
+   each merge. Shared scene/project/canon files stay single-owner.
+   Local only — no GitHub push implied. Pilot one cycle; do not rebuild
+   the studio around it yet.
+9. **Fresh-context rule:** production executors start fresh with a lean
+   brief + exact Playbook sections + external checklist (74); the long
+   coordinator context is never dumped into workers. After compaction or
+   repeated failed tactics, restart from ticket/state file.
+10. **Reuse/duplication/refactor budget:** before code/model/research,
+    search existing Playbook/model/code first and state "exists / gap"
+    (tell Neonyne first where the standing rule requires it). Each cycle
+    reserves a hardening slice: duplication removal, refactor, obsolete
+    deletion, regression tests.
+11. **Independent test ownership, core only:** for save/quest/combat/
+    streaming/dialogue, acceptance tests are written or approved by the
+    reviewer before/without maker code. Makers never weaken tests/
+    goldens to pass; every escaped bug becomes a permanent regression.
+
+### 19.4 Metrics, research stop, decision packets
+12. **Metrics that matter (pilot report):** accepted tickets, tokens
+    per accepted ticket, rework rounds, escaped defects, review-queue
+    age, worst-view draw calls/primitives, walked-route PASS/FAIL,
+    device FPS when run. Never agent count, lines, model count, or
+    research pages as progress.
+13. **Research stop rule:** research only when it unblocks a named
+    ticket, prevents duplication, or Neonyne asks; list proposals to
+    Neonyne first before adding Playbooks/models/tools; every research
+    output ends with a "change / no change / ticket" decision.
+14. **Neonyne decision packets:** one packet per verdict — pic/build,
+    what changed, 2–3 options, recommendation, cost/risk, exact
+    decision needed, "you decide" route. No code questions.
+
+**GiantWaffle discipline (audit order 1):** every ticket carries the
+touch/don't-touch map, design-doc pointer, CHANGELOG line and playable-by
+cycle from `~/workspace/studio/07-BEHAVIOUR-TOUCH-MAP.md`; NOT-RUN aging
+(`studio/04` §4) applies to VB/AU gates and all proof claims.
+
+**Unchanged by this pilot:** Playbooks, independent code QC, proof
+ladder, 10M-token reserve, Neonyne gates, no art-QC gate (maker checks
++ Neonyne look verdict), MCP/network services off, no GitHub/APK/
+publish, no swarming the same file/scene/model (parts-only parallelism).
+
+**Gates VB1–VB5 NOT RUN:** VB1 lane labels + promotion gate audited on
+one cycle's tickets; VB2 senses packet produced for one gameplay ticket
+(replay + capture + state + perf + log scan); VB3 WIP caps + frozen-tree
+proof held for one integration window (digest names tree/build);
+VB4 isolation pilot merge queue completed without semantic-conflict
+escape; VB5 pilot metrics reported and keep/tune/drop decided with
+Neonyne before any rule becomes permanent.

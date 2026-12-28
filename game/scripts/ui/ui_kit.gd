@@ -98,15 +98,26 @@ static func style_bar(bar: ProgressBar, kind: StringName,
 	return fill
 
 
-## Settings slider: navy track, gold fill, kit knob.
+## Settings slider: navy track, gold fill, kit knob. Track/fill are
+## StyleBoxFlat, not the kit textures: capture-proven that HSlider
+## draws nothing for the kit StyleBoxTexture track/fill in this
+## build (min size correct, no pixels), leaving knob-only sliders.
 static func style_slider(slider: HSlider) -> void:
-	slider.add_theme_stylebox_override("slider", texture_style(
-		"settings/slider_track.png", [16.0, 16.0, 8.0, 8.0], 0.0))
-	slider.add_theme_stylebox_override("grabber_area", texture_style(
-		"settings/slider_fill.png", [16.0, 16.0, 8.0, 8.0], 0.0))
-	slider.add_theme_stylebox_override("grabber_area_highlight",
-		texture_style("settings/slider_fill.png",
-			[16.0, 16.0, 8.0, 8.0], 0.0))
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(0.10, 0.14, 0.30)
+	track.set_corner_radius_all(6)
+	track.set_border_width_all(1)
+	track.border_color = GOLD_DEEP
+	track.content_margin_top = 8.0
+	track.content_margin_bottom = 8.0
+	slider.add_theme_stylebox_override("slider", track)
+	for state: String in ["grabber_area", "grabber_area_highlight"]:
+		var fill := StyleBoxFlat.new()
+		fill.bg_color = Color(0.85, 0.65, 0.15)
+		fill.set_corner_radius_all(6)
+		fill.content_margin_top = 8.0
+		fill.content_margin_bottom = 8.0
+		slider.add_theme_stylebox_override(state, fill)
 	for state: String in ["grabber", "grabber_highlight", "grabber_disabled"]:
 		var knob := "normal" if state == "grabber" else \
 			"hover" if state == "grabber_highlight" else "disabled"
@@ -115,6 +126,20 @@ static func style_slider(slider: HSlider) -> void:
 
 
 ## Speaker nameplate label: navy kit plate, gold text, centred.
+## UI sound (PB14 UI bus): guarded lookup of the AudioWiring node
+## main registers in the "audio_manager" group. No manager (tests,
+## title before audio boots) = silent no-op, never an error. Cues:
+## ui_tap / ui_confirm / ui_cancel / ui_denied / ui_skip / ui_choice.
+static func play_ui_cue(from: Node, cue: String) -> bool:
+	if from == null or not from.is_inside_tree():
+		return false
+	var manager := from.get_tree().get_first_node_in_group(
+		"audio_manager")
+	if manager == null or not manager.has_method("play_cue"):
+		return false
+	return bool(manager.call("play_cue", cue))
+
+
 static func style_nameplate(label: Label) -> void:
 	label.add_theme_stylebox_override("normal",
 		texture_style(PANEL_PATHS[&"nameplate"],

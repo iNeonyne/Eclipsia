@@ -639,6 +639,75 @@ then add life within caps (max deviation angle per chain recorded in the
 ticket). A clip that only works with springs on is unfinished — Low tier
 and animation-LOD (§10) will turn them off.
 
+## 8A. Jiggle physics (2026-12-27 research)
+
+Jiggle = tasteful secondary motion only. **No body jiggle** (chest/
+hip/thigh) — rejected outright for Elyra/cast. §8 technique matrix
+governs; this section adds tuning, world props and stability law.
+
+### 8A.1 Availability `[Sourced/Verify]`
+
+`SpringBoneSimulator3D` added Godot 4.4 (VRM spring-bone family):
+`SkeletonModifier3D`, per-joint stiffness/drag/gravity, dedicated
+`SpringBoneCollision3D` colliders independent of PhysicsServer, no
+Y-branched chains, scaled skeletons misbehave. Defaults stiffness
+1.0 / drag 0.4 / gravity 0 / radius 0.02. Blazium 0.9 is Godot
+4.8-based, but verify `ClassDB.class_exists("SpringBoneSimulator3D")`
+in the actual 0.9.149 build before rigging around it (OD-3).
+
+### 8A.2 Starting tuning `[Proposal, VRM ranges Sourced]`
+
+VRM-style ranges: bangs stiffness 2.0–3.0/drag 0.6–0.8, side hair
+1.0–2.0/0.5–0.7, ribbons/small props 1.5–2.5/0.5–0.7, gravity
+0–0.3. Elyra starts: hair 1.6/0.65/g0.10; scarf 1.0/0.55/g0.20;
+heavy tattered cloak 0.8/0.60/g0.25, radius 0.03–0.05 m, capsule
+colliders head/torso/upper-leg. Chains: cloak 3 columns×4 (never one
+branched chain), scarf 2×3, hair 4–6 groups×2–3 (§8.2 counts stand).
+Tip-deflection caps at iso zoom: hair ~15°, cloak ~25°, scarf ~30°.
+Jitter fix order: raise drag first, then lower stiffness, then check
+colliders. Halo/ear units rigid; shards procedural critically-damped
+follow, never jiggle (70: weapons read precise, not rubbery).
+
+### 8A.3 World jiggle: shader, not skeletons `[Proposal]`
+
+Trees/banners/grass use vertex-shader wind (24 owns shader look, 45
+owns vegetation): anchor trunk/banner-top, displace by height/UV,
+phase from world position so neighbours desync and gusts travel.
+Amplitudes: crown 0.02–0.05 m, banner hem 0.05–0.12 m, grass
+0.01–0.03 m; base 0.8–1.6 rad/s + weaker second sine; MultiMesh via
+instance phase/vertex colour. Hanging signs/lanterns: one pendulum
+rotation or 2-bone chain. Soft props (sacks/mushrooms): squash on
+hit/landing only, never continuous jiggle. Full cloth/PhysicalBone
+simulation and redundant jiggle addons rejected (§8.1).
+
+### 8A.4 Stability, LOD, budget `[Proposal]`
+
+Variable timesteps change spring behaviour `[Sourced]` — test the
+same run/turn/dash/teleport at 30/60/120 FPS; clamp custom verlet
+delta ≤1/30 s, fixed 60 Hz steps, max 3 substeps, `reset()` after
+teleports/cutscene snaps, centre bone set so world translation
+doesn't drag cloth. LOD via modifier `active`/`influence`
+`[Sourced]`: Elyra always on; NPC full <18 m, reduced 18–30 m, off
+>30 m; shader wind fades >40 m, silhouettes kept. Budget: Elyra
+≤12 chains/40 joints, NPC ≤6 chains, ≤300 active spring joints and
+≤4 colliders/character on screen — profile, don't assume negligible.
+Squash-stretch: volume-preserving `[Sourced]`; Elyra 3–6% landing/
+dash 80–150 ms, soft enemies/props 8–12%; never scale skeleton root.
+
+Anti-patterns: low drag + high stiffness, identical phase on every
+chain, no colliders, keyed bones fighting the solver, gravity so
+high cloth never recovers, teleport without reset, bone-simulated
+distant foliage, amplitude judged in close-up instead of iso zoom.
+
+### 8A.5 Gates — all NOT RUN
+
+| Gate | Proof |
+|---|---|
+| JG1 | SpringBone class/API/cost verified in Blazium 0.9.149 (with R6/OD-3) |
+| JG2 | 30/60/120 FPS identical-motion capture: no jitter/explosion, caps held |
+| JG3 | Teleport/dash/cutscene reset: no cloth snap-through or lingering drag |
+| JG4 | LOD distances + joint budget profiled on device; clips pass springs-off (§8.2) |
+
 ## 9. Facial / expression — minimal by design
 
 Iso gameplay camera cannot read micro-expression; dialogue staging (55)
@@ -1355,6 +1424,456 @@ inside §2.3 caps, props pivot-only unless exception recorded;
 **R17** runtime IK/modifier existence + cost in Blazium 0.9.149, clips
 read with modifiers off. All **NOT RUN**.
 
+## 16C. Playable character focus (2026-12-28 research)
+
+Owner split: **05** playable rig/deformation/animation contract; 02 mesh/
+identity, 25 feel/timing numbers, 60 controller/collision, 70 shards,
+55 dialogue staging, 41 budgets/import. A playable character is not an
+NPC with more clips: the player owns the timeline, input can arrive in
+any state, and every clip is judged by *control returned*, not beauty
+alone `[Sourced S64][S65]`. NPC/cutscene fidelity rules never override
+Elyra responsiveness; commitment is a chosen dial per verb (25), never
+an accident of clip length.
+
+### 16C.1 Control/display decoupling `[Proposal]`
+
+- **State machine is gameplay, AnimationTree is display.** Combat/
+  controller code owns state, timers, hitboxes, i-frames, cancel
+  windows; tree blends to match. Animation events may *report* contact/
+  footfall, never *decide* whether input is accepted.
+- Every verb declares in data (25): startup, active/contact, recovery,
+  **control-return frame**, cancel-into list, buffer behaviour. Canon
+  input buffer 200 ms; buffered dash/attack/skill fires first legal
+  frame, stale buffer expires visibly (no late surprise action).
+- Follow-through plays only if no new input: recovery is interruptible
+  at control-return, dash cancels earliest, form-switch/skill later,
+  ultimate most committed (self-damage identity) — exact ms in 25.
+- Latency budget: input sample → state change same tick; pose response
+  (lean/flash/shard flare) ≤2 frames at 60 FPS; full clip crossfade
+  0.08–0.15 s locomotion, shorter combat. Measure on device; a pretty
+  0.25 s blend that eats the dash is a FAIL.
+- **Code motion default** (§7): capsule/velocity/facing owned by 60;
+  clips in-place, stride length × playback rate = capsule speed (foot
+  skate test), turn rate capped + lean additive, dash displacement
+  code-driven with clip selling crouch→burst→brake. Root motion only
+  named exceptions (hurt knockback arc, death, sanctuary rise) with
+  code override/clamp so walls never lose to animation `[S64][S66]`.
+
+### 16C.2 Rig for play, not portrait `[Proposal]`
+
+- Elyra target §2.3 stands: 58–66 bones, hard cap 72. Spend on
+  cloak 16 / scarf 8 / hair ≤6 / tassets ≤4 (iso silhouette), twist
+  arms, simplified fingers (thumb/index/group); full VRoid spring/
+  finger/face bone sets are donor data, pruned before ship.
+- Sockets are gameplay: shard orbit/assembly anchors (70), chest gem,
+  halo/ear rigid Head, footfall markers, hurt-flash material zones.
+  Socket names/transforms identical across dialogue/gameplay/far
+  densities or swap is banned.
+- Capsule ≠ mesh: cloak/shards/halo never collide; visual width may
+  exceed capsule only where occlusion fade + door/street widths (06/43)
+  prove no snag read. Feet at origin, facing convention, scale 1,
+  unscaled skeleton (§2/§8) on every density.
+- Runtime modifiers capped §16B.7: ≤3 solvers Elyra (foot IK only if
+  terrain proves need, LookAt dialogue), springs secondary only;
+  clips must read with all modifiers OFF (low tier).
+
+### 16C.3 Deformation acceptance (playable poses)
+
+LBS is runtime reality; volume loss/candy-wrap at twist is maths, not
+weight-paint failure `[Sourced S67]`. Fix order: joint placement →
+loops (§3/02) → twist bones/gradient weights → ≤6 corrective morphs
+(shoulder raise, elbow bend, hip flex, wrist twist, cloak stride,
+scarf turn) driven by joint angle → clip pose limits. DQS/PSD systems
+are not assumed in Blazium `[Verify]`; never author relying on them.
+Acceptance = playable extremes, not T-pose: dash crouch/brake, each
+form basic contact pose, hurt recoil, sanctuary kneel, talk gesture,
+walk stride extremes, head-turn + scarf, arms overhead cast. Score
+§16B.4 metrics + zero cloak/scarf/hair/shard interpenetration at
+gameplay camera *and* dialogue framing; rigid plates (pauldron, boot,
+arm guard, halo, ear units) stay rigid — bending armour reads broken.
+
+### 16C.4 Animation set priority (Elyra)
+
+Build order, each playable before next polish: (1) idle/walk/run/dash/
+turn-lean/stop; (2) hurt/death/revive; (3) Dual Blades basics +
+form-switch (Chapter 1 slice), then Sword/Scythe basics; (4) skills/
+ultimates per 25/70; (5) interact/talk/sanctuary/cast; (6) damage-state
+posture/limp variants (~70/40/15% HP, §16A) + expression set §9.
+Locomotion BlendSpace1D by capsule speed, state machine for modes,
+OneShot/additive upper-body only where legs must keep playing
+`[Sourced S66]`; strafe/backpedal only if aim-lock decision (OD-4)
+lands. Secondary: hand-keyed cloak/scarf primary, springs settle only
+(§8); shard motion is 70 code, body sells pivot/contact.
+
+### 16C.5 Gameplay ↔ dialogue density swap
+
+One source, many densities (52 §17): quality master (~100k, Neonyne
+direction) → dialogue → gameplay iso → far proxy. Swap contract:
+identical skeleton names/rest, clip names, socket transforms, material
+zones/colour law, expression key names (§9), origin/facing/height;
+swap preserves state, clip phase, facing, HP/damage mask, shard form.
+Dialogue density spends face/eyes/hair/upper outfit; gameplay spends
+silhouette/cloak/scarf/shards, face simple. Swap only at dialogue
+staging beats (55), never mid-combat; preload dialogue density, no
+hitch >1 frame budget on device. Fewer tris with same mesh/material/
+bone count is **not** a gameplay optimisation — merge by material,
+prune bones, atlas (41/52) or it does not ship.
+
+### 16C.6 Elyra audit 2026-12-28 (measured, candidate v4)
+
+| File | Tris | Meshes | Mats | Joints | Clips |
+|---|---:|---:|---:|---:|---|
+| `elyra_dialogue.glb` | 96,638 | 79 | 23 | 149 | idle/walk/dash |
+| `elyra_gameplay.glb` | 51,507 | 79 | 23 | 149 | idle/walk/dash |
+
+Verdict: shape candidate only, **not playable-ready**. 149 joints =
+2.1× hard cap 72 (unpruned VRoid donor rig); 79 meshes/23 materials
+unchanged by decimation, so draw/skinning cost barely moved; hero set
+missing run/combat/hurt/death/talk/sanctuary (§5.1); deformation,
+Blazium import, in-engine iso/dialogue capture, device FPS NOT RUN.
+Next playable ticket order: prune/rename rig to §2.2/§2.3 → merge/
+atlas → locomotion+dash playable in greybox → deformation extremes →
+Dual Blades slice → dialogue swap proof. Shape/texture passes (02)
+continue in parallel on the master; they do not block rig pruning.
+
+Gates **PC1–PC5 NOT RUN**: PC1 input→pose latency + buffer/cancel
+matrix on device; PC2 foot-skate/turn/stop at gameplay camera;
+PC3 deformation extremes both framings; PC4 dialogue↔gameplay swap
+phase/state continuity, no hitch; PC5 worst-view device FPS town +
+Elyra + 6 enemies at shipped density.
+
+
+## 16D. Rigging 2D designs — skeletal cutout + mesh deform (2026-12-28 research)
+
+Owner split: **05** 2D rig/deformation/animation contract; 30/31 identity
+and concept goal, 04 pixel density/sampling, 01/52 HD-2D presentation in
+the 3D world, 25 timing/feel, 41 atlas/import/budgets, 70 shard motion.
+Neonyne direction 2026-12-28: 3D MC model work stopped; 2D Elyra follows
+concept art; ask was how to rig 2D designs and whether facing can be
+smoother than 8 directions. This section is a **proposal/spike plan**, not
+a canon/style lock and not proof: no 2D rig has been built or device-run.
+
+### 16D.1 Verdict
+
+Yes — a 2D design can be rigged like a puppet. Bones move layered art
+pieces; optional mesh vertices + weights bend soft pieces (cloak, scarf,
+hair, skirt) instead of rotating them as stiff cards `[Sourced S68][S72]`.
+The catch: **one flattened PNG is not a rig-ready character.** The current
+2D Elyra (`your_files/elyra-2d-mc/char_elyra_mc_2d.png`, 877×1446) is a
+look target / single pose. Full motion needs the same design re-authored
+as separated layers with hidden overlap painted under joints; weights
+cannot separate pixels that overlap in one flat image (arm over chest,
+cloak over leg) without smearing the neighbour `[Sourced S73]`.
+
+Recommended Elyra mode = **hybrid**:
+- **Rigid cutout** for face/head, halo, ear units, pauldrons, arm guards,
+  hands, bone panel, thigh armour, boots — armour bending reads broken.
+- **Mesh-deformed** for cloak panels + lining, scarf wraps/tails, hair
+  locks, dress skirt/tassets, detached sleeves — silhouette motion lives
+  here, exactly where the 3D candidate read blocky.
+- **Code-driven separate layer** for the 12 white shards (70): never bake
+  shards into the body rig; orbit/assembly stays gameplay code.
+
+### 16D.2 Three modes — pick lightest that survives the poses
+
+| Mode | Construction | Use | Failure |
+|---|---|---|---|
+| Whole-figure mesh | One mesh over flat art, rigid cores + local joint weights | Idle breathe/sway, dialogue bust, small gestures only | Large bends drag overlapping pixels; no draw-order change |
+| Rigid cutout | Layered parts, each parented to a bone, pivot at joint | NPCs, enemies, armour-heavy cast, fast production | Wooden cloth/hair; visible seams without hidden caps |
+| Hybrid mesh cutout | Layered parts; soft parts get triangulated mesh + weights | Elyra + named cast hero motion | Most authoring; weight/triangulation defects need pose sweeps |
+
+Declare an amplitude budget per joint before cutting (max bend degrees /
+displacement at source pixels) and test on the real mesh; exceeding it
+means redrawn frames or a new directional set, not wider weight falloff
+`[Sourced S73]`. Redraw/frame animation remains correct for extreme
+silhouette changes (ultimate, death collapse, big cloak flare).
+
+### 16D.3 Native Blazium/Godot route (default, free)
+
+Godot's built-in 2D skeletal system is the default: `Skeleton2D` +
+`Bone2D` hierarchy, `Polygon2D` textured meshes assigned to the skeleton,
+per-vertex bone weights painted in the UV editor, rest pose overwritten
+once setup is final, `AnimationPlayer`/`AnimationTree` keying bone
+transforms `[Sourced S68]`. Rigid pieces are `Sprite2D` children of bones;
+bending pieces are `Polygon2D` siblings with skeleton + weights. Internal
+triangulation must be authored across bends (extra vertices / polygon
+hints) — automatic outline triangulation bends unpredictably `[S68]`.
+
+HD-2D bridge into the 3D town (01/52 own presentation numbers):
+1. **Live rig:** 2D rig inside a `SubViewport` (transparent bg) →
+   `ViewportTexture` on a `Sprite3D` billboard at feet pivot. SubViewports
+   are Godot's supported route for rendering 2D elements in a 3D game
+   `[Sourced S71]`. Cost = one extra render target/pass **per live
+   character**; reserve for Elyra + at most a few named cast on screen.
+2. **Baked atlas:** author/rig once, bake clips × directions to sprite
+   atlas frames, play on `Sprite3D`/`AnimatedSprite3D`. Cheapest runtime,
+   best for NPC crowds/enemies; loses live IK/procedural lean unless
+   baked variants exist.
+3. Never fake it by overlaying `Node2D` on the 3D scene — no depth,
+   occlusion or sorting against town geometry.
+
+`SpriteBase3D` gives billboard modes, `alpha_cut` discard/opaque-prepass
+and `alpha_scissor_threshold` for sorting/shadow sanity `[Sourced S70]`;
+fixed-Y billboard + alpha-scissor + nearest sampling is the starting
+proposal, A/B against full billboard at iso pitch −35.264° (04/52).
+Contact shadow/blob + lighting tint sell ground contact; a flat sprite
+with no shadow floats no matter how good the rig is.
+
+### 16D.4 Elyra rig spec `[Proposal]`
+
+- Source canvas: author at 2× gameplay display height minimum, feet
+  origin, consistent ground line + head height across every direction/
+  clip; downscale with nearest/cluster rules (04), never smooth-blur
+  pixel clusters.
+- Layers (back→front slots): cloak back panels, lining, scarf tails,
+  back hair, legs/boots, skirt/tassets, torso/armour, bone panel, arms/
+  guards/hands, scarf wraps, head/face, front hair locks, halo, ear
+  units, chest gem. Every cut gets **hidden-cap overlap** painted under
+  the joint (starting rule 6–10% of limb width at source res) so bends
+  never open transparent holes `[Sourced S72][S73]`.
+- Bones 28–38 hero: root/hips/spine/chest/neck/head, shoulder/upper/
+  fore/hand ×2, thigh/shin/foot ×2, cloak columns ×3 (2 bones each),
+  scarf tail ×2–3, hair locks ×3–4, skirt ×2. NPC 16–24, crowd baked.
+  Mobile skeletal guidance converges on ~20–40 bones humanoid `[S72]`.
+- Mesh density only where bending: cloak/scarf/hair/skirt grids with
+  vertex rings across fold lines; rigid parts stay quads. Weights:
+  ≤3 influences/vertex hero, ≤2 NPC, prune near-zero weights — vertex
+  transform cost scales with vertices × influences `[Sourced S74]`.
+- Draw order is an animated state, not a fixed tree: arm behind/in-front
+  of cloak, scarf over/under pauldron, leg crossing skirt. Native route
+  = discrete `z_index`/visibility keys at occlusion beats; pop hidden by
+  switching during fast motion or behind cloak mass `[Sourced S75]`.
+- IK: `SkeletonModification2DTwoBoneIK` exists for arms/legs but the
+  modification classes are **experimental** in Godot docs — spike in
+  Blazium 0.9.149 before depending on them `[Sourced S69]`. FK clips
+  must read correctly with IK off (low tier / fallback), same rule as
+  §16C.2. Procedural layer after clips: breathing, turn lean, dash
+  squash, cloak/scarf spring lag (code springs on tip bones, §8A tuning
+  spirit), hurt flash via modulate/material zone.
+- Face: swap sprites (eyes/mouth/brows) on head bone, dialogue set
+  larger; never mesh-deform the face at gameplay size.
+
+### 16D.5 Directions — smoother than 8 `[Proposal]`
+
+A 2D rig animates **within one facing**; it cannot truly rotate the
+drawing. Smooth facing = more authored/baked facings + transition tricks:
+- **8 directions:** NPC/enemy default. **16:** Elyra hero proposal —
+  sector step 22.5°, turn pops mostly hidden by cloak/hair mass + lean.
+  **32:** bake-only hero experiment; storage/authoring doubles again for
+  small visible gain at iso gameplay size. 64/continuous = 3D model or
+  rendered-sprite territory, rejected for hand-authored 2D cast.
+- Authoring shortcut: mirror left/right halves where design allows
+  (Elyra asymmetric scarf/cloak/hair clip breaks pure mirroring — mirror
+  body, hand-fix asymmetric slots), share one skeleton/clip set across
+  directions when bone names + part topology match, re-pose per facing.
+- Transitions: nearest-sector switch with hysteresis (no flicker on
+  boundary), 80–120 ms turn lean/squash, cloak/scarf lag sells rotation;
+  alpha crossfade between facings only as a short turn effect — held
+  crossfades ghost double silhouettes and break pixel clusters.
+- Facing is gameplay state (60): movement vector → sector; attack/aim
+  facing may override locomotion facing (soft-aim, 07/25).
+
+### 16D.6 Free tools verdict
+
+| Tool | Verdict |
+|---|---|
+| **Blazium/Godot native Skeleton2D** | **Default.** Free, no runtime licence/plugin, AnimationTree reuse `[S68]` |
+| Krita (already kept) | Layered part authoring + hidden caps; export layers to atlas |
+| COA Tools 2 (Blender addon, GPL-3.0) | **Installed 2026-12-28** (2.2.1, Blender 5.2.4 enable PASS) as authoring aid only `[S76]`; repo Godot importer unverified for Blazium — own converter/bake to native Skeleton2D, prove round-trip on one NPC before adopting |
+| Pixelorama 1.2.5 (MIT) + LibreSprite 1.3 (GPL-2.0, revived) | **Installed 2026-12-28**: bigger-sprite frame/tag/palette authoring + headless sheet export; Krita stays primary painting |
+| Importality 0.4.0 (MIT, editor-only) + rectpack 0.2.2 (Apache-2.0) | **Installed 2026-12-28**, not integrated: Pixelorama/LibreSprite/Krita → SpriteFrames/AnimatedSprite3D; deterministic atlas packing, we own .tres generation |
+| DragonBones / LoongBones | Legacy editor, runtimes open but Godot path unproven; successor is paid cloud — **not** the free pipeline `[S77]` |
+| Spine | Paid + runtime licence terms — reference craft only, rejected under free-only rule |
+| Rigby2D / OpenBone (new open-source claims) | Watch/spike only: beta, no Android arm64 build — gated on device proof before any production dependence `[S78]` |
+| Live2D / Rive / Synfig / OpenToonz | Rejected: proprietary/free-tier traps, no Linux/Godot runtime, or bake-only |
+
+Installs above were Neonyne-directed 2026-12-28 (research + install
+useful, licence-checked, record tools/APPS.md + Playbook 22).
+
+### 16D.7 Mobile budgets + production order `[Proposal]`
+
+- Live-rig characters on screen: Elyra + ≤3 named; everyone else baked
+  atlas. SubViewport starting size = display height ×2, power-of-two-ish,
+  update only when visible/animating (115 tick staggering).
+- Per hero: ≤38 bones, ≤1,500 mesh vertices, ≤3 influences, 1 atlas
+  (parts packed, trim transparent margins — transparent pixels still
+  cost fill `[S74]`), ≤24 draw items before viewport composite.
+- Build order: (1) layered Elyra S-facing rig + idle/walk/dash proof in
+  Briarford plaza capture; (2) 8-direction set + turn test; (3) 16-dir
+  A/B vs 8 at gameplay camera, Neonyne look verdict; (4) combat poses
+  Dual Blades contact + hurt/death; (5) NPC template from same skeleton
+  (Nia/Maren/Alba 2D assets exist as look targets); (6) bake pipeline
+  for crowds. Shards stay code (70) through every step.
+
+Gates **R2D1–R2D6 NOT RUN**: R2D1 layered-parts + hidden-cap audit (no
+holes at joint extremes); R2D2 bend sweep every joint vs amplitude
+budget, gameplay + dialogue framing; R2D3 in-engine Briarford capture
+billboard/alpha/shadow/occlusion vs town; R2D4 8-vs-16 direction turn
+test + Neonyne verdict; R2D5 device FPS/thermal live-rig Elyra + town +
+6 baked enemies; R2D6 COA/importer spike round-trip or explicit reject.
+
+
+## 16E. 2D animation — HD-2D rig + frame-by-frame combat (2026-12-28 research)
+
+Owner split: **05** 2D animation method/clip set/frame maths; 04 pixel
+density/cell size (256×384 Elyra cell, 04 environment-fit EF1–EF9; 128×160 superseded), 01 HD-2D
+presentation in the 3D world, 25 timing/feel numbers (ms, contact frame,
+hitstop), 07 combat data, 41 atlas/import, 70 shard forms. Neonyne
+direction 2026-12-28: HD-2D style liked, better/bigger 2D characters,
+MC 2D, crystals 2D, **start 8 directions, more later** — this supersedes
+§16D.5's 16-dir-first proposal and 01 §11's 3D-shard option where they
+conflict. Proposal only: no clip set built, gates A2D1–A2D6 NOT RUN.
+
+### 16E.1 What the reference games actually do `[Sourced]`
+
+HD-2D references do **not** bone-rig their pixel characters. Octopath
+characters are redrawn 2D pixel art against 3D backgrounds; I reused
+animations across skills, II bought per-skill animations + taller bodies
+only after I succeeded, 0 capped recruitables at 30+ because every
+character needs illustration + pixel art + abilities + effects
+`[S79][S80][S81]`. DQIII spends on front-facing monsters and hides party
+action behind first-person execution `[S82]`; Triangle Strategy rations
+character animation, portraits carry expression, HD-2D "costs more than
+you'd think" `[S83]`; Live A Live redrew sparing decisive frames and
+still doubled expected movements `[S84]`; Star Ocean R re-lit inherited
+sprites with a dedicated shader instead of re-animating `[S85]`; Eiyuden
+proves bigger-than-Octopath sprites viable only by simplifying field
+acting across 100+ characters `[S86]`. Sea of Stars (not HD-2D) is the
+direction warning: 8 angles + ~60 navigation animations per character
+before combat `[S87]`. No official sprite-FPS/frame-count spec was found
+for any of them — exact "Octopath walks at X fps" claims are unproven.
+
+Lesson: their economy is redrawn key poses + reused poses + whole-sprite
+translation (lunge/hop/knockback) + effects/camera/light carrying motion
++ portraits for emotion + hard limits on directions/cast/visibility.
+A Skeleton2D rig is **not** how Octopath does it; for Eclipsia it is a
+production shortcut that must not destroy the pixel silhouette (§16E.3).
+
+### 16E.2 Verdict: rig the body, redraw the extremes `[Proposal]`
+
+Pure frame-by-frame Elyra at 8 directions = ~1,120 unique paintings
+(lean, mirrored; §16E.5) and every timing/identity edit repaints ×5
+authored facings. Pure rig = rubbery armour, smeared overlaps, no true
+facing change (§16D). Hybrid, per clip:
+
+| Clip | Method | Why |
+|---|---|---|
+| Idle / walk / talk / NPC ambient | Rig-only (+ face swaps) | Long screen time, low amplitude; interpolation smoothness beats drawing count |
+| Dash, form switch, hurt, enemy telegraph | Rig + procedural (squash, cloak lag, flash, knockback) | Speed/effects mask interpolation; telegraph = silhouette hold, not frame count |
+| Basic attack contact | Rig + 2D shard trail/arc; redraw only if capture reads weak | Basics repeat; trail is the smear (25 §4) |
+| Skill / Scythe contact | Redrawn smear/contact pose (partial: arm+cloak+arc), body rigged | Contact frame keys hitstop/VFX/audio (25 §2); silhouette sells weight |
+| Ultimate ×3, death | Redrawn key poses on rig body | Extreme silhouette/cloak flare/collapse exceeds joint amplitude budget (§16D.2) |
+
+Net redrawn budget ≈40 partial poses/direction × 5 authored ≈200
+attachment swaps vs 1,120 full frames. Part-swap library (discrete keys,
+never mesh-deformed): hands (relaxed/open/fist/grip/damaged-robotic/
+smear), faces (neutral/blink/hurt/determined/casting; back facings omit),
+cloak/scarf flare poses (dash/spin/landing/ultimate), torso twist/lunge
+extremes `[S88][S89]`. Rigid parts rotate; soft continuous surfaces
+(cloak/scarf/hair/skirt) mesh-deform; joints need painted hidden overlap
+or bends open transparent holes `[S88]`. Crystals are a separate 2D
+rig/sprite layer (Neonyne: crystals 2D), never baked into body frames —
+assembly/orbit/trails/form swaps stay code (70), rendered in Elyra's
+viewport for exact layering unless depth vs enemies proves otherwise.
+
+### 16E.3 Combat pose craft `[Sourced + Proposal]`
+
+Phase order: anticipation → smear → held contact → follow-through →
+recovery → overshoot/settle. Elyra: ≤1 anticipation pose, visible answer
+next rendered frame (25 §1); weight lives in contact hold + recovery.
+Enemies: anticipation is the telegraph — held readable silhouette
+(raised weapon, widened stance, coiled body) ≥0.45 s floor `[canon]`,
+ground marker/audio only as redundant channels `[S90]`. A smear is a
+distorted **drawing** replacing in-betweens (elongated form, multiples,
+trail/blob), opaque in the object's own bright colours, ~30–60 ms,
+connecting real arc positions, then a sharp contact pose already
+displaced past the target `[S90][S91]`. Never stretch the normal arm/
+cloak texture as a fake smear. Recovery uses a different arc from the
+strike and must not read as idle before control returns (25 §2).
+Hitstop freezes attacker+victim animation clocks on the **contact pose**
+(not the smear), input buffer/UI/camera stay real-time; starting tiers
+light 40–60 / medium 70–100 / heavy 130–200 ms, capped so multi-hit
+shard attacks don't stutter `[S92]` (25 §5 owns final numbers).
+Dead Cells precedent: pose-to-pose keys, minimal interpolation, VFX
+carry movement, bake frames for shipping — cheap retiming in authoring,
+simple playback at runtime `[S93]`.
+
+### 16E.4 Timing: ms timeline, uneven holds — never flat fps
+
+Gameplay timing is ms (25 §2); drawing rate is per-clip. Sprite
+convention 8–15 drawings/s, 12 = "on twos" default, idle 2–6 / walk
+4–8 / attack 3–8 unique drawings `[S94][S95]`. Decisive constraint:
+Dual Blades startup 60–90 ms (25 §3) is shorter than one 12 fps hold
+(83 ms) — uniform-fps playback cannot represent Eclipsia combat; contact
+lands late or anticipation vanishes. Combat = key poses on an ms
+timeline: anticipation ≤16.7 ms after press, smear/contact 30–50 ms at
+the exact hitbox timestamp, recovery easing out. Rates: idle ~8,
+walk 12 (8 drawings = 667 ms cycle; ground speed = stride ÷ cycle or
+feet slide), dash 15–24-equivalent, talk 8 + face swaps, death 12 with
+held tail. 24 fps judders at 60 Hz display (2.5 holds/drawing); fine
+for one-shot contact sequences timed in ms, not loops. A rig keys this
+natively; baked frames must preserve per-frame durations
+(`SpriteFrames` relative duration ÷ fps), never flat fps `[S96]`.
+
+### 16E.5 Frame + memory maths (planning, validate on first direction)
+
+Unique poses/direction, lean set: locomotion/social 36 (idle4 walk8
+dash5 talk4 hurt2 death8 switch5) + combat 188 (3 forms × basics/
+skills/ultimate) = **224/dir; combat is 84% of the budget**. Rich set
+278/dir. × directions: 8-dir mirrored (5 authored S/SE/E/NE/N) lean
+**1,120**, unmirrored 1,792, 16-dir mirrored 2,016. Named NPC 110,
+common enemy 220, boss 425 (mirrored). Cast multiplication kills pure
+frame-by-frame: 10 enemy types = 2,200 paintings, 29 named NPCs =
+3,190. Mirroring saves 37.5% (8→5) but flips Elyra's asymmetric scarf/
+cloak/hair clip — accept for locomotion, hand-fix asymmetric slots on
+the rig, unmirrored only for ultimate/death/talk close-ups; Neonyne
+mirror verdict owed (04). Rig cost model: parts sets + 5 directional
+rigs + keyframed poses retargeted across facings + ~200 redrawn partials
+≈180–300 frame-equivalents vs 1,120 painted ≈4–6× cheaper, more at
+larger cells; new character on same skeleton ≈15–30% of first. Texture
+area ~140× less (parts atlas vs frame cells) `[S97]`.
+
+Memory (trimmed ~50% after padding, mips ×4/3): baked lean Elyra
+ASTC 6×6 ≈15.6 MiB at 256-tall cells, 35 MiB at 384, 62 MiB at 512 —
+01 §11's "~4 MiB" does not survive bigger cells. At 04's proposed
+128×160 hero cell it falls to ~6 MiB, so **cell size (04) decides
+whether baked Elyra is resident-viable; authoring volume (1,120
+paintings) is the cost either way**. Rigged parts atlas ≤2 MiB even at
+512 lossless — hero can afford lossless/ASTC 4×4 palette-exact; ASTC
+8×8 on character alpha presumed guilty, ETC2 never for characters (41).
+Proposed resident caps: Elyra ≤16 MiB, enemy type ≤4 MiB, NPC ≤2 MiB.
+Verify Blazium 0.9.149 exposes ASTC block-size control before budgeting
+6×6; if absent, baked sets pay 4×4 rates (2.25×) `[Verify]`.
+
+### 16E.6 Godot implementation shape `[Proposal]`
+
+- Elyra (+ ≤3 named on screen): live hybrid rig in `SubViewport` →
+  `Sprite3D` fixed-Y billboard, alpha-scissor, contact blob (01/§16D.3).
+  One `AnimationPlayer` keys bones **and** discrete part-swap/frame
+  tracks (update mode Discrete — continuous tries to blend non-existent
+  frames) plus method/VFX/audio sync `[S98]`.
+- NPCs/enemies: same rig authored once, baked pose-to-pose to atlas,
+  `AnimatedSprite3D` + `SpriteFrames` with per-frame durations;
+  `AnimationPlayer` drives combat sync (hitbox/telegraph/flash) `[S96][S98]`.
+- Each direction = own part set/pose library sharing bone names, pivots,
+  timing, clip structure; a rig cannot rotate a drawing into a new
+  facing. Sector switch with hysteresis, preserve clip phase, feet
+  pivot constant (§16D.5).
+- Risks to prototype first: viewport alpha sorting vs roofs/props,
+  pixel shimmer from rotating/deforming parts at phone size (mesh deform
+  warps the pixel grid under nearest filtering `[S99]`), diagonal cloak
+  cost, live-Elyra vs baked-enemy style match, fill-rate of large
+  transparent viewports over the 3D town.
+
+Gates **A2D1–A2D6 NOT RUN**: A2D1 one-direction (S) Elyra rig idle/walk/
+dash + Dual contact capture in Briarford at gameplay camera; A2D2 8-dir
+turn + mirror-asymmetry Neonyne verdict; A2D3 combat ms-timeline proof
+(contact pose timestamp = hitbox, hitstop tiers, telegraph ≥0.45 s);
+A2D4 redrawn-pose set (ultimate/death/smear) vs rig-only A/B capture;
+A2D5 atlas/resident-memory audit vs caps + Blazium ASTC block check;
+A2D6 POCO device FPS/thermal live Elyra + 6 baked enemies + town.
+
+
 ## Sources
 
 - [S1] Blender rigging: Rigify, weights and game export (DEF bones, 4 influences, single-hierarchy/B-Bone measurements): https://voyager.so/blog/blender-rigging
@@ -1419,4 +1938,29 @@ read with modifiers off. All **NOT RUN**.
 - [S61] Godot TwoBoneIK3D / FABRIK3D class docs: https://docs.godotengine.org/en/stable/classes/class_twoboneik3d.html · https://docs.godotengine.org/en/4.6/classes/class_fabrik3d.html
 - [S62] Godot 4.6 IK/procedural animation overview (CCDIK/FABRIK/SplineIK additions): https://www.strayspark.studio/blog/godot-46-inverse-kinematics-procedural-animation
 - [S63] Blender Manual — Rigify metarigs (sub-rig recombination): https://docs.blender.org/manual/en/4.0/addons/rigging/rigify/metarigs.html
+- [S64] Responsive game animation: player owns timeline, cancel windows, root vs in-place, IK correction: https://falcon.so/resources/game-design/game-animation
+- [S65] Responsiveness beats fidelity — cancel windows/control-return, commitment as design dial: http://adventuresincausality.com/principles/GDC-L1-ANIM-0002/
+- [S66] Godot AnimationTree architecture: state machine modes, BlendSpace1D speed, OneShot upper-body, root-motion extraction: https://github.com/jacobelder/jakes-skills/blob/HEAD/game-development/references/animation-trees.md
+- [S67] Character skinning techniques: LBS volume loss/candy-wrap, DQS, corrective/PSD fixes: https://game-ace.com/blog/game-character-skinning/
+- [S79] Octopath II HD-2D interview (2D pixel characters, 3D backgrounds, camera/Sequencer): https://www.unrealengine.com/developer-interviews/octopath-traveler-ii-builds-a-bigger-bolder-world-in-its-stunning-hd-2d-style
+- [S80] Octopath II taller bodies, per-skill animations vs I reuse: https://www.nintendolife.com/news/2022/10/octopath-traveler-ii-devs-aimed-to-make-its-hd-2d-visuals-picture-perfect
+- [S81] Octopath 0 recruitable cap tied to per-character production: https://www.square-enix-games.com/en_EU/news/interview-octopath-traveler-0-developers-talk-town-building-ultimate-techniques-more
+- [S82] DQIII HD-2D battle presentation / monster animation spend: https://www.nintendolife.com/reviews/nintendo-switch/dragon-quest-iii-hd-2d-remake
+- [S83] Triangle Strategy HD-2D cost/proportion limits: https://www.nintendolife.com/news/2022/05/triangle-strategy-producers-talk-hd-2d-and-why-other-devs-havent-used-it
+- [S84] Live A Live sparing frames, doubled movements: https://www.polygon.com/23278977/live-a-live-hd-2d-remake-square-enix-jrpg · https://nintendoeverything.com/live-a-live-dev-on-how-long-the-remake-has-been-in-the-works/
+- [S85] Star Ocean R preserved sprites + pixel shader: https://www.inverse.com/gaming/star-ocean-second-story-r-interview-developers-square-enix
+- [S86] Eiyuden bigger sprites, simple field acting, portraits: https://www.gamerbraves.com/eiyuden-chronicle-hundred-heroes-review-echoing-classic-marred-with-flaws/
+- [S87] Sea of Stars 8 angles, ~60 navigation animations/character: https://www.nintendolife.com/features/i-dont-want-to-copy-paying-homage-to-childhood-rpgs-with-sea-of-stars
+- [S88] 2D part separation, rigid vs mesh-deform, hidden overlap: https://quivo.in/blog/spine-2d-part-separation
+- [S89] Slot/attachment swaps inside skeletal rigs: https://en.esotericsoftware.com/forum/d/17719-best-practices-for-character-art
+- [S90] Attack phases, smears, contact/recovery craft: https://pixeli.pebbly.space/knowledge/rules/44-attacks-and-impacts
+- [S91] Pixel motion smears: https://skillmd.com/skills/2meterscale/pixel-motion-smears.md
+- [S92] Hitstop tiers, per-actor freeze, buffer during freeze: https://gamedesignerx.com/blog/hit-feedback-in-frames-designing-impact-with-hit-stop-shake-and-knockback
+- [S93] Dead Cells pose-to-pose authoring, baked sprite shipping: https://fxrnd.tistory.com/106
+- [S94] Sprite fps conventions 8–15, 12 default: https://smarttoolkit.app/blog/understanding-sprite-animation
+- [S95] Walk/attack unique-drawing ranges: https://spriteforge.live/blog/how-many-frames-walk-cycle
+- [S96] Godot SpriteFrames per-frame duration / AnimatedSprite3D: https://docs.godotengine.org/en/4.1/classes/class_spriteframes.html · https://docs.godotengine.org/en/4.3/classes/class_animatedsprite3d.html
+- [S97] Skeletal vs sprite-sheet size/cost comparisons: https://esotericsoftware.com/spine-demos · https://boneloom.com/guides/skeletal-vs-sprites
+- [S98] Godot AnimationPlayer discrete frame tracks vs AnimatedSprite: https://spriteworkbench.com/guides/godot-animatedsprite-vs-animationplayer/ · https://spriteworkbench.com/guides/godot-animation-from-images/
+- [S99] Pixel cutout rig grid-warp risk: https://github.com/haingt-dev/godot-pixel-cutout-rig/blob/HEAD/docs/WHY-CUTOUT-RIG.md
 - Internal: [02](02-blender-character.md), [12](12-blender-3d-modeling-deep.md), [15](15-vfx.md), [25](25-animation-combat-feel.md), [31](31-character-design.md), [41](41-asset-pipeline-import-validation.md), [44](44-how-to-research-game-dev.md), [47](47-ambient-npc-town-life-companion.md), [61](61-enemy-creature-roster-design.md), [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) (new), [BOUNDARIES](BOUNDARIES.md), tools/blender.md, tools/blender-addons.md. Canon/master directive win on conflict.

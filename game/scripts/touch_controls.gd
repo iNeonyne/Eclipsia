@@ -212,8 +212,8 @@ func _buttons() -> Array[Dictionary]:
 # ----------------------------------------------------------------- input
 
 func _input(event: InputEvent) -> void:
-	if not _enabled:
-		return
+	if not _enabled or not is_visible_in_tree():
+		return # hidden under title/dialogue: _input ignores visibility
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed:
@@ -292,29 +292,184 @@ func _process(delta: float) -> void:
 		set_process(false)
 
 
+
+# PERF-04: merged triangle batches (geometry 1 draw + labels 1
+# draw) instead of plate/ring/outline/label per button; the font
+# outline second pass is gone (dark plate gives contrast, as in
+# perf03 CompactHud). Non-ASCII labels fall back to draw_string.
+# Sizes, layout and routing untouched. Scratch batch:
+var _w_pts := PackedVector2Array()
+var _w_cols := PackedColorArray()
+var _w_idx := PackedInt32Array()
+
+
+func _disc(centre: Vector2, radius: float, colour: Color,
+		seg: int = 32) -> void:
+	var base := _w_pts.size()
+	_w_pts.append(centre)
+	_w_cols.append(colour)
+	var fade := Color(colour, 0.0)
+	for i in seg + 1:
+		var dir := Vector2.from_angle(TAU * float(i) / float(seg))
+		_w_pts.append(centre + dir * radius)
+		_w_cols.append(colour)
+		_w_pts.append(centre + dir * (radius + 1.25))
+		_w_cols.append(fade)
+	for i in seg:
+		var a := base + 1 + i * 2
+		_w_idx.append_array(PackedInt32Array([base, a, a + 2,
+			a, a + 1, a + 3, a, a + 3, a + 2]))
+
+
+func _ring(centre: Vector2, radius: float, width: float,
+		colour: Color, seg: int = 40) -> void:
+	var base := _w_pts.size()
+	var fade := Color(colour, 0.0)
+	var r0 := radius - width * 0.5
+	var r1 := radius + width * 0.5
+	for i in seg + 1:
+		var dir := Vector2.from_angle(TAU * float(i) / float(seg))
+		_w_pts.append(centre + dir * maxf(r0 - 1.25, 0.0))
+		_w_cols.append(fade)
+		_w_pts.append(centre + dir * r0)
+		_w_cols.append(colour)
+		_w_pts.append(centre + dir * r1)
+		_w_cols.append(colour)
+		_w_pts.append(centre + dir * (r1 + 1.25))
+		_w_cols.append(fade)
+	for i in seg:
+		var a := base + i * 4
+		for k in 3:
+			_w_idx.append_array(PackedInt32Array([a + k, a + k + 1,
+				a + k + 5, a + k, a + k + 5, a + k + 4]))
+
+
 func _draw() -> void:
 	if size == Vector2.ZERO or not _enabled:
 		return
 	if _joystick_touch == -1:
 		_layout()
+	_w_pts.clear()
+	_w_cols.clear()
+	_w_idx.clear()
 	var jr := joystick_radius()
-	draw_circle(_joystick_centre, jr, Color(0.05, 0.04, 0.1, 0.35))
-	draw_arc(_joystick_centre, jr, 0.0, TAU, 48, Color(1.0, 1.0, 1.0, 0.35), 2.0)
-	draw_circle(_joystick_knob, knob_radius(), Color(0.85, 0.8, 1.0, 0.45))
-	draw_arc(_joystick_knob, knob_radius(), 0.0, TAU, 40, Color(1.0, 1.0, 1.0, 0.6), 2.0)
+	_disc(_joystick_centre, jr, Color(0.05, 0.04, 0.1, 0.35))
+	_ring(_joystick_centre, jr, 2.0, Color(1.0, 1.0, 1.0, 0.35))
+	_disc(_joystick_knob, knob_radius(), Color(0.85, 0.8, 1.0, 0.45))
+	_ring(_joystick_knob, knob_radius(), 2.0,
+		Color(1.0, 1.0, 1.0, 0.6))
 	var font := get_theme_default_font()
 	var font_size := int(clampf(button_diameter() * 0.22, 18.0, 30.0))
+	var labels: Array[Dictionary] = []
 	for button: Dictionary in _buttons():
 		var pos: Vector2 = button["pos"]
 		var color: Color = button["color"]
 		var pressed := _pressed_visual.has(button["action"])
-		var fill := Color(color.r, color.g, color.b, 0.65 if pressed else 0.32)
-		draw_circle(pos, button_radius(), fill)
-		draw_arc(pos, button_radius(), 0.0, TAU, 48, Color(color.r, color.g, color.b, 0.9), 3.0)
-		var label: String = button["label"]
-		var text_size := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size)
-		var text_pos := pos - Vector2(text_size.x * 0.5, -font_size * 0.35)
-		draw_string_outline(font, text_pos, label, HORIZONTAL_ALIGNMENT_LEFT,
-			-1.0, font_size, 8, Color(0.0, 0.0, 0.0, 0.9))
-		draw_string(font, text_pos, label,
-			HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size, Color.WHITE)
+		# Darker plate than the old translucent colour fill so the
+		# white label keeps contrast without the outline pass.
+		_disc(pos, button_radius(),
+			Color(0.04, 0.06, 0.14, 0.85 if pressed else 0.62))
+		_ring(pos, button_radius(), 3.0,
+			Color(color.r, color.g, color.b, 0.95 if pressed else 0.9))
+		labels.append({"pos": pos + Vector2(0.0, font_size * 0.35),
+			"text": String(button["label"])})
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(),
+		_w_idx, _w_pts, _w_cols, PackedVector2Array(),
+		PackedInt32Array(), PackedFloat32Array(), RID(), -1)
+	# All labels as glyph quads from the font atlas, one batch per
+	# atlas page (normally one); draw_string fallback per label.
+	var ts := TextServerManager.get_primary_interface()
+	var rids := font.get_rids()
+	var font_rid: RID = rids[0] if not rids.is_empty() else RID()
+	var batches: Array[Dictionary] = []
+	for entry: Dictionary in labels:
+		if ts == null or not font_rid.is_valid() \
+				or not _glyph_label(ts, font_rid, batches,
+					entry["text"], entry["pos"], font_size):
+			var text_w := font.get_string_size(entry["text"],
+				HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size).x
+			draw_string(font,
+				(entry["pos"] as Vector2) - Vector2(text_w * 0.5, 0.0),
+				entry["text"], HORIZONTAL_ALIGNMENT_LEFT, -1.0,
+				font_size, Color.WHITE)
+	for batch: Dictionary in batches:
+		RenderingServer.canvas_item_add_triangle_array(
+			get_canvas_item(), batch["idx"], batch["pts"],
+			batch["cols"], batch["uvs"], PackedInt32Array(),
+			PackedFloat32Array(), batch["tex"], -1)
+
+
+## Append one ASCII label's glyph quads to `batches` (grouped by
+## atlas texture). False = caller uses draw_string fallback; no
+## partial quads are emitted on failure.
+func _glyph_label(ts: TextServer, font_rid: RID,
+		batches: Array[Dictionary], text: String,
+		baseline: Vector2, font_size: int) -> bool:
+	var size_key := Vector2i(font_size, 0)
+	var glyphs: Array[int] = []
+	var width := 0.0
+	for i in text.length():
+		var code := text.unicode_at(i)
+		if code > 127:
+			return false
+		var glyph := ts.font_get_glyph_index(font_rid, font_size,
+			code, 0)
+		if glyph == 0 and code != 32:
+			return false
+		ts.font_render_glyph(font_rid, size_key, glyph)
+		if not ts.font_get_glyph_texture_rid(font_rid, size_key,
+				glyph).is_valid():
+			return false
+		glyphs.append(glyph)
+		width += ts.font_get_glyph_advance(font_rid, font_size,
+			glyph).x
+	var pen := baseline - Vector2(width * 0.5, 0.0)
+	for glyph: int in glyphs:
+		var advance := ts.font_get_glyph_advance(font_rid,
+			font_size, glyph).x
+		var gsize := ts.font_get_glyph_size(font_rid, size_key, glyph)
+		if gsize.x > 0.0 and gsize.y > 0.0:
+			var tex := ts.font_get_glyph_texture_rid(font_rid,
+				size_key, glyph)
+			var tex_size := ts.font_get_glyph_texture_size(font_rid,
+				size_key, glyph)
+			var top_left := pen + ts.font_get_glyph_offset(font_rid,
+				size_key, glyph)
+			var uv := ts.font_get_glyph_uv_rect(font_rid, size_key,
+				glyph)
+			var batch: Dictionary = {}
+			for b: Dictionary in batches:
+				if b["tex"] == tex:
+					batch = b
+					break
+			if batch.is_empty():
+				batch = {"tex": tex, "pts": PackedVector2Array(),
+					"cols": PackedColorArray(),
+					"uvs": PackedVector2Array(),
+					"idx": PackedInt32Array()}
+				batches.append(batch)
+			var pts: PackedVector2Array = batch["pts"]
+			var cols: PackedColorArray = batch["cols"]
+			var uvs: PackedVector2Array = batch["uvs"]
+			var idx: PackedInt32Array = batch["idx"]
+			var base := pts.size()
+			var corners := [top_left,
+				top_left + Vector2(gsize.x, 0.0),
+				top_left + gsize,
+				top_left + Vector2(0.0, gsize.y)]
+			var uv_corners := [uv.position,
+				uv.position + Vector2(uv.size.x, 0.0),
+				uv.position + uv.size,
+				uv.position + Vector2(0.0, uv.size.y)]
+			for k in 4:
+				pts.append(corners[k])
+				cols.append(Color.WHITE)
+				uvs.append(uv_corners[k] / tex_size)
+			idx.append_array(PackedInt32Array([base, base + 1,
+				base + 2, base, base + 2, base + 3]))
+			batch["pts"] = pts
+			batch["cols"] = cols
+			batch["uvs"] = uvs
+			batch["idx"] = idx
+		pen.x += advance
+	return true

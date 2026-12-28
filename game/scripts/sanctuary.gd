@@ -27,7 +27,20 @@ const SPRITE_CANDIDATES: Array[String] = [
 	"res://assets/shrine.png",
 ]
 
+## Playbook 95 closed service list. Adding a service (shop/craft/
+## storage) is a scope decision, never a sanctuary ticket. A shrine
+## (Banner Road) is a landmark only: examine/resonance, NEVER a
+## respawn or fast-travel node (95 §1, 21 §9.2).
+const SERVICES: Array[String] = ["activate", "rest_heal", "save_point",
+	"respawn_anchor", "fast_travel", "cleanse_beat"]
+const SHRINE_SERVICES: Array[String] = ["examine", "resonance"]
+const KIND_SANCTUARY := &"sanctuary"
+const KIND_SHRINE := &"shrine"
+const SAFETY_RADIUS := 180.0 ## px ellipse x-radius; no aggro inside (95).
+
 var sanctuary_id: StringName = &"western_shrine"
+var node_kind: StringName = KIND_SANCTUARY
+var _ledger: RefCounted = null ## SanctuaryLedger, attached by integrator.
 var display_name := "Western Shrine Sanctuary"
 var is_discovered := false
 var player_near := false ## Set by Main; brightens the prompt ring.
@@ -75,6 +88,10 @@ func respawn_point() -> Vector2:
 
 
 func mark_discovered() -> bool:
+	if node_kind == KIND_SHRINE:
+		return false # shrines are seen, never discovered as travel nodes
+	if _ledger != null:
+		_ledger.call("discover", String(sanctuary_id))
 	if is_discovered:
 		return false
 	is_discovered = true
@@ -85,12 +102,80 @@ func mark_discovered() -> bool:
 
 ## Restore discovered state from the save's discovered_sanctuaries
 ## list without emitting `discovered` (loading is not discovering).
-## Returns true if this sanctuary is in the saved set.
+## Exact, not sticky: loading a slot that lacks this sanctuary
+## un-discovers it (no fast-travel node leaking across slots), and
+## a shrine never becomes discovered even if a save lists it.
+## Returns the restored discovered state.
 func restore_discovered(saved_ids: Array) -> bool:
-	if saved_ids.has(String(sanctuary_id)):
-		is_discovered = true
-		queue_redraw()
+	is_discovered = node_kind != KIND_SHRINE \
+		and saved_ids.has(String(sanctuary_id))
+	queue_redraw()
 	return is_discovered
+
+
+static func services_for(kind: StringName) -> Array[String]:
+	return SHRINE_SERVICES.duplicate() if kind == KIND_SHRINE \
+		else SERVICES.duplicate()
+
+
+static func is_service_allowed(kind: StringName, service: String) -> bool:
+	return services_for(kind).has(service)
+
+
+## Errors for any service outside the closed list for `kind`.
+static func validate_services(kind: StringName, services: Array) -> Array[String]:
+	var errors: Array[String] = []
+	if kind != KIND_SANCTUARY and kind != KIND_SHRINE:
+		errors.append("unknown sanctuary kind: " + String(kind))
+	for service: Variant in services:
+		if not is_service_allowed(kind, String(service)):
+			errors.append("service not in closed list for %s: %s"
+				% [String(kind), String(service)])
+	return errors
+
+
+func services() -> Array[String]:
+	return services_for(node_kind)
+
+
+func can_use_service(service: String) -> bool:
+	if not is_service_allowed(node_kind, service):
+		return false
+	# Travel/respawn need discovery; activate is how discovery happens.
+	if service in ["fast_travel", "respawn_anchor"] and not is_discovered:
+		return false
+	return true
+
+
+## Attach the fast-travel/cleanse ledger (scripts/world/
+## sanctuary_ledger.gd). Discovery/rest then mirror into it; the
+## node still owns only identity + respawn point.
+func attach_ledger(ledger: RefCounted) -> void:
+	_ledger = ledger
+	if _ledger != null and is_discovered:
+		_ledger.call("discover", String(sanctuary_id))
+
+
+## Rest through the ledger when attached (sets respawn anchor);
+## shrines refuse. Returns {ok, reason, services}.
+func rest() -> Dictionary:
+	if node_kind == KIND_SHRINE:
+		return {"ok": false, "reason": "shrine_not_sanctuary", "services": []}
+	mark_discovered()
+	if _ledger != null:
+		return _ledger.call("rest", String(sanctuary_id))
+	return {"ok": true, "reason": "", "services": services()}
+
+
+## Safety ellipse (same dimetric shape as the interact ring, larger):
+## enemies leash/reset at this edge, never camp the exit (95).
+func is_inside_safety(world_pos: Vector2) -> bool:
+	if node_kind == KIND_SHRINE:
+		return false
+	var local := world_pos - global_position
+	var nx := local.x / SAFETY_RADIUS
+	var ny := local.y / (SAFETY_RADIUS * 0.5)
+	return nx * nx + ny * ny <= 1.0
 
 
 ## Fast travel may only target a discovered sanctuary other than the

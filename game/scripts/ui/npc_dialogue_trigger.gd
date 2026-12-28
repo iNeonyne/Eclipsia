@@ -174,7 +174,7 @@ func _build() -> void:
 	_prompt.size = prompt_size
 	_prompt.position = Catalog.prompt_position(
 		npc_id, scale_factor, prompt_size)
-	_prompt.visible = _player_near
+	_prompt.visible = _player_near and prompt_enabled
 
 
 func _ellipse_points(radius_x: float) -> PackedVector2Array:
@@ -225,6 +225,9 @@ func is_player_near() -> bool:
 
 ## Fire if near and gating allows. Returns the registry verdict dict.
 func try_interact(state: Dictionary = {}) -> Dictionary:
+	if not prompt_enabled:
+		return {"ok": false, "reason": "prompt_disabled",
+			"sequence_id": ""}
 	if not _player_near:
 		return {"ok": false, "reason": "not_near", "sequence_id": ""}
 	if _registry == null:

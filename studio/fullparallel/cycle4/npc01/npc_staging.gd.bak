@@ -1,0 +1,160 @@
+class_name NpcStaging
+extends Node3D
+## Cycle4: NPC staging bodies from EXISTING cast art only (no new
+## character models). Static candidate 512x640 bodies become
+## camera-facing Sprite3D billboards at the story/service points
+## main already stages dialogue at; animation owed (cast lane),
+## honestly 1 frame. Culled by visibility_range_end so off-view
+## NPCs cost no draw call. No collision: interact stays with the
+## registry/story points, bodies are presence, not blockers.
+## Cycle5 animation staging: procedural idle (breath bob + sway,
+## per-NPC phase) on the existing bodies only — no frame art exists
+## yet, so this is staging motion, honestly not sprite animation.
+## Deterministic pose_at() so tests/QC can sample exact poses.
+
+const CAST_DIR := "res://assets/world/west/cast/"
+const HEIGHT_M := 1.7 ## 640px cell at ~376 px/m; foot at cell base
+# Camera-distance cull (30 m offset, SysPerfBudget truth).
+const CULL_END := SysPerfBudget.ACTOR_END
+## id -> [texture file, world pos]. Alba at her door fallback,
+## Nia/Maren at the found staging, repairer/trader at Second Bowl
+## delivery points, villagers dress the plaza (existing art).
+## Cycle8 presentation: display names for nameplates (named cast
+## only; villagers stay anonymous town life, 47).
+const NAMES := {
+	"alba": "Alba", "nia": "Nia", "maren": "Maren Holt",
+	"millow_repairer": "Millow Repairer",
+	"ford_trader": "Travelling Trader",
+}
+const STAGED := {
+	"alba": ["char_alba.png", Vector3(1.8, 0, -6.8)],
+	"nia": ["char_nia.png", Vector3(-3.0, 0, -4.0)],
+	"maren": ["char_maren.png", Vector3(-4.2, 0, -4.6)],
+	"millow_repairer": ["char_millow_repairer.png",
+		Vector3(-14.0, 0, 10.0)],
+	"ford_trader": ["char_ford_trader.png", Vector3(20.5, 0, 2.2)],
+	"villager_woman": ["char_villager_woman.png", Vector3(4.0, 0, 2.0)],
+	"villager_man": ["char_villager_man.png", Vector3(-6.0, 0, 3.0)],
+	"villager_child": ["char_villager_child.png", Vector3(4.8, 0, 2.8)],
+}
+
+var staged_ids: Array[String] = []
+var missing: Array[String] = []
+var _base_pos: Dictionary = {} ## id -> Vector3
+var _shadow_xfs: Array[Transform3D] = []
+var _time := 0.0
+const BOB_M := 0.03
+const SWAY_M := 0.02
+
+
+func _ready() -> void:
+	build()
+
+
+func build() -> void:
+	if not staged_ids.is_empty():
+		return
+	for id: String in STAGED:
+		var path := CAST_DIR + String(STAGED[id][0])
+		if not ResourceLoader.exists(path):
+			missing.append(id) # reported, never a substitute body
+			continue
+		var sprite := Sprite3D.new()
+		sprite.name = "NPC_" + id
+		sprite.texture = load(path) as Texture2D
+		sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		sprite.shaded = true
+		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+		# Cycle7 diet: bodies ship 256x320 (was 512x640); derive
+		# scale/pivot from the texture so either size stands 1.7 m.
+		var tex_h := float(sprite.texture.get_height()) \
+				if sprite.texture != null else 320.0
+		sprite.pixel_size = HEIGHT_M / tex_h
+		sprite.offset = Vector2(0, tex_h * 0.5) # foot at ground
+		sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		RegionModels._apply_range(sprite, 0.0, CULL_END)
+		sprite.position = STAGED[id][1]
+		add_child(sprite)
+		# Soft ground-contact shadow disc (billboards float without
+		# one): collected into ONE MultiMesh below (was one draw
+		# per NPC) + nameplate for named cast.
+		_shadow_xfs.append(Transform3D(Basis.IDENTITY,
+				(STAGED[id][1] as Vector3) + Vector3(0, 0.02, 0)))
+		if NAMES.has(id):
+			var plate := Label3D.new()
+			plate.name = "Nameplate_" + id
+			plate.text = String(NAMES[id])
+			plate.font_size = 42
+			plate.pixel_size = 0.004
+			plate.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			plate.no_depth_test = false
+			plate.modulate = Color(0.98, 0.94, 0.84)
+			plate.outline_size = 8
+			plate.outline_modulate = Color(0.10, 0.10, 0.16, 0.85)
+			plate.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			RegionModels._apply_range(plate, 0.0, CULL_END)
+			plate.position = (STAGED[id][1] as Vector3) \
+					+ Vector3(0, HEIGHT_M + 0.28, 0)
+			add_child(plate)
+		staged_ids.append(id)
+		_base_pos[id] = STAGED[id][1]
+	_build_shadow_discs()
+	tick_animation(0.0)
+
+
+## All NPC contact discs in one MultiMesh draw, exact AABB +
+## actor visibility range (camera-distance rebased, CULL_END).
+func _build_shadow_discs() -> void:
+	if _shadow_xfs.is_empty():
+		return
+	var disc := CylinderMesh.new()
+	disc.top_radius = 0.34
+	disc.bottom_radius = 0.34
+	disc.height = 0.02
+	disc.radial_segments = 16
+	var smat := StandardMaterial3D.new()
+	smat.albedo_color = Color(0.08, 0.09, 0.07, 0.42)
+	smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	disc.material = smat
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = disc
+	mm.instance_count = _shadow_xfs.size()
+	var disc_aabb := AABB(Vector3(-0.34, -0.01, -0.34),
+			Vector3(0.68, 0.02, 0.68))
+	var aabb := _shadow_xfs[0] * disc_aabb
+	for i in _shadow_xfs.size():
+		mm.set_instance_transform(i, _shadow_xfs[i])
+		aabb = aabb.merge(_shadow_xfs[i] * disc_aabb)
+	var mmi := MultiMeshInstance3D.new()
+	mmi.name = "NpcShadowDiscs"
+	mmi.multimesh = mm
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mmi.custom_aabb = aabb.grow(0.25)
+	RegionModels._apply_range(mmi, 0.0, CULL_END)
+	add_child(mmi)
+
+
+## Pure idle pose offset for one NPC at time t (seconds).
+static func pose_at(id: String, t: float) -> Vector3:
+	var phase := float(hash(id) % 628) / 100.0
+	return Vector3(sin(t * 0.9 + phase) * SWAY_M,
+			absf(sin(t * 1.8 + phase)) * BOB_M, 0.0)
+
+
+func tick_animation(t: float) -> void:
+	_time = t
+	for id: String in staged_ids:
+		var sprite := get_node_or_null("NPC_" + id) as Sprite3D
+		if sprite == null:
+			continue
+		sprite.position = (_base_pos[id] as Vector3) + pose_at(id, t)
+		var breath := 1.0 + sin(t * 1.8
+				+ float(hash(id) % 628) / 100.0) * 0.01
+		sprite.scale = Vector3(1.0, breath, 1.0)
+
+
+func _process(delta: float) -> void:
+	if not staged_ids.is_empty():
+		tick_animation(_time + delta)

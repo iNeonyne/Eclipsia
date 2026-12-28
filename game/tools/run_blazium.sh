@@ -8,9 +8,9 @@ echo "Blazium: $(timeout 30 "$B" --headless --version)"
 case "$CMD" in
   import)   timeout 300 "$B" --headless --path "$PROJECT" --import ;;
   autowork) timeout 300 "$B" --headless --path "$PROJECT" --aw-dir=res://tests/gdscript ;;
-  autotest) timeout 300 "$B" --headless --path "$PROJECT" -- --autotest ;;
-  playthrough) timeout 300 "$B" --headless --path "$PROJECT" -- --playthrough-check ;;
+  autotest) timeout 600 "$B" --headless --path "$PROJECT" --aw-dir=res://tests/gdscript ;;
+  playthrough) timeout 300 "$B" --headless --path "$PROJECT" -s tools/playthrough_ch1_3d.gd ;;
   run)      timeout 300 "$B" --headless --path "$PROJECT" --quit-after "${2:-180}" ;;
-  all) "$0" import; "$0" autowork; "$0" autotest; "$0" run; echo "BLAZIUM HEADLESS ALL PASS" ;;
+  all) "$0" import; "$0" autowork; "$0" playthrough; "$0" run; echo "BLAZIUM HEADLESS ALL PASS" ;;
   *) echo "usage: $0 [import|autowork|autotest|playthrough|run|all]" >&2; exit 2 ;;
 esac

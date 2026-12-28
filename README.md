@@ -1,7 +1,7 @@
 # Eclipsia
 
 Story-driven dark-fantasy action RPG. Blazium Engine 0.9.149 + GDScript,
-3D isometric, mobile-only Android, pixel-texture art style, open world,
+HD-2D isometric (3D town, detailed 2D characters 256x384), mobile-only Android, open world,
 crystal-shard weapon forms.
 
 - `game/` — Blazium project (Chapter 1 in progress, Gate 1A 0/2)

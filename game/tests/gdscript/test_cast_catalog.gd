@@ -77,7 +77,8 @@ func test_check_idle_rejects_fast_static_and_non_looping() -> void:
 
 
 func test_foot_offset_and_prompt_position_track_cell_and_scale() -> void:
-	assert_eq(CastCatalog.foot_offset("nia", 1.0), Vector2(0, 320 - 616))
+	# cycle7 256x320 diet: cell centre (128,160) - foot (128,308).
+	assert_eq(CastCatalog.foot_offset("nia", 1.0), Vector2(0, 160 - 308))
 	assert_eq(CastCatalog.foot_offset("unknown", 1.0), Vector2.ZERO)
 	var size := Vector2(180, 36)
 	var nia := CastCatalog.prompt_position("nia", 0.55, size)

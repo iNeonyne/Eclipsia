@@ -3,11 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfoy53ppwj6gl"
-valid=false
+path="res://.godot/imported/west_ground_cliff_n.png-4522079c57f09de2d4e8afbddd65e428.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/world/west/ground/west_ground_cliff_n.png"
+dest_files=["res://.godot/imported/west_ground_cliff_n.png-4522079c57f09de2d4e8afbddd65e428.ctex"]
 
 [params]
 

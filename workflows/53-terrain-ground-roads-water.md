@@ -2,7 +2,7 @@
 
 > **Boundary header**
 > **Owns:** terrain/ground/roads/water *production* — elevation, cliffs, terraces and stairs-as-terrain; organic road/path construction; ground
-> material transitions at macro/medium/micro scale; object–ground contact; rivers/fords/ponds as built surfaces; collision + navigation behaviour *on*
+> material transitions at macro/medium/micro scale; object–ground contact; rivers/fords/ponds as built surfaces **and water physics (§9.5–9.10: depth/current/wading forces, buoyancy, splash interaction, simulation tiers)**; collision + navigation behaviour *on*
 > slopes, stairs, banks and roadbeds; the mobile rendering/physics cost of the ground itself; chunk seams where ground meets streaming.
 > **Does not own (summarise + link only):** town layout/districts/ circulation graph → `06-level-town-design.md`; macro world, regions, routes, gating
 > → `21-world-design-open-world.md`; procedural generation/scatter rules → `26-procedural-generation.md`; vegetation construction/density →
@@ -11,7 +11,7 @@
 > pipeline, import validation, per-asset budgets, GLB rule → `41-asset-pipeline-import-validation.md`; renderer choice and frame cost →
 > `52-rendering-godot-mobile.md`; interiors/roof occlusion → `43-interiors-roof-occlusion-transitions.md`; save/streaming implementation →
 > `20-save-streaming.md`; shared nav/AI substrate → `17-enemy-ai.md`; pixel-texture craft/texel execution → `04-pixel-textures-3d.md`; shader/lighting
-> look → `24-shader-lighting-3d-iso.md`; research method → `44-how-to-research-game-dev.md`.
+> look → `24-shader-lighting-3d-iso.md`; which traversal verbs exist (wade yes, swim no Ch1) → `85-traversal-movement-verbs.md`; controller mechanics → `60-character-controller-physics-collision.md`; research method → `44-how-to-research-game-dev.md`.
 > **Supersedes:** nothing. This file fills the production gap between 06's "ground is a system, not a texture" directive and 41/52's budgets. Where it
 > restates a budget, the owner file wins (`BOUNDARIES.md` precedence). Coordinator: add the ownership row + router entry; this file deliberately did
 > not edit them.
@@ -23,6 +23,11 @@
 before it is believed). Untagged numbers in prose are counts of list items, not design values.
 
 ---
+
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns ground production; ground density, quiet play-lane detail and mid-value band follow 04 EF1/EF2/EF3 (128 px/m proposal) — the old 64 px/m candidate is superseded for town surfaces.
+
 
 ## 0. Verdict in one page
 
@@ -492,7 +497,7 @@ soil/grass, ford gravel/wet stone, shrine stone, east-edge stained earth, cliff/
   saturated against it — always win (Hades stage-set lesson, adapted [Sourced, §17.7]).
 - No family uses white-crystal white or corruption purple except where canon places them [Canon]. Grey-purple "moody" ground is how purple leaks into
   the plaza; palette-check every family against the colour law before approval.
-- Pixel texture scale is consistent across families at the candidate texel density [Canon 64 px/m candidate; 32/128 in test, 04 owns the lock]. A
+- Pixel texture scale is consistent across families at the candidate texel density [Proposal 128 px/m town, 04 EF1; 64/96/128/160-hero A/B NOT RUN, 04 owns the lock]. A
   family whose pixels are visibly larger/smaller than its neighbour reads as a different game glued on — classic mish-mash.
 
 ### 7.3 Transition techniques (irregular, caused, cheap)
@@ -593,6 +598,132 @@ view, it shares the material and merges geometry where possible. Water that need
 rate.
 
 ---
+
+### 9.5 Water physics verdict — analytic, not simulated [Proposal]
+
+**Chapter 1 water physics is a depth field + authored forces, never a fluid
+simulation.** One river/ford (§9.1) needs exactly four behaviours: Elyra
+wades slower, deep water blocks with a visible reason, a readable current
+pushes gently in marked lanes, and a few props can float. All four are
+analytic functions of position/depth evaluated in `_physics_process`
+(60 ticks/s default [Sourced, §17.13]); none needs particles, a heightfield
+solver, or SPH/PBF/FLIP/MLS-MPM, which are **rejected for gameplay water**
+on mobile (substeps/compute, transparent overdraw, thermal cost; particles
+are splash VFX only, 15 owns). Rule: *choose the least simulation that
+changes a player decision* — scenery is shader/scripted, rules are analytic
+and tolerant (Godot/Jolt physics is not guaranteed deterministic
+[Sourced, §17.13], so quest/combat correctness must never depend on an
+exact prop trajectory).
+
+| Tier | Use | Status |
+|---|---|---|
+| Fake/scripted | Ch1 default: shader flow/foam, trigger current lane, tweened level, pooled splash rings | Adopt |
+| Analytic | Floating props/rafts later: shared wave-height function, 4-point buoyancy (§9.7) | Adapt, post-Ch1 need |
+| Local heightfield/grid | One contained flood/ripple puzzle, fixed timestep, active area only | Defer, needs ticket |
+| Particle fluid (SPH/FLIP) | Rivers/lakes | **Reject** (mobile) |
+
+### 9.6 Depth, wading, current — CharacterBody truth
+
+- **Area3D detects, script moves.** `Area3D` can override gravity/damping
+  for physics bodies (defaults 9.8 / 0.1 / 0.1 [Sourced, §17.13]), but
+  `CharacterBody3D` is script-moved and ignores physics forces
+  [Sourced, §17.13] — so Area gravity/damping will *not* slow Elyra or
+  enemies. Use `body_entered/exited` only as zone triggers (splash, audio,
+  current lane); compute depth = water height − bed height at the feet each
+  physics tick from authored data (bed height function/mask per chunk, not
+  per-tick raycasts [Proposal]).
+- **Depth bands [Proposal, aligned 85]:** 0–0.10 m normal speed, ripples
+  only; 0.10–0.45 m ankle-to-knee, speed ×0.70 (85: knee wade slows 30%);
+  >0.50 m blocked — cancel the velocity component into deeper water and
+  slide along the depth contour, bank collision as backup, never an
+  invisible wall in open-looking water (85). No buoyancy/breath/swim state
+  on Elyra in Ch1. Dash in knee water: shortened, not removed, unless a
+  marked rapids lane says otherwise [Proposal; 85/25 own feel numbers].
+- **Depth must read before entry:** three bands by more than colour —
+  pale ford with visible bed/stones, darker waist band with reeds/posts/
+  rope, near-opaque deep — plus foam edge, bed visibility and splash
+  height (§9.2–9.3; authored masks, still no depth-texture dependency).
+- **Current is authored, visible, escapable:** one flow direction per lane
+  shown by stretched foam streaks, drifting leaves, bending reeds, faster
+  ripple and rising audio (14). Push 0.3–0.6 m/s scaled by depth, grounded
+  only [Proposal]; calm ford water never fights the joystick. Cap total
+  horizontal speed so current cannot shove Elyra through the deep blocker
+  or into a telegraph. Current stronger than player input is banned.
+- **Failure = rescue, not punishment [Proposal]:** swept/deep entry (later
+  chapters) returns Elyra to the nearest authored bank (shard pull/fade),
+  no HP/energy loss, brief control lock only. No drowning timer, no
+  stamina swimming — ever, without a Neonyne canon decision.
+- **Enemies/NPCs share the function:** same depth/speed/current query as
+  Elyra (§10.4 symmetry); ground enemies path only through ≤0.45 m cells,
+  deeper = nav-blocked; flying enemies ignore wading, ripple when skimming
+  <0.3 m [Proposal]. Telegraphs/projectiles/loot markers render
+  unrefracted above the surface — refraction may distort scenery, never
+  gameplay information (50).
+
+### 9.7 Buoyancy — floating props only, 4-point Archimedes
+
+- Props (crate/barrel/log/raft), never Elyra Ch1: sample 4 bottom corners;
+  each submerged point applies upward force ∝ submerged fraction, split so
+  off-centre submersion creates righting pitch/roll [Sourced, §17.13].
+  Voxel/polyhedron-clipped buoyancy is rejected (boat accuracy, ford cost).
+- **Drag is mandatory:** buoyancy without drag is an undamped spring that
+  bobs forever [Sourced, §17.13]. Starting values [Proposal]: wood density
+  ratio 0.45–0.65, linear water drag 2.5–4.0, angular 1.5–3.0, clamp
+  upward acceleration ≤2g against pop-out. (One Godot 4 test: float
+  strength 2.0 / drag 3.0 settled to 0.07 m residual bob [Sourced].)
+- **Rejected:** gravity-override fake buoyancy (`gravity_scale` negative)
+  except fully-submerged debris — binary, no partial submersion/torque,
+  launches light bodies. Area3D damping override is allowed for
+  RigidBody props/projectiles with priority ordering [Sourced].
+- **Budget [Proposal]:** ≤12 awake floating RigidBodies in the worst view
+  (4 samples × 60 Hz = 2,880 evals/s), primitive colliders only, dedicated
+  layers, `can_sleep`, freeze beyond ~35 m/off-screen, no concave moving
+  colliders, no per-tick allocations. Puzzles using buoyancy: large, slow,
+  resettable objects; never precise-physics solutions (75).
+
+### 9.8 Splash, ripples, projectiles, waterfall
+
+- **Splash:** pooled expanding rings every 0.25–0.4 s while wading/moving +
+  6–12 pooled particles on entry/dash/landing [Proposal]; entry splash
+  scaled by downward speed (secondary example: start 1.5 m/s, full
+  10 m/s, 0.4 s per-body cooldown [Sourced, §17.13]). Feed ≤8 ripple
+  centres to the water shader as a fixed array; do not simulate a
+  heightfield for footsteps. Splash rate/pitch = depth/speed language (14/15).
+- **Projectiles/shards under water:** exponential decay
+  `v *= exp(-k·dt)`, k=3–6/s [Proposal], or Area3D damping for RigidBodies;
+  `continuous_cd` only for fast projectiles (cost) [Sourced]. Combat
+  correctness (hit/miss) must not hinge on underwater trajectory (07).
+- **Waterfall:** landmark/gate, not a system — scrolling sheet, mist,
+  plunge-pool foam ring, distance-attenuated roar, mild outward push at
+  base, impassable curtain in Ch1. No climbing/swimming behind it unless
+  authored as a marked crossing (85).
+- **Later-chapter adaptations (not Ch1 scope):** spline current lanes as
+  transport with exits/rescue banks; flood/drain as scripted level tween
+  telegraphed by foam line/debris/bell, never flooding combat without safe
+  high ground; temporary ice platforms with crack/creak/shrinking-rim
+  warning, authored placements only, no slippery precision combat.
+
+### 9.9 Water physics authoring contract
+
+Per water body, authored in the chunk manifest (§12.2): surface height,
+bed-height source, depth-band boundaries, current lanes (direction/speed/
+extent), blocked contour, rescue bank points, floating-prop list, splash/
+audio profile. One shared query API (`depth_at`, `current_at`,
+`is_blocked`) consumed by Elyra, enemies, NPCs, props — no per-actor
+water code. All forces in `_physics_process`/`_integrate_forces`, never
+`_process`; physics interpolation on for >60 Hz presentation [Sourced].
+APIs verified against Blazium 0.9.149 before implementation [Verify] —
+cited docs are Godot 4.0–4.4.
+
+### 9.10 Anti-patterns (water physics)
+
+SPH/FLIP river · swimming/drowning added as "small feature" · Area3D
+gravity expected to slow a CharacterBody · buoyancy without drag ·
+invisible deep-water wall · current stronger than input · murky water
+hiding the bed at the ford · telegraph refracted under surface · quest
+state depending on exact floating-prop rest position · per-tick raycast
+depth probes · concave colliders on floating props.
+
 
 ## 10. Collision and navigation on ground
 
@@ -779,6 +910,8 @@ All gates **NOT RUN** at time of writing. A gate passes only on evidence named i
 | G7 Worst-view cost | Profile worst Briarford view on target Android (08/52) | Ground draw calls/tris/fragment inside budgets [Canon]; 60 FPS design held [Canon] | NOT RUN |
 | G8 Water | Ford capture + crossing walk, both pitches, day/night | Stones read walkable, foam/wet band sell level, 1 transparent layer, no sorting artefact | NOT RUN |
 | G9 Terrain3D revisit | Only if §3.2 trigger fires: throwaway-project spike on Blazium arm64 Android | Loads/renders/collides at budget with pixel textures — else stays rejected | NOT RUN (not triggered) |
+| G11 Water physics | Wade/current/block sweep at ford + floating-prop settle test, both pitches | Depth bands read pre-entry; ×0.70 knee slow; deep contour slides, never strands; current escapable; props settle without endless bob/pop-out | NOT RUN |
+| G12 Water budget | Worst-view profile with max floating props + splashes (08/52) | ≤12 awake floaters, pooled VFX, 1 transparent layer (§9.4) held on device | NOT RUN |
 | G10 Telegraph | Telegraph markers on every arena family, worst lighting | Legible ≥0.45 s [Canon] with ≤3 simultaneous [Canon] | NOT RUN |
 
 Device/FPS/touch verdicts remain Neonyne-gated [Canon process]; G7 evidence informs, never replaces, that verdict.
@@ -919,5 +1052,72 @@ Verbatim URLs from search results, 2026-12-27. Local playbook references are by 
 - https://docs.godotengine.org/en/4.0/tutorials/physics/collision_shapes_3d.html
 - https://docs.godotengine.org/en/4.0/classes/class_concavepolygonshape3d.html
 
+### 17.13 Water physics (Area3D, CharacterBody, buoyancy, determinism)
+- https://docs.godotengine.org/en/4.0/classes/class_area3d.html
+- https://docs.godotengine.org/en/4.3/classes/class_characterbody3d.html
+- https://docs.godotengine.org/en/4.4/tutorials/physics/interpolation/physics_interpolation_introduction.html
+- https://docs.godotengine.org/en/4.4/classes/class_rigidbody3d.html
+- https://zanderpolk.com/writing/how-buoyancy-works/
+- https://benzar.co.uk/devlog/buoyancy-and-swim-controller/
+- https://www.pixeldreamerstudio.com/learn/floating-object-bobs-forever-or-flies-out-of-water-buoyancy-rigidbody3d/
+- https://www.pixeldreamerstudio.com/learn/water-splash-when-falling-in/
+- https://github.com/godot-jolt/godot-jolt
+- https://genshin-impact.fandom.com/wiki/Water
+- https://gamedevsuperpowers.com/lessons/real-time-fluids/agent/
+
 *End of Playbook 53. Coordinator integration owed: BOUNDARIES ownership row, ROUTER entry, find_playbook.py route — deliberately not edited by this
 file's author.*
+## 18. Landform grammar, erosion, slope/aspect (2026-12-28)
+
+Ownership: 53 terrain production; 21 verticality/natural contracts,
+45 vegetation, 60 controller slope truth. Proposals, gates NOT RUN.
+Decorations never fix ground: landform first, then materials, then props.
+
+- Landform sentences, not noise blobs. Vocabulary: peak, ridge, shoulder,
+  spur, slope, hollow, footslope, valley, pit, flat. Chains: ridge→
+  saddle→spur→footslope→floodplain (route/landmark); hollow→gully→
+  valley→confluence (drainage); plateau→cliff→talus→terrace (barrier);
+  knoll→shoulder→bench→hollow (arena). Region dominated by undifferentiated
+  "slope" = FAIL. Classify by slope/curvature/position at local + regional
+  scale.
+- Erosion pipeline: macro silhouette → drainage outlets → valley carving
+  → hydraulic erosion → thermal erosion (talus/scree) → protected gameplay
+  stamps → derived masks. Every basin has outlet/lake spill/intentional
+  pit; flow accumulation sets channel width/depth, rivers never uphill;
+  deposition = fertile/marsh/farm/settlement ground; hardness masks protect
+  roads/plazas/shrines/arenas. Bake flow/wetness/soil/deposition masks,
+  reuse for materials/vegetation/props/audio.
+- Slope bands (tune vs controller): 0–8° buildable/plaza/farm, 8–25°
+  normal traversal, 25–40° slow/steep sparse vegetation exposed soil/rock,
+  >40° cliff, impassable without ramp/stairs. Slope profile varies:
+  shallow base, steeper middle, flattening crown, asymmetric sides;
+  constant gradient = ramp tell. No straight edge >~5 m unbroken
+  (hill foot, path, shoreline, treeline, material boundary).
+- Aspect: downslope direction drives sun/moisture — moist/moss/dense on
+  shaded faces, dry/eroded/sparse on sun faces (pick hemisphere once per
+  region, record it). Camera-facing slopes get clearest strata/paths/
+  silhouettes; no important entrance/combat hidden behind a crest unsigned.
+- Terraces: flat tread + distinct riser + retaining edge + toe drainage +
+  obvious ramp/stair breaks; vary tread/edge, identical stacked rings =
+  artificial. Cliffs are mesh inserts (strata, fracture, lip light, gullies,
+  talus base), never stretched heightfield; avoid 8-bit height terracing.
+- Biome transitions derive from region+elevation+slope+aspect+wetness+
+  distance-to-water+noise, smoothstep with wobbled thresholds; sequence
+  soil→cover→shrubs/rocks→trees/props→fog tint, ecotone has real width.
+  Hard altitude ring / grass-to-snow line = texture error.
+- Hybrid construction: heightfield/mesh ground for hills/valleys/drainage/
+  masks/collision (one height per XZ — no caves/overhangs), authored meshes
+  for cliffs/terraces/arches/cave mouths/retaining/hero rocks/settlement
+  platforms. Few materials/draw calls, merge by chunk/material, instance
+  rocks/vegetation, backdrop silhouettes beyond playable (52). Budget
+  visible terrain, not continent.
+- Gates TN1–TN3 NOT RUN: slope/aspect/biome/flow maps reviewed, no
+  unintended pits; every cliff legible base + route logic; iso capture
+  reads crests/valleys/terraces/camera-facing routes, transitions without
+  hard bands, object-ground contact intact.
+
+Sources: https://kreonit.com/services/environment-and-terrain-design/ ·
+https://unity.com/blog/video-game-terrain-guide ·
+https://sacridini.github.io/terraflux/tutorials/surface-metrics/geomorphons/ ·
+https://docs.pinwheelstud.io/vista/docs/nodes-reference/hydraulic-erosion-2-node.html ·
+https://docs.godotengine.org/en/stable/classes/class_heightmapshape3d.html

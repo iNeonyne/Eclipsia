@@ -1,0 +1,36 @@
+--- a/scripts/main_3d.gd
++++ b/scripts/main_3d.gd
+@@ -152,6 +152,7 @@
+ ]
+ 
+ var dialogue: Node = null ## DialogueBox (CanvasLayer), guarded.
++var npc_staging: NpcStaging = null ## Cycle9 NPC lane bodies/talk-freeze.
+ var mobile_hud: Node = null ## MobileHud assembly, guarded.
+ var save: Node = null ## SaveGame, guarded.
+ var quest: RefCounted = null ## SecondBowlQuest (static API), guarded.
+@@ -391,6 +392,7 @@
+ 	npcs.name = "NpcStaging"
+ 	add_child(npcs)
+ 	npcs.build()
++	npc_staging = npcs # cycle9: talk-freeze + npc_world_pos seam
+ 	# Cycle8 authored dressing: existing-prop clusters Briarford/Ch2.
+ 	var dressing := AuthoredDressing.new()
+ 	dressing.name = "AuthoredDressing"
+@@ -1709,6 +1711,8 @@
+ # ---------------------------------------------------- dialogue / quest
+ func _on_dialogue_started(sequence_id: String) -> void:
+ 	_audio_dialogue_id = sequence_id
++	if npc_staging != null: # cycle9: bodies hold while talked to
++		npc_staging.set_talk_freeze("all", true)
+ 	if sequence_id.ends_with("_close"):
+ 		_close_hold_left = CLOSE_HOLD_S
+ 	if audio != null and audio.has_method("set_dialogue_ducked"):
+@@ -1722,6 +1726,8 @@
+ 
+ 
+ func _on_dialogue_finished(sequence_id: String, skipped: bool) -> void:
++	if npc_staging != null: # cycle9: ambient loops resume
++		npc_staging.set_talk_freeze("all", false)
+ 	if _audio_dialogue_id == sequence_id:
+ 		_audio_dialogue_id = ""
+ 	if sequence_id.ends_with("_close"):

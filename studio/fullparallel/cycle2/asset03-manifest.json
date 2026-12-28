@@ -1,0 +1,251 @@
+{
+ "ticket": "ASSET-03",
+ "records": [
+  {
+   "kind": "orphan",
+   "path": "assets/models/registry/shared/ch9_atlas_512.png",
+   "keeper": "assets/models/registry/shared/ch3_ch9_atlas_512.png",
+   "sha256": "0b9be240625426c994b7a7225041432cfd57074cadf1eaeaf470efbdebfa2918",
+   "keeper_sha256": "0b9be240625426c994b7a7225041432cfd57074cadf1eaeaf470efbdebfa2918",
+   "bytes": 19880,
+   "uid": "ckmnxnjusisqy",
+   "keeper_uid": "bvbc8oepj4hix",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://ckmnxnjusisqy\"\npath=\"res://.godot/imported/ch9_atlas_512.png-8081026ebc40e3be66d6ed8087a9f800.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/models/registry/shared/ch9_atlas_512.png\"\ndest_files=[\"res://.godot/imported/ch9_atlas_512.png-8081026ebc40e3be66d6ed8087a9f800.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=true\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/icons/icon_sword_locked.png",
+   "keeper": "assets/ui/icons/icon_skill_locked.png",
+   "sha256": "3249ef50cc3247527f5bbf6307d64830660ae1c8c3e1b2ee3fc5b5b0865a96f7",
+   "bytes": 1693,
+   "uid": "cmikqq55cbj7t",
+   "keeper_uid": "bvetw5dmh2pjg",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://cmikqq55cbj7t\"\npath=\"res://.godot/imported/icon_sword_locked.png-e2afe2a63353213ccdb6524ee25e64a6.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/icons/icon_sword_locked.png\"\ndest_files=[\"res://.godot/imported/icon_sword_locked.png-e2afe2a63353213ccdb6524ee25e64a6.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "icon_sword_locked",
+   "manifest_file_before": "icons/icon_sword_locked.png",
+   "manifest_file_after": "icons/icon_skill_locked.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/icons/icon_scythe_locked.png",
+   "keeper": "assets/ui/icons/icon_skill_locked.png",
+   "sha256": "3249ef50cc3247527f5bbf6307d64830660ae1c8c3e1b2ee3fc5b5b0865a96f7",
+   "bytes": 1693,
+   "uid": "c6wc45j0c0gt3",
+   "keeper_uid": "bvetw5dmh2pjg",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://c6wc45j0c0gt3\"\npath=\"res://.godot/imported/icon_scythe_locked.png-c670e908aef3f4f59283d75696078a0d.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/icons/icon_scythe_locked.png\"\ndest_files=[\"res://.godot/imported/icon_scythe_locked.png-c670e908aef3f4f59283d75696078a0d.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "icon_scythe_locked",
+   "manifest_file_before": "icons/icon_scythe_locked.png",
+   "manifest_file_after": "icons/icon_skill_locked.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/icons/icon_void_locked.png",
+   "keeper": "assets/ui/icons/icon_skill_locked.png",
+   "sha256": "3249ef50cc3247527f5bbf6307d64830660ae1c8c3e1b2ee3fc5b5b0865a96f7",
+   "bytes": 1693,
+   "uid": "rh42romsgeb1",
+   "keeper_uid": "bvetw5dmh2pjg",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://rh42romsgeb1\"\npath=\"res://.godot/imported/icon_void_locked.png-8e1f736353bb4e2be92ae2dfaaa9acc0.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/icons/icon_void_locked.png\"\ndest_files=[\"res://.godot/imported/icon_void_locked.png-8e1f736353bb4e2be92ae2dfaaa9acc0.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "icon_void_locked",
+   "manifest_file_before": "icons/icon_void_locked.png",
+   "manifest_file_after": "icons/icon_skill_locked.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/icons/icon_quest.png",
+   "keeper": "assets/ui/markers/marker_quest.png",
+   "sha256": "721f4222db4dce1f68f7150b0a654c5e04921745ea2b6c96a80869f9dd4993fe",
+   "bytes": 1135,
+   "uid": "6cwi4dgewncw",
+   "keeper_uid": "ca5lgs6duvxy",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://6cwi4dgewncw\"\npath=\"res://.godot/imported/icon_quest.png-8ceaa0bf5de0e2772bac893eb4639494.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/icons/icon_quest.png\"\ndest_files=[\"res://.godot/imported/icon_quest.png-8ceaa0bf5de0e2772bac893eb4639494.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "icon_quest",
+   "manifest_file_before": "icons/icon_quest.png",
+   "manifest_file_after": "markers/marker_quest.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/inventory/tab_quest.png",
+   "keeper": "assets/ui/markers/marker_quest.png",
+   "sha256": "721f4222db4dce1f68f7150b0a654c5e04921745ea2b6c96a80869f9dd4993fe",
+   "bytes": 1135,
+   "uid": "dnooaudtxloxh",
+   "keeper_uid": "ca5lgs6duvxy",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://dnooaudtxloxh\"\npath=\"res://.godot/imported/tab_quest.png-46208c0d79111f05fd0a834a2d2b0ca3.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/inventory/tab_quest.png\"\ndest_files=[\"res://.godot/imported/tab_quest.png-46208c0d79111f05fd0a834a2d2b0ca3.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "tab_quest",
+   "manifest_file_before": "inventory/tab_quest.png",
+   "manifest_file_after": "markers/marker_quest.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/icons/icon_mobility.png",
+   "keeper": "assets/ui/icons/icon_dash.png",
+   "sha256": "8e26a4710b32008e3ae38b02ac75c62d8136f269506bf3c1e7c6c8076708e2ff",
+   "bytes": 1059,
+   "uid": "dmvex6pb8alsc",
+   "keeper_uid": "pwldwmwfhu44",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://dmvex6pb8alsc\"\npath=\"res://.godot/imported/icon_mobility.png-7486148e443ee7b0c0e720799dadff9e.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/icons/icon_mobility.png\"\ndest_files=[\"res://.godot/imported/icon_mobility.png-7486148e443ee7b0c0e720799dadff9e.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "icon_mobility",
+   "manifest_file_before": "icons/icon_mobility.png",
+   "manifest_file_after": "icons/icon_dash.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/inventory/tab_bread.png",
+   "keeper": "assets/ui/icons/icon_bread.png",
+   "sha256": "c178e59a778fc018d2cc37a700d66761e88f9acf628db2fff81afc9c50e9e9ed",
+   "bytes": 1588,
+   "uid": "7ojknnda1qhq",
+   "keeper_uid": "dm28ntsb57kw4",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://7ojknnda1qhq\"\npath=\"res://.godot/imported/tab_bread.png-bc169fcb25565a156ada0fa8c3895810.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/inventory/tab_bread.png\"\ndest_files=[\"res://.godot/imported/tab_bread.png-bc169fcb25565a156ada0fa8c3895810.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "tab_bread",
+   "manifest_file_before": "inventory/tab_bread.png",
+   "manifest_file_after": "icons/icon_bread.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/inventory/tab_codex.png",
+   "keeper": "assets/ui/icons/icon_codex.png",
+   "sha256": "425badfe1c022594c3f70022ee04e7e21adf79edfce8e5268d9f71a6ce4f5769",
+   "bytes": 1552,
+   "uid": "i1cdavcjhnie",
+   "keeper_uid": "lt4jetx3tsm6",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://i1cdavcjhnie\"\npath=\"res://.godot/imported/tab_codex.png-6f765495679851f72f676ad9c4b5e3a8.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/inventory/tab_codex.png\"\ndest_files=[\"res://.godot/imported/tab_codex.png-6f765495679851f72f676ad9c4b5e3a8.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "tab_codex",
+   "manifest_file_before": "inventory/tab_codex.png",
+   "manifest_file_after": "icons/icon_codex.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/inventory/tab_herb.png",
+   "keeper": "assets/ui/icons/icon_herb.png",
+   "sha256": "0dacd86f218024a697d0ca3b07224362e0a2ee4ffe3fc41a3cc9473031168332",
+   "bytes": 1402,
+   "uid": "ck3hauydobakp",
+   "keeper_uid": "bpaxkd3dodv6l",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://ck3hauydobakp\"\npath=\"res://.godot/imported/tab_herb.png-771e62005f7db1bb18c62f79c57a65f2.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/inventory/tab_herb.png\"\ndest_files=[\"res://.godot/imported/tab_herb.png-771e62005f7db1bb18c62f79c57a65f2.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "tab_herb",
+   "manifest_file_before": "inventory/tab_herb.png",
+   "manifest_file_after": "icons/icon_herb.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/inventory/tab_key.png",
+   "keeper": "assets/ui/icons/icon_key.png",
+   "sha256": "a7c452971c0beb84efdc054486f757442c210d943bbb7f3acc55d1bf612bdd5b",
+   "bytes": 1448,
+   "uid": "0gf1ileasxuj",
+   "keeper_uid": "dn5g5qq400v4p",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://0gf1ileasxuj\"\npath=\"res://.godot/imported/tab_key.png-4f86a78f98d7cf42065f0aff1b274d35.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/inventory/tab_key.png\"\ndest_files=[\"res://.godot/imported/tab_key.png-4f86a78f98d7cf42065f0aff1b274d35.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "tab_key",
+   "manifest_file_before": "inventory/tab_key.png",
+   "manifest_file_after": "icons/icon_key.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/markers/marker_danger.png",
+   "keeper": "assets/ui/icons/icon_danger.png",
+   "sha256": "f32cb1e2c88ad9d10335d92c30dac692ab702897ff1423e58174b11e68bd541c",
+   "bytes": 2164,
+   "uid": "dqn57fcmopftl",
+   "keeper_uid": "c22n3o4a76lcb",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://dqn57fcmopftl\"\npath=\"res://.godot/imported/marker_danger.png-4a0d87038abfefc89800050298478354.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/markers/marker_danger.png\"\ndest_files=[\"res://.godot/imported/marker_danger.png-4a0d87038abfefc89800050298478354.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "marker_danger",
+   "manifest_file_before": "markers/marker_danger.png",
+   "manifest_file_after": "icons/icon_danger.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/markers/marker_fast_travel.png",
+   "keeper": "assets/ui/icons/icon_fast_travel.png",
+   "sha256": "37e70b0d2d11cb5a15c6cde8f2cee41ac1a8f9c3e96a2626a9730ce1285f0b2f",
+   "bytes": 1726,
+   "uid": "u3madryh8lvo",
+   "keeper_uid": "bd8bwdtt1qldx",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://u3madryh8lvo\"\npath=\"res://.godot/imported/marker_fast_travel.png-4b80d260b43ddfc755a52ebb0b09766e.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/markers/marker_fast_travel.png\"\ndest_files=[\"res://.godot/imported/marker_fast_travel.png-4b80d260b43ddfc755a52ebb0b09766e.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "marker_fast_travel",
+   "manifest_file_before": "markers/marker_fast_travel.png",
+   "manifest_file_after": "icons/icon_fast_travel.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/markers/marker_fast_travel_emissive.png",
+   "keeper": "assets/ui/icons/icon_fast_travel_emissive.png",
+   "sha256": "70a2027d91b7cd3e1791c3eb2313e6c4bf94eace9f72f02dbb882e4f1b387889",
+   "bytes": 5401,
+   "uid": "bse0xoouenejs",
+   "keeper_uid": "b38ayx375stax",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://bse0xoouenejs\"\npath=\"res://.godot/imported/marker_fast_travel_emissive.png-0942e3103cb80838f510a98ffbb9a965.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/markers/marker_fast_travel_emissive.png\"\ndest_files=[\"res://.godot/imported/marker_fast_travel_emissive.png-0942e3103cb80838f510a98ffbb9a965.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "marker_fast_travel_emissive",
+   "manifest_file_before": "markers/marker_fast_travel_emissive.png",
+   "manifest_file_after": "icons/icon_fast_travel_emissive.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/markers/marker_inn.png",
+   "keeper": "assets/ui/icons/icon_inn.png",
+   "sha256": "868ff76e2b65e82ab8a3482f217212acf87b951dd78fdff3882511bc4b4d4233",
+   "bytes": 1909,
+   "uid": "bvrp6qh5y8x5s",
+   "keeper_uid": "hg6etyf4djnn",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://bvrp6qh5y8x5s\"\npath=\"res://.godot/imported/marker_inn.png-3e3503d43873b5204c2a8f7209d90166.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/markers/marker_inn.png\"\ndest_files=[\"res://.godot/imported/marker_inn.png-3e3503d43873b5204c2a8f7209d90166.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "marker_inn",
+   "manifest_file_before": "markers/marker_inn.png",
+   "manifest_file_after": "icons/icon_inn.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/markers/marker_quest_emissive.png",
+   "keeper": "assets/ui/icons/icon_quest_emissive.png",
+   "sha256": "0d730d995fcde5f97c38cd27f952912e2561ada05e4afa8b671a991b449c946a",
+   "bytes": 3593,
+   "uid": "7u0ynpg0ntmj",
+   "keeper_uid": "c0dvbwkx065ba",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://7u0ynpg0ntmj\"\npath=\"res://.godot/imported/marker_quest_emissive.png-e5c80b13b57638ab2b505aa2e0b5cf44.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/markers/marker_quest_emissive.png\"\ndest_files=[\"res://.godot/imported/marker_quest_emissive.png-e5c80b13b57638ab2b505aa2e0b5cf44.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "marker_quest_emissive",
+   "manifest_file_before": "markers/marker_quest_emissive.png",
+   "manifest_file_after": "icons/icon_quest_emissive.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/markers/marker_trader.png",
+   "keeper": "assets/ui/icons/icon_trader.png",
+   "sha256": "421105a9aa248c636221e10c80a3adf12e4de3b5314b38f0958715674f0b6ee8",
+   "bytes": 1023,
+   "uid": "omu0lmy73ir1",
+   "keeper_uid": "cy3axt4vfsv47",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://omu0lmy73ir1\"\npath=\"res://.godot/imported/marker_trader.png-23cd2b7b1e732550c99c50f7f434ca85.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/markers/marker_trader.png\"\ndest_files=[\"res://.godot/imported/marker_trader.png-23cd2b7b1e732550c99c50f7f434ca85.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "marker_trader",
+   "manifest_file_before": "markers/marker_trader.png",
+   "manifest_file_after": "icons/icon_trader.png"
+  },
+  {
+   "kind": "ui",
+   "path": "assets/ui/icons/icon_shield.png",
+   "keeper": "assets/ui/icons/icon_defense.png",
+   "sha256": "71b875b395dbbcc263abcb4ac5a325a6a2476babe9e31135912b6740024a785a",
+   "bytes": 2534,
+   "uid": "dljb3m281sy0b",
+   "keeper_uid": "cpc5tgaktov7u",
+   "import_text": "[remap]\n\nimporter=\"texture\"\ntype=\"CompressedTexture2D\"\nuid=\"uid://dljb3m281sy0b\"\npath=\"res://.godot/imported/icon_shield.png-26f0c262a97b80969447d28314094b72.ctex\"\nmetadata={\n\"vram_texture\": false\n}\n\n[deps]\n\nsource_file=\"res://assets/ui/icons/icon_shield.png\"\ndest_files=[\"res://.godot/imported/icon_shield.png-26f0c262a97b80969447d28314094b72.ctex\"]\n\n[params]\n\ncompress/mode=0\ncompress/high_quality=false\ncompress/high_quality_mode=0\ncompress/lossy_quality=0.7\ncompress/uastc_level=0\ncompress/rdo_quality_loss=0.0\ncompress/hdr_compression=1\ncompress/normal_map=0\ncompress/channel_pack=0\nmipmaps/generate=false\nmipmaps/limit=-1\nmipmaps/preserve_alpha_test_coverage=false\nmipmaps/alpha_test_threshold=0.5\nroughness/mode=0\nroughness/src_normal=\"\"\nprocess/channel_remap/red=0\nprocess/channel_remap/green=1\nprocess/channel_remap/blue=2\nprocess/channel_remap/alpha=3\nprocess/fix_alpha_border=true\nprocess/premult_alpha=false\nprocess/normal_map_invert_y=false\nprocess/hdr_as_srgb=false\nprocess/hdr_clamp_exposure=false\nprocess/size_limit=0\ndetect_3d/compress_to=1\n",
+   "manifest_id": "icon_shield",
+   "manifest_file_before": "icons/icon_shield.png",
+   "manifest_file_after": "icons/icon_defense.png"
+  }
+ ],
+ "aborted": [
+  {
+   "group": "buttons primary/secondary x5 states",
+   "reason": "both sides convention-referenced: primary theme+UiKit default, secondary dynamic dialogue.gd style_button(btn,\"secondary\"); script edit forbidden"
+  },
+  {
+   "group": "panels inventory/skilltree/settings + map/journal",
+   "reason": "export-excluded extras, zero shipped saving, semantic future panels; ambiguous"
+  },
+  {
+   "group": "locked skill/ult pair retained",
+   "reason": "both referenced scenes/ui/ui_test.gd skills list"
+  }
+ ]
+}

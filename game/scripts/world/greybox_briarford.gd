@@ -50,6 +50,39 @@ func _mat(c: Color, emissive: bool = false) -> StandardMaterial3D:
 	return m
 
 
+## GROUND-01: procedural ashlar stone for shrine ramp/terrace
+## approach (was stark white/flat plaza tint). Generated once,
+## nearest-filtered pixel blocks + dark mortar; tint multiplies.
+var _stone_mats: Dictionary = {}
+
+
+func _stone_mat(tint: Color) -> StandardMaterial3D:
+	var key := str(tint)
+	if _stone_mats.has(key):
+		return _stone_mats[key]
+	var img := Image.create(128, 128, false, Image.FORMAT_RGB8)
+	for y in 128:
+		for x in 128:
+			var row := y / 32
+			var bx := (x + (row % 2) * 32) / 64
+			var mortar := y % 32 < 3 or (x + (row % 2) * 32) % 64 < 3
+			var h := sin(float(bx * 17 + row * 31) * 12.9898) * 43758.5453
+			var v := 0.78 + 0.22 * (h - floorf(h))
+			var speck := sin(float(x * 91 + y * 57) * 0.37) * 0.05
+			var c := Color(0.42, 0.40, 0.37) if mortar \
+					else Color(v, v * 0.97, v * 0.90) + Color(speck, speck, speck)
+			img.set_pixel(x, y, c)
+	var tex := ImageTexture.create_from_image(img)
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = tex
+	m.albedo_color = tint
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+	m.uv1_scale = Vector3(2.0, 2.0, 1.0)
+	m.roughness = 1.0
+	_stone_mats[key] = m
+	return m
+
+
 func _mesh(parent: Node3D, node_name: String, mesh: Mesh, pos: Vector3,
 		c: Color, rot_y: float = 0.0, emissive: bool = false) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
@@ -58,19 +91,24 @@ func _mesh(parent: Node3D, node_name: String, mesh: Mesh, pos: Vector3,
 	mi.position = pos
 	mi.rotation.y = rot_y
 	mi.material_override = _mat(c, emissive)
-	parent.add_child(mi)
+	parent.add_child(mi, true)
 	return mi
 
 
-func _collide(parent: Node3D, shape: Shape3D, pos: Vector3, rot_y: float = 0.0) -> void:
+## ROUTE-01: collision body is a CHILD of its mesh node (identity
+## local transform), never a sibling under _root. Main hides +
+## de-collides replaced greybox subtrees by node-name prefix; a
+## sibling body survived that pass, leaving invisible terrace /
+## well / banner-pole collision in the model town (probe
+## route01-collision-probe.log). Standalone greybox is unchanged:
+## the body inherits the mesh node's exact world transform.
+func _collide(mesh_node: MeshInstance3D, shape: Shape3D) -> void:
 	var body := StaticBody3D.new()
 	body.name = "Collision"
-	body.position = pos
-	body.rotation.y = rot_y
 	var cs := CollisionShape3D.new()
 	cs.shape = shape
 	body.add_child(cs)
-	parent.add_child(body)
+	mesh_node.add_child(body)
 
 
 ## Axis-aligned (optionally yawed) box volume; pos is its centre.
@@ -82,7 +120,7 @@ func _box(parent: Node3D, node_name: String, pos: Vector3, size: Vector3,
 	if collide:
 		var s := BoxShape3D.new()
 		s.size = size
-		_collide(parent, s, pos, rot_y)
+		_collide(mi, s)
 	return mi
 
 
@@ -98,7 +136,7 @@ func _cyl(parent: Node3D, node_name: String, pos: Vector3, radius: float,
 		var s := CylinderShape3D.new()
 		s.radius = radius
 		s.height = height
-		_collide(parent, s, pos)
+		_collide(mi, s)
 	return mi
 
 
@@ -144,7 +182,7 @@ func _tree(pos: Vector3, s: float, cone: bool) -> void:
 	var t := Node3D.new()
 	t.name = "PROTO_Tree"
 	t.position = pos
-	_root.add_child(t)
+	_root.add_child(t, true)
 	_cyl(t, "Trunk", Vector3(0, 0.7 * s, 0), 0.16 * s, 1.4 * s, C_WOOD, true)
 	if cone:
 		_cyl(t, "CanopyCone", Vector3(0, 2.6 * s, 0), 1.15 * s, 2.8 * s,
@@ -159,7 +197,7 @@ func _tree(pos: Vector3, s: float, cone: bool) -> void:
 func _fence_run(a: Vector3, b: Vector3) -> void:
 	var f := Node3D.new()
 	f.name = "PROTO_Fence"
-	_root.add_child(f)
+	_root.add_child(f, true)
 	var dir := b - a
 	var length := dir.length()
 	var yaw := atan2(dir.x, dir.z)
@@ -185,6 +223,138 @@ func _street(a: Vector3, ctrl: Vector3, b: Vector3, width: float) -> void:
 				atan2(seg.x, seg.z))
 		prev = p
 
+
+## ROUTE-01 authored shrine approach (Playbook 53 §5.3/§5.4:
+## visible steps over a smooth ramp collider; 06 §15.1 clear path).
+## South lane x=-12.6 is the only collision-free corridor between
+## the two cottages flanking the shrine street (occupancy probe
+## route01-occupancy-before.log); the old SE steps rose 0.6 m onto
+## a 1.2 m terrace with no step-up, so the terrace was unreachable
+## on foot. Rise 1.2 m over run 3.6 m = 18.4 deg (53 town-ramp
+## 15-25 deg). Node names deliberately avoid Main3D's
+## GREYBOX_REPLACED_PREFIXES so the ramp survives in the model
+## town; stone palette = candidate dressing, not final art.
+## Slab width 1.8 m tucks under both cottage eaves; a true 2.2 m
+## clear path needs the flanking cottages moved (briarford_models,
+## outside this lane's touch map — escalated in route01.md).
+func _shrine_ramp() -> void:
+	var cx := -12.6
+	var low_z := -4.8
+	var top_z := -8.4
+	var rise := 1.2
+	var run := low_z - top_z
+	var ang := atan2(rise, run)
+	var length := sqrt(run * run + rise * rise)
+	# Ramp slab + collider (one rotated box; body child of mesh).
+	var slab := _box(_root, "ROUTE01_ShrineRamp",
+			Vector3(cx, rise * 0.5 - 0.14, (low_z + top_z) * 0.5 - 0.05),
+			Vector3(1.8, 0.3, length), C_PLAZA, 0.0, true)
+	slab.rotation.x = ang
+	slab.material_override = _stone_mat(Color(0.56, 0.52, 0.46))
+	# Side cheeks / edge trim (visual only, never narrow the path).
+	for sx in [-0.99, 0.99]:
+		var cheek := _box(_root, "ROUTE01_ShrineRampCheek",
+				Vector3(cx + sx, rise * 0.5 + 0.02,
+					(low_z + top_z) * 0.5 - 0.05),
+				Vector3(0.18, 0.4, length), C_WALLS[3])
+		cheek.rotation.x = ang
+		cheek.material_override = _stone_mat(Color(0.46, 0.43, 0.38))
+	# Visible treads over the ramp collider (53 §5.4).
+	for i in 4:
+		var tread_top := 0.3 * float(i + 1)
+		var tread_z := low_z - run * (float(i) + 0.75) / 4.0
+		var tread := _box(_root, "ROUTE01_ShrineTread",
+				Vector3(cx, tread_top - 0.06, tread_z),
+				Vector3(1.8, 0.12, 0.9), C_PLAZA)
+		tread.material_override = _stone_mat(Color(0.62, 0.58, 0.51))
+	# Landing pad at terrace height, bridging to the sanctuary
+	# point (-12.2, 1.2, -10.6); flush apron at the foot (no lip).
+	# Landing top 1.14, not 1.20: shrine model surface at the
+	# sanctuary point measures y~1.10, and a 0.10 step-up blocked
+	# the return walk (segment probe 1). Wider landing was worse:
+	# its west edge hit the flanking cottage (probe 2).
+	var landing := _box(_root, "ROUTE01_ShrineLanding",
+			Vector3(cx, 1.02, -9.15), Vector3(1.8, 0.24, 1.7),
+			C_PLAZA, 0.0, true)
+	landing.material_override = _stone_mat(Color(0.56, 0.52, 0.46))
+	var apron := _box(_root, "ROUTE01_ShrineApron",
+			Vector3(cx, 0.03, low_z + 0.35), Vector3(1.8, 0.06, 0.9),
+			C_PLAZA)
+	apron.material_override = _stone_mat(Color(0.56, 0.52, 0.46))
+	_batch_shrine_ramp()
+
+
+
+## Town lane: batch the 9 ROUTE01 ramp boxes into merged stone
+## meshes (one per stone tint, <=3 draws, cast_shadow OFF: flat
+## ramp cast acne, contact disc in AuthoredDressing grounds it).
+## Originals hide; their collision bodies (children) stay live —
+## visibility does not disable physics. No placeholder meshes
+## remain visible on the main route; geometry/material identical.
+func _batch_shrine_ramp() -> void:
+	var groups := {} ## material -> {verts,normals,uvs,idx}
+	var order: Array = []
+	for child in _root.get_children():
+		if not (child is MeshInstance3D) \
+				or not String(child.name).begins_with("ROUTE01_"):
+			continue
+		var mi := child as MeshInstance3D
+		var mat: Material = mi.material_override
+		if mat == null or mi.mesh == null:
+			continue
+		if not groups.has(mat):
+			groups[mat] = {"v": PackedVector3Array(),
+					"n": PackedVector3Array(),
+					"uv": PackedVector2Array(),
+					"i": PackedInt32Array()}
+			order.append(mat)
+		var g: Dictionary = groups[mat]
+		var arrays := mi.mesh.surface_get_arrays(0)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+		var index: Variant = arrays[Mesh.ARRAY_INDEX]
+		var gv: PackedVector3Array = g["v"]
+		var gn: PackedVector3Array = g["n"]
+		var guv: PackedVector2Array = g["uv"]
+		var gi: PackedInt32Array = g["i"]
+		var base := gv.size()
+		var nbasis := mi.transform.basis.inverse().transposed()
+		for i in verts.size():
+			gv.append(mi.transform * verts[i])
+			gn.append((nbasis * normals[i]).normalized())
+			guv.append(uvs[i] if uvs != null else Vector2.ZERO)
+		if index != null:
+			for ix: int in index:
+				gi.append(base + ix)
+		else:
+			for i in verts.size():
+				gi.append(base + i)
+		g["v"] = gv
+		g["n"] = gn
+		g["uv"] = guv
+		g["i"] = gi
+		mi.visible = false
+		mi.cast_shadow = \
+				GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for mat: Material in order:
+		var g: Dictionary = groups[mat]
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = g["v"]
+		arrays[Mesh.ARRAY_NORMAL] = g["n"]
+		arrays[Mesh.ARRAY_TEX_UV] = g["uv"]
+		arrays[Mesh.ARRAY_INDEX] = g["i"]
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var merged := MeshInstance3D.new()
+		merged.name = "ShrineRampStone"
+		merged.mesh = mesh
+		merged.material_override = mat
+		merged.cast_shadow = \
+				GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		merged.custom_aabb = mesh.get_aabb().grow(0.25)
+		_root.add_child(merged, true)
 
 func _build() -> void:
 	for child in get_children():
@@ -230,7 +400,7 @@ func _build() -> void:
 		st.name = "PROTO_MarketStall"
 		st.position = Vector3(spec[0], 0, spec[1])
 		st.rotation.y = spec[2]
-		_root.add_child(st)
+		_root.add_child(st, true)
 		_box(st, "Counter", Vector3(0, 0.5, 0), Vector3(2.2, 1.0, 1.1), C_WOOD, 0, true)
 		var awn := _box(st, "Awning", Vector3(0, 2.0, 0), Vector3(2.6, 0.08, 1.7), C_NAVY)
 		awn.rotation.x = deg_to_rad(-14.0)
@@ -273,6 +443,7 @@ func _build() -> void:
 			shrine + Vector3(0, 3.1, 0), Vector3(0.55, 1.5, 0.55), C_CRYSTAL)
 	crystal.rotation.y = deg_to_rad(45)
 	crystal.material_override = _mat(C_CRYSTAL, true)
+	_shrine_ramp() # ROUTE-01: walkable south approach, see above
 
 	# Orchard SW: ordered rows (contrast with organic street), fenced, gaps at lane.
 	for row in 3:

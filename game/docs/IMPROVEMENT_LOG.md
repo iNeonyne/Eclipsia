@@ -482,3 +482,44 @@
   verdict. Gate 1A 0/2, Chapter 1 NOT ready. No publish/push/APK.
 - Next: macro zone value/texture unification, shard readability,
   NPC prompt arbiter, device proof on Neonyne go.
+
+## 2026-12-28 — Cycle7: HUD overlap, authored ground/tree, leaks, diet, walk
+
+- HUD: form label clipped/ellipsised + wider share + 13px (was
+  spilling off plate), shard pips fit, touch cluster hidden in
+  dialogue/service context (was peeking under dialogue box),
+  CompactHud off-tree viewport guards.
+- Ground/tree authored: Briarford ground is now a vertex-colour
+  zone mesh (plaza stone, curved streets, ford water, orchard soil,
+  battlefield ash, contact darkening; cull-disabled flat grid,
+  sRGB vertex colours) replacing flat pale box + straight street
+  slabs; greybox ground dressing hidden (duplicate-name fix:
+  force_readable_name so PROTO_ prefixes match — mint proto cone
+  trees/street segs were leaking through). Tree leaf/bark palette
+  deepened once-only (RegionModels.author_tree_palette, Briarford
+  + streamed regions).
+- Exit leaks: playthrough/capture/perf tools free Main + drain
+  frames; playthrough/capture/runtime logs show 0 leaked instances
+  (cycle6 playthrough: 12 ObjectDB + 4 resources). Autowork harness
+  exit leaks remain (test-framework orphans, not game exit).
+- Duplicate shipped diet + residency target: dedupe_atlas.py
+  generalised to all embedded GLB images (118 GLBs rewritten to
+  canonical shared/ textures, 273 sidecars deleted, hash-verified,
+  mipmaps on); cast bodies 512x640->256x320, Elyra HQ ceramic/cloak
+  1024->512; unreferenced ui_*.png/ui atlas/duplicate panels
+  export-excluded. Residency audit now counts GLB uri textures and
+  checks target + duplicate waste: worst resident 74.90 -> 37.15
+  MiB (target 64 PASS), all-shipped 131.10 -> 57.39 MiB, duplicate
+  waste 33.66 -> 1.48 MiB (small icon/button convention dupes).
+- Route collision walk: playthrough_ch1_3d.gd walks the full Ch1
+  route with real Input + move_and_slide (spawn->ford->shrine->
+  boss->Alba->Millow->ford->cart->Alba), stuck-escape sidestep,
+  ford-lane crossing, max step 0.397 m (no teleports), PASS.
+  Dialogue finish + boss kill still programmatic; HP topped per
+  leg (route proof, not combat balance).
+- Validation: import PASS; Autowork PASS (291 tests / 11054
+  asserts / 0 failing this run); residency 13/13 PASS; perf worst
+  culled 82/180 draws; capture .qc/cycle7/ 900x506 real renderer
+  inspected (HUD fits, no touch overlap, ground zones + deep tree
+  read). BUILT/DEVICE/listening NOT RUN. Gate 1A 0/2, Ch1 not
+  ready, no publish.

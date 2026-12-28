@@ -410,20 +410,19 @@ func take_damage(amount: float, element: StringName = &"neutral") -> bool:
 
 func _check_phase() -> void:
 	var fraction := hp / max_hp
-	var new_phase := 1
-	if fraction <= PHASE3_THRESHOLD:
-		new_phase = 3
-	elif fraction <= PHASE2_THRESHOLD:
-		new_phase = 2
-	if new_phase <= phase:
+	var thresholds := [PHASE2_THRESHOLD, PHASE3_THRESHOLD]
+	if phase >= 3 or fraction > thresholds[phase - 1]:
 		return
-	phase = new_phase
 	# Phase change cancels a live telegraph and grants a roar window.
 	_hide_telegraph()
 	_release_token()
 	state = State.RECOVERY
 	_state_left = 0.9
-	phase_changed.emit(phase)
+	# A burst crossing both thresholds signals each crossing in
+	# order (ENEMY-01), matching the 3D remnant.
+	while phase < 3 and fraction <= thresholds[phase - 1]:
+		phase += 1
+		phase_changed.emit(phase)
 
 
 ## Hold in recovery for `seconds` (autotest / cutscene hook).

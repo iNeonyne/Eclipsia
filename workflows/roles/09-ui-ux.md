@@ -68,7 +68,7 @@ how numbers are shown).
 | Design system | Navy/gold tokens, typography scale, spacing scale, panel/button/slot states (normal/pressed/disabled/focused/selected/locked), nine-patch/StyleBox specs, icon grid + naming, motion/feedback timings |
 | Accessibility (UI side) | Contrast, text scaling, touch targets, colour-independent meaning, reduced motion/flash, remappable/scalable controls, subtitle-equivalent for audio cues (with Audio) |
 | Localisation readiness | String keys (no baked text in images), expansion room, RTL/numeral notes, longest-string testing |
-| UI implementation in engine | Blazium/Godot `Control` scenes, one project `Theme`, anchors/containers, safe-area handling, focus neighbours for gamepad/keyboard on desktop |
+| UI implementation in engine | Blazium/Godot `Control` scenes, one project `Theme`, anchors/containers, safe-area handling, touch focus order (mobile-only) |
 | UX research & playtest of UI | Task-based tests ("equip/switch form", "find objective", "change text size"), mis-tap logging, first-session funnel notes |
 
 ### 2.2 Shares
@@ -122,7 +122,7 @@ Do not start a screen from a blank canvas. Required inputs, in order:
    game Icon B (crystal eclipse) as a motif source.
 5. **Platform constraints:** landscape-first (T — confirm; action RPG
    two-thumb play assumes landscape), Android safe areas/notches/
-   gesture bars, desktop keyboard+gamepad as secondary input,
+   gesture bars (touch only; no desktop input),
    60 FPS design target, 120 gated opt-in (29/52) ⇒ UI must be cheap.
 6. **Benchmarks:** ≥3 reference games for substantial work (L, studio
    rule). For mobile iso ARPG UI, benchmark *specific screens*
@@ -211,7 +211,7 @@ back → resume must never unpause the world by accident or lose state.
   every frame; never rebuild a panel under the player's finger (S).
 - Fixed-width numeric slots / tabular figures so HP, timers, and
   counts don't jitter layout as digits change (S).
-- Focus neighbours set for every interactive control (desktop/gamepad),
+- Touch order set for every interactive control,
   with a visible focus ring distinct from pressed state (S).
 
 ### 5.6 Test
@@ -438,7 +438,7 @@ Rules:
 - [ ] Large-text (200%) pass: no clipping, no overlap, targets still ≥48 dp
 - [ ] Longest strings +30% expansion pass; tabular numerals; no layout jitter
 - [ ] Meaning never colour/sound/haptic alone; colourblind simulation checked
-- [ ] Reduced motion/flash respected; focus ring visible (gamepad/keyboard)
+- [ ] Reduced motion/flash respected; touch focus visible
 
 **Implementation**
 - [ ] Built from project Theme/components; no one-off colours/fonts

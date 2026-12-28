@@ -94,7 +94,7 @@ at preproduction.
   cooldowns, telegraph windows, encounter caps, difficulty curve) with
   the observation that would prove them wrong.
 - **UX/onboarding design**: first-session teaching through play, HUD
-  information tiers, touch + desktop input schemes, accessibility options
+  information tiers, touch input scheme (mobile-only), accessibility options
   (text size, telegraph assists, effect intensity), failure/retry friction.
 - **Playtest design & interpretation**: hypothesis, observation protocol,
   behaviour-over-opinion analysis, keep/adjust/cut decisions recorded.
@@ -231,7 +231,7 @@ Design rules that apply to every spec:
   tap targets, thumbs off the action area, soft auto-aim removing
   friction without removing judgement, interruptible sessions (pause/
   resume cleanly, progress shelved without penalty), micro-goals inside
-  macro-goals. Desktop input designed in parallel, neither bolted on.
+  macro-goals. Touch input only (mobile-only Android).
 
 ### 5.4 Roadmap shaping (with coordinator)
 
@@ -291,7 +291,7 @@ Design rules that apply to every spec:
 - [ ] Content demanded counted (anims/VFX/audio/text/enemies/areas)
 - [ ] Tuning targets + falsifying observation
 - [ ] Prototype question + keep/kill criteria, or evidence it already passed
-- [ ] Mobile + desktop input both specified
+- [ ] Touch input specified (mobile-only; no desktop scheme)
 
 ### 6.2 Roadmap/gate design check
 
@@ -354,7 +354,7 @@ Feedback:          [visual/audio/haptic, latency]
 Cost/trade-off:    [resource, cooldown, risk, opportunity cost]
 Inputs/Outputs:    [feeds from / feeds into other systems]
 Edge cases:        [extremes, interrupts, save/load, death, backgrounding]
-Readability/UX:    [telegraph language, HUD tier, touch + desktop input]
+Readability/UX:    [telegraph language, HUD tier, touch input]
 Content demanded:  [counted anims/VFX/audio/text/enemies/areas]
 Tuning targets:    [numbers + observation that proves them wrong]
 Prototype:         [question, timebox, keep/kill signals, result]

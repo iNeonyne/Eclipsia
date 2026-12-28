@@ -1,6 +1,11 @@
 # LibreSprite — Playbook (Eclipsia)
 
-> ⚠️ **DELETED 2026-12-27 — historical record only. Do not run, do not re-download without Neonyne go.** See BOUNDARIES.md rule 7 and `~/workspace/tools/APPS.md`.
+> ✅ **REVIVED 2026-12-28 for HD-2D** (Neonyne directed research+install):
+> LibreSprite 1.3 reinstalled `~/workspace/tools/apps/LibreSprite.AppImage`
+> sha256 fd90bdd…f30, `--version` PASS. Job now: indexed/palette/tag/.ase
+> sprite authoring + batch sheet CLI for bigger 2D characters; Krita primary
+> painting, Pixelorama frame management, Importality → SpriteFrames.
+> Deleted 2026-12-27 in 2D cleanup; HD-2D direction supersedes that.
 
 
 ## Version / path / licence

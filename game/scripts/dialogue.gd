@@ -34,9 +34,17 @@ signal line_shown(line_id: String, speaker: String)
 signal choice_made(choice_id: String, option_id: String, sets: Dictionary)
 signal dialogue_finished(sequence_id: String, skipped: bool)
 
+## Loader is index-driven (Playbook 66): data/dialogue_index.json
+## files[] lists the dialogue documents, so a new chapter file wires
+## in by editing data, not code. MAIN/SIDE are only the legacy
+## fallback when no index ships; a present-but-malformed index fails
+## closed (load_errors) instead of silently loading stale paths.
+const INDEX_PATH := "res://data/dialogue_index.json"
+const DATA_DIR := "res://data/"
 const MAIN_PATH := "res://data/dialogue_ch1_main.json"
 const SIDE_PATH := "res://data/dialogue_sq_west_second_bowl.json"
 const PORTRAITS_PATH := "res://data/portraits.json"
+const VOICE_PATH := "res://data/dialogue/voice_knowledge_ch1.json"
 const END := "__end__"
 const CHARS_PER_SECOND := 55.0
 ## Speaking ledger 2/2, full: cast + Millow Repairer + ford Trader
@@ -57,7 +65,10 @@ var allow_skip := true
 
 var _sequences: Dictionary = {} ## id -> {id, trigger, lines:[...]}
 var _lines_by_id: Dictionary = {} ## line id -> line dict (all sequences)
+var _line_sequence: Dictionary = {} ## line id -> owning sequence id
 var _side: Dictionary = {} ## objectives/barks/journal/reward/state_schema
+var _index: Dictionary = {} ## dialogue_index.json contents (may be empty)
+var loaded_paths: Array[String] = [] ## dialogue docs actually loaded
 var load_errors: Array[String] = []
 
 var _active := false
@@ -97,11 +108,56 @@ func _ready() -> void:
 func load_data() -> bool:
 	_sequences.clear()
 	_lines_by_id.clear()
+	_line_sequence.clear()
+	_side = {}
+	_index = {}
+	loaded_paths.clear()
 	load_errors.clear()
-	var ok := _load_file(MAIN_PATH, false)
-	ok = _load_file(SIDE_PATH, true) and ok
+	var paths := _index_paths()
+	var ok := not paths.is_empty()
+	for path: String in paths:
+		ok = _load_file(path) and ok
 	_load_portraits()
-	return ok
+	return ok and load_errors.is_empty()
+
+
+## Dialogue document paths from the index; legacy pair only when the
+## index file itself is absent. Entries may be res:// paths or names
+## relative to res://data/. Anything else is a load_error.
+func _index_paths() -> Array[String]:
+	if not FileAccess.file_exists(INDEX_PATH):
+		return [MAIN_PATH, SIDE_PATH]
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(INDEX_PATH)) != OK \
+			or typeof(json.data) != TYPE_DICTIONARY:
+		load_errors.append("unparseable " + INDEX_PATH)
+		return []
+	_index = json.data
+	var paths: Array[String] = []
+	for entry_v: Variant in _index.get("files", []):
+		var entry := String(entry_v).strip_edges()
+		if entry == "" or entry.contains(".."):
+			load_errors.append("bad dialogue index entry: " + entry)
+			continue
+		var path := entry if entry.begins_with("res://") else DATA_DIR + entry
+		if paths.has(path):
+			load_errors.append("duplicate dialogue index entry: " + path)
+			continue
+		paths.append(path)
+	if paths.is_empty():
+		load_errors.append("dialogue index lists no files: " + INDEX_PATH)
+	return paths
+
+
+## Support-file path from the index (triggers/voice_knowledge/...),
+## falling back to the caller's known path when unlisted.
+func support_path(key: String, fallback: String) -> String:
+	var support: Variant = _index.get("support_files", {})
+	if typeof(support) == TYPE_DICTIONARY:
+		var entry := String((support as Dictionary).get(key, "")).strip_edges()
+		if entry != "" and not entry.contains(".."):
+			return entry if entry.begins_with("res://") else DATA_DIR + entry
+	return fallback
 
 
 ## Optional portrait map; absence is normal (file fallback below), a
@@ -121,15 +177,20 @@ func _load_portraits() -> void:
 
 ## Resolve a portrait path for QA/integrator; "" when none exists.
 func portrait_path_for(speaker: String, expression: String = "neutral") -> String:
+	speaker = speaker.strip_edges().to_lower()
 	if speaker == "" or speaker == "stage":
 		return ""
 	var expr := expression.strip_edges().to_lower()
 	if expr == "":
 		expr = "neutral"
+	# Manifest first (expression -> neutral -> default), but only
+	# paths that exist: a stale manifest entry must fall through
+	# to the file candidates, never hide the portrait (cycle2).
 	var entry: Variant = _portraits.get(speaker, null)
+	var manifest_paths: Array[String] = []
 	if typeof(entry) == TYPE_STRING and String(entry) != "":
-		return _normalise_path(String(entry))
-	if typeof(entry) == TYPE_DICTIONARY:
+		manifest_paths.append(String(entry))
+	elif typeof(entry) == TYPE_DICTIONARY:
 		var mapped: Dictionary = entry
 		# Manifest schema (data/portraits.json): expressions{expr:path}
 		# + default{path:...}; flat {expr:path} also accepted.
@@ -137,21 +198,31 @@ func portrait_path_for(speaker: String, expression: String = "neutral") -> Strin
 		if typeof(expressions) == TYPE_DICTIONARY:
 			for key: String in [expr, "neutral"]:
 				if String((expressions as Dictionary).get(key, "")) != "":
-					return _normalise_path(String(expressions[key]))
+					manifest_paths.append(String(expressions[key]))
 		var default_entry: Variant = mapped.get("default", "")
 		if typeof(default_entry) == TYPE_DICTIONARY \
 				and String((default_entry as Dictionary).get("path", "")) != "":
-			return _normalise_path(String(default_entry["path"]))
+			manifest_paths.append(String(default_entry["path"]))
 		for key: String in [expr, "neutral", "default"]:
 			if typeof(mapped.get(key, "")) == TYPE_STRING \
 					and String(mapped.get(key, "")) != "":
-				return _normalise_path(String(mapped[key]))
+				manifest_paths.append(String(mapped[key]))
+	for raw: String in manifest_paths:
+		var path := _normalise_path(raw)
+		if ResourceLoader.exists(path):
+			return path
+	# File fallback: expression-specific BEFORE the generic file,
+	# else a future portrait_<speaker>_<expr>.png would never win
+	# over portrait_<speaker>.png (cycle2 hook verification). The
+	# legacy <speaker>_portrait_<expr>.png naming is deliberately
+	# absent: those elyra_portrait_* icons are quarantined in
+	# data/portraits.json and must not be wired in as expressions.
 	for candidate: String in [
+			"res://assets/ui/portraits/portrait_%s_%s.png" % [speaker, expr],
+			"res://assets/ui/portraits/portrait_%s_neutral.png" % speaker,
 			"res://assets/ui/portraits/portrait_%s.png" % speaker,
 			"res://assets/ui/ui_portrait_%s.png" % speaker,
-			"res://assets/ui/portrait_%s.png" % speaker,
-			"res://assets/ui/%s_portrait_%s.png" % [speaker, expr],
-			"res://assets/ui/%s_portrait_neutral.png" % speaker]:
+			"res://assets/ui/portrait_%s.png" % speaker]:
 		if ResourceLoader.exists(candidate):
 			return candidate
 	return ""
@@ -178,7 +249,7 @@ func _apply_portrait(line: Dictionary) -> void:
 	_portrait_frame.visible = _portrait.texture != null
 
 
-func _load_file(path: String, is_side: bool) -> bool:
+func _load_file(path: String) -> bool:
 	if not FileAccess.file_exists(path):
 		load_errors.append("missing " + path)
 		return false
@@ -188,18 +259,38 @@ func _load_file(path: String, is_side: bool) -> bool:
 		load_errors.append("unparseable " + path)
 		return false
 	var doc: Dictionary = json.data
-	if is_side:
+	loaded_paths.append(path)
+	# Side-quest extras are recognised by content, not filename, so
+	# index order/renames cannot silently drop objectives/barks.
+	if doc.has("quest_id") or doc.has("barks") or doc.has("objectives"):
 		_side = doc
+	var ok := true
 	for seq_v: Variant in doc.get("sequences", []):
+		if typeof(seq_v) != TYPE_DICTIONARY:
+			load_errors.append("non-object sequence in " + path)
+			ok = false
+			continue
 		var seq: Dictionary = seq_v
 		var seq_id := String(seq.get("id", ""))
 		if seq_id == "" or _sequences.has(seq_id):
 			load_errors.append("duplicate/empty sequence id: " + seq_id)
+			ok = false
+			continue # never overwrite the first definition
 		_sequences[seq_id] = seq
 		for line_v: Variant in seq.get("lines", []):
+			if typeof(line_v) != TYPE_DICTIONARY:
+				load_errors.append("non-object line in " + seq_id)
+				ok = false
+				continue
 			var line: Dictionary = line_v
-			_lines_by_id[String(line.get("id", ""))] = line
-	return true
+			var line_id := String(line.get("id", ""))
+			if line_id == "" or _lines_by_id.has(line_id):
+				load_errors.append("duplicate/empty line id: " + line_id)
+				ok = false
+				continue
+			_lines_by_id[line_id] = line
+			_line_sequence[line_id] = seq_id
+	return ok
 
 
 func sequence_ids() -> Array:
@@ -272,16 +363,217 @@ func validate_data() -> Dictionary:
 					+ String(item.get("id", "")))
 			if String(item.get("text", "")).strip_edges() == "":
 				failures.append("empty text: " + String(item.get("id", "")))
+	# Objective contracts (Playbook 98): closed type list, declared
+	# failure/retry, no hidden timers. Missing type = unverifiable.
+	for item_v: Variant in _side.get("objectives", []):
+		var item: Dictionary = item_v
+		if String(item.get("type", "")) not in SecondBowlQuest.OBJECTIVE_TYPES:
+			failures.append("objective type outside closed list: "
+				+ String(item.get("id", "")))
+		if String(item.get("failure", "")) == "" \
+				or String(item.get("retry", "")) == "":
+			failures.append("objective missing failure/retry: "
+				+ String(item.get("id", "")))
 	# Second Bowl reward is codex + shared-table only: no gear/XP.
 	for item_v: Variant in _side.get("reward", []):
 		var kind := String((item_v as Dictionary).get("kind", "")).to_lower()
 		if not (kind.begins_with("codex") or kind.contains("world")):
 			failures.append("reward outside codex/shared-table: "
 				+ String((item_v as Dictionary).get("id", "")))
+	# Reachability (Playbook 66 §12): every line must be reachable
+	# from its sequence start, or from a declared conditional
+	# start_lines entry (selector-played bundles). Orphans and
+	# cycles are content that can never / never-stop playing.
+	var reachable := 0
+	for seq_id: String in _sequences:
+		var reached := reachable_line_ids(seq_id)
+		reachable += reached.size()
+		for line_v: Variant in (_sequences[seq_id] as Dictionary).get("lines", []):
+			var lid := String((line_v as Dictionary).get("id", ""))
+			if not reached.has(lid):
+				failures.append("unreachable line: " + lid + " in " + seq_id)
+		if _sequence_has_cycle(seq_id):
+			failures.append("dialogue cycle with no exit: " + seq_id)
+	# Forbidden-terms lint: the voice/knowledge ledger lists what
+	# Ch.1 player text must never say (reveal rationing, Playbook 66).
+	for term: String in _forbidden_terms():
+		for line_id: String in _lines_by_id:
+			var line: Dictionary = _lines_by_id[line_id]
+			if String(line.get("text", "")).to_lower().contains(term):
+				failures.append("forbidden term '%s' in %s" % [term, line_id])
+			for opt_v: Variant in line.get("options", []):
+				if String((opt_v as Dictionary).get("text", "")).to_lower().contains(term):
+					failures.append("forbidden term '%s' in %s" % [term,
+						String((opt_v as Dictionary).get("id", line_id))])
+		for key: String in ["barks", "journal", "objectives", "reward"]:
+			for item_v: Variant in _side.get(key, []):
+				var item: Dictionary = item_v
+				if String(item.get("text", "")).to_lower().contains(term):
+					failures.append("forbidden term '%s' in %s" % [term,
+						String(item.get("id", key))])
 	return {"ok": failures.is_empty(), "failures": failures,
-		"counts": {"sequences": _sequences.size(), "lines": line_count},
+		"counts": {"sequences": _sequences.size(), "lines": line_count,
+			"reachable_lines": reachable},
+		"loaded_paths": loaded_paths.duplicate(),
 		"portraits": {"elyra_neutral": portrait_path_for("elyra"),
 			"map_loaded": not _portraits.is_empty()}}
+
+
+## Entry line ids for a sequence: declared start_lines for
+## conditional bundles, else the first authored line.
+func entry_line_ids(sequence_id: String) -> Array[String]:
+	var seq := get_sequence(sequence_id)
+	var out: Array[String] = []
+	for entry_v: Variant in seq.get("start_lines", []):
+		out.append(String(entry_v))
+	if out.is_empty():
+		var lines: Array = seq.get("lines", [])
+		if not lines.is_empty():
+			out.append(String((lines[0] as Dictionary).get("id", "")))
+	return out
+
+
+## Next line ids a line can flow to (choice options, explicit next,
+## or authored fallthrough), mirroring playback _go_next exactly.
+func _flow_targets(seq: Dictionary, line: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	if String(line.get("type", "")) == "choice":
+		for opt_v: Variant in line.get("options", []):
+			out.append(String((opt_v as Dictionary).get("next", "")))
+		return out
+	var nxt := String(line.get("next", ""))
+	if nxt != "":
+		if nxt != END:
+			out.append(nxt)
+		return out
+	var lines: Array = seq.get("lines", [])
+	for i: int in lines.size():
+		if String((lines[i] as Dictionary).get("id", "")) == String(line.get("id", "")):
+			if i + 1 < lines.size():
+				out.append(String((lines[i + 1] as Dictionary).get("id", "")))
+			break
+	return out
+
+
+## All line ids reachable from the sequence entries (graph walk,
+## no UI). Conditional bundles walk from every start_lines entry.
+func reachable_line_ids(sequence_id: String) -> Array[String]:
+	var seq := get_sequence(sequence_id)
+	var by_id: Dictionary = {}
+	for line_v: Variant in seq.get("lines", []):
+		by_id[String((line_v as Dictionary).get("id", ""))] = line_v
+	var reached: Dictionary = {}
+	var stack: Array[String] = entry_line_ids(sequence_id)
+	while not stack.is_empty():
+		var lid: String = stack.pop_back()
+		if reached.has(lid) or not by_id.has(lid):
+			continue
+		reached[lid] = true
+		for target: String in _flow_targets(seq, by_id[lid]):
+			stack.append(target)
+	var out: Array[String] = []
+	for lid: String in reached:
+		out.append(lid)
+	out.sort()
+	return out
+
+
+func _sequence_has_cycle(sequence_id: String) -> bool:
+	var seq := get_sequence(sequence_id)
+	var by_id: Dictionary = {}
+	for line_v: Variant in seq.get("lines", []):
+		by_id[String((line_v as Dictionary).get("id", ""))] = line_v
+	var state: Dictionary = {} # id -> 1 visiting, 2 done
+	for entry: String in entry_line_ids(sequence_id):
+		if _dfs_cycle(seq, by_id, entry, state):
+			return true
+	return false
+
+
+func _dfs_cycle(seq: Dictionary, by_id: Dictionary, lid: String,
+		state: Dictionary) -> bool:
+	if not by_id.has(lid) or int(state.get(lid, 0)) == 2:
+		return false
+	if int(state.get(lid, 0)) == 1:
+		return true
+	state[lid] = 1
+	for target: String in _flow_targets(seq, by_id[lid]):
+		if _dfs_cycle(seq, by_id, target, state):
+			return true
+	state[lid] = 2
+	return false
+
+
+## Pure headless walk of one sequence (no UI, no signals): follows
+## next/fallthrough, taking choice options in the order their ids
+## are given (first option when unlisted). Returns
+## {ok, reason, visited:[line ids], choices:[option ids]}.
+## ok=false on unknown sequence, missing target, or a cycle.
+func walk_sequence(sequence_id: String,
+		choice_option_ids: Array = []) -> Dictionary:
+	var seq := get_sequence(sequence_id)
+	if seq.is_empty():
+		return {"ok": false, "reason": "unknown_sequence",
+			"visited": [], "choices": []}
+	var by_id: Dictionary = {}
+	for line_v: Variant in seq.get("lines", []):
+		by_id[String((line_v as Dictionary).get("id", ""))] = line_v
+	var entries := entry_line_ids(sequence_id)
+	if entries.is_empty():
+		return {"ok": false, "reason": "empty_sequence",
+			"visited": [], "choices": []}
+	var visited: Array[String] = []
+	var taken: Array[String] = []
+	var wanted: Array = choice_option_ids.duplicate()
+	var current := entries[0]
+	while current != "" and current != END:
+		if visited.has(current):
+			return {"ok": false, "reason": "cycle_at_" + current,
+				"visited": visited, "choices": taken}
+		if not by_id.has(current):
+			return {"ok": false, "reason": "missing_target_" + current,
+				"visited": visited, "choices": taken}
+		visited.append(current)
+		var line: Dictionary = by_id[current]
+		if String(line.get("type", "")) == "choice":
+			var options: Array = line.get("options", [])
+			if options.is_empty():
+				return {"ok": false, "reason": "choice_no_options",
+					"visited": visited, "choices": taken}
+			var picked: Dictionary = options[0]
+			if not wanted.is_empty():
+				var want := String(wanted.pop_front())
+				var found := false
+				for opt_v: Variant in options:
+					if String((opt_v as Dictionary).get("id", "")) == want:
+						picked = opt_v
+						found = true
+				if not found:
+					return {"ok": false, "reason": "unknown_option_" + want,
+						"visited": visited, "choices": taken}
+			taken.append(String(picked.get("id", "")))
+			current = String(picked.get("next", ""))
+		else:
+			var targets := _flow_targets(seq, line)
+			current = targets[0] if not targets.is_empty() else END
+	return {"ok": true, "reason": "", "visited": visited, "choices": taken}
+
+
+func _forbidden_terms() -> Array[String]:
+	var out: Array[String] = []
+	var path := support_path("voice_knowledge", VOICE_PATH)
+	if not FileAccess.file_exists(path):
+		return out
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(path)) != OK \
+			or typeof(json.data) != TYPE_DICTIONARY:
+		return out
+	for term_v: Variant in (json.data as Dictionary).get(
+			"forbidden_in_ch1_player_text", []):
+		var term := String(term_v).strip_edges().to_lower()
+		if term != "":
+			out.append(term)
+	return out
 
 
 # -------------------------------------------------------------- playback
@@ -295,6 +587,8 @@ func current_line_id() -> String:
 
 
 func start_sequence(sequence_id: String, start_line_id: String = "") -> bool:
+	if _sequences.is_empty():
+		load_data()
 	if sequence_id in CONDITIONAL_SEQUENCES:
 		push_warning("DialogueBox: conditional bundle is start_line only: "
 			+ sequence_id)
@@ -307,19 +601,29 @@ func start_sequence(sequence_id: String, start_line_id: String = "") -> bool:
 
 
 ## Play one addressable line (progress talks, barks, journal lines...).
+## A sequence line follows its authored next chain inside its own
+## sequence (e.g. Alba prog_01a -> Elyra reply prog_01b -> end);
+## conditional-bundle lines all end at __end__ except such replies,
+## so this never plays a whole bundle. Barks/journal are single.
 func start_line(line_id: String) -> bool:
+	if _sequences.is_empty():
+		load_data()
 	var line := get_line(line_id)
-	if line.is_empty():
-		for key: String in ["barks", "journal"]:
-			for item_v: Variant in _side.get(key, []):
-				if String((item_v as Dictionary).get("id", "")) == line_id:
-					line = item_v
-	if line.is_empty():
-		push_warning("DialogueBox: unknown line " + line_id)
-		return false
-	var single := line.duplicate()
-	single["next"] = END
-	return _start([single], line_id, "")
+	if not line.is_empty():
+		var seq := get_sequence(String(_line_sequence.get(line_id, "")))
+		if not seq.is_empty():
+			return _start(seq.get("lines", []), line_id, line_id)
+		var single := line.duplicate()
+		single["next"] = END
+		return _start([single], line_id, "")
+	for key: String in ["barks", "journal"]:
+		for item_v: Variant in _side.get(key, []):
+			if String((item_v as Dictionary).get("id", "")) == line_id:
+				var bark := (item_v as Dictionary).duplicate()
+				bark["next"] = END
+				return _start([bark], line_id, "")
+	push_warning("DialogueBox: unknown line " + line_id)
+	return false
 
 
 func _start(lines: Array, sequence_id: String, start_line_id: String) -> bool:
@@ -345,7 +649,7 @@ func _start(lines: Array, sequence_id: String, start_line_id: String) -> bool:
 		start = int(_index_by_id[start_line_id])
 	_active = true
 	_panel.visible = true
-	if pause_game and get_tree() != null:
+	if pause_game and is_inside_tree():
 		_was_paused = get_tree().paused
 		get_tree().paused = true
 	dialogue_started.emit(sequence_id)
@@ -440,7 +744,7 @@ func _finish(skipped: bool) -> void:
 	_active = false
 	_panel.visible = false
 	_current = {}
-	if pause_game and get_tree() != null:
+	if pause_game and is_inside_tree():
 		get_tree().paused = _was_paused
 	dialogue_finished.emit(_sequence_id, skipped)
 
@@ -463,9 +767,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		advance()
 		get_viewport().set_input_as_handled()
 	elif event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed:
-		# Taps on Skip/choice buttons are handled by those buttons first
-		# (GUI input runs before unhandled); a tap reaching here advances.
-		advance()
+		# Advance zone = dialogue box + margin (PB55): taps elsewhere
+		# die here, never advance (and never reach combat either).
+		# Skip/choice taps are handled by those buttons first (GUI
+		# input runs before unhandled).
+		if tap_advances((event as InputEventScreenTouch).position,
+				_panel.get_global_rect()):
+			advance()
 		get_viewport().set_input_as_handled()
 
 
@@ -492,7 +800,7 @@ func _build_ui() -> void:
 	_portrait.custom_minimum_size = Vector2(132.0, 132.0)
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_portrait_frame.add_child(_portrait)
 
@@ -517,7 +825,9 @@ func _build_ui() -> void:
 	_skip_button.custom_minimum_size = Vector2(_dp_units(120.0), _dp_units(64.0))
 	_skip_button.add_theme_font_size_override("font_size", 22)
 	UiKit.style_button(_skip_button, "secondary")
-	_skip_button.pressed.connect(skip)
+	_skip_button.pressed.connect(func() -> void:
+		UiKit.play_ui_cue(self, "ui_skip")
+		skip())
 	top.add_child(_skip_button)
 
 	_text_label = _make_label(27, UiKit.INK)
@@ -563,8 +873,10 @@ func _layout_panel() -> void:
 		Vector2(DisplayServer.window_get_size()),
 		DisplayServer.get_display_safe_area())
 	var margin_x := minf(48.0, safe.size.x * 0.04)
-	_panel.offset_left = safe.position.x + margin_x
-	_panel.offset_right = -(view.x - (safe.position.x + safe.size.x) + margin_x)
+	var width := panel_width(safe.size.x, margin_x)
+	var left := safe.position.x + (safe.size.x - width) * 0.5
+	_panel.offset_left = left
+	_panel.offset_right = -(view.x - (left + width))
 	_panel.offset_bottom = -(view.y - (safe.position.y + safe.size.y) + 36.0)
 	_panel.offset_top = _panel.offset_bottom - panel_height(
 		_choice_box.get_child_count() if _choice_box != null else 0,
@@ -572,8 +884,23 @@ func _layout_panel() -> void:
 	if _skip_button != null:
 		_skip_button.custom_minimum_size = Vector2(_dp_units(120.0), _dp_units(64.0))
 	if _choice_box != null:
+		_choice_box.add_theme_constant_override("separation",
+			int(ceil(_dp_units(10.0)))) # >=8dp between choices (PB29)
 		for child: Node in _choice_box.get_children():
 			(child as Button).custom_minimum_size.y = _dp_units(64.0)
+
+
+const PANEL_MAX_WIDTH := 1152.0 ## PB16 line-length cap, wide phones
+
+## Pure: dialogue panel width inside a safe width. Full-width minus
+## margins on narrow screens, capped and centred on 20:9 phones.
+static func panel_width(safe_w: float, margin_x: float) -> float:
+	return minf(safe_w - margin_x * 2.0, PANEL_MAX_WIDTH)
+
+
+## Pure: does a tap at pos advance? Only inside panel + 24 margin.
+static func tap_advances(pos: Vector2, panel_rect: Rect2) -> bool:
+	return panel_rect.grow(24.0).has_point(pos)
 
 
 ## Panel height for a choice count. Pure/static for Autowork: base
@@ -582,7 +909,9 @@ func _layout_panel() -> void:
 ## the panel or the screen.
 static func panel_height(choices: int, choice_h: float,
 		max_h: float) -> float:
-	var needed := 220.0
+	# Base must also fit the 64dp Skip row on dense phones
+	# (choice_h ~105 units POCO-class), not just design units.
+	var needed := maxf(220.0, choice_h + 150.0)
 	if choices > 0:
 		needed = 28.0 * 2.0 + maxf(choice_h, 44.0) + 6.0 \
 			+ float(choices) * choice_h \
@@ -611,4 +940,4 @@ func _dp_units(dp: float) -> float:
 	var window_px := Vector2(DisplayServer.window_get_size())
 	var view := get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(1280.0, 720.0)
 	var scale := window_px.y / maxf(view.y, 1.0) if window_px.y >= 200.0 else 1.0
-	return dp * (dpi / 160.0) / maxf(scale, 0.01)
+	return maxf(dp * (dpi / 160.0) / maxf(scale, 0.01), dp)

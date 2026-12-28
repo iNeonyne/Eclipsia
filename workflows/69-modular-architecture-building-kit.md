@@ -37,6 +37,11 @@ meshopt, no quantization, no KTX2** until Blazium smoke proof (owner 41). Camera
 [Canon, owner 50]; kit pieces must read at both (§5.4).
 
 ---
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns building-kit construction; kit texel density and door/storey proportions follow 04 EF1/EF6 (128 px/m + H-ratios proposal), sheet layout must be re-cut if EF9 locks otherwise.
+
+
 ## 0. Verdict in one page
 
 **Decision question (44, decision-first):** *How do we produce the many buildings Briarford needs — and later five
@@ -866,7 +871,7 @@ device; K10 before second region production. A FAIL stops the batch it covers, n
 
 1. Roof pitch value + wall thickness lock — house test (03/54 + Neonyne look verdict). Blocks: roof piece production.
 2. Camera pitch −30° vs −35.264° [Canon UNDECIDED, 50] — kit captures both until locked.
-3. Texel density lock 64 vs 32/128 px/m (04) — sheet layout assumes 64 candidate; change = sheet revision (§12.4).
+3. Texel density lock (04 EF1/EF9): 128 px/m town proposal vs 64/96 A/B NOT RUN — sheet layout assuming 64 is superseded; EF9 verdict = sheet revision (§12.4).
 4. Merge bake location (Blender script vs Blazium step) + group/suffix survival (41/K8).
 5. GridMap/MultiMesh/EXT instancing measured behaviour in Blazium 0.9.149 (K8/K9) — merging stays law until beaten.
 6. Briarford building count/footprints/classes + which 3 heroes (06/writing, 43 §15) — §15 envelope updates to match.

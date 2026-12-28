@@ -29,6 +29,7 @@ func _finish_quest(s: Dictionary, first: String) -> void:
 
 func test_meal_flag_set_on_finish_not_on_first_skip() -> void:
 	var s := SaveGame.default_state()
+	s["quest_flags"] = {"flag_remnant_boss_outro_done": true}
 	var r := SecondBowlQuest.on_dialogue_finished(s, "ch1_briarford", true)
 	assert_false(bool(r["ok"]))
 	assert_true(bool(r["retry"]))
@@ -185,17 +186,20 @@ func test_sequence_order_gates_and_unknown_ids_refused() -> void:
 
 
 func test_meal_flag_consumed_by_offer_gate_no_soft_lock() -> void:
-	# Full flag chain: meal skip retries, meal watched sets
-	# flag_first_meal_done, west-open alone still closed, both open.
+	# Full flag chain: meal skip retries (no flags), meal watched
+	# sets flag_first_meal_done AND flag_region_west_open atomically
+	# (trigger contract), so the offer gate opens with no second
+	# writer needed. Each flag alone still keeps the gate shut
+	# (covered in test_accept_and_offer_finish_require_both_open_flags).
 	var s := SaveGame.default_state()
+	s["quest_flags"] = {"flag_remnant_boss_outro_done": true}
 	assert_true(bool(SecondBowlQuest.on_dialogue_finished(
 		s, "ch1_briarford", true)["retry"]))
 	assert_false(SecondBowlQuest.can_offer(s))
 	assert_true(bool(SecondBowlQuest.on_dialogue_finished(
 		s, "ch1_briarford", false)["ok"]))
 	assert_true(bool((s["quest_flags"] as Dictionary)["flag_first_meal_done"]))
-	assert_false(SecondBowlQuest.can_offer(s)) # west not open yet
-	(s["quest_flags"] as Dictionary)["flag_region_west_open"] = true
+	assert_true(bool((s["quest_flags"] as Dictionary)["flag_region_west_open"]))
 	assert_true(SecondBowlQuest.can_offer(s))
 	# Reward shape: codex + shared table only, no gear/XP anywhere.
 	var done := _active_carried()
@@ -229,10 +233,10 @@ func test_unknown_and_line_ids_refused_seen_not_polluted() -> void:
 
 
 func test_main_chain_finish_passes_through_seen_only() -> void:
-	# Main routes every finish through this hook: known main-chain
-	# ids must succeed (Main then applies sets_on_finish) while
-	# applying no quest state. The pass-through list must stay in
-	# sync with the registry's main sequences (data drift guard).
+	# Integrator routes every finish through this hook: known
+	# main-chain ids succeed, apply their sets_on_finish flags from
+	# the trigger contract, and touch no quest state. The known-id
+	# list must stay in sync with the registry (data drift guard).
 	var registry := DialogueTriggerRegistry.new()
 	var main_ids := registry.main_sequence_ids()
 	main_ids.sort()
@@ -244,7 +248,8 @@ func test_main_chain_finish_passes_through_seen_only() -> void:
 	var r := SecondBowlQuest.on_dialogue_finished(s, "ch1_wake", true)
 	assert_true(bool(r["ok"]))
 	assert_true((s["seen_dialogue"] as Array).has("ch1_wake"))
-	assert_true((r["applied"] as Array).is_empty())
+	assert_true((r["applied"] as Array).has("flag_ch1_wake_done"))
+	assert_true(bool((s["quest_flags"] as Dictionary)["flag_ch1_wake_done"]))
 	assert_eq(String(SecondBowlQuest.quest(s).get("state", "not_offered")),
 		"not_offered")
 	assert_false(bool((s["quest_flags"] as Dictionary).get(

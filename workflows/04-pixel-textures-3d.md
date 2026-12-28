@@ -375,6 +375,699 @@ retro wobble/blur mistaken for pixel art; double pixelation; posterize crawl.
   FPS/thermal with chosen scaling/MSAA — desktop/Xvfb is not device proof.
 
 
+## Pixel design for bigger HD-2D characters (2026-12-28)
+
+Ownership: **04 owns pixel-character design execution** (canvas/grid, cluster,
+outline, palette-ramp application, sprite-vs-environment texel match).
+01 owns HD-2D presentation in the 3D scene (§11), 05 §16D the 2D rig,
+30 palette/colour law + concept process, 31 cast identity, 54 paint craft,
+24 lighting. Neonyne direction 2026-12-28: HD-2D style liked, **but with
+better and bigger 2D characters**; MC is 2D, crystals are 2D, start with
+**8 directions** (more can be added later), 3D MC model work stopped.
+This supersedes the "reject sprite-in-3D" cell in the reference table
+above for characters; heavy DOF/tilt-shift rejection stands (telegraphs).
+Labels: [Sourced] / [Proposal] / [Verify in Blazium/device]. No canon or
+style lock is changed by this section — sizes below are proposals for the
+in-engine A/B and Neonyne look verdict.
+
+### What "bigger and better" means — two separate axes
+
+1. **Bigger on screen** is a camera/scale decision, not a canvas decision.
+   At ortho 12 m a 1.7 m Elyra is ~14% of screen height (Octopath-like
+   ~15–20% [Sourced/prototype measure]); the 2D-rig prototype at ortho
+   3.7 m (~50%) is a close-up, not gameplay. [Proposal] target Elyra
+   **18–22% of screen height** via ortho **8.5–9.5 m** A/B, checking
+   combat/telegraph visibility and town readability at each step — do
+   not just scale the sprite up in a 12 m world (doors, stalls, shrine
+   and collision all lie about her height).
+2. **Better** is canvas + craft: more art pixels per character, spent on
+   silhouette, hair/cloak masses, face read and material separation —
+   not on noise. Every doubling of canvas is ~4× the pixels to decide
+   and animate [Sourced]; 128-class hero sprites cost roughly 4× the
+   hand-animation of 64-class [Sourced]. Bigger canvas without cluster
+   discipline reads empty/soft, not better.
+
+### Canvas and grid [Proposal, A/B then lock]
+
+One art-pixel grid for cast + environment: sprite texel ≈ environment
+texel (64 px/m working lock ⇒ 1.7 m ≈ 109 art px). Authoring far above
+that (e.g. the 877×1446 concept-led 2D MC, ~6× oversampled) is a look
+target only; downscale-quantize-handfix to the locked grid, never ship
+the oversampled image as the sprite.
+
+| Tier | Cell (px) | Body height | Use |
+|---|---:|---:|---|
+| Elyra / named hero | 128×160 | 112–126 px | 8-dir, rig + frame accents |
+| Named NPC / enemy | 96×128 | 96–112 px | 8-dir hero-adjacent, 4-dir townsfolk |
+| Background NPC | 64×96 | 72–88 px | 4-dir, baked atlas |
+| Child | 64×96 | 64–80 px | proper child proportions, never shrunk adult |
+| Boss / large enemy | 192×256 | 160–224 px | fewer dirs/frames, silhouette-led |
+| Dialogue bust | separate, larger | — | portrait system (67), not gameplay grid |
+
+- Head share [Proposal]: Elyra ~4–4.5 heads at gameplay size (head
+  ~28–32 px) — concept proportions compressed for face/hair read;
+  dialogue bust carries true concept proportions. Judge at phone size,
+  greyscale + colour, in motion — not zoomed in the editor.
+- Pivot/baseline: feet-centre, same cell + baseline every direction and
+  clip so swaps never jump [Sourced]; cloak/scarf/shard overhang lives
+  inside the cell padding, shards are a separate 2D layer (12 countable,
+  white) never baked into the body.
+
+### Design craft rules
+
+- **Order:** spec (cell, view, palette, light) → silhouette in one flat
+  colour → value masses → flat material colours → shade → outline/AA →
+  detail last [Sourced]. If the black silhouette does not read as Elyra
+  (bob, halo, scarf, cloak triangle, shard ring) at gameplay size, no
+  shading saves it.
+- **Clusters, not confetti:** meaningful shapes of one ramp step;
+  detail features 2–4 art px; isolated 1-px noise = shimmer/moiré in
+  motion [Sourced]. A colour that cannot own a ~4-px cluster does not
+  earn a palette slot [Sourced].
+- **Palette:** shared cast palette under 30's colour law (white crystal/
+  sanctuary, purple scarf/lining + corruption, red eyes/gems/danger,
+  navy heraldry); per-character 24–40 colours incl. outline [Proposal,
+  scaled from sourced 16@64² guidance]; 3–5-step hue-shifted ramps per
+  material, saturation peaking mid-ramp, shadows toward violet/blue,
+  highlights toward warm key light; step lightness perceptually, not
+  by HSB brightness [Sourced]. Elyra ramps: hair (lavender-grey shadow →
+  white highlight, broken band), skin, void-black cloak (lifted blacks,
+  violet shadow bands), deep-violet scarf/lining, bone ceramic, gold,
+  red gem/eyes, white crystal.
+- **Outline:** one rule for the whole cast — [Proposal] **selout**
+  (coloured outline, darkest ramp step of the neighbouring material,
+  1 px, 2 px only on hero silhouette anchors like cloak hem/hair mass);
+  full black outline flattens dark-fantasy values and fights the 3D
+  town; lineless risks merging with ground value. Pick in the A/B,
+  then never mix rules per character [Sourced: one outline rule].
+- **AA + dithering:** hand AA interior curves only, max 1 px, never
+  against transparent edge (alpha-scissor + mip erosion, §Sampling);
+  binary alpha on the body, glow/aura on a separate blended layer.
+  Dithering sparse and deliberate (cloak/scarf large gradients) or
+  none; checker dither on moving cloth crawls [Sourced].
+- **Light:** one baked light direction for all cast (top, slightly
+  camera-side), value-first; engine adds tint/shadow/contact grounding
+  (01 §11). Normal/specular sprite maps are a spike only — HD-2D
+  references used them [Sourced], but cost/look in Blazium is unproven
+  and old normal/emissive sheets were a residency problem; emissive
+  accents (eyes, gems, crystal) as a small separate layer first.
+- **Failure tells:** pillow shading, banding (parallel ramp stripes
+  following outline), jaggies/double pixels on diagonals, uniform
+  detail density, gradient mush, off-palette AA colours, face detail
+  that only reads zoomed [Sourced]. AI/concept-derived sprites must be
+  downscaled, palette-quantized and hand-fixed cluster by cluster —
+  raw generation is never the shipped sprite.
+
+### Directions and animation economy
+
+- **8 directions first** (Neonyne): S/SE/E/NE/N authored; SW/W/NW by
+  mirror only where asymmetry allows — Elyra's scarf tail, star clip
+  and halo break flip under mirroring, so hero mirroring is a Neonyne
+  look verdict, else author all 8. NPCs mirror freely. 16-dir later
+  reuses the same grid/palette/rig; direction count is art cost, not
+  a new style.
+- Rig (05 §16D) carries locomotion/secondary motion (cloak, scarf,
+  hair); frame accents for attacks/ultimates where poses must snap.
+  Frame economy [Sourced ranges]: idle 4–6, walk 8, run 8, dash 4–6,
+  attack 4–8 at 8–15 fps feel; fewer well-timed keys beat many weak
+  in-betweens. Onion-skin + tags in Pixelorama/LibreSprite (installed
+  2026-12-28), palette-indexed files, atlas via rectpack/Importality
+  pipeline (22) — lossless, Nearest, alpha-scissor in engine.
+- Turn read: sector hysteresis + lean/cloak lag hide direction pops
+  (05 §16D); held crossfades ghost — rejected.
+
+### Gates PX7–PX11 — all NOT RUN
+
+- **PX7** Size A/B: Elyra at ortho 12 / 9.5 / 8.5 m in Briarford plaza
+  + combat pocket, phone-size capture, telegraph/town read — lock
+  screen-height % with Neonyne verdict.
+- **PX8** Line-up: Elyra/Nia/Maren/Alba/enemy/boss cells at true scale
+  vs house/well/tree — one grid, value separation, greyscale pass.
+- **PX9** Direction turn: 8-dir walk loop in-engine, mirror-asymmetry
+  verdict, sector-pop check.
+- **PX10** Palette/cluster audit: colour count per sprite, off-palette
+  scan, 1-px noise count, alpha binary check — scripted, repeatable.
+- **PX11** Device: POCO capture/FPS/thermal with cast + town at locked
+  size; desktop/Xvfb is not device proof.
+
+
+## Making the 3D environment fit the detailed 2D cast (2026-12-28)
+
+Ownership: **04 owns environment↔cast cohesion numbers** (density ratio,
+detail/value/saturation hierarchy, edge language, A/B gates below).
+01 §11 owns engine presentation, 24 lighting rig/placement, 30 palette
+law/style lock, 54 paint craft, 06 town layout, 31 cast identity.
+Neonyne direction 2026-12-28: iso kept, detailed art liked, gameplay
+Elyra **256×384 cell**, detailed v3 for portrait, crystals 2D, and
+"she looks very flat" in Briarford. This supersedes the 128×160 hero
+cell proposal above for Elyra gameplay (NPC tiers remain proposals);
+no style lock is claimed — every number is [Proposal] until the A/B
+gates pass in the real Blazium renderer + Neonyne look verdict.
+
+### Diagnosis — why she looks flat/pasted
+
+HD-2D's own makers name this exact failure: 2D characters "resemble
+flat sheets of paper" against 3D backgrounds, solved by lighting/
+shadow integration, not by resolution alone [Sourced]. Briarford
+proof capture shows all five causes at once: (1) unshaded sprite in a
+lit town (uniform tint, no shadow received), (2) weak/absent contact
+grounding, (3) environment grain much coarser than her detail,
+(4) flat pale plaza disc + saturated flat green + smooth low-poly
+trees competing in value/saturation while carrying no detail,
+(5) scale drift (Elyra oversized vs NPCs/doors in the 3.05 m proof).
+Fix order is cheapest-first (30 §9.4): light/grade → palette/value →
+density/detail → geometry deformation. Remodelling first is the
+expensive anti-pattern.
+
+### The recipe (adopt / adapt / reject)
+
+**Adopt [Sourced]:** deform the environment toward the sprite before
+adding realistic effects (Triangle Strategy "accurate HD-2D": deformed
+image first, realistic effects built up after; photoreal downscaled =
+lowered image quality). Pixel/painted textures on 3D forms + gradient
+tint to break repetition + world-space UV so pixels never rotate on
+rotated objects (Octopath). Houses/props scaled to the character,
+tiered maps with raised backs, narrow/ortho framing. Sprite as a
+physical object: receives light/shadow, casts a real shadow, effect
+point lights throw character shadows (Octopath). Density layer —
+dust/leaves/embers, torch flicker, cloud-shadow drift — so sprites
+don't look "placed and just left there" (DQ miniature-garden).
+Per-map tuning presets are the real HD-2D cost; budget for them.
+
+**Adapt:** Elyra is already hand-shaded in detail, so full
+normal/specular relighting risks double-shading/mud. Use clamped
+lighting: wrap diffuse + emissive/readability floor (Live A Live
+emissive-to-lit ratio, per-map sprite brightness, blob shadows where
+no directional light) + normal/mask response at reduced depth.
+DOF/tilt-shift → far-background whisper only, never inside combat
+radius or on actors/telegraphs (Live A Live weakened DOF for
+traversal; DQIII blur was cut after "far too intense" feedback).
+Fog → light aerial-perspective cue, colour-matched per map; watch
+saturation loss (DQ lesson), compensate palette instead of adding fog.
+
+**Reject:** strong tilt-shift band/heavy vignette/chromatic
+aberration in gameplay, photoreal town textures, unlit sprite + lit
+town, realistic water/reflections competing with Elyra, any post
+that blurs/desaturates telegraphs, crystals or Elyra.
+
+### Density + detail hierarchy [Proposal gates EF1–EF2]
+
+Sprite density = visible body px ÷ world height H. Detailed cell
+256×384, visible body ≈300–368 px depending pose/halo/cloak. At
+H=1.7–1.8 m that is ≈167–216 px/m authored. Briarford's 64 px/m
+working lock is therefore **2.6–3.4× coarser** — town texels read as
+hard blocks beside her fine clusters, and one town edge (≈1.9 screen
+px at 1080p/ortho 9) already competes with her selout. Exact 1:1
+equality is wrong (cast stays highest detail); the target band:
+
+- **EF1 density:** ordinary town architecture/ground **128 px/m
+  ±12.5%**; large/distant surfaces ≥96 px/m in the same frame; hero
+  doors/shrine/interactables 128–160 px/m. Cast:env authored-density
+  ratio **1.25–1.75:1, hard cap 2:1**. No adjacent gameplay surfaces
+  differ >1.5× without a focal reason. Changing ortho size does not
+  fix the ratio — it magnifies/hides both sides together.
+- If 64 px/m must stay, compensate honestly: H≥2.34 m with doors/
+  props rescaled (dollhouse risk), or simplify Elyra's effective
+  clusters to ≈90–128 px/m equivalent, or accept diorama mismatch
+  proven by A/B. Weakest option for a detailed (non-chibi) cast.
+- **EF2 detail:** Elyra edge density 1.5–2.5× immediate background,
+  2–3× average town; interactables/enemies 1.2–1.8× town. Median
+  meaningful cluster: Elyra secondary forms 3–8 screen px, town
+  4–12 screen px (ratio 0.7–1.4). Clusters <2 screen px carry no
+  identity (sparkle/eyes only). ≥60–70% of a façade/ground area is
+  quiet low-frequency surface; 3–5 focal detail clusters per façade,
+  never uniform detail. Ground in the play lane quieter than borders.
+
+### Medium match — painted town for a detailed heroine [Proposal]
+
+Detailed 256×384 Elyra is painterly illustration, not chunky pixel
+art (Asano: higher resolution + realistic proportions stop reading
+as pixel art and become illustration — choose deliberately). Two
+coherent routes, never mixed by accident:
+
+- **A. Hand-painted town (recommended):** 128 px/m, low-frequency
+  painted textures, 3 value bands per ordinary material (4th only
+  focal), brush/cluster marks ≈6–15 cm vs Elyra costume clusters
+  ≈3–8 cm — larger and quieter, same medium. Stroke direction
+  follows form; painted AO tinted, never grey-black; no photographic
+  noise, no 1-texel speckle, no high-frequency normal detail. Paint
+  craft in 54; density numbers here.
+- **B. Literal pixel town:** only if Elyra's clusters/alpha/selout
+  are visibly pixel-grid based, shared 3–5-step ramps cast+town,
+  town raised to 96–128 px/m. Soft detailed heroine + hard 64 px/m
+  pixel town will not unify by palette alone.
+- DQIII counter-example proves a non-pixel 3D background can fit —
+  but only when palette/saturation/effects are re-stylised to the
+  cast, not left neutral. Star Ocean R lesson: sharp sprites over
+  realistic 3D "stood out too much" until shading/lighting/shadows
+  falling *on* characters balanced them.
+
+### Value, saturation, edge, scale [Proposal gates EF3–EF6]
+
+Elyra occupies both value extremes (white hair/crystals, black
+cloak), so the town behind her needs a controlled **mid-value band**,
+not simply "darker background".
+
+- **EF3 value:** ordinary town 5th–95th percentile L* ≈25–70; <2%
+  of town pixels below L* 15 or above L* 85 (extremes reserved for
+  cast/enemies/interactables/emissives). Cloak (L*≈12–28) sits
+  against local L*≈38–60; hair/crystals (L*≈80–95) against ≤65.
+  ≥70% of her perimeter ΔL*≥15 vs adjacent background, median ≥18,
+  head/torso/weapon ≥20 where practical. Greyscale: Elyra first or
+  second read after active threat.
+- **EF4 saturation:** town median 15–35%, 90th percentile ≤55%;
+  large surfaces ≥15 points below Elyra's focal accents. Her
+  red/purple/crystal accents 55–85% on <15% of her area; reserved
+  red/vivid purple <1–2% of town frame (canon colour law, 30).
+  Same hue-shift direction cast+town: shadows cool, highlights warm.
+- **EF5 edge:** Elyra selout 2–3 authored px (≈1.4–2.0 screen px at
+  H=1.7/1080p), material-darkened, lit side lighter/rim, bottom
+  darkest; pure black rare. Town: **no uniform black outline** —
+  bevel + AO + material change + painted edge light, edge step
+  ΔL*≈8–15, about half her outline step. Actors outlined, scenery
+  not: that asymmetry is the separation system.
+- **EF6 scale:** lock H first (1.7–1.8 m cleanest for detailed
+  cast), derive town from H: door 1.15–1.35H high, 0.45–0.60H wide,
+  ceiling 1.4–1.8H, step 0.08–0.12H, table 0.40–0.45H, barrel
+  0.45–0.60H, fence 0.45–0.65H, lamp 1.4–1.8H. Halo clears door top
+  by ≈0.15–0.35H visually. Never enlarge Elyra for density without
+  rescaling town ratios. Shape language: town square masses/broad
+  roof triangles/stable horizontals; Elyra cloak triangle + halo
+  circle + shard triangles; enemies broken diagonals. Echo motifs,
+  don't duplicate her shard/halo silhouette on every roof/fence.
+
+### Grounding + shared light [Proposal gates EF7–EF8; mechanics 01/24]
+
+- **EF7 grounding:** contact ellipse always (even with real shadow):
+  width 1.1–1.4× foot span (≈0.55–0.75× body width if cloak hides
+  feet), iso height 0.28–0.38× width, core ΔL* 18–30, halo ΔL* 8–14,
+  no gap >1 screen px, shadow tinted to scene shadow hue. Plus
+  alpha-scissor cast shadow agreeing in direction/length with
+  building shadows. Same AO/contact language at building/prop bases,
+  lower contrast than Elyra. Blob+real is the HD-2D indoor solution
+  made permanent; grounding survives soft/long sun and telegraphs.
+- **EF8 shared light:** painted key direction matches town sun
+  within ≈15° screen terms; she receives zone tint/ambient (never
+  full daylight in shade/night) with readability floor ≈0.12–0.25
+  emission-equivalent per zone; normal/mask light response in 3–5
+  bands, posterize the *light*, never her painted albedo. Rim from
+  actual key/sky direction, weaker than crystal/eye accents.
+  Implementation stack (01/24 own mechanics): QuadMesh + custom
+  spatial shader (albedo+normal+mask atlas) for frame cast;
+  SubViewport Skeleton2D hero/named only; shaded-flat alone = uniform
+  tint, rejected as final; full billboard rejected for grounded
+  characters (head depth/sorting), lean-back 10–15° A/B only;
+  alpha-scissor casts, alpha-blend cannot; crystals one MultiMesh,
+  no per-crystal light; DOF/glow post off by default on mobile.
+- **Per-map preset** (named, versioned): exposure, ambient colour,
+  fog colour/density, glow threshold, shadow opacity, Elyra
+  brightness/floor, zone tint. Briarford day/dusk, interior, cave,
+  arena. Colour script per state records dominant/secondary/reserved
+  hues, L* band, saturation ceiling, shadow/highlight hue, and how
+  **both** white hair and black cloak separate.
+
+### Briarford fix list (from proof capture, in order)
+
+1. Light/grade: warm key + cool ambient, shadow opacity floor,
+   Elyra clamped-lit + contact blob + cast shadow (EF7/EF8).
+2. Ground: kill flat pale disc + saturated flat green — painted
+   cobble/dirt/grass patches at 128 px/m, large quiet masses, worn
+   path edges, AO at every base, value into EF3 band.
+3. Trees/props: replace smooth low-poly blobs with clustered
+   painted canopy masses, bevelled chunky props, oversized readable
+   doors/signs (≈1.3H), tiered raised back street, low foreground
+   framing. Density layer: dust/leaves, lamp pools, window glints.
+4. Scale pass: Elyra H locked, NPCs same head-ratio family, doors/
+   stalls/well checked as H ratios (EF6).
+5. Only then geometry deformation of silhouettes that still break
+   the language.
+
+### A/B proof — gates EF1–EF9, all NOT RUN
+
+Same real-renderer camera/pose/frame at pale plaza, dark wall/roof,
+busy market, shaded street/interior (+dusk if lighting changes):
+density 64/96/**128**/160-hero (repainted clusters, never upscaled
+64); Elyra detail original vs cluster-merged; outline none/1px
+black/**2–3px selout**/3px black; grounding none/blob/blob+cast/
++shared light; palette current vs EF3/EF4 compressed; scale
+H=1.7/2.0/2.2 with town rescaled (+ one wrong control). Score:
+time-to-locate, 50%-scale + silhouette ID, "pasted on" vs "belongs
+in town" 1–5, perimeter ΔL*, edge-density ratio, cluster median,
+L*/saturation percentiles, motion shimmer/outline breakup/foot
+contact. **EF9 pass:** located immediately in all backgrounds,
+greyscale+silhouette pass, EF3/EF7 metrics met, blind preference
+for cohesive variant without losing town identity, device FPS/
+thermal on POCO X6 Pro 5G. Desktop/Xvfb is not device proof.
+
+Sources for this section are appended at the end of Sources below.
+
+
+## 2D sprite lighting maps — anti-flat production (2026-12-28)
+
+Ownership: **04 owns sprite lighting-map authoring** (height/normal/spec/
+emissive/rim/AO maps, channel packing, clamped response numbers, map
+gates). 24 owns the lighting rig, light placement, shadow rig and the
+lighting *look*; 15 owns glow/VFX emissive tiers and crystal effects;
+52 owns renderer/perf budgets; 01 §11 owns scene presentation. This
+section is the map+shader contract those files consume — it does not
+re-decide rig, glow or budget numbers. Context: detailed Elyra
+256×384 cell judged "very flat" in Briarford, painted town at
+128 px/m (section above), iso ortho ≈9 m, crystals 2D. Labels:
+[Sourced] / [Proposal] / [Verify in Blazium/device]. All gates NOT RUN.
+
+### Why maps, and why clamped
+
+HD-2D's makers name the failure directly: 2D characters "resemble flat
+sheets of paper" against 3D backgrounds [Sourced]. Their fix from the
+prototype on was normal + specular maps on the pixel art so shadows on
+sprites change dynamically, sprites cast real shadows, and effect
+point lights throw character shadows [Sourced]. Eastward hand-paints a
+bump map per asset so lamps/sun know which edge juts forward
+[Sourced] — proof the map is authored shape knowledge, not a filter
+afterthought. Live A Live adds the clamp: a shared emissive-to-lit
+ratio and per-map sprite brightness so sprites stay readable in dark
+areas, blob shadows where there is no directional light [Sourced].
+
+Elyra differs from Octopath chibi in one decisive way: her albedo is
+already fully hand-shaded detailed illustration. Full-strength
+relighting double-shades her (painted shadow × engine shadow = mud,
+painted highlight + specular = blowout). So Eclipsia lighting maps are
+**clamped response, not relighting** [Proposal]:
+
+- Painted albedo carries form, identity and value design (EF3/EF4).
+- Maps only modulate: zone tint, sun/lamp direction, cast-shadow
+  reception, material glints, rim separation, emissive accents.
+- Total light multiplier on albedo is clamped to a floor and ceiling
+  per area preset (below); the light is posterised into 3–5 bands,
+  her albedo never is (EF8).
+- A/B must include a *de-lit albedo variant* (painted shading
+  contrast reduced ~30–40%, highlights/shadows pulled toward mid) —
+  if maps win only on de-lit albedo, that is an art-pipeline decision
+  for Neonyne, not a silent repaint.
+
+### Map set and channel packing [Proposal]
+
+Three textures per hero cell, same cell/pivot/baseline as albedo,
+alpha silhouette identical across all three:
+
+| Map | Channels | Content | Filter / colour space |
+|---|---|---|---|
+| Albedo | RGBA | Painted sprite, binary alpha, selout (EF5) | Locked sampling; `source_color` (sRGB) |
+| Normal | RGB (A unused) | Tangent-space, OpenGL Y+ (Godot convention [Sourced]); neutral = (128,128,255) | `hint_normal`; linear data, never sRGB; import Compress>Normal Map detect/RGTC [Sourced] |
+| Mask | R=specular, G=emissive, B=AO, A=rim | One packed data map; emissive colour = albedo × G (eyes/gems keep their painted hue) | Linear data, no `source_color`; lossless hero, ASTC only if A/B shows no channel bleed |
+
+Packing rules:
+
+- **Never pack data into normal-map alpha** if RGTC/ETC2 normal
+  compression is used — only R/G survive, B is reconstructed
+  [Sourced]. Mask is its own texture for exactly this reason.
+- Specular is a *material* map, not a brightness copy: cloak/hair/
+  skin near-zero, ceramic/gold/gem/crystal high (table below).
+  Brightness-derived spec makes white hair shine like metal.
+- Emissive G is sparse by design: eyes, gems, halo core, crystal
+  facets, corruption veins. Scarf/lining/cloak stay matte
+  non-emissive (15 §16.5). Emissive strength is a preset uniform,
+  scaled by night factor (24 §8), never baked per area.
+- AO B is painted occlusion (under hair/chin, cloak fold roots,
+  boot/ground contact, scarf over chest), tinted by preset shadow
+  colour in shader — grey-black AO reads as dirt on detailed art.
+  AO modulates ambient/floor term mainly; `AO_LIGHT_AFFECT` low
+  (0–0.3) so lamps still model her [Verify].
+- Rim A marks *where rim may appear* (hair mass edge, shoulder,
+  cloak hem, halo), not rim itself. Rim is computed from light
+  direction (below), so it moves correctly at dusk/interior.
+- Crystals (2D, separate layer): no normal map. Painted facets +
+  emissive G + rim A + one shared material for all 12 shards; spec
+  sparkle from mask R only. Per-crystal lights/maps are banned
+  (15/24); one MultiMesh/quad batch (EF8).
+
+Tiering by cast importance (memory is the constraint, below):
+
+| Tier | Maps | Resolution vs albedo |
+|---|---|---|
+| Elyra / boss | Albedo + normal + mask | Full 256×384-class cell |
+| Named NPC / enemy | Albedo + normal + mask | Normal full, mask half (128×192) — spec/AO are low-frequency; emissive eyes checked at half res |
+| Townsfolk / background | Albedo + mask only, or albedo + zone tint | No normal; blob + cast shadow + tint carry grounding |
+| Crystals / pickups | Albedo + mask | Small cell, shared material |
+
+### Memory and fill maths [Sourced/derived]
+
+256×384 = 98,304 px. RGBA8 = 384 KiB, ≈512 KiB with mipmaps
+(+33% [Sourced]). Three maps ≈1.5 MiB per unique cell uncompressed.
+That is fine for one Elyra pose and ruinous multiplied by
+8 directions × walk frames × cast — the earlier normal/emissive
+sheet residency problem. Rules:
+
+- **Rig parts share maps.** Elyra's body/cloak/scarf/hair parts
+  (05 §16D) each carry one map set reused across poses; frame-accent
+  poses get maps only for the accent frames actually shipped.
+- **Atlas by character**, albedo/normal/mask atlases with identical
+  layout + ≥8 px gutter + dilation of edge colour *and* neutral
+  normal into transparent texels, or mip bleed fringes her with
+  neighbour normals at ortho 9.
+- Normal map VRAM-compressed (RGTC/ASTC-normal [Verify in Blazium
+  Mobile vs Compatibility]); mask lossless for hero (channel bleed
+  in ASTC moves emissive into spec), compressed for NPC tiers after
+  A/B. Albedo lossless (existing lock).
+- Fill: 3 texture samples + `light()` per light per covered pixel
+  [Sourced]. Trim quad to silhouette bounds (transparent quad area
+  still costs fill), alpha-scissor (depth-write on, sorting sane,
+  casts shadow), cap lights affecting cast per 24 §3.3. One shader
+  with uniforms, no per-character `#define` variants (52 §8.2
+  variant discipline).
+- Phone proof is part of the gate, not an afterthought: POCO X6
+  Pro 5G frame time with full cast + town, Mobile and Compatibility
+  (52 bake-off protocol owns thresholds).
+
+### Authoring pipeline — free tools only
+
+Order matters: **height first, normal derived, masks painted from
+material ID.** Auto-generating normals from albedo brightness is the
+known failure: white highlights become spikes, dark cloak folds
+become pits, selout becomes a cliff [Sourced: brightness-guess
+generators vs hand-authored shape]. Laigter (GPL-3.0 source;
+ready-made builds may be paid — build from source or verify licence
+before use [Sourced]) and Godot's own docs recommend it for
+normal/specular/occlusion generation [Sourced], but for Elyra it is
+a *starting guess to hand-correct*, never the shipped map.
+SpriteIlluminator is paid — excluded by the free-tools rule.
+
+Pipeline [Proposal]:
+
+1. **Material ID pass** (Krita/Pixelorama/LibreSprite, palette-
+   indexed): flat ID colours per material — hair, skin, cloak,
+   scarf, ceramic, gold, gem, crystal, boot. Every mask channel is
+   derived from ID + hand paint, so spec/emissive stay consistent
+   across directions/frames.
+2. **Height pass** (Krita layers, greyscale): three summed layers —
+   (a) *body volume*: silhouette distance-transform bevel (scripted,
+   PIL/numpy) capped so cloak interior stays near-flat, hair mass
+   and torso round over; (b) *material relief*: hair strand bands,
+   cloak fold ridges, ceramic plate steps, scarf wrap — painted
+   broad (≥4 px features at 256 cell), never 1-px detail;
+   (c) *edge falloff*: height → 0 at silhouette so normals return
+   to neutral at the selout instead of a hard rim cliff.
+3. **Height → normal**: Krita Filter > Edge Detection > Height to
+   Normal Map, or GIMP Filters > Generic > Normal Map (Scale,
+   Flip X/Y controls [Sourced]), or the studio's own Sobel script
+   (deterministic, batchable, versioned — preferred for agents).
+   OpenGL Y+ out; if a tool emits DirectX Y−, flip green once at
+   import (`process/normal_map_invert_y` [Sourced]) — never twice.
+4. **Facet-quantise the normal** [Proposal]: snap normal directions
+   to a small set (≈9–17 directions: neutral, 8 compass tilts at
+   1–2 depths) so light moves in painterly bands matching her
+   clusters, not smooth CG gradients across detailed paint.
+   Smooth normals on detailed albedo = plastic wrap look.
+5. **Masks from ID**: spec/AO/rim/emissive painted per material
+   table below, then hand-cleaned (emissive only where intended,
+   rim only on silhouette-adjacent masses, AO only in true
+   occlusions). Laigter specular/occlusion output may seed, ID
+   table decides.
+6. **Temporal coherence check**: flip through direction/frame set;
+   normals must not swim or flicker between frames. Per-frame
+   auto-generation fails this — height is authored per rig part /
+   pose family, reused, not regenerated per frame.
+7. **Mirror rule**: mirrored directions flip normal R
+   (R′ = 255 − R) and mirror masks with albedo; scarf-tail/star-clip
+   asymmetry verdict (PX9) applies to maps exactly as to albedo.
+8. Export PNG, no scaling; sources kept (`.kra` height/ID layers +
+   generator settings/script version) beside shipped maps. Naming:
+   `elyra_s_albedo.png`, `elyra_s_normal.png`, `elyra_s_mask.png`
+   per direction/part, atlas manifest records cell layout.
+
+Material response table [Proposal starting values, 0–1 mask paint]:
+
+| Material | Spec R | Emissive G | AO B behaviour | Rim A |
+|---|---:|---:|---|---:|
+| Hair (white bob) | 0.05–0.15 | 0 | Under-mass shadow | 0.6–1.0 edge |
+| Skin / hands | 0.05 | 0 | Chin/neck | 0.2 |
+| Cloak (void-black) | 0.0–0.05 | 0 | Fold roots, hem | 0.5–0.8 hem/shoulder |
+| Scarf/lining (purple) | 0.05 | 0 | Wrap shadow | 0.3 |
+| Bone ceramic armour | 0.35–0.55 | 0 | Plate seams | 0.4 |
+| Gold (halo/ear units) | 0.7–0.9 | 0.1–0.3 halo core only | Recesses | 0.6 |
+| Red gem / eyes | 0.6 | 0.7–1.0 | — | 0 |
+| White crystal shards | 0.8 | 0.5–0.9 facet-dependent | — | 0.8 |
+| Boots/leather | 0.1–0.2 | 0 | Ground contact | 0.2 |
+
+### Blazium shader contract [Proposal, Verify names in 0.9.149]
+
+`Sprite3D shaded` alone is insufficient: `SpriteBase3D.shaded`
+lets environment lights affect the sprite [Sourced] but exposes no
+normal/specular slots — uniform tint, already rejected as final
+(EF8). `CanvasTexture` normal/specular serves 2D lights
+(PointLight2D/DirectionalLight2D [Sourced]), not the 3D town rig —
+do not build Elyra on 2D lights inside a 3D scene. Production path:
+**QuadMesh (lean-back 10–15° A/B, EF8) + custom spatial shader**,
+alpha-scissor, cast shadow on. Tangent frame must align quad UV
+right/up with sprite right/up or every normal tilts wrong; verify
+with a test sphere-normal sprite under a moving lamp before art.
+
+Shader sketch (contract, not shipped code):
+
+```glsl
+shader_type spatial;
+render_mode cull_disabled, depth_draw_opaque; // alpha scissor via ALPHA + threshold uniform/discard
+uniform sampler2D albedo_tex : source_color, filter_nearest_mipmap;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap;
+uniform sampler2D mask_tex : filter_linear_mipmap; // linear data
+uniform float normal_depth = 0.35;      // clamped: 0.25–0.45 hero
+uniform float light_floor = 0.35;       // preset: emissive-to-lit floor
+uniform float light_ceiling = 1.15;     // preset
+uniform float wrap = 0.5;               // wrap diffuse amount
+uniform vec3 shadow_tint : source_color;
+uniform float spec_scale = 1.0;
+uniform float rim_strength = 0.35;
+uniform float emissive_scale = 1.0;     // night factor from 24
+uniform vec3 zone_tint : source_color = vec3(1.0);
+
+void fragment() {
+    vec4 alb = texture(albedo_tex, UV);
+    if (alb.a < 0.5) discard;
+    vec4 mask = texture(mask_tex, UV);
+    ALBEDO = alb.rgb * zone_tint;
+    NORMAL_MAP = texture(normal_tex, UV).rgb;
+    NORMAL_MAP_DEPTH = normal_depth;
+    ROUGHNESS = 1.0 - mask.r * 0.7;
+    SPECULAR = mask.r * spec_scale;
+    AO = mask.b;
+    AO_LIGHT_AFFECT = 0.2;
+    EMISSION = alb.rgb * mask.g * emissive_scale
+             + alb.rgb * light_floor; // readability floor, preset-tuned
+    RIM = mask.a * rim_strength;      // verify vs manual rim in light()
+}
+void light() {
+    float ndl = dot(NORMAL, LIGHT);
+    float wrapped = clamp((ndl + wrap) / (1.0 + wrap), 0.0, 1.0);
+    float band = floor(wrapped * 4.0) / 4.0; // 3–5 bands, posterise light only
+    vec3 col = mix(shadow_tint, vec3(1.0), band);
+    DIFFUSE_LIGHT += col * LIGHT_COLOR * ATTENUATION / PI;
+    // specular + rim terms added here, scaled by mask via varyings;
+    // final multiplier clamped floor..ceiling per preset in review build
+}
+```
+
+Notes that decide correctness:
+
+- `NORMAL_MAP`/`NORMAL_MAP_DEPTH` are the spatial-shader built-ins
+  for texture normals; depth scales strength without regenerating
+  the map [Sourced] — depth is the clamp knob, A/B 0 / 0.25 / 0.4 /
+  0.7 / 1.0 and expect 1.0 to look wrong on painted albedo.
+- **Rim on a quad:** view direction is near-constant across a
+  camera-facing sprite, so classic fresnel `pow(1−dot(N,V))` is
+  near-uniform — rim must come from normal-map tilt + rim mask +
+  key-light direction (back/edge light term in `light()`), or
+  Godot's `RIM` output fed by mask A. A/B both; uniform fresnel
+  glow over the whole sprite is a failure tell.
+- **Shadow response:** cast shadows arrive through `ATTENUATION`
+  in `light()`; floor term keeps her readable inside building
+  shadow (never full daylight in shade, never silhouette-black —
+  EF8 floor ≈0.12–0.25 emission-equivalent). Contact blob + cast
+  shadow both stay (EF7); maps do not replace grounding.
+- Specular uses half-vector glint scaled by mask R; on detailed
+  paint keep spec *tight and rare* (gold/gem/crystal/ceramic) —
+  broad spec over cloak/hair is the plastic failure.
+- Hit-flash / damage state (robotic internals reveal) drives
+  emissive scale + mask swap by uniform, not new materials
+  (15/70 own the effect design).
+
+### Per-area presets [Proposal]
+
+Preset = sprite-response multipliers only; sun/ambient/fog values
+live in 24's rig and the per-map preset (EF8). Same preset name in
+both files, versioned together.
+
+| Preset | Floor | Ceiling | Normal depth | Wrap | Spec | Rim | Emissive | Shadow tint |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Briarford day | 0.35 | 1.10 | 0.35 | 0.5 | 0.7 | 0.30 warm | 0.4 | Cool blue-plum |
+| Briarford dusk | 0.30 | 1.15 | 0.40 | 0.6 | 0.9 | 0.55 amber | 0.8 | Violet |
+| Interior / lamp | 0.22 | 1.20 | 0.45 | 0.4 | 1.0 | 0.40 warm | 0.7 | Warm brown-plum |
+| Cave / dark | 0.18 | 1.10 | 0.45 | 0.35 | 1.0 | 0.35 cool | 1.0 | Blue-black, lifted |
+| Sanctuary | 0.45 | 1.05 | 0.25 | 0.7 | 0.6 | 0.45 white-gold | 0.9 | Pale gold-grey |
+| Corruption arena | 0.25 | 1.15 | 0.40 | 0.45 | 0.9 | 0.50 pale (never purple on Elyra) | 1.0 | Deep plum |
+| Night street | 0.20 | 1.10 | 0.40 | 0.5 | 1.0 | 0.45 moon-cool + lamp warm | 1.0 | Blue-plum |
+
+Transition rule: presets lerp with zone/time (24 owns clock);
+sprite multipliers never snap at a doorway — doorway A/B capture is
+in the gates. Interior has no directional key: lamp point lights +
+blob shadow carry her (Live A Live indoor solution [Sourced]);
+normal depth rises slightly because lamp direction is the only
+modelling cue.
+
+### Failure modes
+
+Double-shading mud (painted × engine shadow); brightness-derived
+normal spikes on highlights/selout cliff; smooth CG normals over
+painterly clusters (plastic wrap); spec on hair/cloak; emissive
+scarf or purple rim on Elyra (colour law); AO as grey dirt;
+uniform fresnel glow; normal Y-flip (light from below reads as
+dents); mirrored direction without R-flip; per-frame normal swim;
+atlas mip bleed of neighbour normals; mask channel bleed under
+ASTC; floor too high (glows in cave, ignores shadow) or too low
+(silhouette in shade); maps authored at full depth then "fixed" by
+dimming albedo (identity loss — clamp depth/floor instead).
+
+### Per-sprite checklist
+
+- [ ] ID + height sources saved; normal facet-quantised, Y+ verified
+      under lamp above/below/side in test scene
+- [ ] Mask channels match material table; emissive sparse, scarf/
+      cloak matte; rim mask edge-only
+- [ ] Alpha silhouette identical albedo/normal/mask; gutter +
+      dilation incl. neutral normal; mirror R-flip applied
+- [ ] Import: albedo lossless sRGB, normal RGTC/detect linear,
+      mask lossless (hero) linear, mipmaps on, wrap clamp
+- [ ] In-engine: day/dusk/interior/cave presets, cast+blob shadow,
+      doorway transition, direction/frame flip coherence
+- [ ] Phone-size capture vs EF3/EF5 (value separation, selout) —
+      maps must not eat the outline or the value design
+
+### Gates SL1–SL8 — all NOT RUN
+
+Same real-Blazium-renderer frame/pose/camera (ortho ≈9, Briarford
+plaza + shaded street + interior + dusk), variants: unshaded /
+shaded-flat / normal-only depth 0.25·0.4·0.7 / full stack /
+full stack on de-lit albedo / auto-generated (Laigter raw) control.
+
+- **SL1** Anti-flat verdict: blind "pasted on vs belongs" 1–5 +
+  Neonyne look verdict; full stack must beat shaded-flat without
+  losing identity/detail at phone size.
+- **SL2** Depth clamp: chosen normal_depth recorded; 1.0 control
+  shown to prove clamp necessity (or depth raised with evidence).
+- **SL3** Shadow/floor: building-shadow + interior-lamp captures;
+  readable, tinted, never daylight-in-shade or silhouette-black.
+- **SL4** Material read: gold/gem/crystal glint, cloak/hair matte,
+  emissive sparse; greyscale + colour, day + night.
+- **SL5** Rim: edge separation vs dark wall + pale plaza (EF3/EF5
+  metrics), no uniform glow, rim colour follows key/preset.
+- **SL6** Coherence: 8-dir turn + walk cycle flip test, mirror
+  R-flip, no normal swim/flicker, doorway preset lerp.
+- **SL7** Cast tiers: named NPC half-mask + townsfolk no-normal
+  beside Elyra — one light language, no tier looks pasted.
+- **SL8** Device: POCO X6 Pro 5G FPS/thermal/memory with map set +
+  town at ortho 9, Mobile + Compatibility; desktop/Xvfb is not
+  device proof (52 thresholds).
+
+
 ## Sources
 
 Full URLs as returned by web search/open during research (2026-12-27). General guides are calibration references; Eclipsia proposals require in-engine/device validation.
@@ -406,3 +1099,14 @@ Full URLs as returned by web search/open during research (2026-12-27). General g
 - Godot toon shader band quantisation: https://zyreaninteractive.com/devlog/godot-4-toon-shader
 - PS1 vertex snapping/affine in Godot (rejected route): https://mlh.forem.wtf/tommy91dev/how-to-get-the-ps1-look-in-godot-4-vertex-snapping-and-affine-warping-41cb
 - Godot renderers (Mobile/Compatibility fog/glow limits): https://docs.godotengine.org/en/latest/tutorials/rendering/renderers.html
+
+- Pixel character craft (spec→silhouette→clusters, ramp/colour budgets by canvas, perceptual lightness, hue-shift by light): https://github.com/ez8801/aseprite-mcp/blob/HEAD/.claude/skills/pixel-art/SKILL.md
+- Style-bible constraints (one grid/palette/outline/light, clusters, hand AA, dithering discipline, AI tells): https://github.com/tunahantuna/ingenium-plugin/blob/HEAD/plugins/ingenium/skills/pixel-art-assets/SKILL.md
+- Canvas-size economics (64 vs 128 hero cost, consistent texel density): https://gridsprite.com/blog/pixel-art-canvas-sizes
+- HD-2D look research (sprite normal/specular lighting, cast shadows, chibi scale, per-map tuning): https://forge.solivan.dev/nightconcept/starways/src/commit/1aed48ceeb65a51b06a06dcfdd00b1044c07b8bb/docs/research/hd2d-look.md
+- Godot HD-2D billboard numbers (Fixed-Y, alpha discard, pivot, PPU): https://www.spritecook.ai/blog/hd-2d-2-5d-pixel-art-billboard-sprites
+- Sprite animation frame economy (keys/onion-skin/timing ranges): https://quicksprite.com/guides/how-to-make-sprite-animations
+
+- Environment-fit research 2026-12-28 (HD-2D cohesion): Octopath II bigger world/resolution+proportion together https://www.unrealengine.com/developer-interviews/octopath-traveler-ii-builds-a-bigger-bolder-world-in-its-stunning-hd-2d-style · Triangle Strategy accurate/deformed HD-2D https://nintendoeverything.com/triangle-strategy-devs-on-how-the-game-uses-accurate-hd-2d/ · Octopath pixel textures/world UV/tiers (4Gamer tech talk) https://business.4gamer.net/article/1810/18101801/ · Live A Live pixel-wrapped 3D + emissive ratio/blob https://www.polygon.com/23278977/live-a-live-hd-2d-remake-square-enix-jrpg and https://gamemakers.jp/article/2023_02_21_30973/ · DQIII non-pixel background + miniature garden density https://www.siliconera.com/interview-preparing-a-hd-and-2d-dragon-quest-iii-remake/ and https://www.cnet.com/tech/gaming/dragon-quest-1-2-hd-2d-remake-a-miniature-garden-style-for-a-classic-rpg/ · Star Ocean R sprites standing out/shadow balance https://www.pockettactics.com/star-ocean-the-second-story-r/interview · Eastward layered assets + hand-painted bump https://www.gamedeveloper.com/art/eastward-s-creators-share-insights-on-making-pixel-art-adventures · texel-density ratio guidance https://appliedmanifold.com/learn/texel-density/ · Godot SpriteBase3D shaded/billboard-shadow https://docs.godotengine.org/en/stable/classes/class_spritebase3d.html · Godot renderer fog/DOF/decals https://docs.godotengine.org/en/latest/tutorials/rendering/renderers.html
+
+- Sprite lighting maps 2026-12-28: HD-2D normal/specular on sprites, cast shadows, per-map tuning https://forge.solivan.dev/nightconcept/starways/raw/commit/1aed48ceeb65a51b06a06dcfdd00b1044c07b8bb/docs/research/hd2d-look.md · flat-sheets-of-paper problem https://pcnmobile.com/hd-2d-explained-pixel-sprites-in-cinematic-3d-worlds/ · Eastward hand-painted bump per asset https://www.gamedeveloper.com/art/eastward-s-creators-share-insights-on-making-pixel-art-adventures · Godot 2D normal/specular maps, CanvasTexture, Laigter tip https://docs.godotengine.org/en/4.6/tutorials/2d/2d_lights_and_shadows.html · GDQuest 2D normal-map lighting https://www.gdquest.com/tutorial/godot/2d/lighting-with-normal-maps/ · SpriteBase3D shaded/alpha-cut/billboard-shadow note https://docs.godotengine.org/en/stable/classes/class_spritebase3d.html · spatial shader NORMAL_MAP/NORMAL_MAP_DEPTH/RIM/AO built-ins, diffuse_lambert_wrap https://docs.godotengine.org/en/4.1/tutorials/shaders/shader_reference/spatial_shader.html · import normal RGTC, invert-Y, mipmaps +33%, ASTC/ETC2 https://docs.godotengine.org/en/4.2/tutorials/assets_pipeline/importing_images.html and https://docs.godotengine.org/en/4.2/classes/class_resourceimportertexture.html · Laigter GPL-3.0, normal/specular/occlusion, paid builds vs free source https://www.linuxlinks.com/laigter-generate-lighting-maps-2d-game-artwork/ and https://gridwright.dev/blog/best-2d-normal-map-generators/ · brightness-guess generator failure on drawn sprites https://www.sprite-ai.art/blog/normal-map-generators-compared · GIMP height-to-normal filter https://docs.gimp.org/nl/gimp-filter-normal-map.html

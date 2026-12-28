@@ -77,7 +77,7 @@ func test_plate_layout_narrow_safe_shrinks_then_hides_portrait() -> void:
 
 func test_volume_buses_include_ambience_and_panel_fits() -> void:
 	assert_eq(Hud.VOLUME_BUSES,
-		[&"Master", &"Music", &"SFX", &"Ambience"])
+		[&"Master", &"Music", &"SFX", &"UI", &"Ambience"])
 	for safe: Rect2 in [Rect2(0, 0, 1280, 720), Rect2(0, 0, 1600, 720),
 			Rect2(90, 0, 1510, 720)]:
 		var panel := Hud.volume_panel_rect(safe, 72.0)

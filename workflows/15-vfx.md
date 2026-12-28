@@ -457,7 +457,70 @@ An effect is not done because it looks good alone in the editor. It is done when
 - [ ] Pool counters clean in worst case; first-use hitch absent
 - [ ] Canon intact: countable shards, no solid weapon/hilt, purple=white-gold language, telegraph floor/caps
 
-## 16. Sources
+## 16. Glow deep dive (2026-12-27 research)
+
+Ownership: 24 owns the glow on/off look decision (§8: default OFF, fake
+first, High-tier device-measured); this section owns glow *construction*
+inside that decision. No bloom-dependent readability, ever.
+
+### 16.1 Renderer truth `[Sourced]`
+
+Glow exists in Forward+, Mobile and Compatibility. Compatibility's is a
+simplified low-end implementation (no `glow_levels`/normalized/strength/
+blend-mode/mix/glow-map controls; blending effectively Screen). Mobile
+supports the fuller controls but dynamic range caps at 2.0; Godot
+recommends `glow_hdr_threshold=0.9` with `glow_intensity≈1.5` to
+compensate. Verify Blazium 0.9.149 inherits this on device `[Verify]`.
+Sources: Godot renderers + Environment docs, Compatibility glow PR
+(§17).
+
+### 16.2 Hybrid recipe `[Proposal]`
+
+1. **Fake glow carries identity (all tiers):** one camera-facing
+   additive radial-gradient quad per important emitter, depth-test on,
+   depth-write off. Radius 1.6–2.2× crystal width (sanctuary),
+   1.25–1.5× (shards/weapons); danger telegraphs get a flat ground
+   ring, never a halo. Caps: ≤12 large halos, ≤24 small shard halos
+   simultaneous; fade by distance. Cost scales with covered pixels —
+   radius/count caps are the budget (§11 overdraw law).
+2. **Post glow is optional enhancement:** Mobile threshold 0.9
+   `[Sourced]`, intensity 1.0–1.5, `glow_bloom=0`, levels 1–2 only,
+   Screen blend. OFF on Low; ON only if device-measured ≤1.5 ms of
+   the 16.7 ms frame. Tile GPUs dislike multi-pass post (cross-tile
+   framebuffer access); restrained half-res bloom ≈1–2 ms class
+   `[Sourced pattern]` — measure, don't assume.
+3. **Rejected:** `glow_bloom>0` (sub-threshold snow/marble/sky whites
+   bloom and compete with sanctuary/crystal white), large hazy levels,
+   Additive post-blend, emissive-everything, per-shard lights.
+
+### 16.3 Emissive tiers `[Proposal, inside 70 §11.3]`
+
+Emission >1.0 is the normal threshold trigger; strong overbright
+whitens the core and pushes hue into the halo `[Sourced]`. Starting
+values: ambient crystal/sanctuary 1.3–1.6, assembled weapon edge
+1.7–2.0, transformation/ultimate peak 2.0 (Mobile cap — higher is
+clipped/wasted), danger core 1.4–1.8 red. Albedo must read with glow
+fully off (Low-tier capture is the proof).
+
+### 16.4 Colour law applied to glow `[Canon]`
+
+White glow = sanctuary / Elyra crystal / safe interactable only —
+never decorative lamps or sky. Purple glow = corruption only; Elyra's
+scarf/lining stay matte non-emissive. Red glow = incoming danger +
+ultimate self-damage, always paired with shape/motion (expanding ring,
+inward ticks, HP chunk) so colour is never the sole signal. Form
+identity is silhouette (70), never form colours.
+
+### 16.5 Gates — all NOT RUN
+
+| Gate | Proof |
+|---|---|
+| GL1 | Glow-off/Low capture: every glow-carried read survives (shards countable, telegraph edge exact) |
+| GL2 | Device A/B: post glow cost ms recorded; ≤1.5 ms or stays OFF (24 §8 decision) |
+| GL3 | Bright-scene capture (marble/snow/plaza noon): no sub-threshold bloom competition |
+| GL4 | Worst case (ultimate + 3 telegraphs + night): halo caps held, overdraw view clean |
+
+## 17. Sources
 
 Authoritative engine documentation first; reference-game and craft sources for readability/impact patterns. All techniques above are re-expressed in this project's own wording and budgets; no source text or assets are copied.
 
@@ -471,5 +534,10 @@ Authoritative engine documentation first; reference-game and craft sources for r
 - Telegraphing / honest wind-up analysis (pose, colour, sound, ground markings as a timing budget): https://andradepsa.github.io/dragonfly-game/articles/telegraphing-enemy-attacks-windup-animation-audio-cues-fairness/
 - VFX impact layering craft reference (250 ms impact timeline, hit-stop and shake ranges): https://skills.cat/skills/abyssalvoid-bit/world-sim/gamedev-vfx-impact
 - Godot particle performance guide (overdraw first: count, quad size, unshaded, AABB, fixed_fps): https://appliedmanifold.com/guides/godot-particle-performance/
+- Godot docs — Renderers (glow per renderer): https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html
+- Godot docs — Environment class (glow controls/threshold): https://docs.godotengine.org/en/4.6/classes/class_environment.html
+- Godot PR — Compatibility glow implementation: https://github.com/godotengine/godot/pull/87360
+- Arm — mobile post-processing optimisation (tile-GPU cost): https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/post-processing-effects-on-mobile-optimization-and-alternatives
+- VFX shape and timing (anticipation/peak/dissipation): https://gdad.wiki/wiki/game-art/vfx-shape-and-timing
 
 *Internal:* master directive `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md` (canon §32 shard law, telegraph floor/caps), workflows `01`, `07`, `08` in this folder.

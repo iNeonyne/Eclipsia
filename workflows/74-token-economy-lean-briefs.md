@@ -1,5 +1,7 @@
 # 74 — Token Economy & Lean Briefs (agent cost without quality loss)
 
+> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+
 > Owner (BOUNDARIES): token/context cost of agent work — brief size,
 > context inheritance, step/tool-output budgets, fan-out cost decision,
 > cost-per-accepted-work measurement. 39 owns parallel method/topology,
@@ -259,6 +261,20 @@ Gates (all NOT RUN until measured):
 - TOK4 return-size cap compliance sampled in a cycle digest
 - TOK5 cost-per-accepted-ticket reported for one full cycle
 - TOK6 Playbook brief-cards on the 10 most-read Playbooks
+
+### 10.1 Vibe-coding B pilot — cost side (Neonyne approved 2026-12-28)
+
+Mechanics owned by 39 §19. Cost rules for the one-cycle pilot:
+fresh-context executors with lean brief + exact Playbook sections +
+external checklist, never a dumped coordinator context; WIP capped by
+review capacity (research ≤4, code 2–3 lanes) because unreviewed
+parallel output is spent tokens, not progress; research only to unblock
+a named ticket, prevent duplication, or on Neonyne's ask, ending in a
+change/no-change/ticket decision; report tokens per **accepted** ticket
+plus rework rounds and review-queue age (39 §19.4), never agent/model/
+page counts. 10M-token reserve unchanged. Gates VB1–VB5 NOT RUN. Lean briefs still
+carry touch map + playable-by (`studio/07-BEHAVIOUR-TOUCH-MAP.md`) —
+cutting them is false economy (rework/escapes, §9).
 
 ## 11. Sources
 

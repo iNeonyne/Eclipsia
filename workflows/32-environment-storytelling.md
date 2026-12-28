@@ -635,3 +635,221 @@ Assumption by repetition is drift; surface it.
 
 ### 12.9 Isometric value budget for ground/walls/actors (shared with file 30)
 - https://jream.com/blog/designing-readable-isometric-pixel-art-tilesets
+
+---
+
+## 13. Worldbuilding + asset placement deep dive (2026-12-27)
+
+Ownership: **32 owns placement craft** (why an asset is here, composition,
+lived-in logic, placement validation contract); 21 macro world/variety/
+verticality §19, 06 map layout, 26 scatter generation, 59 lore truth,
+53 ground, 45 vegetation, 69 kit, 41 import budgets. Numbers are
+`[Proposal]` until Briarford capture + device proof; gates NOT RUN.
+
+### 13.1 Placement is worldbuilding, not decoration
+- `[Sourced]` Designers are narrative architects distributing evidence
+  players reconstruct (Jenkins/Carson); the attractive element placed
+  where players should go pulls movement without arrows ("weenie").
+- Every placed asset answers: **who put it here, why here, how often
+  touched, what wear proves it?** No answer = dressing noise, cut it
+  or cluster it (§3.2 removal/use tests still govern).
+- Tableau logic for story beats: anchor (normal use) → contradiction
+  (one wrong thing) → consequence. E.g. set meal + overturned stool +
+  dropped navy banner after an alarm.
+- Absence is placement too: empty stall, unused table, stripped
+  barracks invite inference and make focal props legible. Negative
+  space is authored, never leftover.
+
+### 13.2 Composition at the locked iso camera
+- Landmark hierarchy per area: 1 primary (Briarford: sanctuary white
+  crystal — colour law, sanctuary/Elyra only), secondaries (well,
+  shrine, chimney, canopy, gate), tertiaries (navy banners, lamps,
+  signposts). Purple = corruption only, never Briarford decoration;
+  plaza ban absolute `[Canon]`.
+- Tall masses back/north, low props foreground — occlusion is a
+  placement error, not a camera problem (43 owns fade mechanics).
+- Leading lines (path edges, fences, banner pairs, lamp spacing,
+  orchard rows) run diagonally toward plaza/sanctuary/gate, broken by
+  a turn/cluster/reveal so they never read as runways. Frame entrances
+  with two unlike silhouettes; reveal next landmark after entry.
+- Density rhythm dense–sparse–dense: busy market/workshop, open plaza
+  apron (combat/NPC reading), quiet lanes, dense gate/orchard edge.
+  One focal cluster per screen + supporting clusters + breathing
+  ground; clutter lives at walls/corners/thresholds, paths stay clear.
+- Region identity from mundane props/material/construction, not only
+  monuments (Diablo IV iso pillars; Witcher 3 region palettes).
+  Repetition = shared culture, variation = individual household:
+  never identical complete clusters twice in one view (21 §19 maths).
+
+### 13.3 Hand-place vs scatter-bake (production split)
+- **Hand-place:** buildings, doors, quest props, landmarks, bridges,
+  combat cover, anything collidable/interactive/story.
+- **Scatter-bake:** grass, pebbles, debris, distant trees. Author with
+  ProtonScatter/custom tool, bake transforms into chunk-owned
+  MultiMesh + placement manifest (id, asset, transform, chunk, seed);
+  runtime never rebuilds scatter. `[Sourced]` MultiMesh = one instanced
+  draw, no built-in collision; ProtonScatter instancing ignores
+  collision/scripts and upstream warns beta — verify pinned version.
+- Blocking scatter (big trees/rocks) gets primitive StaticBody3D
+  colliders or is hand-placed instead.
+- Snapping `[Proposal]`: architecture 1.0 m grid / 0.5 m sub, yaw 45°
+  steps; gameplay props 0.25 m snap, yaw jitter ±3–7°; nature off-grid
+  Poisson/min-distance, 360° yaw, scale 0.85–1.20 (buildings/NPCs/
+  enemies never scaled, 21 §19). Never jitter doorways/stairs/bridge
+  ends/nav gaps. Godot snap is drag-relative — strict grids need
+  scripted `snappedf()`.
+
+### 13.4 Ground contact, collision, nav, occlusion lint
+- Origin at ground-contact centre + declared `sink` per asset.
+  Validate raycasts at origin + footprint corners vs ground mask:
+  target −0.02…−0.08 m burial; fail floating >+0.03 m, sunk >0.15 m,
+  slope over asset limit (buildings ~5°, trees ~25°). Buildings stay
+  upright, foundation skirt absorbs slope; trees/rocks align ≤50%.
+- Nav baked **after** final placement, static colliders only, decorative
+  scatter excluded `[Sourced: nav independent of physics/rendering]`.
+  Clear routes ≥2.0 m, minor ≥1.4 m, doorways ≥1.2 m after erosion;
+  no scatter in route splines +0.6 m. Lint POI/spawn/sanctuary path
+  queries + 1 m stuck-spot probes.
+- Occlusion culling skipped for open iso (baked occluders cost CPU,
+  MultiMesh doesn't feed baking); frustum culling per chunk +
+  visibility ranges. Lint camera→Elyra rays at POIs, flag occluders
+  covering >30% character height.
+- Per-12 m-view budget `[Proposal]`: ≤120 draw calls incl. shadow,
+  ≤80k visible tris, ≤3,000 scatter instances, ≤40 hand props,
+  ≤25 collidable; one MultiMesh per asset-type per chunk; shadows only
+  large scatter. Device profiling decides (52 owns cost proof).
+- Chunks 32×32 m, 3×3 load + hysteresis; ownership by asset origin
+  (no border duplicates); border-crossers hand-placed persistent or
+  clipped by design; deterministic seeds, rebake diffable; nav seams
+  overlap + connectivity lint.
+
+### 13.5 Validation + golden captures
+- Headless per-chunk lint fails build on: floating/sunk, slope, OBB
+  overlap with clearance zones, missing collider/LOD/shadow settings,
+  scale/rotation outliers, budget overruns, unreachable POIs, border
+  duplicates, non-deterministic rebake.
+- Golden captures: 4–8 marked viewpoints at gameplay ortho pose +
+  nav/collision debug variants, fixed time/seed/resolution;
+  `frame_post_draw` + image metrics vs reference, drift threshold.
+  Placement changes regenerate goldens only after diff approval
+  (checker-owned re-baselining, 58).
+- Gates **PL1–PL5 NOT RUN**: lived-in cluster audit, composition/
+  landmark capture, ground-contact lint, nav/clearance lint, budget/
+  golden-diff. No placement exists in-engine yet beyond greybox.
+
+### 13.6 Sources (added)
+- Jenkins narrative architecture: https://electronicbookreview.com/publications/game-design-as-narrative-architecture/
+- Carson weenie/composition: https://www.zachsimms.com/writing/worldbuilding/game-worlds/ · https://falcon.so/resources/game-design/environment-design
+- BotW triangle rule: https://www.gamedeveloper.com/design/5-design-lessons-learned-from-i-the-legend-of-zelda-breath-of-the-wild-i-
+- Diablo IV iso pillars: https://fallbrumby.artstation.com/projects/1NQRL2
+- Godot raycast/occluder docs: https://docs.godotengine.org/en/4.0/tutorials/physics/ray-casting.html · https://docs.godotengine.org/en/4.0/classes/class_occluderinstance3d.html
+- MultiMesh/ProtonScatter: https://bitsoulhosting.com/marketplace/blog/meshinstance3d-vs-multimesh-godot-4-rendering-guide · https://deepwiki.com/HungryProton/scatter/1-overview
+
+## 14. Story → game prop (2026-12-28)
+
+Ownership: **32 owns story-to-prop translation** (beat → hero/supporting/
+ambient prop, vignette, state reading); 13 owns the beat/dialogue text,
+59 canon truth, 03 prop construction, 42 interact mechanics, 71 items/
+collectibles, 66 flags/state, 41 budgets/import. No duplicate Playbook:
+this is the missing writer→modeller handoff layer. Numbers `[Proposal]`
+until Briarford capture + device proof; gates NOT RUN.
+
+### 14.1 Extract, don't decorate
+- `[Sourced]` Environmental storytelling stages player-space so elements
+  read as a meaningful whole: chain of events, characterisation, echo of
+  the wider world (Smith & Worch). A vignette = 1 hero prop carrying the
+  meaning + 2–3 supporting props confirming it; silhouette/colour read
+  before detail, and a supporting prop whose removal changes nothing is
+  deleted (§3.2 removal test).
+- Writer supplies per beat, before any modelling: **who was here, what
+  changed, what remains, what should the player infer?** Modeller turns
+  it into anchor (normal life) → contradiction (the beat) → consequence
+  (§13.1 tableau). No beat, no hero prop; missing canon = clarification
+  gate, never invent (39 §18).
+- Each hero gets **one job**: evidence (what happened), memory (who/what
+  was lost), or characterisation (what this person values/fears). Vague
+  all-three = sharpen or demote to supporting.
+- Briarford test: entering the vignette, player can say without dialogue
+  "someone lived/worked here, this specific thing changed, it mattered
+  because…". Essential Ch1 beats never use Souls-style obscurity —
+  ambiguity is for optional history only `[Proposal]`.
+
+### 14.2 Three tiers, tiered spend
+- **Hero:** unique, inspectable, story-bearing; max 1 per vignette/screen
+  focus. Only tier that earns bespoke modelling.
+- **Supporting:** 2–3 props confirming owner/event/consequence; kit
+  re-skin/material variant of an existing registry model first.
+- **Ambient/dressing:** reusable repeats (MultiMesh, §13.3) establishing
+  work/faith/poverty/season/routine; must not imitate hero silhouettes
+  or reserved colours. Variation via material/tint/rotation/cluster/
+  decal before any new mesh (21 §19, 12 layers L6–L8).
+- Colour law is narrative law `[Canon]`: white crystal sanctuary/Elyra
+  only, purple corruption only (never pretty ambient, never Briarford
+  plaza), red danger, navy church/route. Ambient West props: wood,
+  stone, cloth, food, muted local colours.
+
+### 14.3 State variants carry before/after
+- Same recognisable prop, large readable change: shuttered→reopened
+  stall, intact→torn→repaired navy banner, dry→filled communal bowl.
+  Change silhouette, occupancy, light, or colour block — texture
+  scratches alone don't read at 12 m ortho.
+- One base mesh + swappable sub-mesh/material/decal set per state
+  (`intact/damaged/restored`), identical pivot/footprint/collision
+  unless gameplay changes; **restored ≠ intact** (repair marks, new
+  material) so progress reads. Trigger/save flag owned by 66; town
+  tiers by 79. Separate mesh per state only if silhouette changes.
+- No gear loot `[Canon]`: borrow Dark Souls' description, not the loot.
+  Hero inspect = 1–2 sentence memory/lore note (≤3 lines UI), prop stays
+  in world as evidence; text deepens a readable prop, never rescues an
+  unreadable one, never carries mandatory plot alone.
+
+### 14.4 Function decision (static / interactable / collectible)
+- **Interactable:** player action changes state/quest, or inspect
+  reveals unique canon → prompt, radius, save flag (42).
+- **Collectible:** removed to inventory/codex, countable, respawn rule
+  explicit (71/80) — otherwise not collectible.
+- **Static:** everything else; no prompt/script beyond collision/culling.
+  If it looks usable it must respond or be visually de-emphasised.
+
+### 14.5 Brief = registry row (writer→modeller contract)
+One-page brief before Blender; registry row is the brief. Fields: `id`
+(immutable, e.g. `prop_briarford_well_01`) · `story_beat/canon_refs` ·
+`chapter/region/faction/era` · `tier: hero|kit|dressing` ·
+`reuse_of/variant_of` + duplicate-search result · `function` ·
+`states[]` + trigger/save flag · `dimensions_m/pivot/footprint` ·
+`silhouette_read_at_12m` · `materials/palette/forbidden_motifs` ·
+`tri_budget/texture_px/material_count` · `collision/nav_blocking` ·
+`inspect: title_key/body_key/codex_id or none` · `audio/vfx hooks` ·
+`source_blend/glb/tscn paths` · `status: candidate|owner_approved|
+rejected` · `maker_check` · `owner_verdict`. Lowercase snake_case
+filenames (Android case-sensitivity); no `_v02` suffixes on runtime
+assets (breaks scene refs — version in registry/git only); GLB wrapped
+in reusable `.tscn` with collision/interaction.
+- Continuity check (maker, pre-verdict): could this exist here, then,
+  made by them, in this state? Damage/restoration matches beat order?
+  Inspect text contradicts canon or reveals early (59/13 §10A one-trace
+  cap)? Motif reserved for another faction/character?
+- Maker check (scriptable): id/name/hash unique, no near-duplicate
+  without `variant_of`, scale/pivot/axis, budgets, UVs, collision if
+  blocking, states share pivot, text keys exist, canon fields filled,
+  12 m ortho in-scene screenshot for Neonyne look verdict. No art-QC
+  gate `[Canon ruling]`: maker check + owner verdict; candidate until
+  then. Reject per-prop 2K PBR and authored LOD chains at fixed ortho
+  unless profiling proves need (41/52).
+
+### 14.6 Gates SP1–SP5 — NOT RUN
+SP1 beat-extraction audit (every hero has beat + one job) · SP2 tier/
+spend audit (bespoke only heroes, registry reuse) · SP3 mobile read
+(black-silhouette + greyscale + 3-second inference at gameplay size) ·
+SP4 state-variant read (before/after legible, restored≠intact, flag
+wired) · SP5 continuity/inspect check (canon, reveal timing, colour
+law). No story-prop pass has run in-engine yet.
+
+### 14.7 Sources (added)
+- Smith & Worch, What Happened Here: https://www.worch.com/files/gdc/What_Happened_Here_Web.txt
+- Vignette hero/supporting + removal: https://appscale.blog/en/blog/environmental-storytelling-layout-props-decals-level-design-2026
+- Gone Home object tiers: https://datafield.dev/video-game-design/part-04/chapter-18/case-study-02.html
+- Dark Souls item/placement lore: https://www.gamedeveloper.com/design/narrative-design-in-dark-souls
+- Silhouette-first mobile: https://www.quaternionstudios.com/blog/silhouette-first
+- Asset brief/pipeline: https://gessura.com/freelance-3d-pipeline/ · https://gessura.com/asset-library-on-a-budget/
+- Godot import/visibility: https://docs.godotengine.org/en/4.0/tutorials/assets_pipeline/importing_scenes.html · https://docs.godotengine.org/en/4.0/tutorials/3d/visibility_ranges.html

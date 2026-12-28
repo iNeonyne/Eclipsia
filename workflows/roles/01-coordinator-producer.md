@@ -474,7 +474,7 @@ false readiness and is prohibited.
 - **Platforms**: Android mobile-only (no desktop) from one build. POCO X6 Pro is the
   current test device, not the minimum spec. 60 FPS design target / 120 gated opt-in
   simulation from the 2D era must be re-validated for 3D, not inherited.
-  Touch + desktop input both designed, neither bolted on.
+  Touch input designed (mobile-only; no desktop input).
 - **Evidence discipline**: internal real-renderer captures mandatory for
   visual work, sent to Neonyne only on ask. Device/FPS/touch, playtest
   and visual verdicts are NOT RUN until they run. Never claim device

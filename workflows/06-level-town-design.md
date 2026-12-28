@@ -18,6 +18,11 @@
 > All gates in this file are **NOT RUN** until a map ticket executes them;
 > Chapter 1 is not ready, Gate 1A 0/2.
 
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns town layout/circulation; whether the town fits the detailed 2D cast (quiet ground, focal clusters, EF6 H-ratio doors/stalls, Briarford fix order) is judged by 04 EF2/EF6/EF9.
+
+
 ## 1. Purpose
 
 Give any agent/designer a repeatable way to design a level or town that:
@@ -790,3 +795,98 @@ per map. **Gates MAP-1…MAP-8: NOT RUN.**
   https://docs.godotengine.org/en/4.2/tutorials/assets_pipeline/importing_3d_scenes/node_type_customization.html
 - Automated reachability testing, Go-Explore (arXiv):
   https://arXiv.org/abs/2209.00570
+
+## 15. City/town morphology + level integration (2026-12-28)
+
+Ownership: 06 town morphology + single-map level integration; 21 macro
+size/spacing (§20), 53 terrain production (§18), 47 NPC behaviour,
+69 building kit, 43 occlusion. Numbers = Eclipsia proposals, gates NOT RUN.
+
+### 15.1 Morphology before placement (why placement felt weird)
+Order is law: **site reason → streets → blocks → plots → frontages →
+buildings → props**. Placing finished houses on grass, then roads around
+them, reads random/grid however good the models are.
+- Site first: water/crossing/road junction, dry/defensible ground,
+  market/shrine, productive hinterland. Every settlement answers
+  "why here, who feeds it, where does waste/water go?"
+- One street system: primary gate→market→shrine; secondary distribute;
+  lanes serve plots; alleys only as real shortcuts/service. Hierarchy
+  reads in width + surface + enclosure + frontage activity + height,
+  not width alone. No blind main street, no purposeless dead end.
+- Blocks then plots: buildings on street edge of narrow burgage-like
+  plots (residence/work front, yard/garden/stable behind). Interior of
+  block = yards, never a second hidden row of fronts.
+- Frontage contract: shared build-to line, doors/windows/work facing
+  street, ≥75% active frontage primary/plaza, ≥60% secondary, no blank
+  primary wall >4 m, opening every 3–5 m. Backs/side walls never face
+  a main street.
+- Plaza = outdoor room: enclosed 3–4 sides, entries near corners,
+  centre traversable, stalls/well/seating at edges or defined islands;
+  height:width ≈1:2–1:3.5. Empty circle = FAIL.
+- Skyline: tallest ordinary near market/primary, falling to fringe;
+  one civic/sacred accent; vary ridge/storeys inside one material/pitch
+  family. Foreground (camera-side) buildings one storey lower where
+  possible; occlusion fade only what actually blocks Elyra (43 owns).
+- Growth layers: tight irregular old core, straighter exit-road plots,
+  infill/subdivision near centre, larger farm plots at fringe. Same-age
+  districts = artificial.
+- Services by threshold + nuisance: daily central (well/bakery/market),
+  inn/stable near gate, mill on water, smithy accessible but
+  fire-separated, tannery/slaughter/dyeing downstream/downwind edge,
+  shrine elevated/quiet but visible. Every village having every service
+  = FAIL.
+
+Briarford-scale proposal: primary 7–9 m building-to-building (4.5–5.5 m
+clear), secondary 5–6.5 m, lane 3–4 m, alley 2–2.6 m; block 30–50×20–32 m,
+perimeter <160 m; shop plots 5–8×12–20 m, house 7–11×14–24 m, civic/inn
+= 2–3 plots with subdivisions visible; building front 45–70% of plot
+depth; plaza 18–28 m, eaves 6–10 m; heights fringe 3.5–6 m, centre
+6–9.5 m, inn 9–12 m, shrine/tower 14–18 m; clear path ≥2.2 m, collision
+inset ≥0.35 m from visual walls/props (clipping is a defect, never
+"normal" to ship).
+
+### 15.2 Level integration: beats, sightlines, loops, pacing
+- Zone beat sheet: arrive → orient → choose → fight/explore → reward →
+  NPC/quest change → exit sightline. New enemy/skill: solo-safe → pair
+  → mixed roles → twist; ≤3 melee + 2 ranged simultaneous attackers on
+  touch until device proof. Never spike combat + navigation together.
+- Quest legs: accept→first objective ≤60 s, leg ≤3 min, return by
+  shortcut/state change not identical backtrack; early concurrency
+  1 main + ≤2 side. Hub return must change NPC/dialogue/stock/route/state.
+- Sightlines: beacon (region) / landmark (zone) / affordance (immediate).
+  At each junction correct continuation + one optional temptation
+  distinguishable within one screen without marker. Enemies visible
+  ≥2 s before first possible damage; no off-screen first hit, no
+  foreground-roof ambush. Frame exit/reward before fight ends; test
+  marker-off first.
+- Loops: micro 1–3 min, sanctuary excursion 5–10 min, region shortcut
+  saves ≥50% or ≥2 min, opens from far side. Forced backtrack >60 s
+  needs new encounter/state/route or cut. Dead end = reward/lore/boss/
+  vista only. Optional branch 30–90 s, reward/danger visible at mouth,
+  rejoins forward.
+- Pacing: encounter 45–90 s, elite 2–4 min, valley 20–45 s after peak;
+  decision/POI/reward/reveal every 20–40 s traversal, no >90 s empty,
+  no >3 combat beats without choice; peak every 4–6 min; stopping point
+  every 10–15 min; death→control ≤10 s, death→retry ≤60 s.
+- Navigation tiers: main easy (≤1 wrong turn/leg, ≤1.5× optimal time),
+  side moderate (≤2 wrong turns), secret hard (≤40% unaided, clue fair
+  in retrospect). Test forward AND reverse.
+
+### 15.3 Gates CT1–CT4 (NOT RUN)
+CT1 morphology plan labels hierarchy/blocks/plots/frontages/yards/growth
+before assets; frontage % + blank-wall measured. CT2 section/occlusion:
+walk every primary/secondary route in-engine, Elyra/doors/NPCs/exits
+readable, zero clipping. CT3 heatmaps (position/death/dwell/path/funnel/
+quit, 2 m grid, 8–12 fresh testers): ≥90% next objective marker-off,
+path ≤1.4× intended, fork dwell ≤8 s median, ≥25% deaths in one cell =
+investigate, funnel drop >20% = blocker, POI <20% visited = signal/cut.
+CT4 skyline/logic: centre→edge gradient + one accent from all approaches;
+each service catchment/supply/waste/water/access recorded.
+
+Sources: https://80.lv/articles/planning-of-video-game-cities ·
+https://docs.bestia-game.net/docs/server/world/town-layout/ ·
+https://www.arch2o.com/urban-design-streets-blocks-public-realm/ ·
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6427127/ ·
+https://gamedesignerx.com/blog/signposting-without-waypoints-guiding-players-with-landmarks-light-and-sightlines ·
+https://soulsdle.eu/guides/dark-souls-1-level-design/ ·
+https://gamedesignerx.com/blog/ten-events-worth-logging-instrument-your-prototype-before-the-next-playtest

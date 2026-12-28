@@ -1,9 +1,11 @@
 # Eclipsia Studio — Operating Loop
 
+> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+
 > Companion to `00-CHARTER.md` and `01-ORG-AND-LEADS.md`.
-> Playbooks: `~/workspace/workflows/` (89 topics, 01–89) + `roles/` (18 roles,
-> 01–18) + `tools/` (31 tool files); finder `find_playbook.py` (67 routes) /
-> `ROUTER.md`; overlaps resolved by `BOUNDARIES.md`. Counts 2026-12-27.
+> Playbooks: `~/workspace/workflows/` (120 topics, 01–120) + `roles/` (18 roles,
+> 01–18) + `tools/` (31 tool files); finder `find_playbook.py` (120 routes) /
+> `ROUTER.md`; overlaps resolved by `BOUNDARIES.md`. Counts 2026-12-28.
 > The loop runs itself. Neonyne is needed only at the gates in Charter §4.
 
 ## 1. The cycle
@@ -65,6 +67,8 @@ has:
   `~/workspace/workflows/ROUTER.md` or
   `python3 ~/workspace/workflows/find_playbook.py "<task>"` — never guess
   from memory. The playbook checklist becomes ticket items.
+- **Touch map:** allowed/forbidden files/systems + escalation per
+  `07-BEHAVIOUR-TOUCH-MAP.md`; no touch map = not Ready.
 - **Definition of done:** binary pass criteria a stranger could mark
   PASS/FAIL, including the evidence to return (test output, real-renderer
   capture, measurement, playtest note).
@@ -180,3 +184,72 @@ gate — ready does not mean released.
 - **Repeated failure:** if the same thing fails QC twice, the coordinator
   stops re-trying the same approach — re-benchmark, re-scope, or cut, and
   say which in the digest. Reviewing better up front beats fix cycles.
+  Max 2–3 repair rounds per ticket (39 §18.2); then escalate/cut.
+
+## 10. Autonomous loop mechanics (Playbook 39 §18, added 2026-12-28)
+
+Automate production + verification, never direction/taste (09 §13B).
+Neonyne keeps identity/canon, publish/spend, device/listening/feel
+verdicts, resume-after-stop (§9, Charter §4).
+
+1. **Ticket contract first** (§3 + `05` template): objective, spec link,
+   allowed/forbidden paths+tools, evidence, budget, exit, rollback.
+   Out-of-scope discoveries queue as tickets, never done opportunistically.
+   Missing canon/spec = clarification gate — escalate, never invent.
+2. **Planner → executor → independent verifier** via structured tickets +
+   dependency DAG + state ledger; disjoint scopes, not bigger swarms
+   (gains plateau ~4 agents). Maker never self-QCs; LLM judge only with
+   binary rubric, never sole visual/final gate.
+3. **Executable gates, binary PASS/HOLD:** deterministic first (import/run,
+   Autowork, golden JSON, nav/softlock bots, TTK sims, perf), then
+   same-renderer screenshot goldens. Capability + regression suites
+   (20–50 goldens from real failures); every escaped bug becomes a
+   permanent regression. Never edit tests/goldens to pass.
+4. **Checkpoint/resume:** durable state outside context (`state.json` +
+   progress log + immutable acceptance list), atomic writes, commit per
+   accepted ticket, smoke-test-first resume, idempotency keys on
+   side-effecting steps.
+5. **Four hard budgets** (tokens, per-turn, steps/tools, wall-clock),
+   checked before each call. Token-reserve gate: never start a ticket
+   unless reserve ≥ build + independent QC + digest (Neonyne's 10M
+   reserve); ~70% spend = no new tickets, ~90% = checkpoint + stop.
+   Kill switch checked between calls.
+6. **Human-in-loop by risk tier:** reversible = run + log; bounded =
+   run + sample review; irreversible = pause for the §2 gate go,
+   hash-bound to the exact action and saved in state.
+7. **Observability:** one JSONL trace per run + per-cycle metrics
+   (accepted tickets, cost/accepted, retry rate, regression pass rate).
+   Plain files first; redact secrets.
+8. **Simulated play = defect instrument only** (stuck/exploit/unreachable/
+   coverage), deterministic bots first; never feel/story/fun verdicts.
+
+Reject: autonomous creative director, genre-template generation, taste
+swarms, self-play balancing, unbounded reflection/loops, in-memory-only
+state, cherry-picked pass@k, headless-blank screenshots as proof.
+Gates AU1–AU5 (contract audit, checkpoint-resume drill, budget-gate
+drill, golden-suite rates, simulated-play yield) NOT RUN.
+
+## 11. Vibe-coding B pilot (Playbook 39 §19, Neonyne approved 2026-12-28)
+
+One-cycle pilot of items 1–14, then report + keep/tune/drop with
+Neonyne before anything becomes permanent. Every ticket is labelled
+`Vibe Spike` (disposable, timeboxed, never merges directly) or
+`Studio Production` (spec → small chunk → test/capture → independent
+review → integrator); promotion gate per 39 §19.1. Slice focus:
+Briarford wake → Second Bowl walked + device-proven; new production
+scope needs an offsetting cut, Neonyne-directed research/model work
+excepted, Neonyne override anytime. Senses packet (replay/walked route
++ real capture + state/flag dump + draws/primitives/frame time + log
+scan) on gameplay tickets before adding agents. WIP caps: research ≤4,
+code 2–3 lanes, art/model by part + one integrator; frozen-tree proof
+windows naming tree/build identity; isolation pilot (worktree/lane
+folder, merge one at a time, semantic-conflict check, local only);
+fresh-context executors; exists/gap check + hardening slice each cycle;
+reviewer-owned acceptance tests for save/quest/combat/streaming/
+dialogue; metrics = accepted tickets, tokens/accepted, rework, escaped
+defects, review-queue age, worst-view draws, walked-route verdict,
+device FPS when run; research stop rule; Neonyne decision packets.
+Unchanged: gates, proof ladder, token reserve, no art-QC gate, MCP off,
+no publish/GitHub/APK, parts-only parallelism. Gates VB1–VB5 NOT RUN. NOT-RUN aging (`04` §4) and GiantWaffle
+discipline (`07-BEHAVIOUR-TOUCH-MAP.md`: design-doc pointer, CHANGELOG,
+touch map, quick playable turnaround) apply every cycle of the pilot.

@@ -587,6 +587,59 @@ distinction writers may not want blurred. Owners (15/25/30) + integrator to rule
 colour wins, it appears **only** at the cost-paid frame, never as a lingering ultimate tint, and
 never on the ground.
 
+## 10A. Transformation staging (2026-12-27 research)
+
+Transformation = form switch + ultimate enhancement. Existing timings
+govern (§6.1 catalogue, §10.3 ultimate beat); this section adds the
+staging beats inside them. Cinematic routine form-changes are
+**rejected**: no camera cut/zoom, slow-motion, body swap or i-frames
+on a routine switch; Genshin-class 1.5–2.0 s burst cutscenes are not
+the model for repeated iso mobile combat `[Proposal]`.
+
+### 10A.1 Three-beat structure `[Sourced pattern]`
+
+Anticipation → main peak → dissipation (§15 §1.3 in 15-vfx). Peak
+brightness/size lands on the swap/contact frame; dissipation never
+competes with the peak. First visible response <100 ms from press so
+input feels simultaneous `[Sourced]`.
+
+### 10A.2 Routine switch beats `[Proposal, inside §6.1 240–320 ms]`
+
+1. **Anticipation 0–90 ms:** shards detach, pull inward, white edge
+   brightens (15 §16.3 tier); Elyra keeps moving — switch never roots
+   her (speed factor is 07/25 data, staging must not imply a stop).
+2. **Main 90–150 ms:** 1–2-frame white silhouette flash of the
+   *weapon only* (never Elyra's body), shards lock into the new
+   silhouette (readable by 110–150 ms per §6.1), small ring +
+   24–40 sparks (15 §11 budget).
+3. **Dissipation to ≤320 ms:** halo/trails fade while attack/dash
+   input is already accepted (buffer 200 ms `[Canon]`).
+
+Cancel/commit: before the flash, dash cancels the switch (no
+cooldown penalty implied by staging); after the flash the form is
+committed, dash cancels recovery, attack buffers. Re-switch lockout
+~350 ms `[Proposal]` prevents shard-state thrash; movement is never
+locked. Interruption re-targets from current transforms (§6.2).
+
+### 10A.3 Ultimate transformation `[Canon §10.3 governs]`
+
+The 350–500 ms cost/enhance beat stands — research's longer
+900–1,200 ms staging is rejected as cutscene creep; first enhanced
+strike may begin during the beat. Additions adopted: peak flash is
+weapon-only, red self-damage pulse lands exactly at enhancement
+activation (§10.4 colour ruling pending), ≤80–120 particles + one
+large halo, no per-shard lights, camera impulse ≤0.15° optional.
+I-frames, if any, are 07/48 data — staging never grants them.
+
+### 10A.4 Gates — all NOT RUN
+
+| Gate | Proof |
+|---|---|
+| TR1 | Frame-counted switch: response <100 ms, silhouette ≤150 ms, actionable per §6.3 |
+| TR2 | Cancel matrix capture: pre-flash dash-cancel, post-flash commit, buffered attack |
+| TR3 | Ultimate beat: cost frame = red pulse frame = HP drain frame (§10.3) |
+| TR4 | Worst case: switch/ultimate under 3 telegraphs hides no edge/wind-up (§12) |
+
 ## 11. Trails, material, emissive discipline
 
 Construction recipes/budgets are 15's (§6 trails, §11 budgets); this section is the

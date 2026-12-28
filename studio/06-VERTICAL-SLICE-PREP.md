@@ -10,7 +10,7 @@
 > 45 (vegetation), 50 (iso design), 52 (rendering), 53 (terrain/ground),
 > 54 (texture craft), 55 (staging), 57 (CI), 58 (QC),
 > 60 (controller/physics/collision), 61 (enemy roster), 21 (world scale) + `roles/`.
-> Find via `find_playbook.py "<task>"` / `ROUTER.md` (67 routes).
+> Find via `find_playbook.py "<task>"` / `ROUTER.md` (120 routes).
 > Numbers marked `[proposal]` are starting budgets to validate in-engine /
 > on-device, never proven facts.
 

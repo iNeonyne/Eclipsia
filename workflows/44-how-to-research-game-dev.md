@@ -1264,6 +1264,160 @@ partially satisfied. Revisit trigger: first verifier pass, or the
 first research ticket that fails QC for a reason this file should have
 prevented.
 
+## 21A. Playbook making — deep dive (added 2026-12-28)
+
+Ownership: 44 owns how a Playbook is made, tested, and retired;
+roles/17 Scout owns gap scoring/backlog; 39 owns parallel execution;
+74 owns token budgets. §16.3 format and §16.4 freshness still govern;
+this section adds the authoring craft and lifecycle around them.
+
+### 21A.1 A Playbook is a how-to, not an encyclopaedia
+
+`[Sourced]` Diátaxis separates tutorial / how-to / reference /
+explanation by reader need; mixing them degrades each
+(https://www.diataxis.fr/start-here/). A Playbook is primarily a
+**how-to for a fresh executor**: trigger → outcome → steps → evidence.
+Reference facts and explanation link out one hop ("read X only if Y"),
+never inline a second Playbook. One trigger, one outcome, one owner;
+two triggers = split, no trigger = backlog note, not a file.
+
+Progressive disclosure `[Sourced]`: Agent Skills load metadata
+(~100 tokens) always, instructions (<5,000 tokens, main file <500
+lines) on activation, resources only as needed; the description must
+state what + when, with trigger keywords
+(https://agentskills.io/specification). Eclipsia form `[Proposal]`:
+router/index line = Tier 1 (trigger, owner, inputs→outputs, ~25
+words; never load all bodies); Playbook body = Tier 2, target
+**80–200 lines** for lean, deep only when the topic earns it;
+canon/benchmarks/tool docs = Tier 3 linked. Gates (publish/spend/
+identity/device/listening) stay in Tier 2, never Tier 3.
+
+### 21A.2 Freedom matches fragility
+
+`[Sourced]` Anthropic: context is a public good — add only
+non-obvious domain knowledge; match instruction freedom to fragility
+(high = heuristics, medium = templates/pseudocode, low = exact
+scripts/sequence)
+(https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices).
+Tag each Playbook `[Proposal]`: **LOW** build/export/QC/gates (exact
+commands, scripts, expected output), **MED** implementation (template
++ parameters + budgets), **HIGH** level/art/story direction
+(heuristics + exemplars + anti-patterns + look verdict). Over-
+constraining HIGH work kills quality; under-constraining LOW work
+kills reproducibility. Deterministic checks belong in scripts, not
+prose each agent re-interprets (§16.3).
+
+### 21A.3 Template (lean default; deep adds evidence sections)
+
+```
+# NN — Title
+Trigger: <task words an agent would type> · Not this: <sibling → NN>
+Owner role / status candidate|active|deprecated / last_verified
+Freedom: LOW|MED|HIGH · Volatility: fast|medium|slow
+Outcome + Done-when (evidence, not effort):
+Inputs/prerequisites (paths, canon refs, gates):
+Rules (numbered, imperative, one action, expected evidence):
+Decision table (If → Then → Stop/escalate) where >1 condition nests:
+Checklist / gates XX1–XXn PASS|FAIL|NOT RUN|BLOCKED:
+Failure modes (what bad output looks like, how detected) + rollback:
+Report format (≤1–2k tokens, Playbook 74):
+Sources (title, exact URL, date) · Changelog (what/why/evidence):
+```
+
+Runbook anatomy converges on trigger, owner + last-tested,
+prerequisites, one-action steps with expected result and
+if-different branch, verification, rollback, escalation
+`[Sourced]` (https://safeguard.sh/resources/blog/disaster-runbook-anatomy-fields-every-runbook-needs;
+Google SRE playbooks: severity/impact, debugging, mitigation —
+https://sre.google/workbook/on-call/). Checklists verify; they are
+not procedure. Short repetitive task → 6–12-item checklist;
+branching → decision table, never nested prose.
+
+### 21A.4 Making workflow
+
+1. **Gap first:** Scout scores it (roles/17 §5); duplicate check by
+   id/title/aliases/headings/tags before any writing. Scattered =
+   merge/curation job; covered = section + cross-reference; absent +
+   scored = new file. List proposed topics to Neonyne first when
+   batch-adding; tell him if it already exists.
+2. **Brief = contract:** questions, decisions informed, exclusions
+   (localization/accessibility/marketing/monetization never
+   re-proposed), ≥3 reference games for substantial topics, return
+   format, label rules (§§0, 12.3).
+3. **Research tracks disjoint, single writer** synthesises by theme
+   (§§12, 16.2); contradictions and gaps stay visible.
+4. **Write for the fresh executor:** plain words, paths not memory,
+   numbers labelled [Sourced]/[Canon]/[Proposal]/[Unknown], gates
+   NOT RUN until run.
+5. **Independent check:** non-writer verifies sources say what is
+   claimed, no canon/direction conflict unflagged, no duplicate,
+   checklist usable. Makers never self-QC.
+6. **Land + sync same change** (standing rule): README index row,
+   BOUNDARIES ownership row, finder keywords + ROUTER regenerated,
+   studio counts/headers/lead ownership/STATUS, affected
+   roadmap/tickets. Not synced = not done.
+7. **Watch it used:** next dependent ticket names it in the brief;
+   continued improvisation is feedback on the Playbook, not a reason
+   for a second one.
+
+### 21A.5 Test the Playbook, not just the topic
+
+`[Sourced]` Evaluation-driven development: run representative tasks
+without the skill, document failures, build ≥3 scenarios, write
+minimal instructions, iterate with a fresh instance
+(Anthropic, above). Eclipsia fresh-executor test `[Proposal]`:
+one unseen ticket, fresh agent, router + Playbook only, no author
+help. Log routing correct?, hesitations/questions (each = a defect),
+skipped steps, evidence produced, time/tokens, PASS/FAIL vs
+Done-when. Fix the document, not the executor; retest. Repeat after
+Blazium/tool version changes and after any material rewrite.
+A Playbook nobody has executed is candidate, however fluent.
+
+### 21A.6 Lifecycle: govern the library as a product
+
+- **Ownership:** domain lead owns truth; Scout owns taxonomy, index,
+  retirement queue; independent QC approves promotion to active.
+  Blank/obsolete owner = orphan = repair queue `[Sourced]`
+  (https://skillmd.com/skills/rulebase-co/cx-knowledge-lifecycle).
+- **Versioning:** git history is the audit trail; bump version only
+  for material procedure/decision change, with what/why + trigger
+  (canon/engine/tool/benchmark change). Typo fixes don't bump.
+- **Freshness by trigger, then age** (§16.4 cadence): canon/master/
+  tool-version change, broken reference, failed ticket outcome beat
+  the calendar. Rank re-verification by usage × staleness × risk of
+  being wrong; `last_verified` moves only after material checking.
+- **Dedup/merge:** periodic lexical sweep of titles/headings/
+  objectives; humans decide merge vs distinct scope. Merged file
+  becomes a tombstone/redirect excluded from finder results —
+  deprecated text must leave retrieval, not just navigation
+  `[Sourced]` (https://www.agentstack.build/blog/best-practices-for-knowledge-management).
+- **Metrics:** finder queries, zero-result searches (→ aliases or
+  gap candidates), routing misses, fresh-test pass rate, defect/
+  rework attributed to the doc, last-tested age, token length.
+  Article count alone proves nothing. Low use alone does not prove
+  uselessness (gate Playbooks may be rare and vital).
+- **Prune:** ROT — redundant / outdated / trivial → merge, retire,
+  or delete (hash/reference-verified, reported; canon/provenance
+  kept labelled historical). A wrong Playbook is worse than none.
+  Split if >200 lines lean or two triggers; never grow by accretion.
+- **Docs-as-code gates `[Proposal]`:** script hard-fails duplicate
+  ids/titles, orphan files, stale generated ROUTER, broken internal
+  links/anchors, active Playbook without owner. External-link checks
+  scheduled, not blocking (failures may be outside our control).
+
+### 21A.7 Gates PM1–PM5 (all NOT RUN)
+
+- **PM1 Routing:** 10 sample task phrases route to the right
+  Playbook read-first; zero-result terms logged as aliases/gaps.
+- **PM2 Fresh-executor:** unseen ticket completed from router +
+  Playbook only; hesitations = defects fixed and retested.
+- **PM3 Sync:** README/BOUNDARIES/finder/ROUTER/studio counts and
+  ownership match the library in the same change.
+- **PM4 Freshness:** no active Playbook past review_due without a
+  STALE flag; trigger events re-verify affected files.
+- **PM5 Prune:** quarterly ROT sweep; duplicates merged, deprecated
+  removed from finder, orphans owned or retired.
+
 ## 22. Sources
 
 Methodology/evidence: NCBI Bookshelf *Systematic Review Methods*

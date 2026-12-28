@@ -12,6 +12,11 @@ Researched 2026-12-27. Eclipsia: story dark-fantasy action RPG, **3D isometric, 
 
 ---
 
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns vegetation craft/perf; canopy cluster scale, saturation ceiling and quiet-vs-focal detail follow 04 EF2/EF4 so trees stop competing with Elyra.
+
+
 ## 0. Verdict in one page
 
 1. **Solid geometry first, alpha cards second** `[Eclipsia proposal]`. Eclipsia's fixed ortho camera, pixel textures and phone GPU all argue against the classic realistic-foliage stack (hundreds of stacked alpha leaf cards). Tree canopies and bushes are **faceted solid volumes** (displaced icosphere/cone lobes, pixel-textured, vertex-colour AO) — opaque, no sorting, no discard, real shadows, clean occlusion fade. Alpha-scissor **cards** are reserved for things that are genuinely thin: ferns, flowers, reeds, ivy, hanging moss, pine-needle fringe; grass is geometry blades (§5.3). This is the single biggest performance and readability decision in this file; §4 gives the A/B test that could overturn it for canopies before the vertical slice locks.
@@ -882,6 +887,135 @@ corruption mechanism, bend in/out final, weaker phone unnamed (GR6 cannot
 PASS without it).
 
 
+### 17.11 Grass is a community, not a carpet (ecology → composition)
+
+§17.1–17.10 settled construction. This expansion owns **what mixture grows
+where, and what it means**. Real meadows are not one species at one height:
+grasses, broadleaf forbs and seasonal flowers occupy different heights and
+patches, shaped by moisture, soil, light, grazing/mowing and disturbance
+`[sourced: grassland ecology overview, accessed 2026-12-27]`. Copy the
+*structure*, not botany: the player reads variety, management and neglect.
+
+- **Three layers, always distinguishable** `[Eclipsia proposal]`: (1) ground
+  mat — texture + darkest value, carries coverage; (2) tuft layer — geometry
+  blades, carries silhouette and wind; (3) accent layer — seed heads, flower
+  drifts, ferns/reeds where wet/shaded, carries identity. A screen with only
+  layer 2 reads as green sticks; only layer 1 reads as felt.
+- **Dominance rule:** one grass family dominates a patch (60–80% of tufts),
+  one companion at 15–30%, accents ≤10% `[Eclipsia proposal]`. Equal mixes
+  read as noise/confetti; a single mesh everywhere reads as lawn. Change the
+  dominant, not every blade, to change place.
+- **Patch before plant:** compose in drifts 2–6 m across with soft,
+  overlapping edges; inside a drift vary height/tint, between drifts vary
+  dominant/height/order `[Eclipsia proposal]`. Hard circular scatter discs,
+  checkerboard alternation and straight material edges are review flags
+  (extends §17.3/§17.9).
+- **Ecotone gradients:** moisture, shade, trampling and fertility are fields,
+  not borders. Density/height/tint/species blend over 2–6 m at path, wall,
+  water, tree-canopy and field edges `[Eclipsia proposal]`. The mask field
+  (§17.4) must output all four; a density-only fade leaves a visible species
+  cliff.
+- **Disturbance tells the story:** mown = short, even, few accents; grazed =
+  short patches + taller refused clumps; trampled = bent/short along desire
+  lines, bare centre; neglected = tall, seed heads, invading scrub at edges;
+  battlefield = broken, dry, sparse, bare scars — never lush meadow with
+  props on top `[Eclipsia proposal]`. Management state is authored per zone
+  (§17.6), scatter only fills it.
+- **No purple/white accents** `[canon]`: flower drifts use West palette
+  (cream, gold, muted red/blue in small amounts); purple only as corruption
+  stage, white crystal never as flower/seed-head dressing.
+
+### 17.12 Briarford / Chapter 1 grass recipe `[Eclipsia proposal]`
+
+| Zone | Dominant / height | Accents + edge | Read |
+|---|---|---|---|
+| Plaza + planters | tended short tufts 0.12–0.22 m, sparse over stone | ordered flower beds, hedge base | civic, safe, corruption zero |
+| Street edges / yards | short–mid 0.18–0.32 m, worn at doors/gates | weeds at wall bases, bare thresholds | lived-in, paths obvious |
+| Orchard | mid 0.25–0.40 m rows, mown lanes ≥3 m sight lanes (§5.5) | clover-like pale drifts, fallen-fruit clearings | tended abundance |
+| Meadow / ford approach | meadow tufts 0.30–0.45 m in drifts | seed heads, one flower colour per drift, reeds only at water | wild but welcoming |
+| Battlefield / ruin edge | dry sparse 0.15–0.35 m, broken lean | bare scars, dead stems, scrub invading | aftermath, not pretty |
+| Sanctuary approach | healthy mid, even, light tips | pale/gold living accents, no crystal plants | restoration, calm |
+| Corruption edge (outside plaza) | thinning, grey-green, drooping, still | purple only as staged corruption (§12.3) | wrongness by loss of life first |
+
+Combat areas cap height so feet/telegraphs read (§10.3); tall meadow is for
+traversal/vista pockets, never arena floors. If a zone cannot be named from
+an unlabelled capture, its recipe is wrong (GR3).
+
+### 17.13 Colour, value and seed heads at phone size
+
+- **Value bands before hue:** root darkest, mid blade = ground family, tip
+  one step lighter; accent heads two steps lighter or one saturated step
+  `[Eclipsia proposal]`. Greyscale thumbnail must still show patch structure;
+  if patches vanish in greyscale they were hue noise.
+- **Hue drift is patch-scale:** warm dry drift beside cool wet drift reads
+  natural; per-blade random hue reads as static. Per-instance tint (§17.5)
+  stays inside the drift's band.
+- **Seed heads are silhouette punctuation:** a few taller, paler heads per
+  drift (≤10% of tufts) catch wind/light and mark meadow vs lawn. Every tuft
+  headed = wheat field; none = mown. Wheat/crops keep their row generator
+  (§17.6) and gold band; do not scatter seed heads into combat grass.
+- **Wind must be visible as weather, not vibration:** gust = travelling
+  bend + slight tip lightening across a drift; flutter is small and local
+  `[sourced: stylized-grass practice, accessed 2026-12-27]`. Roots planted,
+  bend grows with height², tip lowers as it bends; combined lean+wind+bend
+  is clamped so blades never fold through ground or telegraphs.
+- **Night:** grass drops value faster than paths/actors; tips keep a faint
+  separation from ground, accents dim first. Purple-vs-navy separation is
+  by value/shape/motion, never hue alone (`24`/`30`).
+
+### 17.14 Interaction tiers (gameplay, not simulation)
+
+1. **Bend (Chapter 1 candidate):** Elyra/NPC/enemy pushers (§17.7) part
+   tufts radially + down; recovery ~0.4–0.8 s, no permanent state
+   `[Eclipsia proposal]`. Must not hide feet, loot, interactables or
+   telegraph edges; disable/reduce in arenas if capture shows noise.
+2. **Trail memory (defer):** temporary flattened trail via a small fading
+   render-target/decal field only if a stealth/tracking beat needs it.
+   Cost, save/streaming and determinism reviewed first; not ambient polish.
+3. **Cut/burn/freeze (reject for Chapter 1):** destructible grass implies
+   state, respawn, loot/economy and performance systems Eclipsia has not
+   designed. Shard skills may *visually* ripple grass (bend tier) without
+   changing world state.
+- **Concealment:** tall grass never hides enemies/telegraphs by default.
+  If a future ambush uses grass, the tell (movement, sound, accent
+  disturbance) is authored and fair (`07`/`61` own enemy fairness).
+- **Sound interface:** footstep/rustle layer by zone density+height, gust
+  noise tied to the same wind field; audio owns mix (`14`), grass supplies
+  zone tags. Listening verdict is Neonyne's gate, NOT RUN.
+
+### 17.15 Authoring variants without multiplying meshes
+
+- Chapter 1 set stays lean (§17.6): `tuft_short / tuft_meadow / tuft_dry`
+  + wheat + reed + seed-head accent. New look = new drift recipe, tint band,
+  height scale (0.85–1.15) and accent mix before a new mesh
+  `[Eclipsia proposal]`; scale outside that band breaks blade width in
+  screen pixels (§17.2).
+- Variant sheet per mesh: front/iso/top, greyscale, day/night, max wind,
+  beside Elyra + house/tree references, at phone size. Maker checks +
+  Neonyne look verdict; no independent art-QC gate (`58 §11A`).
+- Naming/registry: `grass_<family>_<height>_<state>`; one registry entry
+  with budgets, material, mask behaviour and zones allowed. No duplicate
+  tuft meshes under different names (reuse rule); variants are data.
+
+### 17.16 Prototype order + gates GR9–GR12 (all NOT RUN)
+
+Prototype in this order, one variable at a time: drift recipe (dominance
+ratios) → ecotone width → seed-head density → gust lightening on/off →
+bend radius/recovery → night value drop → Low-tier drift preservation
+(fewer tufts, same patches — never uniform thinning that erases structure).
+
+| Gate | Pass condition |
+|---|---|
+| GR9 Community | unlabelled captures: checker names zone + management state; dominance/accent ratios in recipe; no confetti/checkerboard |
+| GR10 Ecotone | path/water/wall/canopy edges blend over authored width; no species/density cliff or straight edge |
+| GR11 Interaction | bend parts and recovers, feet/telegraphs/loot readable at max wind+bend; no state leak after leaving |
+| GR12 Tier parity | Low vs High same viewpoint: same drifts/zones/read, only density/detail reduced; device profile per GR6 |
+
+Honest limits: ecology is structure inspiration, not simulation; ratios,
+heights and recovery times are proposals until Briarford capture + device
+profile. No grass asset/shader/scatter exists yet under this section.
+
+
 ## 18. Sources
 Accessed 2026-12-27 unless a publication date is shown. Web sources are calibration/principle evidence, not Eclipsia measurements.
 - Godot docs — Standard Material 3D (transparency modes: alpha slow/no shadow, alpha scissor ideal for foliage, alpha hash dithered): https://docs.godotengine.org/en/4.3/tutorials/3d/standard_material_3d.html
@@ -899,5 +1033,6 @@ Accessed 2026-12-27 unless a publication date is shown. Web sources are calibrat
 - Mint foliage guide (tight-cut cards 40–65% coverage saving, <20% transparent margin, alpha cutoff 0.38–0.50, mip erosion, radial normals, realistic tri calibration): https://docs.mint.gg/guides/3d-foliage-and-speedtree-alpha-cards-wind-vertex-colors-and-billboards-guide
 - Foliage Prep (soft/radial canopy normals, wind colour channels, base origin): https://polyhart.itch.io/foliage-prep
 - Godot foliage wind shader examples (`INSTANCE_CUSTOM` phase, travelling gust, player bend, cull margin): https://gamecrew.ai/techniques/godot/multimesh-foliage-wind and https://godotshaders.com/shader/grass-wind-shader-swaying-blades-with-moving-gusts/
+- Grass ecology/composition expansion 2026-12-27: grassland/meadow structure https://regardingplanet.com/grass-meadow/ ; stylized grass art-first/clumps/gust lightening https://www.theboringblog.ai/posts/making-stylized-grass and https://www.quaternionstudios.com/blog/wind-you-can-see ; Godot gust/bend patterns https://godotshaders.com/shader/grass-wind-shader-swaying-blades-with-moving-gusts/ and https://hexaquo.at/pages/grass-rendering-series-part-3-animating-and-interacting-with-grass-in-godot/
 - Grass expansion 2026-12-27: vidar.games grass methods https://vidar.games/posts/grass-drawing-methods/ ; crossed cards/overdraw https://fragmentshack.com/posts/billboards-trees/ ; shell texturing https://appliedmanifold.com/guides/shell-texturing-moss/ ; pixel ground clusters https://pixeli.pebbly.space/knowledge/rules/65-ground-rocks-grass ; pixel tufts https://pixor.art/learn/pixel-art-grass/ ; stylized blade width/bend https://www.theboringblog.ai/posts/making-stylized-grass ; Ghost clumping/normals https://tigerabrodi.blog/grass-in-ghost-of-tsushima and https://www.threenames.dev/posts/grasslands ; Horizon ecotopes https://breakender.com/post/procedural-scatter-placing-millions-of-plants ; grounding/trail bands https://csarko.sh/research/grass-and-trail-realism ; crop rows https://www.dienerbrothers.de/blog/vegetation_system/ ; Blender scatter https://mekaigames.com/devlog/blender-geometry-nodes-scatter-props ; Godot decal limit https://docs.godotengine.org/en/4.2/classes/class_decal.html ; Terrain3D instancer (MultiMesh culling) https://terrain3d.readthedocs.io/en/stable/docs/instancer.html ; player bend pattern https://reeboolabs.itch.io/godot-grass-wind/devlog/1873667/make-godot-4-grass-bend-away-from-the-player-one-vec4-and-a-short-vertex-shader ; SimpleGrassTextured https://store.godotengine.org/asset/icterusgames/simplegrasstextured/ ; Android transparency cost https://developer.android.com/games/optimize/materials ; AGI frame profiler https://developer.android.com/agi/frame-trace/frame-profiler
 - Local playbooks cross-referenced (not duplicated): `01` camera, `03` prop budgets, `04` pixel textures/palette, `08` mobile performance, `15` VFX/telegraphs, `21` world/regions, `24` shader/lighting/occlusion fade, `26` procedural scatter, `41` asset pipeline/validation, `43` interiors/occlusion policy.

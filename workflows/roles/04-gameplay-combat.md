@@ -70,7 +70,7 @@ Eclipsia, success is four contracts:
 |---|---|
 | Player controller | Movement, turning, collision behaviour (slide, no corner snag), step/ramp handling, camera-follow interface |
 | Dash | Distance/duration/i-frames/cooldown-or-charges/cancel rules — all in config |
-| Input layer | Abstract actions over touch/gamepad/keyboard; buffering; rebindable; touch layout behaviour |
+| Input layer | Abstract actions over touch (mobile-only); buffering; rebindable; touch layout behaviour |
 | Shard forms | Dual Blades / Sword / Scythe combo chains, branch inputs, form switch, 3 skills + ultimate per form (L structure) |
 | Soft auto-aim | Deterministic target selection, steering limits, stickiness, release rules |
 | Enemy AI | State machines (idle/patrol/chase/windup/active/recovery/stagger/dead), perception, navigation use, archetype behaviours |
@@ -334,7 +334,7 @@ PASS/FAIL/BLOCKED/NOT RUN honestly; touch/device verdict NOT RUN until run.
 - [ ] Segmented HP bar; phase-start debug; victory changes world/story state
 
 **Mobile / technical**
-- [ ] Abstract action layer; touch + gamepad + keyboard same code path (S)
+- [ ] Abstract action layer over touch (S)
 - [ ] Touch targets ≥44 pt/48 dp, action buttons larger, safe areas respected (S)
 - [ ] Multitouch: move thumb never cancels action thumb (S)
 - [ ] Delta-time everywhere; state machines explicit; no UI hard-references (S)

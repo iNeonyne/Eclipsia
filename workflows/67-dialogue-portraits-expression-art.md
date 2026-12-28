@@ -753,3 +753,6 @@ on conflict.
 *End of Playbook 67 — DECISION-BLOCKED. Next action is the §11
 proof + §14 verdict ask, or a recorded decision to stay A+E. Nothing in this file authorises
 portrait production.*
+
+
+> **Crosslink 2026-12-28 Scout5:** Elyra damage-state stages/read owned by 31 §6A; portrait damage = one overlay layer above expression layer (never baked), expression ≠ stage. Gates G31-14…18 NOT RUN.

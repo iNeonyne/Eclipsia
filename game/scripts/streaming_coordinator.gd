@@ -11,12 +11,34 @@ extends Node
 ## caps) but no scene/resource is threaded-loaded or freed yet.
 ## That proves the decision loop in the live game; threaded loading,
 ## seam hitch and device residency remain Q-12 NOT RUN work.
+## 3D chunk contract (chunk_streaming.gd) is opt-in via
+## set_focus_3d()/claim_chunk(); its threaded adapter
+## (auto_threaded_loads) is default-off and device proof NOT RUN.
 
 const Streaming := preload("res://scripts/world/resource_streaming.gd")
+const Chunks := preload("res://scripts/world/chunk_streaming.gd")
+
+## Chunk contract signals (20 §10): emitted for every plan action.
+## With auto_threaded_loads off (default) the integrator executes
+## them; with it on, poll_threaded() below is the adapter.
+signal chunk_load_requested(id: String, scene_path: String)
+signal chunk_unload_requested(id: String)
+signal chunk_activate_requested(id: String)
+signal chunk_load_failed(id: String, reason: String)
 
 const TICK_SECONDS := 0.25 ## 4 Hz decision tick; dash crosses a cell in ~1 s.
 
 var core: ResourceStreaming = Streaming.new()
+## 3D chunk manifest/residency contract (scripts/world/
+## chunk_streaming.gd). Separate from the legacy 2D cell core:
+## driven only once set_focus_3d() is called, so existing Main
+## behaviour is unchanged until the integrator opts in.
+var chunks: ChunkStreaming = Chunks.default_west()
+var last_chunk_plan: Dictionary = {}
+var auto_threaded_loads := false ## opt-in threaded adapter
+var chunk_root: Node3D = null ## instances land here when auto
+var _focus_3d: Variant = null ## Vector3 once set
+var _threaded: Dictionary = {} ## id -> scene_path in flight
 var last_plan: Dictionary = {}
 var ticks := 0
 
@@ -73,8 +95,104 @@ func sync_to_save() -> void:
 		_save.set_world_delta(stable_id, core.get_delta(stable_id))
 
 
+## --- chunk contract (3D) ---------------------------------------
+
+func set_focus_3d(focus: Vector3) -> void:
+	_focus_3d = focus
+
+
+## One chunk decision tick at the 3D focus (no-op until set).
+## Emits request signals; returns the plan for the integrator.
+func tick_chunks() -> Dictionary:
+	if _focus_3d == null:
+		return {}
+	last_chunk_plan = chunks.update(_focus_3d)
+	for id: String in last_chunk_plan.get("load", []):
+		chunk_load_requested.emit(id, chunks.scene_path_of(id))
+		if auto_threaded_loads:
+			_start_threaded(id)
+	for id: String in last_chunk_plan.get("unload", []):
+		chunk_unload_requested.emit(id)
+		if auto_threaded_loads:
+			_free_chunk_instance(id)
+			chunks.complete_unload(id)
+	for id: String in last_chunk_plan.get("activate", []):
+		chunk_activate_requested.emit(id)
+	if auto_threaded_loads:
+		poll_threaded()
+	return last_chunk_plan
+
+
+## Fast-travel/interior claim: pin + queue the destination chunk
+## before teleporting; unpin_chunk() releases it after arrival.
+func claim_chunk(id: String, reason: String = "fast_travel") -> Dictionary:
+	if not chunks.pin(id, reason):
+		return {"ok": false, "reason": "unknown_id"}
+	var result := chunks.request_load(id)
+	if bool(result["ok"]) and String(result["reason"]) == "queued":
+		chunk_load_requested.emit(id, chunks.scene_path_of(id))
+		if auto_threaded_loads:
+			_start_threaded(id)
+	return result
+
+
+func unpin_chunk(id: String, reason: String = "fast_travel") -> bool:
+	return chunks.unpin(id, reason)
+
+
+func _start_threaded(id: String) -> void:
+	if _threaded.has(id) or not bool(chunks.begin_load(id)["ok"]):
+		return
+	var path := chunks.scene_path_of(id)
+	var err := ResourceLoader.load_threaded_request(path)
+	if err != OK:
+		chunks.fail_load(id)
+		chunk_load_failed.emit(id, "request_error_%d" % err)
+		return
+	_threaded[id] = path
+
+
+## Poll in-flight threaded loads; instantiate at most one chunk
+## per call (frame-budgeted activation, 20 §10.2). A dropped load
+## completes into cache and is never instantiated. Deltas must be
+## applied by the integrator before chunks.activate(id).
+func poll_threaded() -> int:
+	var done := 0
+	for id: String in _threaded.keys():
+		var path: String = _threaded[id]
+		var status := ResourceLoader.load_threaded_get_status(path)
+		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			continue
+		_threaded.erase(id)
+		if status != ResourceLoader.THREAD_LOAD_LOADED:
+			chunks.fail_load(id)
+			chunk_load_failed.emit(id, "threaded_status_%d" % status)
+			continue
+		var packed := ResourceLoader.load_threaded_get(path) as PackedScene
+		var result := chunks.complete_load(id)
+		if packed != null and chunk_root != null \
+				and String(result.get("reason", "")) != "dropped_to_cache" \
+				and chunk_root.get_node_or_null(id) == null:
+			var instance := packed.instantiate() as Node3D
+			instance.name = id
+			chunk_root.add_child(instance)
+		done += 1
+		break # one instantiation per poll: hitch budget
+	return done
+
+
+func _free_chunk_instance(id: String) -> void:
+	if chunk_root == null:
+		return
+	var instance := chunk_root.get_node_or_null(id)
+	if instance != null:
+		chunk_root.remove_child(instance)
+		instance.free()
+
+
 func stats() -> Dictionary:
 	var out := core.stats()
 	out["ticks"] = ticks
 	out["resident_ids"] = core.resident_ids()
+	out["chunks"] = chunks.stats()
 	return out

@@ -23,6 +23,11 @@
 
 ---
 
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns palette law/style lock; the numeric value/saturation/edge bands the town must hold behind Elyra are 04 EF3/EF4/EF5 — this file sets law, 04 sets bands.
+
+
 ## 1. Purpose — what this bible is for, and what it is not
 
 ### 1.1 The problem it solves

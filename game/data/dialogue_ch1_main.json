@@ -420,6 +420,7 @@
     {
      "id": "ch1_naming_choice",
      "type": "choice",
+     "choice_waiver": "single authored accept (66 V5 waiver): refusal would break the naming beat; no flag/branch is promised",
      "options": [
       {
        "id": "ch1_naming_choice_accept",
@@ -661,7 +662,8 @@
    ],
    "play_window": "ch1",
    "on_finish_sets": {
-    "flag_first_meal_done": true
+    "flag_first_meal_done": true,
+    "flag_region_west_open": true
    },
    "skip_policy": "not_before_first_viewing; skip returns retry and does not set flag_first_meal_done or seen",
    "completion_hook": "SecondBowlQuest.on_dialogue_finished()"
@@ -708,6 +710,18 @@
      "play_window": "ch1"
     },
     {
+     "id": "dlg_ch1_close_want_01",
+     "speaker": "nia",
+     "text": "Tomorrow I want the Millow herb run. Trust me. A healer's place is earned, isn't it?",
+     "next": "dlg_ch1_close_want_02"
+    },
+    {
+     "id": "dlg_ch1_close_want_02",
+     "speaker": "stage",
+     "text": "Maren does not answer. Downstairs, Alba keeps working.",
+     "next": "ch1_close_007"
+    },
+    {
      "id": "ch1_close_007",
      "speaker": "elyra",
      "text": "Good night, Nia. Good night, Maren Holt.",
@@ -717,12 +731,6 @@
      "id": "ch1_close_008",
      "speaker": "nia",
      "text": "Night, Elyra. Breakfast is not optional.",
-     "play_window": "ch1"
-    },
-    {
-     "id": "ch1_close_009",
-     "speaker": "stage",
-     "text": "Far behind them, the sanctuary light is still lit.",
      "play_window": "ch1"
     }
    ],

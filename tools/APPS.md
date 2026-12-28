@@ -342,3 +342,17 @@ skip Dialogic (alpha), inkgd (unmaintained), Interaction Kit, FoliageFlow.
   autoloads (DialogueManager, BeehaveGlobalMetrics, BeehaveGlobalDebugger)
   — plugin list alone doesn't; prefer release tags v4.3.0/v2.9.3 or pin
   commits deliberately. Headless debugger-error noise expected in CI.
+
+## Added 2026-12-28 (HD-2D tools, Neonyne directed)
+- COA Tools 2 2.2.1 GPL-3.0-or-later: `tools/blender-config/scripts/addons/coa_tools2` (src `tools/hd2d/coa_tools2` @ a7f2634, github.com/Aodaruma/coa_tools2). Blender 5.2.4 headless enable PASS. Authoring only → native Skeleton2D converter/bake; repo Godot importer unverified.
+- Pixelorama 1.2.5 MIT: `tools/pixelorama/pixelorama` (official Linux64 tar.gz sha256 a0fa82eae95abdad19154acd37962590e65b1a425e1784e68aee843203faabc9). Headless version PASS.
+- LibreSprite 1.3 GPL-2.0 REVIVED for HD-2D: `tools/apps/LibreSprite.AppImage` 94MB sha256 fd90bddda8135fe00f4a9a9c8c9ebd48f9b07e8782ab269be5c9efb1a851af30. --version PASS.
+- Importality 0.4.0 tag MIT (plugin.cfg 0.3.0): `tools/hd2d/importality` (github.com/nklbdev/godot-4-importality), editor-only, NOT integrated; Blazium headless editor load PASS scratch.
+- rectpack 0.2.2 Apache-2.0 + Pillow: `tools/hd2d/rectpack-venv`, pack smoke PASS.
+
+## Added 2026-12-28 (more HD-2D tools: cleanup/atlas/lighting)
+- Laigter 1.13.1 REVIVED GPL-3.0-or-later: `tools/laigter/laigter` wrapper (libEGL path + xvfb) → extracted AppImage sha256 775572e0fa6cdc9899666965b9a68e72a398dbb1a38b46db86e2fc41da89fa7c verified vs GitHub digest; 1.14.0 no Linux asset. Smoke Elyra 256x384: `_n/_s/_o` PASS same size, no alpha. Hero-exception only.
+- free-tex-packer-core 0.5.0 MIT: `tools/node-tools/node_modules/free-tex-packer-core` (npm --ignore-scripts). Smoke: 2 Elyra sprites, padding 4 extrude 2, GodotAtlas → PNG+.tpsheet PASS.
+- colorgram.py 1.2.0 MIT: `tools/hd2d/rectpack-venv`. Palette smoke PASS; mask alpha first.
+- Unfake.js CLI 0.3.0 MIT (Neonyne go 2026-12-28 despite execution-risk check): built `cargo build --release --locked -p unfake-cli` (Rust `tools/rust/`) → `tools/hd2d/unfake.js/target/release/unfake` 4.1M. Smoke Elyra 256x384: detect scale 7 (painterly, not true pixel grid — Track A no snap), quantize 64 same-size PASS, downscale s2 →127x191. Track B primary; libimagequant arm's-length local only, never embed/ship.
+- Sprite Fusion Pixel Snapper 1.0.0 MIT (Neonyne go 2026-12-28 despite check): built `cargo build --release --locked` → `tools/hd2d/spritefusion-pixel-snapper/target/release/spritefusion-pixel-snapper` 1.5M. Smoke Elyra 256x384 `--pixel-size 2` 64c →124x184 PASS. Track B cross-check only, never default detailed cast. Preview `your_files/hd2d-cleanup-smoke/cleanup_smoke_preview.png`.

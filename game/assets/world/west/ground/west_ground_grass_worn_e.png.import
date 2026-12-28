@@ -3,11 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4mjxj0d2svjj"
-valid=false
+path="res://.godot/imported/west_ground_grass_worn_e.png-303f4353c58279cc474363de9480e8ca.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/world/west/ground/west_ground_grass_worn_e.png"
+dest_files=["res://.godot/imported/west_ground_grass_worn_e.png-303f4353c58279cc474363de9480e8ca.ctex"]
 
 [params]
 

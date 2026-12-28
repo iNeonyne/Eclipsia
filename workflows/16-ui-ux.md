@@ -3,7 +3,7 @@
 > **Update 2026-12-27: mobile-only, no desktop (Neonyne). See `29-mobile-only-android.md`, which supersedes desktop scope in this file.**
 
 > **Project:** Eclipsia — dark-fantasy action RPG, isometric presentation,
-> Godot/Blazium, Android touch first + desktop keyboard/mouse/gamepad.
+> Godot/Blazium, Android touch only (mobile-only; §5.4 desktop parity below is historical/superseded).
 > **Identity:** deep navy surfaces, restrained gold trim, pale parchment-white
 > text, crystal-white accents for Elyra's shards. Text dialogue only.
 > **Status of numbers:** **(L)** locked Eclipsia rule from canon/brief,
@@ -38,7 +38,7 @@ Success, stated as testable outcomes:
 3. Dialogue is read, not mashed: speaker is unmistakable, choices look
    different from narration, missed lines are recoverable in a log.
 4. The same scenes hold on a small notched Android phone in landscape,
-   a tall 20:9 phone, a tablet, and a 16:9 / ultrawide desktop window,
+   a tall 20:9 phone and a tablet (mobile-only; no desktop window),
    with large-text and reduced-motion options on.
 5. Cropped of the world, a screenshot is still recognisably Eclipsia
    (navy/gold, shard geometry) and still passes contrast floors (§10).
@@ -57,7 +57,7 @@ An empty field is a blocker, not a detail to improvise mid-build.
 |---|---|
 | Player decision | What does the player decide/do here, in one verb? ("switch form", "confirm fast travel") |
 | Glance tier | Tier 0/1/2/3 per §4. If it cannot be tiered, it does not ship. |
-| Inputs | Touch / mouse / keyboard / gamepad paths, each complete; Android Back and Esc semantics. |
+| Inputs | Touch path complete; Android Back semantics. (Editor mouse/keyboard = debug only.) |
 | Pause rule | Does time pause, slow, or run? What happens if combat starts while open? |
 | Entry / exit | How opened, how closed, where focus lands on open and returns on close. |
 | Empty / error / locked | What shows with no items, no quest, offline save, locked form, insufficient resource? |
@@ -210,7 +210,7 @@ dialogue (HUD hidden except objective if relevant), cutscene/photo
 between HUD states are fades under `motion/panel`; elements never jump
 to new positions between states — they appear/disappear in place.
 
-## 5. Touch controls (Android first, desktop equal)
+## 5. Touch controls (Android only — mobile-only)
 
 Landscape two-thumb is the primary grip for an action RPG (S): left
 thumb moves, right thumb acts, thumbs never cross. Portrait is not a
@@ -267,9 +267,9 @@ must still not break if the OS rotates them.
   button reposition mode with reset. Repositioning is stored per device,
   clamped inside safe area, and resettable in one tap.
 
-### 5.4 Desktop parity
+### 5.4 Desktop parity — HISTORICAL, superseded 2026-12-27 (mobile-only, no desktop; do not build this)
 
-Keyboard/mouse and gamepad are first-class, not ports of touch:
+~~Keyboard/mouse and gamepad are first-class, not ports of touch:~~
 full focus navigation (§11), visible focus ring (gold, 2–3 px, offset),
 hover states distinct from focus states, keybind labels on skill icons
 that swap to gamepad glyphs when a pad was last used, remappable keys,
@@ -293,8 +293,8 @@ Text dialogue carries the story; presentation decides whether it is read.
   slow / normal / fast. Tap/click/key once = complete line, again =
   advance. Never require waiting for the typewriter to finish.
 - **Choices:** visually distinct from narration — indented rows with
-  gold diamond markers, ≥48 dp rows, focus/hover state, number-key and
-  gamepad selection, no timer unless the story explicitly demands one
+  gold diamond markers, ≥48 dp rows, touch-selected state, no timer
+  unless the story explicitly demands one (touch only, mobile-only)
   (and then the timer is shown and pausable in accessibility settings).
 - **Log/history:** every line and choice is recorded; log opens from
   dialogue and from pause, scrollable, speaker-labelled. Missing a line
@@ -325,7 +325,7 @@ Pause (world paused)
 ```
 
 - Depth limit: any goal reachable in **≤3 taps** from pause (T); back
-  always goes one level up, Android Back = Esc = on-screen back.
+  always goes one level up, Android Back = on-screen back.
 - Pause truly pauses combat timers, cooldowns and telegraphs; opening
   journal mid-boss is safe or explicitly blocked with a reason, never
   a death sentence.
@@ -350,7 +350,7 @@ fogged but silhouetted. Fast travel = select sanctuary → confirm card
 (name, region, danger note) → travel. Marker shapes differ by type
 (sanctuary diamond, objective gold diamond outline, vendor dot, danger
 triangle) so the map reads in greyscale. Pinch/scroll zoom on touch,
-wheel/keys on desktop, double-tap to centre on Elyra.
+double-tap to centre on Elyra (touch only).
 
 ### 7.4 Character, forms, inventory
 
@@ -447,10 +447,10 @@ unlocks and next chapter hook in one screen.
 
 ### 10.1 Every interactive element has five states
 
-Normal, hover/focus, pressed, disabled, selected — visually distinct
+Normal, pressed, disabled, selected — visually distinct (touch states)
 without relying on colour alone (S: unique style per button state).
-Focus (keyboard/gamepad) and hover (mouse) are different states and can
-coexist. Disabled explains itself on tap/hover: shake + reason toast
+Focus and hover are editor/debug states only on mobile-only; touch states can
+coexist. Disabled explains itself on tap: shake + reason toast
 ("Locked — Chapter 2", "Not enough crystal charge"), never silent refusal.
 
 Feedback priority is **visual first, then audio, then haptic** (S):
@@ -499,17 +499,16 @@ player reaches the first sanctuary without external help (§12).
   different treatment, UI still scales as canvas items.
 - UI scale setting maps to `get_window().content_scale_factor`,
   clamped 0.75–1.5 (S/T), applied live from Settings.
-- Landscape locked for gameplay on Android; desktop window resizable,
-  fullscreen/borderless options in Settings.
+- Landscape locked for gameplay on Android (mobile-only; no desktop window options).
 
 ### 11.2 Resolution matrix (all must pass §12)
 
 | Case | Example | What breaks first |
 |---|---|---|
-| 16:9 desktop | 1920×1080, 1280×720 | Baseline |
+| 16:9 phone landscape | 2400×1080 class | Baseline |
 | Tall phones 19.5:9–21:9 | 2400×1080 class | HUD drift to edges, joystick too far from skill cluster |
 | 4:3 / tablet | 2048×1536 class | Panels too wide, line length too long — cap panel width |
-| Ultrawide desktop | 3440×1440 | Objective/minimap stranded; cap HUD spread, centre panels |
+| Ultrawide phone 21:9 | 2520×1080 class | Objective/minimap stranded; cap HUD spread, centre panels |
 | Small window | 1280×800 | Text floor (§9), target floor (§5) |
 | Notched / cutout | punch-hole landscape | Controls under camera — safe area (§11.3) |
 
@@ -523,7 +522,7 @@ arrange children; a container child does not keep manual position.
 Query `DisplayServer.get_display_safe_area()` (Android/iOS; returns the
 unobscured rect where interactive controls should render, S) and
 `get_display_cutouts()` on Android, and inset the HUD root accordingly.
-Re-query on resize/rotation. Desktop falls back to the usable rect.
+Re-query on resize/rotation.
 No interactive element may sit inside a cutout or under the Android
 gesture bar; decorative panel bleed into those zones is fine.
 
@@ -566,7 +565,7 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
   game, `FontVariation` for synthesised weights, fallback fonts for
   missing glyphs, MSDF enabled so text stays crisp across UI scale (S).
 - Focus: first control grabs focus on menu open (`grab_focus()`),
-  `focus_mode = FOCUS_ALL` on everything gamepad must reach,
+  touch focus order on everything reachable by touch (mobile-only),
   `focus_neighbor_*` set only where automatic geometry guesses wrong (S).
   Closing a menu returns focus to the control that opened it.
 - Input: actions in the Input Map (`ui_accept`, `dash`, `skill_1`…),
@@ -624,10 +623,8 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
       or stolen touches; joystick floating and fixed modes both work.
 - [ ] Mis-tap test: 20 rapid dash/ultimate alternations, zero wrong
       activations (T threshold); destructive actions confirm.
-- [ ] Keyboard-only and gamepad-only completion of every menu task;
-      focus always visible, never lost, returns correctly on close.
-- [ ] Android Back / Esc behaviour correct at every depth; prompts
-      match last-used input device.
+- [ ] Touch-only completion of every menu task.
+- [ ] Android Back behaviour correct at every depth.
 
 **Readability & accessibility**
 - [ ] Contrast measured (not assumed): ≥4.5:1 text, ≥3:1 large/UI,

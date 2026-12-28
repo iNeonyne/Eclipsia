@@ -3,11 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cdlfxk5ocuqd"
-valid=false
+path="res://.godot/imported/west_ground_cracked_marble_worn_e.png-f22ce242d852d73f39a6a4e77fa6f1fb.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/world/west/ground/west_ground_cracked_marble_worn_e.png"
+dest_files=["res://.godot/imported/west_ground_cracked_marble_worn_e.png-f22ce242d852d73f39a6a4e77fa6f1fb.ctex"]
 
 [params]
 

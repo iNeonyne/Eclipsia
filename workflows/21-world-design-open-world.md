@@ -993,3 +993,150 @@ as linked.
 - [ ] Colour law intact at macro scale; corruption never in Briarford plaza
 - [ ] Open decisions (§16) routed to owners; canon questions to writers/Neonyne, never
   settled here
+
+## 19. Variety + natural-looking worlds + verticality (2026-12-27)
+
+Ownership: 21 owns macro variety/naturalness/verticality contracts; 06 town
+layout, 53 ground production, 45 vegetation, 26 scatter, 69 kit, 61 enemies,
+43 occlusion execute them. Neonyne direction: worlds must not look cramped,
+grid-like, repetitive, or flat.
+
+### 19.1 Variety is decisions, not asset count
+- `[Proposal]` A variant counts only if it changes ≥2 of: silhouette,
+  material/palette, behaviour, context, player decision. Colour/HP alone = 0.
+  Palette-only enemies/biomes rejected (Diablo-style recolour without new
+  abilities reads dated).
+- `[Sourced]` Reuse disguise: controlled rotation/scale/offset/density/
+  grouping; one base mesh × materials × damage can read as many props;
+  decals often beat extra models for perceived variety. Pure random scatter
+  rejected (mess, blocked paths, floaters).
+- `[Proposal]` Pixel-texture limit: 0.92–1.08 scale only rocks/crates/
+  barrels/foliage — never buildings/doors/NPCs/enemies (texel density +
+  readability break). Prefer mirror, material swap, attachments, damage
+  decals, dressing clusters.
+- `[Proposal]` Briarford houses: 3 footprints × 3 roofs × 3 wall
+  materials × 3 dressing clusters; no identical combo in one camera view
+  or 25 m; neighbours differ in roof silhouette + dressing. Inn/shrine/
+  forge/quest houses are unique heroes.
+- `[Proposal]` Region identity: differ in ≥4 of 6 — architecture silhouette,
+  ground/traversal, palette/materials, enemy-role mix, activity/reward,
+  weather/audio — plus one unique gameplay verb per region. Replace ≥30%
+  visible props + all hero props per region; shared kit underneath.
+- `[Proposal]` Enemies: roles (charger/ranged/area/splitter/support) over
+  reskins; ≤3 roles per mobile encounter; variant changes ≥2 of behaviour/
+  telegraph/silhouette/weakness/context (61 owns roster).
+- `[Proposal]` Activity template repeats ≤3×/region unless 4th changes verb,
+  stakes, terrain, composition, or reward type.
+
+### 19.2 Natural-looking: causes before decoration
+- `[Sourced]` Terrain first: layered noise + erosion, derive altitude/
+  slope/curvature/flow/sediment masks for materials + vegetation. Raw noise
+  = puffy; erosion makes valleys/ridges/drainage. (53/26 execute.)
+- `[Sourced]` Ecotones fade: noise-perturbed boundaries, blended
+  texture/density over a band. `[Proposal]` 4–10 m bands
+  (meadow→scrub→woodland; dry→damp→reeds→water); no material edge straight
+  >6 m.
+- `[Sourced]` Poisson-disk spacing alone looks park-like; add seed-dispersal
+  clustering, light competition, canopy gaps, species radii. `[Proposal]`
+  wild canopy 5–9 m, shrubs 1.2–2.5 m, grass clumps 0.5–1.1 m; density ×
+  moisture/slope/flow masks, zero on paths/plaza, sparse under canopy.
+  Orchard is the deliberate exception: contour rows jittered ±0.4 m,
+  yaw/scale ±15%, 5–10% missing/dead/young.
+- `[Sourced]` Settlements grow from desire paths between home/work/water/
+  market. `[Proposal]` Nodes first (ford, plaza/well, workshop, orchard
+  gate, shrine), then curved artery 3–3.8 m, lanes 1.8–2.4 m, yard paths
+  0.9–1.4 m; paths follow contours, cut corners, feather edges, wear at
+  nodes. Houses face their path: neighbour yaw differs 5–25°, setbacks
+  0–2.5 m, foundations follow terrace ±0.3–0.9 m, dense old core near
+  plaza, larger yards outward. Clutter clusters by job, never sprinkled.
+- `[Proposal]` Ford: diagonal gravel riffle, inner point bar, outer cut
+  bank, worn ramps, reeds set back, deeper pool downstream. Waterfall (if
+  used) 2–3.5 m upstream of crossing, wet rock/foam/mist, dry bypass.
+- `[Sourced]` Break tiling: macro variation + sibling textures + decals.
+  `[Proposal]` ground tile 2–4 m, macro variation 16–32 m, dirt decals
+  under eaves/gates/drip-lines/junctions; no striking feature in base tile.
+
+### 19.3 Verticality (iso-readable, not flat, not occluding)
+- `[Sourced]` 3–5 clear floor planes read better than many micro-steps.
+  `[Proposal]` Briarford planes: ford/floodplain 0–0.6 m, town terrace
+  1.2–2.5 m, orchard bench 2.5–4.5 m, backdrop hill/cliff 6–10 m. Every
+  screen should show ≥2 planes or a height landmark; flat plaza-only
+  screens fail review.
+- `[Proposal]` Slopes: combat/plaza <6°, paths 6–14° (switchbacks above),
+  grassy banks 15–30°, rock/cliff >45°. No long straight 90° wall: vary
+  cliff plan ±1–3 m, ledges/buttresses, talus apron at base.
+- `[Proposal]` Height layers: groundcover 0.2–0.5 m, fences/hedges
+  0.8–1.2 m, orchard canopy 3.5–5.5 m, houses 4–6.5 m, wild canopy
+  7–11 m, one landmark 9–12 m per town/area. Terraces: retaining edges
+  0.6–1.2 m, varied widths, ramps/steps only on desire lines. Roofs,
+  balconies, shrine terrace, orchard bench, ford banks give layered routes
+  and vistas; vertical shortcuts reward exploration (85 traversal owns
+  allowed verbs — no free climbing in Ch.1).
+- `[Sourced]` Iso roofs/trees hide characters/navigation. `[Proposal]`
+  Tall masses toward back of frame, low props foreground, 3 m sight
+  corridors to doors/ford/plaza, fade only the occluder covering
+  Elyra/enemies (43 owns mechanism), never whole buildings by default.
+  Foreground roofs occluding plaza = known greybox defect, fix by spacing/
+  height, not only fading. Cramped feel = widen streets/plaza + vary
+  setbacks before adding decoration.
+
+### 19.4 Gates (all NOT RUN)
+- **WLD11 Variety audit** — screenshot repeat check per view/25 m, greyscale
+  silhouette test, hide-the-art enemy-decision test. NOT RUN.
+- **WLD12 Naturalness audit** — no straight material edge >6 m, ecotone
+  bands present, desire-path logic readable, clutter by job. NOT RUN.
+- **WLD13 Verticality audit** — ≥2 planes/screen, slope bands, occlusion
+  walk (Elyra/enemies never hidden >1 s), landmark visible. NOT RUN.
+
+Sources: https://medium.com/@brunolorenz98/how-to-make-repeated-props-look-natural-in-unity-3f1b5559cf53 ·
+https://gessura.com/asset-library-on-a-budget/ · https://game.bobthief.com/en/monster-roles ·
+https://www.bsm3d.com/articles/houdini-heightfield-terrains.html ·
+https://abratabia.com/procedural-generation/procedural-terrain.php ·
+https://game-designers.net/verticality-in-level-design ·
+https://game.bobthief.com/en/procedural-forest ·
+https://www.pcgamesn.com/foundation/roads-desire-paths-city-builders ·
+https://cgaxis.com/texture-repetition-anti-tiling/ ·
+https://nyrvexstudios.com/isometric-viewpoint/
+
+## 20. Map size — minutes, not km² (2026-12-28)
+
+Ownership: 21 owns size/spacing numbers; 06 town morphology, 53 terrain,
+20 streaming implementation, 46 travel UX. Proposals, gates NOT RUN.
+Size is felt as travel time × density; gross rectangle is marketing.
+Always state gross / traversable / interior separately.
+
+- Keep full-game continent 1.8×1.8 km gross (3.24 km²), 1.2–1.5 km²
+  traversable (37–46%). At 5 m/s: 6.0 min edge-to-edge, 8.5 min
+  diagonal, sanctuaries 400–650 m = 80–130 s. Credible ONLY with a
+  meaningful beat every 40–60 s (200–300 m); sanctuary spacing alone
+  does not prevent empty travel. Per region ≈0.24–0.30 km² traversable
+  (≈500×550 m equivalent) — density must be exceptional, reuse across
+  chapters mandatory.
+- Chapter 1 slice: 600–800 m across, 0.25–0.40 km² traversable.
+  FAIL if Ch1 needs >0.5 km² authored. Prove town/fields/shrine/one
+  ruin/boss route before authoring continent.
+- Briarford village: 120–180 m across, 18–28 meaningful buildings,
+  gate→plaza ≤45 s, any service ≤60 s from plaza; >200 m = FAIL.
+  Regional capital 300–450 m across (below Novigrad ≈0.26 km² anchor;
+  White Orchard prologue ≈1.1 km² ≈ our whole traversable continent).
+- Density budget at 1.35 km² traversable: 5–8 landmarks, 12–18 major
+  POI, 30–45 minor, 80–120 micro-beats. Shrines/camps/shortcuts every
+  200–300 m on main routes; no main leg >3 min without combat/discovery/
+  dialogue/vista, no optional leg >5 min without shortcut back, no
+  >60 s empty travel on tested routes. Density = distinct beats, never
+  repeated camps/chests.
+- Comparisons are scope warnings, not targets: Elden Ring ≈13.5 km²
+  playable, Diablo IV ≈60 km², Genshin land ≈24 km², BotW ≈73 km² —
+  all 10–50× Eclipsia with mounts/climbing/vehicles/AAA teams.
+- Streaming proposal: 128 m chunks (15×15 continent, crossed ≈26 s),
+  load 5×5 around Elyra, simulate inner 3×3, one-chunk unload
+  hysteresis, distant landmarks as impostors/HLOD (52 trick stack).
+  Gates SZ1–SZ3 NOT RUN: zero pop-in in camera view, no frame >33 ms
+  crossing chunks on POCO target, fast-travel load ≤5 s; session loop
+  satisfying at 10–15 min, sanctuary→objective 2–4 min, never require
+  the 8.5-min diagonal.
+
+Sources: https://gamedesignerx.com/blog/minutes-per-landmark-designing-open-world-density-and-travel-time ·
+https://www.pcgamer.com/games/rpg/elden-ring-geographer-tests-rigorous-calculation-against-weed-fueled-horse-math-to-determine-the-exact-size-of-the-lands-between/ ·
+https://gamesizematters.com/compare/witcher-3-white-orchard-vs-witcher-3-novigrad ·
+https://www.gameanalytics.com/reports/2025-mobile-gaming-benchmarks

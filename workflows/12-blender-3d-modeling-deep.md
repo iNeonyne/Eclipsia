@@ -3,8 +3,9 @@
 ## Purpose and scope
 
 A deep, practical reference for learning and doing 3D modeling in Blender for
-**Eclipsia**: 3D isometric dark-fantasy action RPG, Godot/Blazium, mobile +
-desktop, stylized low/mid-poly models with pixel-style textures.
+**Eclipsia**: 3D isometric dark-fantasy action RPG, Godot/Blazium,
+mobile-only Android (keyboard = dev input only), stylized low/mid-poly
+models with pixel-style textures.
 
 This file deliberately does **not** repeat the asset-specific workflows:
 
@@ -907,6 +908,186 @@ default for kit pieces: change a parameter, regenerate the family,
 re-run gates. Hand-modeling is reserved for hero/organic shapes where
 parameters cannot express the form.
 
+## Layers in 3D models — deep dive (2026-12-27)
+
+"Layer" is not one system. Name the namespace every time, or agents
+talk past each other: **construction** (how the asset is built up),
+**authoring** (Blender collections/modifiers), **surface data**
+(UV/colour/attribute sets), **export primitive** (what GLB actually
+contains), **render** (Godot visual layers/alpha), **physics**
+(collision layer/mask — law in `60`, never this file). Texture-paint
+layers are `54` §9.1; this section is the model-side stack those
+paint layers land on. Ownership: `12` owns the layer model; `03`
+prop/kit execution, `69` building kits, `41` budgets/validation,
+`43` occlusion systems, `24` glow/lighting execution.
+
+### The construction layer stack `[Proposal]`
+
+Build in order; do not advance until the previous layer reads at
+gameplay size. Primary masses define silhouette, secondary forms
+explain construction, tertiary detail is surface marks — detail
+before silhouette is the classic failure [S21].
+
+| Layer | Contents | Eclipsia example (cottage) | Ships as |
+|---|---|---|---|
+| L0 proxies | collision, occluder, LOD/HLOD shells | 2–3 boxes, roof occluder | `-colonly`/`-occonly` nodes (41 §3.1), LOD meshes |
+| L1 primary shell | dominant masses, silhouette | walls + roof mass | joined static mesh |
+| L2 secondary construction | porch, chimney, dormer, beams, door/window frames | porch posts, chimney | joined, or separate if swapped/animated |
+| L3 trim / edge framing | corner boards, eaves, thresholds, foundation band, ridge caps | corner boards, step | trim-sheet UVs on shared material |
+| L4 surface detail | planks, stone courses, shingles, weave, painted pattern | shingle rows, plaster cracks | pixel texture (04/54), not geometry |
+| L5 marks / state | decals, damage, moss, signage, story marks | crack decal, navy banner | texture variant first; decal node second (see below) |
+| L6 dressing | removable clutter: barrels, crates, plants, lanterns, signs | barrel + herb pots | separate reusable props, instanced |
+| L7 emissive / glow | window light, crystal, lantern core | warm window panes | emissive region/mask on shared material first |
+| L8 variants | swaps of L2/L5/L6/L7 over one L1 | slate vs thatch roof, banner on/off | registry variant, never a duplicated shell |
+
+Rules:
+
+- **Variants swap upper layers, never duplicate L1.** A colour,
+  banner, moss, damage, or clutter change that copies the whole
+  asset is a duplicate model — banned (registry check first, 41).
+  Damage order: decal/tint → swap an L2 part → new shell only when
+  damage changes silhouette `[Proposal]`.
+- **Geometry vs texture vs decal vs separate mesh:** geometry for
+  anything changing silhouette, parallax, occlusion, shadow shape,
+  traversal, or interaction; texture for flat repeating surface
+  information; decals for localised cracks/stains/signage that
+  break repetition; separate mesh only when a part needs
+  independent reuse, animation, state swap, emissive control, LOD
+  removal, or different collision `[Proposal]`. Godot decals
+  project albedo/normal/ORM/emission in real time but create no
+  geometric detail [S22].
+- **Decals are not load-bearing.** Godot Mobile renderer supports
+  at most 8 decals per mesh resource (more can flicker) and
+  Compatibility does not support decals at all [S23]. Eclipsia's
+  renderer is Mobile-primary/Compatibility-fallback, so every
+  decal mark needs a fallback that still reads without it (texture
+  variant or L3 geometry), and identity-critical marks (heraldry,
+  corruption tells) never live only in a decal `[Proposal]`.
+- **Kitbash/modular layering:** plan the fewest reusable parts
+  first, merge parts with poor reuse value, share one trim sheet
+  across buildings/props, then break repetition with decals and
+  dressing [S24][S25]. One shared material/atlas family per region;
+  variants come from shell proportions, roof/trim swaps, palette
+  strips, dressing sets — in that cost order `[Proposal]`.
+- **Layer budget = draw-call budget.** Each separate mesh ×
+  material is a draw; joined static meshes and shared materials
+  cut state changes [S26]. L6 dressing normally gets no collision
+  and no occluder; repeated identical clutter uses shared
+  mesh/material or MultiMesh. Collision approximates L1+L2 with
+  1–5 boxes/capsules, never the render mesh; occluders only on
+  large opaque shells (walls/buildings occlude best) [S27]
+  `[Proposal counts]`.
+- **Transparency is the expensive layer.** Transparent objects
+  blend back-to-front; overlap means overdraw + sorting risk.
+  Prefer opaque, then alpha-scissor/cutout (foliage, fences,
+  tatters — hard pixel edges), reserve alpha-blend for glass,
+  smoke, true glow [S28]. Emissive is a mask region on the shared
+  material, not a transparent halo mesh, except animated focal
+  points (sanctuary crystal) `[Proposal]`. glTF alpha modes:
+  `OPAQUE` ignores alpha, `MASK` is binary vs cutoff, `BLEND`
+  composites — record the mode per material in the registry [S29].
+- **LOD strips layers top-down:** LOD1 drops L6 dressing and L5
+  marks, simplifies L3 trim; LOD2 keeps L1 + roofline-defining L2
+  only. An LOD that changes the roofline/silhouette pops — fail.
+  Godot auto-LOD + visibility ranges/HLOD can merge groups into
+  one proxy at distance [S30] `[Proposal order]`.
+
+### Authoring layers (Blender) — what survives GLB
+
+- **Collections** organise objects; excluding a collection from a
+  View Layer hides it from viewport/render/Outliner, eye-hide is
+  viewport-only per View Layer, camera-disable is render-wide
+  [S31]. Eclipsia contract (03/41): `EXPORT / REF / HIGH / cutters`,
+  export = EXPORT only. Extend inside EXPORT with subcollections
+  per construction layer (`shell / trim / dress / glow / proxy`)
+  so a layer can be toggled, audited, and variant-swapped without
+  hunting objects `[Proposal]`. Collections are authoring state:
+  they export only as optional empties, and an object in multiple
+  collections exports once, under the first found [S32] — never
+  encode gameplay meaning in collection membership alone.
+- **Modifier stack** evaluates top-to-bottom, each consuming the
+  previous result; order is the recipe (Mirror→Subdivision,
+  Boolean→Bevel differ reversed) [S33]. The stack itself does not
+  export — evaluated geometry does. `.blend` stays source of
+  truth; a GLB can never be un-layered back into the recipe [S32].
+- **Material slots do not blend or stack:** a face's
+  `material_index` picks one slot [S34]. Each slot normally becomes
+  a separate glTF primitive/surface ≈ a draw call, so slot count
+  is a budget line (41), not free organisation [S35].
+- **Surface-data layers:** UVs are face-corner data (seams split
+  vertices); colour attributes may be per-vertex or per-face-corner
+  with different seam behaviour; generic attributes carry
+  type/name/domain [S34]. Convention `[Proposal]`: `uv0_atlas` =
+  pixel-texture atlas (`TEXCOORD_0`), `uv1_lightmap` =
+  non-overlapping AO/lightmap only when required (`TEXCOORD_1`);
+  do not reserve UV1 for decals by default. Vertex colour exports
+  as `COLOR_0`; second colour sets, arbitrary named attributes,
+  and UVs beyond `TEXCOORD_1` are **at-risk until round-trip
+  tested** in Blender 5.2 → Blazium 0.9.149 [S32][S35].
+- **Shape keys** store alternative vertex positions → glTF morph
+  targets: deformation data (damage dents, door flex), not object
+  layers; drivers do not survive [S32]. Name `sk_<action>`,
+  lowercase snake_case per 41 §3.1; ban `.001`, `Material`,
+  `UVMap`, unnamed attributes in production assets `[Proposal]`.
+- **Node naming by layer** `[Proposal, extends 41 §3.1]`:
+  `<asset>_<part>` plus role suffix where needed —
+  `prop_briar_cottage_a_shell`, `…_trim`, `…_dress_barrel`,
+  `…_glow_window`, proxies keep Godot suffixes last
+  (`…-colonly`, `…-occonly`). Registry fields per asset: layer
+  list present, expected primitives/materials, UV/colour contract,
+  alpha mode per material, render-layer mask, physics layer/mask
+  (60), budgets, source `.blend` + GLB hash.
+
+### Runtime layers (Godot/Blazium) — three different bitmasks
+
+- **Render layers:** `VisualInstance3D.layers` is a 20-bit mask;
+  a camera sees the instance only if it intersects
+  `Camera3D.cull_mask`; the same mask scopes lights and decals.
+  It does **not** set draw order [S36]. Use for camera/light/decal
+  scoping (e.g. interior-only dressing), never as a sorting tool.
+- **Draw order** comes from material pipeline (opaque /
+  alpha-scissor / alpha-blend), `render_priority`, then depth;
+  `sorting_offset` nudges instance sorting [S37]. Alpha-scissor
+  avoids most sorting problems and casts shadows — the default
+  for pixel cutouts.
+- **Physics layers** (`collision_layer` = where a body exists,
+  `collision_mask` = what it scans) are an independent namespace
+  from render layers despite both being bitmasks [S38]. A ticket
+  that says "fix the layer" without the namespace is incomplete.
+
+### Audit + gates (all NOT RUN)
+
+Headless `bpy` audit `[Proposal]`: walk
+`view_layer.layer_collection` exclude/hide state; per object —
+collection membership, modifier type/order/visibility; per mesh —
+`uv_layers`, `color_attributes`, attributes, material slots +
+per-face `material_index`, shape keys; evaluate via depsgraph and
+record triangles, bounds, split-vertex growth, empty slots,
+duplicate names, unexpected `BLEND`/`doubleSided`. Then parse the
+GLB JSON and compare nodes/primitives/attributes/materials/morph
+targets against the registry, import into Blazium, and assert
+surfaces, UV2/colour availability, render/physics masks, alpha
+mode. A Blender-side pass alone does not prove survival.
+
+- **LY1 Layer-stack read:** L1 alone identifiable flat-black at
+  gameplay size; each added layer changes the read or is cut.
+- **LY2 Variant economy:** variant = L2/L5/L6/L7 swap over shared
+  L1; zero duplicated shells in registry for colour/dressing.
+- **LY3 Decal fallback:** asset reads correctly with decals off
+  (Compatibility) and ≤8 decals/mesh on Mobile.
+- **LY4 Export survival:** registry contract (primitives, UV/colour
+  sets, alpha modes, masks) matches GLB + Blazium import exactly.
+- **LY5 Layer cost:** per-asset draws/materials/transparent area
+  within 41 budget at gameplay view; LOD strips top-down, no
+  silhouette pop.
+
+Anti-patterns: tertiary detail before silhouette; evenly detailed
+surfaces; separate mesh per nail/plank; baked-in clutter blocking
+reuse; transparent glow stacks; decals as primary construction;
+collision/occluder copied from detailed geometry; "variants" that
+are full duplicates; gameplay meaning hidden in Blender-only
+organisation that GLB drops.
+
 ## Common mistakes (field guide)
 
 | Mistake | Symptom | Fix |
@@ -1003,6 +1184,68 @@ substantial work).
 - [ ] Animation/deformation pose tests pass (characters/cloth, files 02/05)
 - [ ] Status labelled blockout / candidate / final; final only via independent QC
 
+## Professional workflow + tricks (2026-12-28)
+
+How studios actually ship a model: a chain of cheap-to-fix stages, each
+with an owner, a defined output, and a review gate before detail locks
+[S39][S40]. Detail never rescues a wrong earlier stage; a rig that
+cannot hold a pose sends work back to retopology, so test early [S40].
+
+### The chain (gate = do not proceed until true)
+
+| Stage | Output | Gate / common failure |
+|---|---|---|
+| 1 Brief+reference | Concept/turnaround, scale, budgets (tris/materials/texture), naming, where seen (iso/dialogue/far) | No budget/scale = every later stage guesses [S39] |
+| 2 Blockout | Primitives at true scale in greybox beside Elyra/door reference | Silhouette + footprint read flat-black at gameplay size; reviewed only in isolation = wrong size in level |
+| 3 High-poly/sculpt | Form source, polycount free; primary→secondary→tertiary only | Forms approved before retopo; detail finer than bake/texture can carry is wasted |
+| 4 Retopo/low-poly | Game mesh in budget, loops where it bends | Silhouette match, edge flow at joints; polys on flats while outline facets = fail |
+| 5 UV | Seams hidden/hard-edge/material borders, one texel density | Density ±10% of lock; stretch check; padding/dilation for mips |
+| 6 Bake | Normal/AO/curvature high→low with cage, matched scale/names | No skew/waviness; mirrored shells offset; sRGB albedo vs linear data maps |
+| 7 Texture/lookdev | Material zones, palette law, value hierarchy | Reads at 25% shrink + gameplay camera, day/night; paint never fixes flat form |
+| 8 Rig/weights (if moves) | Bones, weights, acceptance poses | Extreme poses tested before animation/detail locks; volume loss fixed by loops/correctives |
+| 9 LOD/collision | LOD1 ~50%, LOD2 ~25%, simple collision, visibility range | Silhouette holds at swap distance; weights rechecked per LOD |
+| 10 Engine proof | GLB in Blazium, gameplay camera, phone res, draw/tris audit | Candidate until Neonyne look verdict; device/FPS separate gate, never claimed from desktop |
+
+Routes differ by asset: crate = blockout→tiling texture; hero character
+= full chain; Elyra = one source, dialogue/gameplay/far densities
+(file 52 trick stack), concept sheet is the goal, shape before textures.
+
+### Professional tricks worth stealing
+
+- **Greybox from the kit itself:** lock grid module, pivot convention,
+  texel density first; block out with kit proxies so final pieces swap
+  in without rebuilding the level [S41]. Eclipsia: 64 px/m lock.
+- **Trim sheets + tiling + decals + vertex paint:** one shared sheet
+  mapped by UV bands gives dozens of objects one material/draw call;
+  tiling carries large flats, decals/vertex colour break repetition
+  (dirt, moss, wear) without new textures [S42]. Cheapest variation
+  order: vertex colour → decal → material variant → new geometry.
+- **Sculpt big-to-small, asymmetry last:** mirror while building,
+  break symmetry only in final detail; keep a clean low base
+  (multires) so proportions stay editable and baking stays clean.
+- **Bake masks, paint smart:** curvature/AO/position masks drive edge
+  wear, grime in cavities, dust on up-faces procedurally instead of
+  hand-painting every prop; masks also feed shader damage/corruption.
+- **Reference discipline:** anatomy/garment/material photos + scale
+  figure in scene always; resolve what concept hides (back, fastenings)
+  in blockout, not in texture.
+- **Non-destructive stack:** modifiers/collections per layer (above),
+  high/low named pairs, versioned files (`_v4`, never overwrite the
+  approved pass), deterministic scripts with audit numbers printed.
+- **Review like a lead:** turntable + flat-black + wireframe +
+  gameplay-distance capture, one contact sheet per pass; critique
+  ranked P0 identity/silhouette → P1 form → P2 detail; maker checks +
+  Neonyne look verdict (no art-QC gate), code QC unchanged.
+- **Budget by screen, not ego:** spend tris where outline/deformation/
+  focal time demand (file 41 §5.7 shares); delete covered/hidden
+  geometry; interior detail is texture territory at iso distance.
+- **Early engine test:** import the blockout, not the finished model —
+  scale, pivot, facing, material count and draw calls fail cheap there.
+
+Gates PW1–PW3 NOT RUN: one asset taken brief→engine proof through all
+10 gates with numbers recorded; trim-sheet kit piece sharing one
+material across ≥10 props; Elyra dialogue↔gameplay density swap capture.
+
 ## Sources
 
 Own wording throughout; sources are calibration and method references.
@@ -1028,3 +1271,25 @@ Eclipsia proposals above require in-engine/device validation.
 - [S18] Blender→Godot glTF export reference (what does not export, bake-first list): https://github.com/buckster123/hermes-vr-devkit/blob/HEAD/skills/blender-godot-pipeline/references/gltf-export.md
 - [S19] Blender scripting headless (background mode, `--` args, `--python-exit-code`): https://github.com/TerminalSkills/skills/blob/main/skills/blender-scripting/SKILL.md
 - [S20] Headless batch scripting (factory-startup, bpy.data over bpy.ops, context limits): https://github.com/tmhsdigital/blender-developer-tools/blob/HEAD/skills/headless-batch-scripting/SKILL.md
+- [S21] Primary/secondary/tertiary forms (silhouette → construction → surface marks, in order): https://nhance-school.com/tools/glossary/primary-secondary-tertiary-forms
+- [S22] Godot decals (real-time projection, albedo/normal/ORM/emission, no geometric detail): https://docs.godotengine.org/en/4.2/tutorials/3d/using_decals.html
+- [S23] Godot Decal class limits (Mobile ≤8 decals/mesh, Compatibility unsupported): https://docs.godotengine.org/en/4.2/classes/class_decal.html
+- [S24] Modular environment + trim sheets + decals breakdown: https://80.lv/articles/005cg-001agt-sanxia-street-1940-modular-approach-trim-sheets-decals
+- [S25] Stylized medieval building (modular pieces, one trim sheet, variation): https://80.lv/articles/creating-a-stylized-medieval-building-in-3ds-max-UE5-substance-3D
+- [S26] Godot GPU optimization (materials/draw calls, joining static meshes, atlases): https://trinovantes.github.io/godot-docs/tutorials/performance/gpu_optimization.html
+- [S27] Godot occlusion culling (large occluders, Mobile renderer benefit): https://docs.godotengine.org/pt-br/4.5/_sources/tutorials/3d/occlusion_culling.rst.txt
+- [S28] Optimizing 3D performance (transparency sorting/overdraw, cutout preference): https://docs.godotengine.org/en/3.2/tutorials/optimization/optimizing_3d_performance.html
+- [S29] glTF material schema (OPAQUE/MASK/BLEND alpha modes): https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/schema/material.schema.json
+- [S30] Godot mesh LOD + visibility ranges/HLOD: https://docs.godotengine.org/en/4.3/tutorials/3d/mesh_lod.html · https://docs.godotengine.org/en/4.0/tutorials/3d/visibility_ranges.html
+- [S31] Blender Outliner (collections, View Layer exclude/hide semantics): https://docs.blender.org/manual/nb/4.3/editors/outliner/interface.html
+- [S32] Blender glTF exporter (what survives: evaluated geometry, UV/colour sets, morph targets, extras; collections as empties): https://docs.blender.org/manual/de/4.2/addons/import_export/scene_gltf2.html
+- [S33] Blender modifier stack order (top-to-bottom evaluation): https://3dai.in/guides/blender-modifiers-explained
+- [S34] Blender attributes reference (domains, face-corner UV/colour, material_index): https://docs.blender.org/manual/de/4.0/modeling/geometry_nodes/attributes_reference.html
+- [S35] glTF attributes/primitives (one topology+attribute set+material per primitive): https://fileformats.org/3d/scene/gltf/attributes/
+- [S36] Godot VisualInstance3D (20-bit layers mask, cull_mask, light/decal scoping): https://docs.godotengine.org/en/4.1/classes/class_visualinstance3d.html
+- [S37] Godot StandardMaterial3D (alpha pipelines, render_priority, sorting): https://docs.godotengine.org/en/4.3/tutorials/3d/standard_material_3d.html
+- [S38] Godot physics layers vs masks (independent namespace): https://docs.godotengine.org/en/4.0/getting_started/first_3d_game/06.jump_and_squash.html
+- [S39] Game asset pipeline stages/gates/failures: https://3dmodelingservice.com/game-asset-creation-pipeline/
+- [S40] Character pipeline chain, retopo/bake/rig/LOD dependencies: https://blog.pixelstudiosinc.com/game-animation-pipeline
+- [S41] Modular kit contract: grid/pivot/texel lock, greybox from kit proxies: https://www.strayspark.studio/blog/modular-kit-workflow-greybox-to-final-ue5
+- [S42] Trim sheets/tiling/decals/vertex blending in environment art: https://tomstrzal.com/game-environment-art/

@@ -7,6 +7,7 @@ config_version=5
 config/name="Eclipsia"
 config/description="Story action RPG — 3D isometric, mobile-only Android. Chapter 1 in production; 2D slice deleted 2026-12-27."
 run/main_scene="res://scenes/main.tscn"
+config/icon="res://assets/ui/icon_project_512.png"
 run/max_fps=60
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.008, 0.008, 0.024, 1)

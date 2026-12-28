@@ -1,5 +1,7 @@
 # Playbook Boundaries — who owns what (anti-redundancy / anti-conflict)
 
+> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+
 Created 2026-12-27 audit. **This file is the tie-breaker when two
 Playbooks say different things.** Canon (`gdd-canon.md`) + master
 directive + Neonyne's latest direction still win over everything here.
@@ -26,7 +28,7 @@ directive + Neonyne's latest direction still win over everything here.
    01/20 on interiors; 46 beats 16/29 on minimap; 52 beats 08/24 on
    renderer cost; 48 beats 19 on ultimate cost; 49 beats 19 on tree;
    53 beats 06/26 on ground production; 54 beats 04 on making craft;
-   55 beats 13/42 on staging; 62–66 beat 13/59 on chapter structure/arcs/scene craft/branching/narrative state; 75–84 own their scout-gap subjects (puzzle/status/targeting/cooking/restoration/secrets/factions/vendors/front-end/dev tools); 85–89 own theirs (traversal/wildlife/dynamic events/minigames-trials/festivals); 56 beats 40 on content data;
+   55 beats 13/42 on staging; 62–66 beat 13/59 on chapter structure/arcs/scene craft/branching/narrative state; 75–84 own their scout-gap subjects (puzzle/status/targeting/cooking/restoration/secrets/factions/vendors/front-end/dev tools); 85–89 own theirs (traversal/wildlife/dynamic events/minigames-trials/festivals); 90–94 own theirs (traps-hazards/breakables/death-respawn/crafting-alchemy/replay-ng+); 56 beats 40 on content data;
    57 beats 40/27 on automation pipeline; 60 beats 01/40/53 on
    controller/physics/collision; 61 beats 17/31 on roster composition;
    21 (expanded) beats 46 on sanctuary spacing metres/minutes, 46 keeps
@@ -35,14 +37,36 @@ directive + Neonyne's latest direction still win over everything here.
    provisional table below. Numbers are proposals, not facts.
 6. **Roles own RACI/handoffs, topics own rules/numbers.** A number in
    `roles/` that differs from its topic is wrong by definition.
-7. **Deleted tools are not routes.** Tiled, LibreSprite, pixfix,
-   spritefusion-normals, Laigter, SpriteTerrain, spright, pngquant,
-   PixelLight zip, Rust toolchain, Pixelorama, OpenCode, cosprite,
-   sprite-gen, rembg: deleted 2026-12-27 (or earlier). Their tool
-   files are historical records with a DELETED banner — never run,
-   never re-download without Neonyne go.
+7. **Deleted tools are not routes; revived tools are fenced routes
+   (reconciled 2026-12-28, cycle2 docs sync).**
+   - **REVIVED/installed 2026-12-28 for HD-2D (Neonyne directed):**
+     LibreSprite 1.3 (indexed/palette/tag/batch CLI; Krita primary
+     painting), Laigter 1.13.1 (hero-exception sprite normals only,
+     never mixed generators in a set), Pixelorama 1.2.5 (frame/tag
+     authoring, headless sheet export; no per-tool file — owner 22).
+     Also installed, owned by 22 with no per-tool file (tool-file
+     count stays 31): COA Tools 2 (Blender authoring only),
+     Importality (editor-only, NOT integrated), rectpack,
+     free-tex-packer-core, colorgram.py. Record: `tools/APPS.md`.
+   - **Still DELETED, never run/re-download without Neonyne go:**
+     Tiled, pixfix, spritefusion-normals, SpriteTerrain, spright,
+     pngquant, PixelLight zip (project addon copy only, verify
+     before use), OpenCode, cosprite, sprite-gen, rembg. Their tool
+     files are historical records with a DELETED banner.
+   - **BLOCKED clones, do not build/run:** Unfaker +
+     spritefusion-pixel-snapper in `tools/hd2d/` failed execution-
+     risk check 2026-12-28 (120/22); needs explicit Neonyne go.
+   - **Rust toolchain anomaly:** deleted 2026-12-27 but present on
+     disk again 2026-12-28 (`tools/rust/`, ~1.1 GB, unrecorded in
+     APPS.md) — not an approved route; coordinator to confirm
+     keep-for-ticket or delete. Do not route work to it meanwhile.
 8. Excluded, never re-propose: localization, accessibility,
    marketing, monetization. Sections mentioning them are historical.
+9. **NOT-RUN aging (audit order 1):** every NOT RUN is date-stamped with owner +
+   unblock condition and ages in each digest (`studio/04-GATES-AND-QC.md` §4).
+   Gate/critical-path NOT RUN older than 1 cycle, or any NOT RUN older than
+   3 cycles, escalates to coordinator cut/re-scope/Neonyne decision packet —
+   it is never silently carried, and dependent Done/gate claims stay blocked.
 
 ## Ownership table (one owner per subject)
 
@@ -50,7 +74,8 @@ directive + Neonyne's latest direction still win over everything here.
 |---|---|---|
 | Iso design contract, pitch vocabulary, arena readability | **50** | 01 (engine recipe), 06, 43 |
 | Camera rig implementation in Blazium | **01** | 50, 28 |
-| Renderer choice, frame cost, presets, resolution scale, MSAA | **52** | 24 (look), 08 (device-proof gate), 28, 29 |
+| 2D sprite characters in 3D iso world / HD-2D presentation (§11) | **01** | 04 (pixel design/HD-2D reference), 30/31 (look/identity), 05/25 (animation), 52 (renderer cost) |
+| Renderer choice, frame cost, presets, resolution scale, MSAA, trick stack §17 (LOD/HLOD/impostor/instancing/atlas/vertex-colour/pooling/streaming adoption) | **52** | 24 (look), 08 (device-proof gate), 28, 29 |
 | Shader/lighting look, day/night, emissive, occlusion fade + lighting placement/meaning §16 (value/focal, practicals, region cards) | **24** (expanded 2026-12-27) | 52 (cost), 30 (palette), 72 (weather/clock), 15 (VFX), 06 (layout) |
 | Device tiers, touch layout, safe areas, 60 FPS design target | **29** | 08, 16, 52 |
 | Mobile performance proof / profiling gate checklist | **08** | 52, 29, 40 |
@@ -68,23 +93,23 @@ directive + Neonyne's latest direction still win over everything here.
 | Ambient NPC behaviour, town life, companion follower | **47** | 17, 42, 31 (NPC identity/look/kit) |
 | Interaction system, prompts, interactables | **42** | 16, 13 |
 | Map/navigation UX, markers, fast-travel UX | **46** | 16, 21, 20 |
-| Single-map design + production: map types/topologies, town/level/dungeon/arena layout, greybox→final pipeline, map validation | **06** (expanded 2026-12-27) | 21 (macro/spacing), 46 (map UX), 53 (ground), 50 (iso/arena readability), 60 (collision), 69 (kit grid), 43, 47, 20, 61 |
-| Macro world, regions, routes, gating, continent scale, POI/sanctuary spacing | **21** (expanded 2026-12-27) | 06, 20, 26, 46 (map/fast-travel UX), 59, 61 |
-| Environment storytelling, dressing, clutter | **32** | 06, 13, 30, 59 |
+| Single-map design + production: map types/topologies, town/level/dungeon/arena layout, greybox→final pipeline, map validation, city/town morphology+frontage+level integration §15 | **06** (expanded 2026-12-28) | 21 (macro/spacing), 46 (map UX), 53 (ground), 50 (iso/arena readability), 60 (collision), 69 (kit grid), 43, 47, 20, 61 |
+| Macro world, regions, routes, gating, continent scale, POI/sanctuary spacing, variety/natural-looking/verticality contracts, map size/travel-minutes §20 | **21** (expanded 2026-12-28) | 06, 20, 26, 46 (map/fast-travel UX), 59, 61 |
+| Environment storytelling, dressing, clutter, worldbuilding + asset placement craft (§13), story→game prop translation (§14 beat→hero/supporting/ambient, state variants, brief=registry) | **32** (expanded 2026-12-27) | 06, 13, 21, 26, 30, 59 |
 | Interiors, roof/occlusion transitions | **43** | 01, 20, 50 |
-| Vegetation/foliage incl. grass production (§17) | **45** | 26, 04, 53 |
-| Terrain, ground, roads, water production | **53** | 06, 21, 26, 45, 50 |
+| Vegetation/foliage incl. grass production + community/ecology (§17) | **45** | 26, 04, 53, 86 (wildlife tells), 14 (rustle mix) |
+| Terrain, ground, roads, water production + water physics (§9.5–9.10), landform/erosion/slope-aspect §18 | **53** (expanded 2026-12-28) | 06, 21, 26, 45, 50, 85 (verbs), 60 (controller) |
 | Procedural generation/scatter | **26** | 21, 45 |
-| Character design (look, silhouette, cast family) + NPC identity/kit/registry (§7.4–7.11) | **31** (expanded 2026-12-27) | 30 (palette), 02 (modelling), 47 (behaviour/schedules), 13 (dialogue/quests), 67 (portraits) |
-| Character modelling craft | **02** | 12, 41 |
+| Character design (look, silhouette, cast family) + NPC identity/kit/registry (§7.4–7.11) + **2D character design for bigger HD-2D cast (§7.12: size/proportions/8-dir sheet/anti-clone/mirroring/design-for-rig)** | **31** (expanded 2026-12-27 + 2026-12-28) | 30 (palette/concept), 01 §11 (HD-2D presentation), 04 (pixel craft), 05 §16D (2D rig), 02 (3D modelling, stopped for MC), 47 (behaviour), 13 (dialogue/quests), 67 (portraits) |
+| Character modelling craft incl. human anatomy/proportions, base-mesh variants, outfit layering, image-to-3D intake, prompt making for sheets, semi-realistic anime reference study — general craft only, distinctive copyrighted design never copied, VRoid/VRM template intake + licence law, hair construction/cast hair system/VRoid hair intake, clothing 3D volume/fold geometry (deep dives 2026-12-28) | **02** | 12, 31 (identity), 41 (licence/manifest), 05 (rig) |
 | Prop modelling craft + reuse/parts library | **03** (expanded 2026-12-27) | 12, 41, 69 (buildings) |
-| Deep Blender technique | **12** | 02, 03 |
-| Rig/animation craft + animation content/procedural layer | **05** (§16A animation + §16B rig deep dives 2026-12-27) | 25 (feel/timing), 02, 70 (shard assembly), 47 (NPC behaviour), 61 (enemy jobs) |
-| Pixel-art style for 3D execution (pillars, references, texel/screen maths, snapping, sampling/shimmer) + pixel textures/texel density | **04** (expanded 2026-12-27) | 30 (palette law/concept), 54 (paint craft), 24 (lighting), 52 (renderer cost), 41, 58 §11A (verdicts) |
+| Deep Blender technique + **layers in 3D models (construction stack L0–L8, authoring/surface-data/export/render layer namespaces; physics layers stay 60, paint layers stay 54)** | **12** (expanded 2026-12-27; professional workflow/tricks 2026-12-28) | 02, 03, 41, 43, 69 |
+| Rig/animation craft + animation content/procedural layer + jiggle/secondary-motion tuning §8A + **playable character contract §16C** (control-return/cancel, deformation extremes, gameplay↔dialogue swap) + **2D skeletal cutout/mesh-deform rigging §16D + 2D animation method/frame maths §16E** (hybrid rigid/deformed parts, native Skeleton2D, live-viewport vs baked atlas, direction sets, rig-vs-redrawn clip split, smear/contact craft, ms uneven holds) | **05** (§16A animation + §16B rig + §16C playable + §16D 2D rigging + §16E 2D animation 2026-12-28, §8A jiggle 2026-12-27) | 25 (feel/timing), 02, 70 (shard assembly), 47 (NPC behaviour), 61 (enemy jobs) |
+| Pixel-art style for 3D execution (pillars, references, texel/screen maths, snapping, sampling/shimmer) + pixel textures/texel density + **pixel design for bigger HD-2D characters (canvas/grid, clusters, selout, cast palette ramps, 8-dir economy) + environment↔detailed-2D-cast cohesion (density ratio 128px/m town, detail/value/saturation hierarchy, selout vs town edges, H-ratio scale, grounding/shared-light gates EF1–EF9) + sprite lighting-map authoring/clamped response (SL1–SL8)** | **04** (expanded 2026-12-27 + 2026-12-28) | 01 (presentation/mechanics), 03/53/69 (density/H-scale consumers), 06 (layout), 24 (lighting rig), 30 (palette law), 31 (identity), 41 (validation), 43/45, 52 (renderer cost), 54 (paint craft), 58 (EF9 verdict method), 120 (cleanup targets) |
 | Hand-painted pixel-texture making craft (paint/bake/trim/atlas/clusters) | **54** | 04 (density numbers), 30, 41 |
 | Art direction, style lock, colour law + palette construction/governance/testing (§4.6–4.10) + **concept art production process §8A** (stages/variants/selection/handoff/AI governance) + **concept art for 3D models §8B** (model-ready sheet spec: ortho turnaround/alignment, construction/parts, material + geometry-vs-texture callouts, AI view audit) | **30** (expanded 2026-12-27) | 04 (texel execution), 24 (lighting), 31 (cast look), 54 (paint craft), 72 (phases), 06/03/61/69/70 (subject sheets), 58 (verdict system), 74 (cost) |
-| Asset pipeline, import validation, per-asset budgets, **model QC defect catalogue/detection/evidence (§16)** | **41** | 01, 02, 03, 12, 22, 54, 58 (verdict system), 60 |
-| VFX construction | **15** | 24, 25 |
+| Asset pipeline, import validation, per-asset budgets, **tris allocation/counting, external-model wireframe triage, six-sign wireframe review, polygon distribution (§5.3–5.7)**, **model QC defect catalogue/detection/evidence (§16)** | **41** | 01, 02, 03, 12, 22, 54, 58 (verdict system), 60 |
+| VFX construction + glow construction §16 (24 owns glow on/off look decision) | **15** (expanded 2026-12-27) | 24, 25, 70 (emissive tiers) |
 | Audio/music/SFX | **14** (+ tools/audacity for tool limits) | 15 |
 | UI/HUD system, touch controls | **16** | 29, 42, 46, 51 |
 | Icon craft/production | **51** | 16 |
@@ -104,9 +129,10 @@ directive + Neonyne's latest direction still win over everything here.
 | Per-tool commands/gotchas | **tools/<name>.md** | 22 |
 | Game design process, pillars, GDD, slice content, genre position ARPG/JRPG (§13A) | **09** (expanded 2026-12-27) | 10, 13 (storytelling/foreshadowing) |
 | Roadmap/milestones/gates/cut order | **10** + `studio/03-ROADMAP-P0-P1.md` (working roadmap) | 09; `eclipsia-roadmap-draft.md` is HISTORICAL |
-| Parallel agents method | **39** | roles 14–16 (RACI only), 74 (cost caps) |
+| Behavioural touch/don't-touch map, CHANGELOG + playable-turnaround discipline | **`studio/07-BEHAVIOUR-TOUCH-MAP.md`** | 39 §19, 05 ticket template, 09 (design doc) |
+| Parallel agents method + autonomous workflow loop (ticket contract, checkpoint/resume, budget/reserve gates, golden regression, simulated play) + **vibe-coding B pilot lanes/promotion/WIP/frozen-tree/isolation/senses/metrics (§19, one-cycle pilot)** | **39** (§18–§19) | 09 §13B–§13C (design verdict/slice intent), roles 14–16 (RACI only), 74 §10.1 (cost/fresh-context/research-stop) |
 | Token/context economy: brief size, context inheritance/fork tax, step/tool-output/render-pass budgets, fan-out cost decision, effort tiers, cost per accepted ticket | **74** | 39 (topology/brief contract), 44 (research cost-per-claim), 58 (QC verdicts) |
-| Research method | **44** | 39, 17-scout |
+| Research method + playbook making/lifecycle (§21A: template, freedom tag, fresh-executor test, prune/retire) | **44** | 39, 74 (token length), roles/17 (gap scoring/backlog) |
 | Coding/GDScript architecture/testing craft | **40** | 27, 28 |
 | Content authoring, data schemas/IDs/validation, addon integration verdicts | **56** | 40, 48, 41, 13 |
 | CI/headless build+test automation pipeline | **57** | 40, 27, 41, 58 |
@@ -117,7 +143,7 @@ directive + Neonyne's latest direction still win over everything here.
 | Version control/backup | **37** | 38 |
 | Community/feedback | **36** | 27, 35 |
 | Modular architecture / building-kit system, grid/sockets/recipes, culture kit parameters | **69** | 03 (prop craft), 06, 43, 41, 54 |
-| Elyra shard-forms presentation/production, 12-shard count/allocations/choreography | **70** | 07 (rules), 48 (numbers), 49, 15, 25, 31 |
+| Elyra shard-forms presentation/production, 12-shard count/allocations/choreography + transformation staging §10A | **70** (expanded 2026-12-27) | 07 (rules), 48 (numbers), 49, 15, 25, 31 |
 | Inventory, items, consumables, key/quest/lore items (no gear) | **71** | 19 (curves/prices), 48 (healing numbers), 42, 16, 51, 56 |
 | Weather + day/night as system (clock/phases/couplings) | **72** | 24 (look), 15 (construction), 47 (routines), 52 (cost) |
 | Corruption system: stage ladder, spread/cleanse/sever/absorb rules | **73** | 59 (truth/reveal), 45/61 (local execution), 30 (colour law), 07 |
@@ -138,19 +164,65 @@ directive + Neonyne's latest direction still win over everything here.
 | Dynamic world events, ambush triggers, event director | **87** | 07, 61, 47, 21, 66, 72 |
 | Minigames, challenge trials, boss-rush verdict | **88** | 07, 18, 13, 78, 80, 34 |
 | Festivals, market days, in-world calendar rhythm | **89** | 72, 47, 79, 81, 59 |
+| Traps, hazards, environmental dangers | **90** | 07, 06, 60, 53, 73 |
+| Breakables, destruction, physics props | **91** | 03, 60, 41, 71, 79 |
+| Death, respawn, failure recovery loop | **92** | 34, 20, 46, 62 |
+| Crafting, alchemy, repair | **93** | 78, 71, 19, 82, 79 |
+| Replay, New Game+, chapter select, completion marks | **94** | 65, 62, 20, 83, 88 |
+| Sanctuary system: activation, closed service list, safety radius, cleanse ledger, shrine≠sanctuary | **95** | 21 (spacing), 06 (layout), 92 (respawn), 46 (travel UX), 78 (rest), 73 (cleanse) |
+| Healing sources/cadence, recovery loop, anti-softlock (consumable model open) | **96** | 48 (numbers), 71 (items), 78 (rest), 82 (healer), 92, 95 |
+| Door/gate states, keys, sealed gates, shortcut unlocks (no lockpicking) | **97** | 21 (macro gating), 71 (key items), 42, 80, 75, 43, 66 |
+| Quest objective-type contracts, protect/defend/survive, objective failure/retry | **98** | 13 (quest writing), 66 (flags), 87, 92, 46 (markers), 17 |
+| Ground surface-tag contract: footstep/splash/dust/bend/friction responses | **99** | 53 (ground/water), 14, 15, 45, 60, 85, 56 |
+| Projectile/area-attack types, tells, pooling, caps | **100** | 07, 25, 60, 15, 77 |
+| Drop tables, pickups, reward delivery, anti-farm | **101** | 19, 71, 82, 80, 91 |
+| Sky states, horizon/backdrop layers, fog readability | **102** | 24, 72, 52, 21, 30 |
+| Encounter lifecycle: spawn/aggro/leash/reset/waves | **103** | 17, 07, 87, 95, 66 |
+| Runtime fault containment, safe fallback, fault injection | **104** | 20, 27, 83, 84, 38 |
+| Screen transitions, chapter cards, loading presentation, death-return presentation | **105** | 83, 20, 55, 92, 95 |
+| Floating combat text, damage numbers, combo readout caps | **106** | 07, 15, 16, 25, 76, 48 |
+| Map discovery, fog of war, revealed areas, marker memory | **107** | 46, 21, 80, 95 |
+| Celestial state: eclipse, moon phase, stars, story sky | **108** | 102, 72, 24, 59 |
+| Audio spaces: reverb zones, occlusion, ambience layers | **109** | 14, 43, 99, 72 |
+| Enemy variants, elite modifiers, rare treatments | **110** | 61, 17, 48, 103, 101 |
+| Navmesh bake, clearance, off-mesh links, stuck recovery | **111** | 17, 60, 53, 06, 47 |
+| Visual regression, golden captures, re-baseline rules | **112** | 27, 52, 58, 39 |
+| Memory residency, shader-compile warm-up, hitch budgets | **113** | 08, 52, 20, 41, 40 |
+| Content lint, schema/reference validation, canon locks | **114** | 56, 66, 40, 57 |
+| Update staggering, tick rates, per-system ms budgets | **115** | 08, 52, 17, 47, 86, 119 |
+| Event bus, cross-system messaging, ordering/lifecycle | **116** | 40, 66, 07, 16, 14 |
+| Spatial partitioning, broadphase, proximity query API | **117** | 08, 60, 77, 42, 103 |
+| Object pooling, reset contracts, allocation discipline | **118** | 15, 100, 106, 113, 40 |
+| Fixed-tick determinism, seeds, input/golden replay | **119** | 40, 27, 57, 115, 116 |
+| AI 2D sprite cleanup, batch consistency conformance, rejection codes | **120** | 04, 30, 31, 41, 22 |
+| HD-2D depth/sorting/occlusion engine contract (§12) | **01** | 43, 50, 55, 52 |
+| 2D sprite lighting maps, clamped anti-flat response | **04** | 24, 15, 52, 01 |
+| 256×384 character atlas/memory/streaming packs (§17) | **41** | 52, 113, 20, 04 |
+| Elyra damage-state stages/read (§6A) | **31** | 67, 05, 02, 30, 70, 96 |
 | Balance designer job/RACI | **roles/18** | 48 (numbers) |
 | Playbook gaps/index guard | **roles/17** | 44 |
 
 ## Single-source provisional numbers (validate on device; stricter wins)
 
+**Authoritative perf budget table (audit order 1, 2026-12-28).** This table is the only
+scene/perf budget to quote. Owners: **52** frame cost/renderer/presets, **41** per-asset
+and scene counts, **29** device tiers, **08** device-proof method; this file tie-breaks
+until device proof (08/52 bake-off, NOT RUN) replaces a row. Superseded for authoring:
+150-as-design-target (08/41), **180** (any STATUS/audit mention — a measured count or
+stale cap, never a budget), 200/350 (28), 500 ship-block (08/41), "few hundred" (52).
+Other Playbooks keep ≤5-line summary + link here, never a second table.
+
 | Knob | Canonical provisional | Source owner |
 |---|---|---|
 | Design FPS | **60** (90 optional, 120 gated opt-in, never design around 120) | 29/52 |
 | Renderer | Mobile (Vulkan) primary; project still `gl_compatibility` — flip + re-capture owed; Forward+ never; Compatibility fallback flavour only if low tier fails (29) — 52's "equally-tested" is an OPEN decision, interim do not build/test two flavours | 52/29 |
-| Draw calls, worst view | **≤120 design target, >150 review, >300 ship-block** (28's ≤350 and 52's "few hundred" superseded for authoring) | 29/41 via this file |
+| Draw calls incl. shadow/UI/VFX, worst view | **≤120 design target, >150 review, >300 ship-block** (150/180/200/350/500 mentions superseded, see above) | 52/41/29 via this file |
+| Frame time, worst view @60 | **p95 ≤16.7 ms** sustained (soak last-5-min; device NOT RUN) | 52 |
+| Rendered primitives/frame, worst view | **≤750k design** (=250k visible × ≤3 shadow/prepass redraw), **>750k review, >1.2M ship-block unproven** (41's old ≤1.2M design superseded) | 41/52 via this file |
+| Resident texture VRAM, streamed set | **≤350 MB** | 41/28 |
 | Visible tris, worst view | **≤250k pre-shadow** (41; 28/29 higher caps superseded) | 41 |
 | Elyra tris | **8–12k**; enemy 5–10k (41 §5.1 table is the only per-asset table) | 41 |
-| Skinned on screen | ≤12 at 60 FPS design (NPC crowds need LOD proof to exceed) | 41/28 |
+| Skinned on screen | ≤12 at 60 FPS design (≤8 in 120 opt-in; NPC crowds need LOD proof to exceed) | 41/28 |
 | Shadow-casting lights | 1 directional + ≤2 dynamic | 41/52 |
 | Render scale Medium @60 | **0.67** preset (52); design range 0.67–0.85 | 52 |
 | Texel density | **64 px/m candidate** (32/128 in test), hero atlas 256² (512 only on proof); painted 1024 px/m / 2048² superseded; lock via well/stairs/house test | 04 |

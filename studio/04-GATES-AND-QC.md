@@ -1,5 +1,7 @@
 # 04 — Gates & QC
 
+> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+
 > **Eclipsia lock:** 3D isometric, pixel-texture, **mobile-only Android**
 > action RPG; Blazium/Godot + GDScript; Blender. Director: Neonyne.
 > This file defines **who may decide what** (Neonyne gates vs internal
@@ -8,7 +10,8 @@
 > Tickets/digest: `05-TICKET-SYSTEM.md`. Playbooks:
 > `09-game-design-studio-process.md`, `10-roadmap-studio-process.md`,
 > `27-qa-playtest.md`, `29-mobile-only-android.md`,
-> `57-ci-headless-build-test-automation.md`, `58-qc-quality-control.md`
+> `57-ci-headless-build-test-automation.md`, `58-qc-quality-control.md`,
+> `39-agents-parallel-work.md` §18 (autonomous loop mechanics)
 > (58 owns the QC decision system; 27 keeps test/playtest method); roles
 > `01-coordinator-producer.md`, `02-design-roadmap.md`, `11-test-qc.md`,
 > `12-performance-release.md`.
@@ -124,6 +127,16 @@ import → parse/static → Autowork → autotest/smoke → scene/world checks
 - **NOT RUN** = did not run. Never upgraded by optimism, never counted as
   pass, never silently omitted from a digest.
 - **BLOCKED** = cannot run; blocker + unblock condition + owner named.
+- **NOT-RUN aging (audit order 1, 2026-12-28):** every NOT RUN carries
+  first-seen date, owner, unblock condition, and age in cycles, shown in
+  every digest until it runs. Gate/critical-path NOT RUN >1 cycle old, or
+  any NOT RUN >3 cycles old, escalates: coordinator must cut, re-scope, or
+  send Neonyne a decision packet that cycle — silently carrying it is a
+  process FAIL. Dependent ticket Done / gate PASS claims stay blocked
+  while their required rung is NOT RUN, however old or green the rest is.
+  Research/content may not outrun proof: no new research or content ticket
+  in a system whose gate proof is aged NOT RUN, unless it directly unblocks
+  that proof or Neonyne directs it (B-pilot slice focus, 02 §11).
 
 Rung honesty rules:
 
@@ -281,3 +294,20 @@ never substitutes for a human playing the build.
   cut scope instead, per the pre-agreed order.
 - **Green-suite worship:** tests pass but assert internals; removing the
   feature would still pass.
+
+## 8. Vibe-coding B pilot gates (Playbook 39 §19, Neonyne approved 2026-12-28)
+
+- **Promotion gate:** no Vibe Spike output enters production without
+  reuse/duplicate check, spec + acceptance, tests/capture, independent
+  review, named rollback. Demo-works is not a gate pass.
+- **Frozen-tree proof:** integration/QC verdicts name the frozen
+  tree/build identity; shared-surface edits during proof or count drift
+  invalidate the verdict — re-run, never argue.
+- **Independent core tests:** save/quest/combat/streaming/dialogue
+  acceptance tests are reviewer-written/approved; makers never weaken
+  tests/goldens; escaped bugs become permanent regressions.
+- **Pilot exit:** after one cycle, digest reports VB metrics (accepted,
+  tokens/accepted, rework, escaped defects, review-queue age, worst-view
+  draws/primitives, walked-route verdict, device FPS when run) and
+  Neonyne decides keep/tune/drop. Gates VB1–VB5 NOT RUN until then.
+  Nothing here adds an art-QC gate or moves a Neonyne gate.

@@ -28,12 +28,12 @@ on conflict; publish/spend/identity/device/listening gates unchanged.
 | Tool | Playbook | Verdict |
 |---|---|---|
 | Krita 5.3.5 | [krita.md](krita.md) | KEEP concept/texture-paint only (xvfb) |
-| LibreSprite 1.3 | [libresprite.md](libresprite.md) | **DELETED 2026-12-27 — historical, do not run** |
+| LibreSprite 1.3 | [libresprite.md](libresprite.md) | **REVIVED 2026-12-28 HD-2D** — indexed/palette/tag sprite authoring + batch CLI (Playbook 22) |
 | Inkscape 1.4.3 | [inkscape.md](inkscape.md) | KEEP icons/vector masters, ship PNG |
 | Tiled 1.12.2 | [tiled.md](tiled.md) | **DELETED 2026-12-27 — historical, do not run** |
 | pixfix 0.2.0 | [pixfix.md](pixfix.md) | **DELETED 2026-12-27 — historical, do not run** |
 | spritefusion normals + Pixel Snapper | [spritefusion-normals.md](spritefusion-normals.md) | **DELETED 2026-12-27 — historical, do not run** |
-| Laigter 1.13.1 | [laigter.md](laigter.md) | **DELETED 2026-12-27 — historical, do not run** |
+| Laigter 1.13.1 | [laigter.md](laigter.md) | **REVIVED 2026-12-28 HD-2D** — hero-exception sprite normals only, never mixed generators (Playbook 22/04) |
 | PixelLight 2D 1.1.0 | [pixellight-2d.md](pixellight-2d.md) | **zip DELETED 2026-12-27**; project addon copy only, verify before use |
 | SpriteTerrain 0.4.0 | [spriteterrain.md](spriteterrain.md) | **DELETED 2026-12-27 — historical, do not run** |
 
@@ -71,10 +71,19 @@ on conflict; publish/spend/identity/device/listening gates unchanged.
 
 ## Deleted / not tools we have (no Playbook, do not revive without Neonyne)
 
-Pixelorama, OpenCode, cosprite, sprite-gen (deleted 2026-12-27 unneeded),
+OpenCode, cosprite, sprite-gen (deleted 2026-12-27 unneeded),
 rembg/BiRefNet (deleted, OOM), LDtk (deleted, cut), Godot editor (deleted
 after Blazium proof), Unity (retired). PixelLab is a held external service
 (balance 15/40, do not spend without explicit go), not a local tool.
+Installed 2026-12-28 with no per-tool file (owner: Playbook 22, record
+`tools/APPS.md`; tool-file count stays 31): Pixelorama 1.2.5 MIT
+(frame/tag authoring), COA Tools 2 2.2.1 (Blender authoring only),
+Importality 0.4.0 (editor-only, NOT integrated), rectpack 0.2.2,
+free-tex-packer-core 0.5.0, colorgram.py 1.2.0. BLOCKED clones
+Unfaker + spritefusion-pixel-snapper (`tools/hd2d/`, execution-risk
+check failed) — do not build/run without explicit Neonyne go.
+Rust toolchain: deleted 2026-12-27, present again on disk 2026-12-28
+unrecorded — not an approved route, see BOUNDARIES rule 7.
 
 ## Cross-links
 

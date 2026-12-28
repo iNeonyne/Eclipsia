@@ -15,6 +15,11 @@
 > Numbers without a source are proposals to validate on device at gameplay
 > zoom — never quote them as facts. Canon + master directive win on conflict.
 
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns lighting rig/placement and look; sprite shared-light response, readability floor, contact grounding and per-map presets follow 04 EF3/EF4/EF7/EF8 + sprite lighting maps SL1–SL8.
+
+
 ## ⚠️ Current-state warning (checked 2026-12-27)
 
 `~/workspace/Eclipsia-Godot/project.godot` currently sets

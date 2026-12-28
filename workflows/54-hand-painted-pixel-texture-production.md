@@ -43,6 +43,11 @@
 
 ---
 
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns paint craft; cluster/brush scale and painted-town medium follow 04 EF1/EF2/EF5 (128 px/m proposal, larger quieter marks than Elyra's), numbers not re-tabled here.
+
+
 ## 0. Verdict in one page
 1. **Paint flat, light in engine, occlude gently.** Albedo carries local colour, material pattern, wear and story
 marks — never a painted sun. The old 2D rule "no baked light/shadow/ground shadow/base, neutral midday upper-left
@@ -712,7 +717,7 @@ Neonyne's gate.
 | G10 Pipeline | 41 validator layers, naming, manifest, sources (§16) | NOT RUN |
 | G11 Device | on-device texture/perf proof (08/29/52) | NOT RUN |
 
-A texture is **candidate** until G1–G10 pass; **final** only with independent QC + proof captures. Placeholder/greybox
+A texture is **candidate** until G1–G10 pass; **production** only with maker conformance checks + proof captures + Neonyne look verdict (no independent art-QC gate, Neonyne 2026-12-27; 58 §11A). Deterministic validator/proof re-runs may be independent. Placeholder/greybox
 presented as progress is banned `[Canon]`.
 
 ## 18. Character vs prop differences (summary only)
@@ -847,10 +852,10 @@ are limited accordingly.
 - [ ] Krita touch-up `.kra` kept; colour count ⊆ palette; tiling 2×2/3×3
 - [ ] Flatten/export per 41 naming/manifest; sources kept; candidate label
 
-### 21.2 Independent QC — per asset/batch
+### 21.2 Maker conformance check — per asset/batch (no art-QC gate; 58 §11A)
 - [ ] Proof set §14 complete (day/night/moving/greyscale/shrink/line-up)
 - [ ] Texel size matches proof sheet; no density drift; seams invisible
 - [ ] Banner/heraldry line-up identical cross; reserved colours scarce
 - [ ] AO capped, no baked sun/blob; emissive night-balanced, day-sane
 - [ ] 41 validator + manifest + sources verified; gates G1–G11 recorded
-PASS/FAIL/NOT RUN honestly; final only on independent PASS
+PASS/FAIL/NOT RUN honestly; production only on maker PASS + Neonyne look verdict

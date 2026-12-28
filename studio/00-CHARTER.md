@@ -1,8 +1,8 @@
 # Eclipsia Studio — Charter
 
 > Status: local studio operating document, written 2026-12-27.
-> Playbooks: `~/workspace/workflows/` (89 topics, 01–89) + `roles/` (18 roles,
-> 01–18) + `tools/` (31 tool files); finder `find_playbook.py` (67 routes),
+> Playbooks: `~/workspace/workflows/` (120 topics, 01–120) + `roles/` (18 roles,
+> 01–18) + `tools/` (31 tool files); finder `find_playbook.py` (120 routes),
 > `ROUTER.md`, conflict rules in `BOUNDARIES.md`. Counts 2026-12-27.
 > Canon/story truth and Neonyne's latest explicit direction win on any conflict
 > with this file. If this charter and a playbook disagree, stop, record the
@@ -172,8 +172,8 @@ big story/identity calls, always with a "you decide" route.
   capacity and spawn rules.
 - `02-OPERATING-LOOP.md` — the cycle, tickets, benchmarks, QC, integration,
   digest, and stop/ready conditions.
-- `~/workspace/workflows/` — 89 topic playbooks (01–89); `roles/` — 18 role
+- `~/workspace/workflows/` — 120 topic playbooks (01–120); `roles/` — 18 role
   playbooks (01–18); `tools/` — 31 tool files. Find the right one first via
-  `ROUTER.md` / `find_playbook.py "<task>"` (67 routes), read it before
+  `ROUTER.md` / `find_playbook.py "<task>"` (120 routes), read it before
   starting a task, name it in the ticket, and check `BOUNDARIES.md` on any
   overlap/conflict (one owner per subject/number).

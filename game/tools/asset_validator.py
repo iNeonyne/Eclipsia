@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Eclipsia asset validator/catalog (Blazium 0.9.149, pure 2D pixel art).
+"""Eclipsia asset validator/catalog (Blazium 0.9.149, 3D isometric).
 
 Parses the actual project tree — never hardcodes expected counts.
 Rules (docs/ASSET_OPTIMIZATION.md):
@@ -14,6 +14,11 @@ Rules (docs/ASSET_OPTIMIZATION.md):
   WARN  > 1024 distinct RGBA colours (palette discipline review)
   WARN  WAV > 512 KiB (short SFX -> WAV/QOA; long -> OGG Vorbis)
   WARN  asset not referenced by any scene/script/data/resource text
+3D scope: .glb/.gltf are shipped assets (glTF magic/version/JSON
+chunk, >=1 mesh, external buffer/image URIs must exist, >8MiB WARN,
+hyphenated registry ids allowed); PNGs under assets/models/ are
+model textures — dimension limits only, no 2D import/palette/alpha
+rules (3D textures use mipmaps; LOD atlas dupes WARN, not FAIL).
 Catalog mode writes used/unused + duplicate groups as JSON/Markdown.
 
 Usage:
@@ -21,7 +26,7 @@ Usage:
   asset_validator.py --self-test   # mutation check: bad fixture must FAIL
 Exit: 0 = no FAIL, 1 = FAIL present, 2 = usage/io error.
 """
-import argparse, hashlib, json, re, sys, tempfile
+import argparse, hashlib, json, re, struct, sys, tempfile
 from pathlib import Path
 
 try:
@@ -29,9 +34,10 @@ try:
 except ImportError:
     print("FAIL PIL required (validator/packer)"); sys.exit(2)
 
-ASSET_EXT = {".png", ".jpg", ".jpeg", ".wav", ".ogg", ".svg"}
+ASSET_EXT = {".png", ".jpg", ".jpeg", ".wav", ".ogg", ".svg", ".glb", ".gltf"}
 TEXT_EXT = {".tscn", ".tres", ".gd", ".cfg", ".json", ".md", ".godot", ".txt"}
 SNAKE = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
+MODEL_ID = re.compile(r"^(?:[a-z0-9]+|LOD[0-9]+)(?:[_-](?:[a-z0-9]+|LOD[0-9]+))*$")
 SKIP_DIRS = {"qa"}  # evidence only, not shipped art
 
 
@@ -69,6 +75,47 @@ def referenced(root: Path):
     return text
 
 
+def is_model_texture(rel: str) -> bool:
+    return rel.startswith("assets/models/") and rel.lower().endswith(".png")
+
+def validate_gltf(p: Path, rel: str, fails, warns):
+    """Structural GLB/glTF check; returns mesh count or None."""
+    data = p.read_bytes()
+    if len(data) > 8 * 1024 * 1024:
+        warns.append(f"model >8MiB review: {rel} {len(data)//1048576}MiB")
+    doc = None
+    if p.suffix.lower() == ".glb":
+        if len(data) < 20 or data[:4] != b"glTF":
+            fails.append(f"glb bad magic: {rel}"); return None
+        version, length = struct.unpack("<II", data[4:12])
+        if version != 2:
+            fails.append(f"glb version !=2: {rel} v{version}")
+        if length != len(data):
+            fails.append(f"glb length mismatch: {rel} {length}!={len(data)}")
+        clen, ctype = struct.unpack("<I4s", data[12:20])
+        if ctype != b"JSON" or 20 + clen > len(data):
+            fails.append(f"glb bad JSON chunk: {rel}"); return None
+        try:
+            doc = json.loads(data[20:20 + clen])
+        except ValueError:
+            fails.append(f"glb JSON unparseable: {rel}"); return None
+    else:
+        try:
+            doc = json.loads(data)
+        except ValueError:
+            fails.append(f"gltf JSON unparseable: {rel}"); return None
+    meshes = len(doc.get("meshes", []))
+    if meshes == 0:
+        fails.append(f"model has no meshes: {rel}")
+    for kind in ("buffers", "images"):
+        for item in doc.get(kind, []):
+            uri = item.get("uri", "")
+            if uri and not uri.startswith("data:") and "://" not in uri:
+                if not (p.parent / uri).exists():
+                    fails.append(f"model missing {kind[:-1]} uri {uri}: {rel}")
+    return meshes
+
+
 def validate(root: Path):
     fails, warns, catalog = [], [], []
     allow = set()
@@ -81,9 +128,23 @@ def validate(root: Path):
         entry = {"path": rel, "bytes": p.stat().st_size, "sha256": sha(p)[:12],
                  "used": (rel in ref_text or p.name in ref_text)}
         by_hash.setdefault(entry["sha256"], []).append(rel)
-        if not SNAKE.match(p.stem) and p.name not in allow:
+        model_tex = is_model_texture(rel)
+        if p.suffix.lower() in (".glb", ".gltf") or model_tex:
+            if not MODEL_ID.match(p.stem) and p.name not in allow:
+                fails.append(f"naming not model_id: {rel}")
+        elif not SNAKE.match(p.stem) and p.name not in allow:
             fails.append(f"naming not snake_case: {rel}")
-        if p.suffix.lower() == ".png":
+        if p.suffix.lower() in (".glb", ".gltf"):
+            entry["meshes"] = validate_gltf(p, rel, fails, warns)
+        if p.suffix.lower() == ".png" and model_tex:
+            with Image.open(p) as im:
+                w, h = im.size
+                entry["size"] = f"{w}x{h}"
+                if max(w, h) > 4096:
+                    fails.append(f"dimension >4096: {rel} {w}x{h}")
+                elif max(w, h) > 2048:
+                    warns.append(f"dimension >2048 review atlas/VRAM: {rel} {w}x{h}")
+        elif p.suffix.lower() == ".png":
             imp = Path(str(p) + ".import")
             if not imp.exists():
                 fails.append(f"missing .import: {rel}")
@@ -119,7 +180,10 @@ def validate(root: Path):
         catalog.append(entry)
     dupes = {k: v for k, v in by_hash.items() if len(v) > 1}
     for k, v in dupes.items():
-        fails.append(f"duplicate content {k}: {', '.join(v)}")
+        if all(is_model_texture(r) for r in v):
+            warns.append(f"duplicate model texture {k}: {', '.join(v)}")
+        else:
+            fails.append(f"duplicate content {k}: {', '.join(v)}")
     return fails, warns, catalog, dupes
 
 
@@ -194,11 +258,16 @@ def self_test() -> int:
         for n in ("dupe_a.png", "dupe_b.png"):
             (root / "assets" / (n + ".import")).write_text(
                 "compress/mode=2\nmipmaps/generate=true\n")  # import FAIL
+        (root / "assets" / "models").mkdir()
+        (root / "assets" / "models" / "bad-model.glb").write_bytes(b"NOPE")
+        Image.new("RGBA", (32, 32), (0, 255, 0, 255)).save(root / "assets" / "models" / "tex_atlas-512.png")
         fails, warns, _, _ = validate(root)
         kinds = {f.split(":")[0] for f in fails}
         ok = len(fails) >= 4 and any("naming" in k for k in kinds) \
             and any("duplicate" in k for k in kinds) \
-            and any("lossless" in k for k in kinds)
+            and any("lossless" in k for k in kinds) \
+            and any("glb bad magic" in f for f in fails) \
+            and not any("tex_atlas" in f for f in fails)
         # duplicate-prevention mutation: hash-check + dedupe must catch copy
         pack = root / "pack"; pack.mkdir()
         img.save(pack / "copy_of_dupe.png")

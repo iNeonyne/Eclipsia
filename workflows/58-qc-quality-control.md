@@ -31,6 +31,11 @@ is the *how*. Where a gate below needs a budget, the budget owner wins.
 
 ---
 
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns verdict method; EF9 A/B evidence (locate/silhouette/perimeter ΔL*/blind belongs-vs-pasted) is recorded here, but art has no QC gate — maker conformance + Neonyne look verdict decide.
+
+
 ## 1. Verdict in one page
 
 QC is not "test more." QC is the discipline that stops the studio lying to

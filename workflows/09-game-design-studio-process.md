@@ -1,5 +1,7 @@
 # 09 — Game Design Studio Process: GDD + Preproduction
 
+> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+
 > How big studios do game design documentation and preproduction, scaled down for Eclipsia.
 > Eclipsia context used here: story-driven dark-fantasy action RPG, locked 3D isometric camera, Godot/Blazium, Android mobile-only (no desktop), Elyra crystal-shard combat (Dual Blades / Sword / Scythe, 3 skills + ultimate each, dash, soft auto-aim), Briarford Chapter 1, 5 regions, 12-chapter outline, solo director Neonyne (does not code) + AI agents.
 > This file does **not** overwrite canon or existing docs. Canon/story truth and the master process directive in the workspace still win on conflict. This is a workflow reference: how to document, decide, prototype, and prove — before building lots of content.
@@ -142,7 +144,7 @@ Owner: [name/role] | Version: [x.y] | Last updated: [YYYY-MM-DD] | Status: Conce
 
 ## 3. Player verbs, controls, camera
 - Verbs (5-8 max): move / dash / attack / skill / ultimate / interact / ...
-- Controls per platform (touch, keyboard/mouse, controller):
+- Controls (touch only — mobile-only Android; editor keyboard/mouse is debug, not a target):
 - Camera rules (locked isometric: angle, follow, zoom, occlusion, clipping):
 - Accessibility planned from day one:
 
@@ -181,7 +183,9 @@ Owner: [name/role] | Version: [x.y] | Last updated: [YYYY-MM-DD] | Status: Conce
 - Engine/version, target devices, min spec, fps target:
 - Pipelines (art, level, dialogue, build):
 - Save system, offline/online, backend (or none):
-- Performance budgets (draw calls, texture sizes, memory):
+- Performance budgets: quote only the BOUNDARIES authoritative perf table
+  (draws ≤120/>150/>300, tris ≤250k, primitives ≤750k; owners 52/41/29/08) —
+  never a second budget table in a GDD/spec:
 
 ## 10. Scope & production plan
 - Launch scope vs later scope (two columns, one line per feature):
@@ -228,7 +232,7 @@ Drafted only from the context given for this file, as an example of the format:
 |---|---|---|---|---|
 | 1 | **Shards become weapons in your hands** — fast, readable form-switching combat is the fantasy | Slow menu-based weapon swapping; solid standalone weapons that hide the shards | Dual Blades/Sword/Scythe assembly animation, dash, soft auto-aim | A crafting system for separate physical swords |
 | 2 | **A dark story you walk through** — Briarford and the 5 regions feel lived-in and mournful, not like arenas | Empty open space, repetitive grid towns, lore only in menus | Chapter quest chain, sanctuary rhythm, distinct regional architecture | Procedurally generated filler quests with no story |
-| 3 | **Readable on a phone, beautiful on desktop** — locked isometric clarity at a glance | Tiny text, low-contrast enemies blending into ground, camera fighting the player | Strong silhouettes, contrast, touch-first HUD | Dense PC-only UI panels |
+| 3 | **Readable and beautiful on a phone** (mobile-only) — locked isometric clarity at a glance | Tiny text, low-contrast enemies blending into ground, camera fighting the player | Strong silhouettes, contrast, touch-first HUD | Dense PC-only UI panels |
 | 4 | **Power costs Elyra** — ultimates and crystal progression carry a price (per existing canon direction) | Free power with no trade-off; grind with no new choices | Ultimate self-cost, crystal progression choices | Pure stat-grind gear treadmill |
 
 If Neonyne changes a pillar, record it in the change log and re-check every feature linked to it.
@@ -253,7 +257,7 @@ Write each loop as verbs, then check:
 - [ ] Last action feeds back into the first (it is a loop, not a list).
 - [ ] Each mechanic has **rules + feedback + cost/trade-off** (what you can do, what happens when you do it, what you give up).
 - [ ] Fail state is defined and fair: player understands why they died and what to try next; respawn/save point is clear.
-- [ ] The loop works on the weakest target input (phone touch) — not only keyboard/mouse.
+- [ ] The loop works on phone touch (the only target input) — editor keyboard/mouse proves nothing.
 - [ ] A stranger can do the loop without being told, after the onboarding you actually plan to ship.
 
 ---
@@ -277,7 +281,7 @@ Last updated: [date]
 |---|---|---|
 ## Controls / UI / feedback (input, HUD, VFX, SFX, haptics)
 ## Edge cases (what happens when: interrupted, spammed, used on slope/edge,
-   during dialogue, at 0 HP, with no target, on touch vs keyboard...)
+   during dialogue, at 0 HP, with no target, on touch...)
 ## Interactions with other systems (combat, save, progression, story gating)
 ## Content needed (assets, animations, sounds, text — with counts)
 ## Prototype test (smallest build that tests the hypothesis; one question)
@@ -323,7 +327,7 @@ A vertical slice is **a short piece of the game built to near-final quality thro
 
 | Layer | In slice? | Eclipsia slice definition |
 |---|---|---|
-| Input & controls | Yes, final | Touch + keyboard/mouse (controller if shipping it); dash, form-switch, skills reachable without claw grip |
+| Input & controls | Yes, final | Touch only (mobile-only); dash, form-switch, skills reachable without claw grip |
 | Core verbs | Yes, all | Move, dash, basic attack, form-switch, at least 1 skill per form + 1 ultimate shown, interact, sanctuary use |
 | Camera | Yes, final | Locked isometric follow, no clipping through buildings, enemies readable at phone size |
 | Content breadth | No — one instance each | One Briarford area/quest chain, 2 enemy types + at most 1 mini-boss/brute, one sanctuary |
@@ -331,7 +335,7 @@ A vertical slice is **a short piece of the game built to near-final quality thro
 | Audio | Yes, minimum viable set | Core combat/UI SFX, 1 music loop, 1 ambience bed |
 | UI | Yes, real | HUD (HP, form, skill cooldowns), pause, dialogue box for one conversation; main menu may be a simple start button |
 | Save/progression | Mechanism, not content | Sanctuary checkpoint that actually saves and reloads; death → return to sanctuary |
-| Build pipeline | Yes, non-negotiable | Installable Android build + desktop build, installed/run by someone other than the builder, version number on screen |
+| Build pipeline | Yes, non-negotiable | Installable Android build (no desktop build), installed/run by someone other than the builder, version number on screen |
 | Options/credits/localisation | No (unless a pillar) | Later milestone; keep strings in a table from the start |
 
 Explicitly **not** in the slice (write this list down): other 4 regions, chapters 2–12 content, full skill trees, inventory depth, cutscenes, settings breadth.
@@ -384,7 +388,7 @@ Playtest note template:
 ```markdown
 # Playtest [date] — build [version] — question: [one question]
 Pass looks like: [observable criterion]
-Testers: [n, profile, fresh/repeat] | Device: [phone/desktop]
+Testers: [n, profile, fresh/repeat] | Device: [named Android phone]
 | Time | Tester | Behaviour observed | Verbatim | Type (stuck/misunderstood/emotion/question) |
 |---|---|---|---|---|
 Findings (by evidence count): 1... 2... 3...
@@ -538,6 +542,35 @@ story beat, longer boss/chapter, instant resume. Gates GEN1–GEN3
 playtest) **NOT RUN**. Storytelling craft itself: 13; foreshadowing
 13 §10A; chapter load 62.
 
+
+
+## 13B. Autonomous design workflow (added 2026-12-28)
+
+Design-side verdict; loop mechanics owned by 39 §18, token caps 74.
+**Automate production + verification, never direction/taste:** agents
+execute bounded tickets against pillars/specs/binary criteria (§§5–8);
+Neonyne keeps identity/canon, publish/spend, device/listening/feel
+verdicts. Planner→executor→independent verifier; critics grounded in
+executable gates (tests, bots, captures), not LLM opinion; simulated
+play hunts measurable defects (stuck/exploit/unreachable), never judges
+fun/story/readability or final balance. Missing canon/spec escalates —
+agents never invent to fill gaps. Bounded repair rounds, checkpoint/
+resume, hard token/time budgets with reserve gate, golden regression
+suite. Reject autonomous creative director, taste-debate swarms,
+self-play balancing. Gates AU1–AU5 (39 §18) **NOT RUN**.
+
+## 13C. Vibe-coding B pilot — design side (Neonyne approved 2026-12-28)
+
+Mechanics owned by 39 §19; this is the design intent only. **Vibe Spike**
+= disposable design prototype judged by look/feel, never production
+foundation. **Studio Production** = spec/pillars/binary criteria first
+(§§5–8). Slice focus: Briarford wake → ford → first fight → sanctuary →
+Alba meal → Second Bowl walked + device-proven before new production
+scope without an offsetting cut; Neonyne-directed research/model work
+and Neonyne override anytime (B pilot, not the C hard freeze).
+Neonyne verdicts arrive as decision packets (39 §19.4 item 14): pic/
+build, what changed, 2–3 options, recommendation, exact decision.
+Gates VB1–VB5 (39 §19) **NOT RUN**; pilot reports after one cycle.
 
 ## 14. Sources
 

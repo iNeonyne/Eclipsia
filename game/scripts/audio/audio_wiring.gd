@@ -25,7 +25,10 @@ const STATUS := "candidate"
 const LISTENING := "NOT RUN"
 const AUDIO_ROOT := "res://assets/audio/"
 const BUSES: Array[String] = ["Music", "SFX", "UI", "Ambience"]
-const POOL_SIZE := 12
+const POOL_SIZE := 12 ## SFX one-shots (14 §5.4 combat sub-cap ~12).
+const UI_POOL_SIZE := 4 ## Separate UI pool: UI taps never steal combat
+## voices, and UI players run in pause (world SFX players do not).
+const STACK_GUARD_MS := 40 ## 14 §5.4 identical-cue retrigger collapse.
 const DUCK_DB := -8.0 ## Dialogue duck (music under text).
 const PRIORITY_DUCK_DB := -5.0 ## Tier-1 duck (audit: -4..-6 dB).
 const PRIORITY_DUCK_SECONDS := 0.7
@@ -150,6 +153,20 @@ const CUES := {
 	"amb_corruption_pool": ["ambience/sfx_corruption_pool_loop.ogg"],
 	"amb_sanctuary_hum": ["ambience/sfx_sanctuary_hum_loop.ogg"],
 }
+## Non-ui_-prefixed cues that still belong on the UI bus (14 §5.2:
+## every player routes to a named bus; registry bus must match this).
+const UI_CUES: Array[String] = ["dialogue_advance", "interact_prompt",
+	"interact_confirm", "save_confirm", "unlock_card",
+	"analysis_complete"]
+## Voice-stealing priority (14 §5.4, lower wins): telegraph 0,
+## Elyra hurt/death/ultimate 1, hit-confirm family 2, shard/dash 3,
+## other SFX 4, UI 5. Registry event priorities must match cue_priority.
+const PRIORITY_1_CUES: Array[String] = ["player_hit",
+	"player_heavy_hit", "death_transition", "blade_finisher"]
+const PRIORITY_2_CUES: Array[String] = ["blade_hit", "weakness_hit",
+	"resist_hit", "sanctuary_heal", "sanctuary_resonance"]
+const PRIORITY_3_CUES: Array[String] = ["blade_swing",
+	"dual_blades_assembly", "dash"]
 const MUSIC_CUES: Array[String] = [
 	"music_explore", "music_combat", "music_sanctuary", "music_boss",
 	"music_close"]
@@ -159,6 +176,10 @@ const AMBIENCE_CUES: Array[String] = [
 	"amb_corruption_pool", "amb_sanctuary_hum"]
 
 var _pool: Array[AudioStreamPlayer] = []
+var _ui_pool: Array[AudioStreamPlayer] = []
+var _pool_meta: Dictionary = {} ## player -> {priority, seq} for stealing
+var _pool_seq := 0
+var _last_cue_ms: Dictionary = {} ## cue -> last play (stack guard)
 ## Two players per looping channel so the next cue can fade in while
 ## the previous fades out; _*_active indexes the audible one.
 var _music_players: Array[AudioStreamPlayer] = []
@@ -167,7 +188,7 @@ var _music_active := 0
 var _ambience_active := 0
 var _music_cue := ""
 var _ambience_cue := ""
-var _tweens: Dictionary = {} ## channel name -> Tween
+var _tweens: Dictionary = {} ## channel name -> Array[Tween]
 var _looped_streams: Dictionary = {} ## path -> loop-enabled duplicate
 var _variant_index: Dictionary = {}
 var _volumes: Dictionary = {} ## bus StringName -> linear 0..1 last set
@@ -213,16 +234,25 @@ func _resume_channels(create_players: bool) -> void:
 	if _ambience_cue != "" and ambience != null and not ambience.playing:
 		ambience.volume_db = cue_gain_db(_ambience_cue)
 		ambience.play()
+	if _priority_ducked and _priority_timer != null \
+			and _priority_timer.is_stopped():
+		# Duck requested off-tree must still expire, never stick.
+		_priority_timer.start(PRIORITY_DUCK_SECONDS)
 
 
 func _ensure_players() -> void:
 	if _music_players.is_empty():
 		for i: int in 2:
-			_music_players.append(_make_player("Music"))
+			# Music keeps playing (ducked) in pause per 14 §5.3;
+			# ambience/world SFX pause with the tree.
+			_music_players.append(_make_player("Music", true))
 			_ambience_players.append(_make_player("Ambience"))
 	if _pool.is_empty():
 		for i: int in POOL_SIZE:
 			_pool.append(_make_player("SFX"))
+	if _ui_pool.is_empty():
+		for i: int in UI_POOL_SIZE:
+			_ui_pool.append(_make_player("UI", true))
 	if _priority_timer == null:
 		_priority_timer = Timer.new()
 		_priority_timer.one_shot = true
@@ -230,11 +260,30 @@ func _ensure_players() -> void:
 		add_child(_priority_timer)
 
 
-func _make_player(bus: String) -> AudioStreamPlayer:
+func _make_player(bus: String, always: bool = false) -> AudioStreamPlayer:
 	var player := AudioStreamPlayer.new()
 	player.bus = bus
+	if always:
+		player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(player)
 	return player
+
+
+func pool_sizes() -> Dictionary:
+	_ensure_players()
+	return {"SFX": _pool.size(), "UI": _ui_pool.size(),
+		"Music": _music_players.size(),
+		"Ambience": _ambience_players.size()}
+
+
+func pool_busy_count(bus: String) -> int:
+	_ensure_players()
+	var pool := _ui_pool if bus == "UI" else _pool
+	var busy := 0
+	for player: AudioStreamPlayer in pool:
+		if player.playing:
+			busy += 1
+	return busy
 
 
 ## Idempotent: safe if the integrator also defines buses in the project.
@@ -246,7 +295,10 @@ func ensure_buses() -> void:
 			var idx := AudioServer.bus_count
 			AudioServer.add_bus(idx)
 			AudioServer.set_bus_name(idx, bus_name)
-			AudioServer.set_bus_send(idx, "Master")
+		# A pre-defined bus sending elsewhere would bypass the limiter.
+		var bus_idx := AudioServer.get_bus_index(bus_name)
+		if bus_idx >= 0 and String(AudioServer.get_bus_send(bus_idx)) != "Master":
+			AudioServer.set_bus_send(bus_idx, "Master")
 	if _mix_applied:
 		return
 	_mix_applied = true
@@ -265,7 +317,9 @@ func _ensure_master_limiter() -> void:
 	if master < 0:
 		return
 	for i: int in AudioServer.get_bus_effect_count(master):
-		if AudioServer.get_bus_effect(master, i) is AudioEffectLimiter:
+		var effect := AudioServer.get_bus_effect(master, i)
+		if effect is AudioEffectLimiter:
+			(effect as AudioEffectLimiter).ceiling_db = LIMITER_CEILING_DB
 			return
 	var limiter := AudioEffectLimiter.new()
 	limiter.ceiling_db = LIMITER_CEILING_DB
@@ -292,6 +346,30 @@ static func cue_gain_db(cue: String) -> float:
 
 static func is_priority_duck_cue(cue: String) -> bool:
 	return cue.contains("telegraph") or PRIORITY_DUCK_CUES.has(cue)
+
+
+static func bus_for_cue(cue: String) -> String:
+	if MUSIC_CUES.has(cue):
+		return "Music"
+	if AMBIENCE_CUES.has(cue):
+		return "Ambience"
+	if cue.begins_with("ui_") or UI_CUES.has(cue):
+		return "UI"
+	return "SFX"
+
+
+static func cue_priority(cue: String) -> int:
+	if cue.contains("telegraph"):
+		return 0
+	if PRIORITY_1_CUES.has(cue):
+		return 1
+	if PRIORITY_2_CUES.has(cue):
+		return 2
+	if PRIORITY_3_CUES.has(cue):
+		return 3
+	if bus_for_cue(cue) == "UI":
+		return 5
+	return 4
 
 
 func cue_paths(cue: String) -> Array:
@@ -335,16 +413,24 @@ func play_cue(cue: String) -> bool:
 		return play_music(cue)
 	if AMBIENCE_CUES.has(cue):
 		return play_ambience(cue)
-	var stream := _load_cue_stream(cue)
-	if stream == null:
+	if not CUES.has(cue):
+		cue_missing.emit(cue, "")
 		return false
 	if not is_inside_tree():
 		return false ## one-shot cannot defer; add node to tree first
+	var now_ms := Time.get_ticks_msec()
+	if now_ms - int(_last_cue_ms.get(cue, -100000)) < STACK_GUARD_MS:
+		return false ## identical retrigger collapsed (14 §5.4)
+	var stream := _load_cue_stream(cue)
+	if stream == null:
+		return false
 	ensure_buses()
 	_ensure_players()
-	var player := _free_player()
-	player.bus = "UI" if cue.begins_with("ui_") \
-		or cue == "dialogue_advance" else "SFX"
+	var bus := bus_for_cue(cue)
+	var player := _free_player(_ui_pool if bus == "UI" else _pool, cue)
+	if player == null:
+		return false ## pool full of higher-priority voices; never steal up
+	player.bus = bus
 	player.stream = stream
 	player.volume_db = cue_gain_db(cue)
 	## Footstep/dash/swing variation (audit: 3 takes/surface is thin).
@@ -352,6 +438,9 @@ func play_cue(cue: String) -> bool:
 		if cue.begins_with("step_") or cue in ["dash", "blade_swing"] \
 		else 1.0
 	player.play()
+	_pool_seq += 1
+	_pool_meta[player] = {"priority": cue_priority(cue), "seq": _pool_seq}
+	_last_cue_ms[cue] = now_ms
 	if is_priority_duck_cue(cue):
 		duck_priority()
 	cue_played.emit(cue)
@@ -459,7 +548,7 @@ func _crossfade(channel: String, players: Array[AudioStreamPlayer],
 		if old.playing:
 			tween.tween_property(old, "volume_db", SILENT_DB, fade_seconds)
 			tween.chain().tween_callback(old.stop)
-		_tweens[channel] = tween
+		_tweens[channel] = [tween]
 	return 1 - active
 
 
@@ -477,13 +566,18 @@ func _stop_channel(channel: String, players: Array[AudioStreamPlayer],
 			tween.tween_property(player, "volume_db", SILENT_DB,
 				fade_seconds)
 			tween.tween_callback(player.stop)
-			_tweens[channel] = tween
+			# Both channel players may fade at once; keep every tween
+			# so a restart kills them all (a leftover stop-tween must
+			# never silence the newly started cue).
+			var channel_tweens: Array = _tweens.get(channel, [])
+			channel_tweens.append(tween)
+			_tweens[channel] = channel_tweens
 
 
 func _kill_tween(channel: String) -> void:
-	var tween := _tweens.get(channel) as Tween
-	if tween != null and tween.is_valid():
-		tween.kill()
+	for tween: Tween in _tweens.get(channel, []):
+		if tween != null and tween.is_valid():
+			tween.kill()
 	_tweens.erase(channel)
 
 
@@ -529,11 +623,40 @@ func _load_looping_cue_stream(cue: String) -> AudioStream:
 	return looped
 
 
-func _free_player() -> AudioStreamPlayer:
-	for player: AudioStreamPlayer in _pool:
+## Free slot, else steal the oldest lowest-priority voice. Returns
+## null when every voice outranks the incoming cue (a footstep/UI tap
+## must never cut a telegraph; previously slot 0 was always stolen).
+func _free_player(pool: Array[AudioStreamPlayer],
+		cue: String) -> AudioStreamPlayer:
+	for player: AudioStreamPlayer in pool:
 		if not player.playing:
 			return player
-	return _pool[0] ## steal oldest slot; pool is a cap, not a queue
+	var priorities: Array = []
+	var seqs: Array = []
+	for player: AudioStreamPlayer in pool:
+		var meta: Dictionary = _pool_meta.get(player, {})
+		priorities.append(int(meta.get("priority", 4)))
+		seqs.append(int(meta.get("seq", 0)))
+	var victim_index := steal_index(priorities, seqs, cue_priority(cue))
+	if victim_index < 0:
+		return null
+	pool[victim_index].stop()
+	return pool[victim_index]
+
+
+## Pure victim choice (headless-testable): oldest lowest-priority
+## voice, or -1 when the incoming cue is outranked by every voice.
+static func steal_index(priorities: Array, seqs: Array,
+		incoming_priority: int) -> int:
+	var victim := -1
+	for i: int in priorities.size():
+		if victim < 0 or int(priorities[i]) > int(priorities[victim]) \
+				or (int(priorities[i]) == int(priorities[victim])
+				and int(seqs[i]) < int(seqs[victim])):
+			victim = i
+	if victim < 0 or incoming_priority > int(priorities[victim]):
+		return -1
+	return victim
 
 
 ## Dialogue ducking: music dips under text, restores after — including
@@ -616,7 +739,10 @@ func set_volume(bus: StringName, linear: float) -> bool:
 	_volumes[bus] = value
 	AudioServer.set_bus_mute(idx, value <= 0.001)
 	if value > 0.001:
-		AudioServer.set_bus_volume_db(idx, linear_to_db(value * value))
+		# Slider 1.0 = audit bus gain (Ambience -5 dB), not 0 dB:
+		# previously touching the slider erased the mix offset.
+		AudioServer.set_bus_volume_db(idx, linear_to_db(value * value)
+			+ float(BUS_GAIN_DB.get(String(bus), 0.0)))
 	volume_changed.emit(bus, value)
 	return true
 
@@ -631,8 +757,9 @@ func get_volume(bus: StringName) -> float:
 		return 1.0
 	if AudioServer.is_bus_mute(idx):
 		return 0.0
-	return clampf(sqrt(db_to_linear(AudioServer.get_bus_volume_db(idx))),
-		0.0, 1.0)
+	var relative_db := AudioServer.get_bus_volume_db(idx) \
+		- float(BUS_GAIN_DB.get(String(bus), 0.0))
+	return clampf(sqrt(db_to_linear(relative_db)), 0.0, 1.0)
 
 
 func set_bus_volume_db(bus_name: String, db: float) -> bool:
@@ -643,8 +770,8 @@ func set_bus_volume_db(bus_name: String, db: float) -> bool:
 	var clamped := clampf(db, SILENT_DB, 6.0)
 	AudioServer.set_bus_volume_db(idx, clamped)
 	AudioServer.set_bus_mute(idx, clamped <= SILENT_DB)
-	_volumes[StringName(bus_name)] = clampf(
-		sqrt(db_to_linear(clamped)), 0.0, 1.0)
+	_volumes[StringName(bus_name)] = clampf(sqrt(db_to_linear(
+		clamped - float(BUS_GAIN_DB.get(bus_name, 0.0)))), 0.0, 1.0)
 	return true
 
 
@@ -658,6 +785,26 @@ func validate() -> Dictionary:
 		failures.append("cue file missing: " + entry)
 	if not has_master_limiter():
 		failures.append("master limiter missing/ceiling wrong")
+	for cue: String in PRIORITY_DUCK_CUES + UI_CUES + PRIORITY_1_CUES \
+			+ PRIORITY_2_CUES + PRIORITY_3_CUES:
+		if not CUES.has(cue):
+			failures.append("routing/priority cue unknown: " + cue)
+	for cue: String in CUE_GAIN_DB:
+		if not CUES.has(cue):
+			failures.append("cue gain for unknown cue: " + cue)
+	for bus_name: String in BUS_GAIN_DB:
+		if not BUSES.has(bus_name):
+			failures.append("bus gain for unknown bus: " + bus_name)
+	for cue: String in MUSIC_CUES:
+		if not CUES.has(cue) or AMBIENCE_CUES.has(cue):
+			failures.append("music cue invalid/also ambience: " + cue)
+	for cue: String in AMBIENCE_CUES:
+		if not CUES.has(cue):
+			failures.append("ambience cue unknown: " + cue)
+	for bus_name: String in BUSES:
+		var idx := AudioServer.get_bus_index(bus_name)
+		if idx >= 0 and String(AudioServer.get_bus_send(idx)) != "Master":
+			failures.append("bus does not send to Master: " + bus_name)
 	var wired_files := {}
 	for cue: String in CUES:
 		for rel_path: String in CUES[cue]:

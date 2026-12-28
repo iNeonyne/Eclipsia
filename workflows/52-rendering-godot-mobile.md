@@ -1,5 +1,7 @@
 # 52 — Rendering: Godot/Blazium on Mobile (Android)
 
+> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+
 Researched 2026-12-27, three parallel tracks (Godot renderer/pipeline ·
 mobile GPU optimisation · bake-off/profiling/presets), synthesised by one
 writer. Direction: Eclipsia is a **3D isometric, pixel-textured, dark-fantasy
@@ -23,6 +25,11 @@ optimisation (40), QA method (27). Where numbers overlap those files,
 reconcile in one ticket; do not quote two budgets.
 
 ---
+
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns renderer/frame cost; EF8/EF9 post limits (no DOF/glow blur on actors/telegraphs) and the POCO device leg are costed here, cohesion numbers stay in 04.
+
 
 ## 1. Verdict in one page
 
@@ -190,9 +197,11 @@ Consequences `[Proposal]`:
   can break crisp silhouettes; hero/character meshes may need LOD off or
   hand-made levels. Strip unused vertex attributes (extra UVs, tangents
   without normal maps) — attribute bandwidth is paid per vertex per tile.
-- `[Proposal — starting gate, unmeasured]` Worst view: a few hundred draw
-  calls, not thousands. Set the real budget from the first POCO capture
-  (CPU frame time at target), then enforce it as a content rule (§10 G10).
+- `[Proposal — starting gate, unmeasured]` Worst view budget is the
+  BOUNDARIES authoritative table: **draw calls ≤120 design / >150 review /
+  >300 ship-block, visible tris ≤250k, primitives ≤750k, p95 ≤16.7 ms @60**
+  ("few hundred" superseded 2026-12-28). First POCO capture proves or
+  revises it via BOUNDARIES, then enforce as content rule (§10 G10).
   Track `raster/total_draw_calls_in_frame`, objects, primitives in
   Debugger Monitors + Visual Profiler per stage.
 
@@ -591,7 +600,7 @@ gates currently **NOT RUN**.
 | G7 | Thermal | 30-min soak ends below THERMAL_STATUS_SEVERE; last-5-min p95 degradation ≤15% vs first-5-min |
 | G8 | Battery | Drain ≤ agreed %/hour at Medium (set from first soak, then frozen) |
 | G9 | Memory | PSS + VRAM in budget, no growth trend across soak |
-| G10 | Budgets | Draw calls / primitives / overdraw at worst view within caps set from bake-off |
+| G10 | Budgets | Draw calls / primitives / overdraw at worst view within BOUNDARIES authoritative table (≤120/>150/>300 draws, ≤750k primitives), revised only by bake-off evidence recorded in BOUNDARIES |
 
 ## 11. Profiling stack and diagnostic logic
 
@@ -751,6 +760,36 @@ Verify in Blazium 0.9.149 / on POCO:
 - [ ] Pipeline compilations during gameplay = 0 after loading (warm-up).
 - [ ] Thermal/battery impact stated; NOT RUN named honestly.
 - [ ] Independent QC (maker ≠ checker); digest reports PASS/FAIL/NOT RUN.
+
+## 17. Trick stack — adoption rules (2026-12-28) `[Proposal]`
+
+One source, many densities: quality master (≤100k hero) → dialogue
+close-up → gameplay iso → far/HLOD → impostor. Never duplicate identity;
+LOD swap on same rig/materials where possible (41 §5.7 shares).
+- **LOD/HLOD:** visibility ranges + margins, fade OFF (transparent
+  transition costs); each level ~½–¼ tris; distant clusters merge to one
+  proxy mesh, then backdrop/impostor card (102), then fog/hidden.
+  Auto-instancing is Forward+-only — never rely on it (Mobile/Compat).
+- **Instancing:** MultiMesh per chunk × per LOD (one whole-level
+  MultiMesh = no per-instance LOD/culling); instance colour for variants.
+- **Atlas/trim/vertex colour:** shared atlas + trim sheets (54) so kits
+  share 1–2 materials; palette-atlas UV points + vertex colours for
+  variation/AO/wind masks, zero extra textures; channel-pack masks.
+- **Baked depth:** AO/contact into albedo or vertex colour (24/54);
+  blob/fake shadows + fake glow halos before dynamic lights/bloom.
+- **Occlusion:** roof/wall fade for player (43) + occluder/distance
+  culling for town; transparent objects few, split small alpha surfaces.
+- **Pooling/streaming:** pool shards/VFX/enemies/projectiles (118);
+  chunk + threaded load, spatial tick staggering (115/117/21); never
+  synchronous chunk load, never move occluders at runtime.
+- **Shader masks:** one material, mask channels drive damage/corruption/
+  sanctuary/dissolve (15/24) instead of duplicate meshes/materials.
+- **Modular kits:** shared parts + variants (69), merge static same-
+  material geometry per chunk; collision/nav stay separate proxies.
+Gates TRK1–TRK3 NOT RUN: town worst-view draw-call/primitive audit,
+Elyra dialogue↔gameplay swap capture, device FPS town+Elyra+enemies.
+Sources: Godot optimizing-3D docs; slicker.me mobile guide; forest
+MultiMesh/LOD guide (URLs in studio/TRICKS-ADOPTION-2026-12-28.md).
 
 ## Sources
 

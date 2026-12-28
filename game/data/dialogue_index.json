@@ -11,14 +11,24 @@
  "speaking_ledger": "2/2 full: Elyra, Nia, Maren Holt, Sister Alba + Millow Repairer (new #1) + ford Trader (new #2), unnamed, quest-scene only; zero ambient speakers",
  "counts": {
   "main_sequences": 15,
-  "main_lines": 122,
+  "main_lines": 123,
   "side_sequences": 7,
   "side_dialogue_lines": 44,
   "objectives": 5,
   "barks": 8,
-  "journal": 8,
+  "journal": 9,
   "reward": 3,
   "side_choice_options": 2,
+  "main_counting_rule": "123 spoken lines + 1 choice node with 1 waived option = 124 entries",
   "side_counting_rule": "44 spoken lines + 1 choice node with 2 options (was quoted 46 counting options)"
- }
+ },
+ "support_files": {
+  "triggers": "dialogue/triggers_ch1.json",
+  "voice_knowledge": "dialogue/voice_knowledge_ch1.json",
+  "quest_second_bowl": "quests/sq_west_second_bowl.json",
+  "portraits": "portraits.json",
+  "quest_ch2_cinder_halo": "quests/ch2_cinder_halo.json"
+ },
+ "loader_note": "DialogueBox.load_data() reads files[] from this index (paths relative to res://data/); adding a chapter file here wires it without code edits. support_files are read by quest/validation loaders.",
+ "ch2_dialogue": "MISSING: no Ch2 dialogue file/lines authorised yet; beats wired in quests/ch2_cinder_halo.json dialogue.beats with sequence_id null (flagged, not invented)"
 }

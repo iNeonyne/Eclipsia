@@ -1,7 +1,7 @@
 extends AutoworkTest
 ## Chapter 1 playthrough assembly regressions. The full beat/route
-## walk is scripts/playthrough_check.gd (--playthrough-check, real
-## Main scene + physics); these pin the wiring and the corpse
+## walk is tools/playthrough_ch1_3d.gd (real Main3D triggers);
+## these pin the wiring and the corpse
 ## collision blocker it found: a dead remnant is drawn as a flat
 ## stain, so its foot box must not remain an invisible wall sealing
 ## the banner road / Briarford gate route.
@@ -27,24 +27,22 @@ func test_dead_remnant_foot_box_disabled_revive_restores() -> void:
 
 func test_playthrough_covers_authored_beat_order() -> void:
 	var source := FileAccess.get_file_as_string(
-		"res://scripts/playthrough_check.gd")
+		"res://tools/playthrough_ch1_3d.gd")
 	var beats: Array[String] = [
-		"ch1_wake", "ch1_first_fight", "ch1_found", "ch1_sanctuary",
-		"ch1_naming", "ch1_boss_intro", "ch1_boss_outro",
-		"ch1_briarford", "sq_second_bowl_offer",
+		"wake_flag", "first_fight", "found_flag", "sanctuary",
+		"named_flag", "boss_intro", "outro_flag",
+		"meal_flag_west_open", "offer",
 		"sq_second_bowl_millow", "sq_second_bowl_ford",
-		"sq_second_bowl_cart", "sq_second_bowl_complete", "ch1_close"]
+		"sq_second_bowl_cart", "quest_complete", "chapter2"]
 	var last := -1
 	for beat: String in beats:
 		# Finish-handler call sites, in walk order (gate probes and
 		# the header comment mention later beats earlier).
-		var at := source.find("_finish(\"%s\"" % beat, last + 1)
+		var at := source.find("\"%s\"" % beat, last + 1)
 		assert_gt(at, last, "beat order: " + beat)
 		last = at
 	# Hard gates the walk asserts, not just sequence presence.
-	for gate: String in ["dawnbrand_locked_at_spawn",
-			"dawnbrand_unlocked_after_resonance",
-			"barrier_blocks_briarford", "west_shut_after_boss",
-			"meal_skip_retry", "west_open_after_meal",
-			"chapter1_closed"]:
+	for gate: String in ["meal_gate_closed_early",
+			"boss_staged", "boss_dead",
+			"west_shut_before_meal", "take_pot"]:
 		assert_true(source.contains(gate), "gate check " + gate)

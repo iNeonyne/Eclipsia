@@ -33,8 +33,8 @@
 > zoom/pixel density); linear-with-branches structure (open world,
 > canon §30). Standing gates unchanged: publish/send/spend,
 > canon/identity, listening/device verdicts and resume-after-stop
-> need Neonyne's explicit go; asset-final = independent QC, makers
-> never self-QC; Chapter 1 fully made before later chapters.
+> need Neonyne's explicit go; no art-QC gate (Neonyne 2026-12-27: maker checks +
+> Neonyne look verdict; code makers never self-QC); Chapter 1 fully made before later chapters.
 > Master §4 lore-doc names are mapped to existing canon/handoff docs
 > in the pointer table in the handoff `README.md` — do not create
 > duplicate LORE/WORLD_HISTORY/etc. files.
@@ -148,7 +148,47 @@
 > **not ready**, device proof **NOT RUN**.
 > This STATE digest is the board of record — briefs point here.
 
-## STATE digest (2026-12-27 — read this first)
+## STATE digest (reconciled 2026-12-28 — read this first)
+
+> **3D/mobile reconciliation (lane 5, GATE-MAP-01).** Direction:
+> **3D isometric, pixel-style textures, mobile-only Android (no
+> desktop)**, Blazium 0.9.149/GDScript, open world (canon §30),
+> Chapter 1 first. Canon/story unchanged; no identity change. The
+> 2026-12-27 STATE below is **historical** (2D integrator cycle:
+> 205 tests, pure-2D text, 116/116 PNGs) and is superseded wherever
+> it conflicts with this block, `studio/CURRENT.md`, and
+> `studio/GATE-MAP.md` (Gate 1A ↔ P0–P6 map recorded there; P1≠G1A-G,
+> P2≠G1A-P; verdicts at P4/P6). Q-items written for 2D art (Q-2
+> ground sheets, Q-4 cast256, Q-5 VFX sheets) are read as their 3D
+> equivalents (terrain/material, 3D cast/Elyra, 3D VFX) with the
+> same exit intent; Unity-era legs stay history, never inherited.
+
+- **Gate 1A: 0/2 — NOT PASSED (0/11 G1A-G, 0/7 G1A-P PASS, audit
+  2026-12-28 `studio/GATE1A-AUDIT-2026-12-28.md`). Chapter 1 NOT
+  READY. Strictly-final art 0; no art-QC gate** (maker conformance +
+  Neonyne look/identity verdict; code makers never self-QC).
+- **Position:** P0 done; P1 skeleton built, exit gate not passed
+  (fresh-tester touch + Android smoke NOT RUN); P2 slice partial
+  (no fresh-player finish, device perf, measured unit costs);
+  P3 partial candidate content; P4–P6 not started.
+- **Latest proof:** cycle6 independent QC — Autowork 296/11,124 PASS,
+  culled draws ≤164/180 PASS, residency 74.9 MiB (≤80 hard, >64
+  target), headless Ch1 25/25 (teleports). Cycle7 maker log (QC
+  owed): no-teleport route walk PASS, residency 37.15 MiB,
+  Autowork 291/11,054. Q-1 frozen-tree truth gate still owed
+  (TRUTH-01); suite-count drift 296 vs 291 unresolved.
+- **NOT RUN:** device/FPS/touch/thermal, APK BUILT on current tree,
+  listening, fresh-player playtest, Neonyne verdicts. **BLOCKED:**
+  Q-13 lower-tier — claim stays POCO-class-only (itself NOT RUN).
+- **Library:** 119 Playbook topics + 18 roles + 31 tool files,
+  118 finder routes; B-pilot running (VB1–VB5 NOT RUN).
+- **Next:** TRUTH-01 → SLICE-01 → BUILT-01 → PLAY-01 (owners/deps in
+  GATE1A audit). Decision queue: `studio/LEDGER.md` §2. Publish/
+  send/spend, canon/identity, listening/device, resume-after-stop
+  and every GitHub push/APK need Neonyne's explicit go.
+
+### Historical STATE (2026-12-27, superseded — do not quote as current)
+
 
 - **Integrator final cycle (2026-12-27 ~11:05 UTC, supersedes test/asset
   counts below where they conflict; no gate upgraded):** Blazium
@@ -271,7 +311,8 @@
 - **Binding rules:** agents-only development (Neonyne directs, decides,
   playtests, publish go/no-go; never asked for manual dev steps);
   coordinator decides agent count/roles/tickets, one status digest;
-  asset final status by independent QC, not Neonyne verdict;
+  art has no independent QC gate (maker checks + Neonyne look verdict;
+  code/proof makers never self-QC) — historical line corrected 2026-12-28;
   publish/send/spend, canon/identity, listening/device verdicts
   and resume-after-stop remain Neonyne gates (resume-after-stop was
   granted 2026-12-27, "start studio"; verified non-needed material
@@ -577,9 +618,10 @@ guidance/density redesign, not more markers.
 
 ## 5. Current queue — Chapter 1 repair and Gate 1A (the only production work)
 
-Status truth as of 2026-12-27. Counts are stamped snapshots from the
-asset ledger / truth-gate docs; re-derive before quoting at a gate.
-**Strictly-final = 10 HD props. Gate 1A (both sub-gates) not passed.
+Status truth as of 2026-12-28 (STATE block above wins; rows below keep
+their dated evidence, 2D-art rows read as 3D equivalents per STATE).
+**Strictly-final = 0 (HD-10 deleted in art reset; §5 header corrected
+2026-12-28). Gate 1A (both sub-gates) not passed (0/2).
 Chapter 1 not done. No current APK published or sent.**
 
 | ID | Item | Status truth | Exit evidence |
@@ -1462,3 +1504,44 @@ are decided**; none is waiting.
   matching `shard_forms.gd`. Docs 00/01/02/05 aligned (three shard
   forms only, Form-button switching, ultimates Ch.8, §30 open world
   not region-unlock, C hood-off not v3). No gate/asset status changed.
+
+- **2026-12-27 six-lane integrator (main.tscn/main_3d.gd only + glue):**
+  FrontEndFlow boot -> SaveGame slots (continue/load/new/delete/settings,
+  save-and-title), HUD combat/dialogue/map/journal data binding, death ->
+  respawn_at_sanctuary, objective-fail retry routing (Second Bowl + Ch2
+  proto machine; Ch2 dialogue/zone triggers still not authorised/placed =
+  wiring gap), WorldSystems focus/camera/interactables/ford/occlusion/
+  sanctuary ledger, AudioWiring+registry+duck and pooled VFX dispatch
+  (combat/telegraph/transform/surface/sanctuary), systems state via save
+  world_deltas. Consumable model still UNDECIDED. Proof: import PASS,
+  Autowork full PASS (259 tests / 5718 asserts), main headless run PASS,
+  internal real-renderer capture inspected (title + gameplay, not sent).
+  Device/listening/playtest NOT RUN; Gate 1A 0/2, Chapter 1 not ready.
+- **Roadmap later (not now): day/night cycle + dynamic lights** —
+  budget intent only (1 shadowed directional, capped omni per chunk/
+  screen, distance fade, emissive fake spill); no implementation in
+  Chapter 1 integration.
+
+- **2026-12-28 cycle6 independent QC:** cycles1-5 re-run PASS
+  (Autowork 296/11124, culled plaza 164 draws, residency 74.9/80
+  hard, over 64 target); dead 2D playthrough/autotest hooks found
+  hanging, deleted, replaced by full Ch1 headless playthrough
+  tools/playthrough_ch1_3d.gd PASS 25/25 to chapter 2 (teleport
+  between beats); duplicate-atlas diet shipped 364.1->131.1 MiB.
+  Device/listening/playtest NOT RUN; Gate 1A 0/2, Ch1 not ready.
+- **2026-12-28 Gate 1A audit (lane C, `studio/GATE1A-AUDIT-2026-12-28.md`):**
+  criteria scored vs evidence — G1A-G 0/11 PASS, G1A-P 0/7 PASS,
+  Gate 1A **0/2 (0%)**, Chapter 1 not ready. Headless evidence partial
+  (cycle6 Autowork 296/11124, playthrough 25/25 teleport; cycle7
+  route-walk no-teleport + residency 37.15 MiB per maker log, indep.
+  QC owed); Q-1 frozen rerun, Q-8 artefacts, placeholder inventory,
+  BUILT/APK, device/listening/playtest/Neonyne verdicts NOT RUN;
+  Q-13 BLOCKED. Gate1A↔P-phase mapping still unapproved; doc06
+  STATE/§5 2D-era text reconciliation ticketed (GATE-MAP-01).
+  No gate/asset status upgraded by this audit.
+
+- **2026-12-28 lane 5 (GATE-MAP-01):** STATE reconciled to 3D-iso/
+  mobile-only (2026-12-27 STATE labelled historical), Gate 1A ↔ P0–P6
+  map recorded in `studio/GATE-MAP.md`, §5 strictly-final header
+  corrected 10→0, art-QC residue corrected to no-art-QC ruling.
+  Canon/story unchanged, no gate upgraded (Gate 1A 0/2, Ch1 NOT READY).

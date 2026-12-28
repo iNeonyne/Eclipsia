@@ -1,0 +1,220 @@
+class_name DialogueChoicePolish
+extends CanvasLayer
+## Dialogue choice UI polish (Playbooks 16 §6, 29, 51) as a
+## duck-typed overlay: bind(dialogue) to any node exposing
+## line_shown(line_id, speaker) / choice_made(...) /
+## dialogue_finished(...) (DialogueBox today) WITHOUT editing
+## dialogue.gd. When a choice line shows, the existing choice
+## buttons are polished in place:
+##   numbered labels ("1. …") + keys 1-9 pick directly (desktop
+##   parity, PB16 §5.4), focus neighbours up/down wired, minimum
+##   64-unit target height enforced, focused option gets a "▸"
+##   prefix + gold tint (never colour alone, PB51), and the first
+##   press disables every option so a double-tap cannot double-fire
+##   choice_made. A hint line ("Tap an answer · keys 1–4") shows
+##   only while choices are up.
+## Signals: choice_highlighted(index), choice_confirmed(index).
+
+signal choice_highlighted(index: int)
+signal choice_confirmed(index: int)
+
+const MIN_CHOICE_H := 64.0
+const HINT := "Tap an answer  ·  keys 1–9  ·  ↑↓ + Enter"
+
+var _dialogue: Node = null
+var _buttons: Array[Button] = []
+var _labels: Array[String] = [] ## original option texts
+var _hint: Label
+var _confirmed := false
+
+
+func _ready() -> void:
+	layer = 25 ## above dialogue panel, below pause (30)
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_hint = Label.new()
+	_hint.text = HINT
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint.add_theme_font_size_override("font_size", 16)
+	_hint.add_theme_color_override("font_color", UiKit.GOLD)
+	_hint.add_theme_color_override("font_outline_color",
+		Color(0.02, 0.03, 0.08, 0.9))
+	_hint.add_theme_constant_override("outline_size", 4)
+	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hint.visible = false
+	add_child(_hint)
+	get_viewport().size_changed.connect(_layout_hint)
+	_layout_hint()
+
+
+func _layout_hint() -> void:
+	if _hint == null:
+		return
+	var safe := SafeAreaLayout.current_safe_rect(self)
+	_hint.position = Vector2(safe.position.x,
+		safe.end.y - 40.0)
+	_hint.size = Vector2(safe.size.x, 32.0)
+
+
+## Duck-typed bind; safe to rebind or pass null.
+func bind(dialogue: Node) -> void:
+	if _dialogue != null and is_instance_valid(_dialogue):
+		if _dialogue.has_signal("line_shown") and _dialogue \
+				.line_shown.is_connected(_on_line_shown):
+			_dialogue.line_shown.disconnect(_on_line_shown)
+		if _dialogue.has_signal("dialogue_finished") and _dialogue \
+				.dialogue_finished.is_connected(_on_finished):
+			_dialogue.dialogue_finished.disconnect(_on_finished)
+	_dialogue = dialogue
+	_clear()
+	if dialogue == null:
+		return
+	if dialogue.has_signal("line_shown"):
+		dialogue.line_shown.connect(_on_line_shown)
+	if dialogue.has_signal("dialogue_finished"):
+		dialogue.dialogue_finished.connect(_on_finished)
+
+
+func choice_count() -> int:
+	return _buttons.size()
+
+
+func is_showing_choices() -> bool:
+	return not _buttons.is_empty() and _hint.visible
+
+
+## Programmatic pick (tests / accessibility switch input). Returns
+## false when out of range or already confirmed.
+func pick(index: int) -> bool:
+	if index < 0 or index >= _buttons.size() or _confirmed:
+		return false
+	_buttons[index].pressed.emit()
+	return true
+
+
+func _on_line_shown(_line_id: String, speaker: String) -> void:
+	if speaker == "choice":
+		# Buttons are built before line_shown emits; defer one frame
+		# so layout/focus from the dialogue box has settled.
+		_polish.call_deferred()
+	else:
+		_clear()
+
+
+func _on_finished(_sequence_id: String, _skipped: bool) -> void:
+	_clear()
+
+
+func _clear() -> void:
+	_buttons.clear()
+	_labels.clear()
+	_confirmed = false
+	if _hint != null:
+		_hint.visible = false
+
+
+func _polish() -> void:
+	_buttons = _find_choice_buttons()
+	_labels.clear()
+	_confirmed = false
+	if _buttons.is_empty():
+		_hint.visible = false
+		return
+	for index: int in _buttons.size():
+		var button := _buttons[index]
+		_labels.append(button.text)
+		button.text = numbered_label(index, button.text)
+		button.custom_minimum_size.y = maxf(
+			button.custom_minimum_size.y, MIN_CHOICE_H)
+		button.focus_mode = Control.FOCUS_ALL
+		var prev := _buttons[(index - 1 + _buttons.size())
+			% _buttons.size()]
+		var next := _buttons[(index + 1) % _buttons.size()]
+		button.focus_neighbor_top = button.get_path_to(prev)
+		button.focus_neighbor_bottom = button.get_path_to(next)
+		if not button.focus_entered.is_connected(_on_focus):
+			button.focus_entered.connect(_on_focus.bind(index))
+		if not button.pressed.is_connected(_on_pressed):
+			button.pressed.connect(_on_pressed.bind(index))
+	_hint.visible = true
+	_layout_hint()
+	_on_focus(0)
+
+
+func _find_choice_buttons() -> Array[Button]:
+	var out: Array[Button] = []
+	if _dialogue == null or not is_instance_valid(_dialogue):
+		return out
+	# Preferred: DialogueBox's own choice container (duck-typed).
+	var box: Variant = _dialogue.get("_choice_box")
+	if box is Container:
+		for child: Node in (box as Container).get_children():
+			if child is Button:
+				out.append(child as Button)
+		return out
+	# Fallback: visible buttons under the dialogue, minus Skip.
+	var stack: Array[Node] = [_dialogue]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		for child: Node in node.get_children():
+			stack.append(child)
+			if child is Button and (child as Button).visible \
+					and (child as Button).text != "Skip":
+				out.append(child as Button)
+	out.reverse()
+	return out
+
+
+func _on_focus(index: int) -> void:
+	for i: int in _buttons.size():
+		var button := _buttons[i]
+		if not is_instance_valid(button):
+			continue
+		button.text = ("▸ " if i == index else "") \
+			+ numbered_label(i, _labels[i])
+		button.modulate = Color(1.15, 1.08, 0.9) if i == index \
+			else Color.WHITE
+	choice_highlighted.emit(index)
+
+
+func _on_pressed(index: int) -> void:
+	if _confirmed:
+		return
+	_confirmed = true
+	for button: Button in _buttons:
+		if is_instance_valid(button):
+			button.disabled = true
+	_hint.visible = false
+	choice_confirmed.emit(index)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _buttons.is_empty() or _confirmed:
+		return
+	if event is InputEventKey and event.pressed \
+			and not (event as InputEventKey).echo:
+		var index := key_index((event as InputEventKey).keycode)
+		if index >= 0 and index < _buttons.size():
+			get_viewport().set_input_as_handled()
+			pick(index)
+
+
+# ---------------------------------------------------------- pure helpers
+static func numbered_label(index: int, text: String) -> String:
+	return "%d. %s" % [index + 1, text]
+
+
+## KEY_1..KEY_9 / keypad -> 0..8, else -1.
+static func key_index(keycode: int) -> int:
+	if keycode >= KEY_1 and keycode <= KEY_9:
+		return keycode - KEY_1
+	if keycode >= KEY_KP_1 and keycode <= KEY_KP_9:
+		return keycode - KEY_KP_1
+	return -1
+
+
+## True when every choice target meets the height floor.
+static func targets_ok(heights: Array) -> bool:
+	for height_v: Variant in heights:
+		if float(height_v) < MIN_CHOICE_H - 0.5:
+			return false
+	return true

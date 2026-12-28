@@ -1,0 +1,14 @@
+--- a/scripts/world/interactable_registry.gd
++++ b/scripts/world/interactable_registry.gd
+@@ -348,7 +348,10 @@
+ 		"position": Vector3(6.2, 0, 4.6), "radius": 2.6,
+ 		"display_name": "Inn Hearth"})
++	# Cycle10 NPC prompt alignment: prompt sits on Maren's staged
++	# body (NpcStaging.STAGED["maren"]), not 6.0 m away at the old
++	# camp point, so Trade fires while facing her (42 one target).
+ 	r.register({"id": "briarford.vendor.maren", "kind": "vendor",
+ 		"vendor_id": "service_maren_healer",
+-		"position": Vector3(-9.5, 0, -7.5), "radius": 2.6,
++		"position": Vector3(-4.2, 0, -4.6), "radius": 2.6,
+ 		"display_name": "Maren, Healer"})
+ 	return r

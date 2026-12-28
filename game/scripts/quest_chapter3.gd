@@ -24,6 +24,52 @@ const ORDER: Array[String] = [F_SCOUTS, F_SEVERANCE, F_CLEANSED, F_ARENA,
 ## World-delta key: cleansing must persist through streaming/save (C3 gate).
 const DELTA_SANCTUARY := "ch3_corrupted_sanctuary"
 
+## Closed objective types (98). Ashwing is survived, never defeated;
+## Nia's death is an authored story beat, not a failable objective.
+const OBJECTIVE_TYPES: Array[String] = ["reach", "talk", "collect",
+	"deliver", "defeat", "protect", "defend-point", "survive", "cleanse"]
+const FLAG_CONTRACTS := {
+	F_SCOUTS: {"type": "talk", "failure": "retry_in_place"},
+	F_SEVERANCE: {"type": "survive", "failure": "retry_in_place"},
+	F_CLEANSED: {"type": "cleanse", "failure": "retry_in_place"},
+	F_ARENA: {"type": "reach", "failure": "retry_in_place"},
+	F_NIA: {"type": "survive",
+		"failure": "authored_story_beat_no_objective_failure"},
+	F_ENTITY: {"type": "survive", "failure": "retry_in_place"},
+	F_SURVIVED: {"type": "survive", "failure": "retry_in_place"},
+	F_CLOSE: {"type": "reach", "failure": "retry_in_place"},
+}
+
+
+static func objective_contract(flag: String) -> Dictionary:
+	var c: Dictionary = (FLAG_CONTRACTS.get(flag, {}) as Dictionary).duplicate()
+	if not c.is_empty():
+		c["flag"] = flag
+		c["retry"] = "story_flags_unchanged"
+		c["timer_visible"] = false
+	return c
+
+
+## Failure retries the current objective in place, flags unchanged;
+## the authored Nia beat refuses objective-failure outright.
+static func fail_current_objective(state: Dictionary,
+		cause: String = "") -> Dictionary:
+	if int(state.get("chapter", 1)) != CHAPTER:
+		return {"ok": false, "reason": "not_chapter_3", "retry": false}
+	var nxt := next_flag(state)
+	if nxt == "":
+		return {"ok": false, "reason": "no_current_objective",
+			"retry": false}
+	var c := objective_contract(nxt)
+	if String(c.get("failure", "")) \
+			== "authored_story_beat_no_objective_failure":
+		return {"ok": false, "reason": String(c["failure"]),
+			"retry": false, "flag": nxt}
+	return {"ok": true, "reason": "", "retry": true, "flag": nxt,
+		"type": String(c.get("type", "")), "cause": cause,
+		"story_flags_changed": false}
+
+
 static func _flags(state: Dictionary) -> Dictionary:
 	if typeof(state.get("quest_flags")) != TYPE_DICTIONARY:
 		state["quest_flags"] = {}

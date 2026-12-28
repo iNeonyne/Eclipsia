@@ -1,0 +1,130 @@
+# Audio listening prep (Cycle4, generated)
+
+Verdict NOT RUN: listening is Neonyne's gate. This sheet
+only queues the session: play each group, note harsh/clip/
+loop-click/too-quiet, tick. Registry: 111 assets, 13 loops, median peak -8.0 dBFS.
+
+- Missing on disk: none
+- Duplicate registry files: none
+- On disk, unregistered (0): []
+- Loudness outliers (>8 dB from median): ['sfx_step_stone_1', 'sfx_step_stone_2', 'sfx_step_marble_1', 'sfx_step_marble_2', 'sfx_step_grass_1', 'sfx_step_grass_2', 'sfx_step_dirt_1', 'sfx_step_dirt_2', 'sfx_step_wood_1', 'sfx_step_wood_2', 'sfx_step_ford_1', 'sfx_step_ford_2', 'sfx_sanctuary_hum_loop', 'sfx_step_stone_3', 'sfx_step_marble_3', 'sfx_step_grass_3', 'sfx_step_dirt_3', 'sfx_step_wood_3', 'sfx_step_ford_3']
+
+## Session order (short to long, loops last)
+- [ ] `sfx_dialogue_advance` 0.12s peak -16.0 dBFS — dialogue advance blip (off-able, not voice-like)
+- [ ] `sfx_step_marble_1` 0.14s peak -18.0 dBFS — footstep marble take 1
+- [ ] `sfx_step_marble_2` 0.14s peak -18.0 dBFS — footstep marble take 2
+- [ ] `sfx_step_marble_3` 0.14s peak -18.0 dBFS — footstep marble take 3
+- [ ] `sfx_step_wood_1` 0.15s peak -18.0 dBFS — footstep wood take 1
+- [ ] `sfx_step_wood_2` 0.15s peak -18.0 dBFS — footstep wood take 2
+- [ ] `sfx_step_wood_3` 0.15s peak -18.0 dBFS — footstep wood take 3
+- [ ] `sfx_step_stone_1` 0.16s peak -18.0 dBFS — footstep stone take 1
+- [ ] `sfx_step_stone_2` 0.16s peak -18.0 dBFS — footstep stone take 2
+- [ ] `sfx_step_stone_3` 0.16s peak -18.0 dBFS — footstep stone take 3
+- [ ] `sfx_ui_tap` 0.18s peak -14.0 dBFS — UI navigate/tap
+- [ ] `sfx_step_dirt_1` 0.18s peak -18.0 dBFS — footstep dirt take 1
+- [ ] `sfx_step_dirt_2` 0.18s peak -18.0 dBFS — footstep dirt take 2
+- [ ] `sfx_step_dirt_3` 0.18s peak -18.0 dBFS — footstep dirt take 3
+- [ ] `sfx_step_grass_1` 0.2s peak -18.0 dBFS — footstep grass take 1
+- [ ] `sfx_step_grass_2` 0.2s peak -18.0 dBFS — footstep grass take 2
+- [ ] `sfx_repair_denied` 0.2s peak -9.0 dBFS — repair denied
+- [ ] `sfx_step_grass_3` 0.2s peak -18.0 dBFS — footstep grass take 3
+- [ ] `sfx_ui_denied` 0.22s peak -8.0 dBFS — denied press (dull knock)
+- [ ] `sfx_enemy_swarm_hit` 0.22s peak -8.0 dBFS — swarm hit
+- [ ] `sfx_enemy_frontline_hit` 0.22s peak -8.0 dBFS — frontline hit
+- [ ] `sfx_enemy_rusher_hit` 0.22s peak -8.0 dBFS — rusher hit
+- [ ] `sfx_enemy_shield_hit` 0.22s peak -8.0 dBFS — shield hit
+- [ ] `sfx_blade_swing_1` 0.24s peak -9.0 dBFS — basic chain swing 1 (whiff)
+- [ ] `sfx_blade_swing_2` 0.24s peak -9.0 dBFS — basic chain swing 2 (whiff)
+- [ ] `sfx_blade_swing_3` 0.24s peak -9.0 dBFS — basic chain swing 3 (whiff)
+- [ ] `sfx_blade_swing_4` 0.24s peak -9.0 dBFS — basic chain swing 4 (whiff)
+- [ ] `sfx_resist_hit` 0.25s peak -9.0 dBFS — resist hit (dull thud)
+- [ ] `sfx_interact_prompt` 0.25s peak -14.0 dBFS — interact prompt appear
+- [ ] `sfx_ui_skip` 0.25s peak -12.0 dBFS — dialogue skip
+- [ ] `sfx_step_ford_1` 0.28s peak -18.0 dBFS — footstep ford take 1
+- [ ] `sfx_step_ford_2` 0.28s peak -18.0 dBFS — footstep ford take 2
+- [ ] `sfx_step_ford_3` 0.28s peak -18.0 dBFS — footstep ford take 3
+- [ ] `sfx_landing` 0.28s peak -9.0 dBFS — landing (fall/dash end)
+- [ ] `sfx_blade_hit_1` 0.3s peak -4.0 dBFS — basic chain hit 1
+- [ ] `sfx_blade_hit_2` 0.3s peak -4.0 dBFS — basic chain hit 2
+- [ ] `sfx_blade_hit_3` 0.3s peak -4.0 dBFS — basic chain hit 3
+- [ ] `sfx_blade_hit_4` 0.3s peak -4.0 dBFS — basic chain hit 4
+- [ ] `sfx_shield_block` 0.3s peak -7.0 dBFS — shield block
+- [ ] `sfx_enemy_swarm_alert` 0.3s peak -8.0 dBFS — swarm alert (once per aggro)
+- [ ] `sfx_enemy_swarm_attack` 0.3s peak -6.0 dBFS — swarm attack
+- [ ] `sfx_enemy_frontline_alert` 0.3s peak -8.0 dBFS — frontline alert (once per aggro)
+- [ ] `sfx_enemy_frontline_attack` 0.3s peak -6.0 dBFS — frontline attack
+- [ ] `sfx_enemy_rusher_alert` 0.3s peak -8.0 dBFS — rusher alert (once per aggro)
+- [ ] `sfx_enemy_rusher_attack` 0.3s peak -6.0 dBFS — rusher attack
+- [ ] `sfx_enemy_shield_alert` 0.3s peak -8.0 dBFS — shield alert (once per aggro)
+- [ ] `sfx_enemy_shield_attack` 0.3s peak -6.0 dBFS — shield attack
+- [ ] `sfx_sanctuary_menu_open` 0.3s peak -12.0 dBFS — sanctuary menu open
+- [ ] `sfx_sanctuary_menu_close` 0.3s peak -12.0 dBFS — sanctuary menu close
+- [ ] `sfx_dash_1` 0.32s peak -7.0 dBFS — dash whoosh (white-crystal airy)
+- [ ] `sfx_dash_2` 0.32s peak -7.0 dBFS — dash whoosh (white-crystal airy)
+- [ ] `sfx_player_hit` 0.35s peak -4.0 dBFS — player hit
+- [ ] `sfx_pickup_material` 0.4s peak -10.0 dBFS — material pickup (white-crystal bright)
+- [ ] `sfx_ui_cancel` 0.45s peak -10.0 dBFS — cancel/back (falling)
+- [ ] `sfx_dawnbrand_ready` 0.45s peak -12.0 dBFS — cooldown-ready chime (soft)
+- [ ] `sfx_skid` 0.45s peak -11.0 dBFS — skid/stop slide
+- [ ] `sfx_ui_choice` 0.45s peak -11.0 dBFS — dialogue choice select
+- [ ] `sfx_ui_confirm` 0.5s peak -10.0 dBFS — confirm (rising)
+- [ ] `sfx_dawnbrand_cast` 0.5s peak -6.0 dBFS — Dawnbrand activation
+- [ ] `sfx_stagger_break` 0.5s peak -5.0 dBFS — stagger/guard-break
+- [ ] `sfx_gate_resonance_denied` 0.5s peak -8.0 dBFS — gate denied (locked read)
+- [ ] `sfx_interact_confirm` 0.5s peak -10.0 dBFS — interact confirm
+- [ ] `sfx_player_heavy_hit` 0.55s peak -2.5 dBFS — player heavy hit
+- [ ] `sfx_enemy_swarm_telegraph` 0.55s peak -3.0 dBFS — swarm telegraph (distinct pitch/contour)
+- [ ] `sfx_enemy_frontline_telegraph` 0.55s peak -3.0 dBFS — frontline telegraph (distinct pitch/contour)
+- [ ] `sfx_enemy_rusher_telegraph` 0.55s peak -3.0 dBFS — rusher telegraph (distinct pitch/contour)
+- [ ] `sfx_enemy_shield_telegraph` 0.55s peak -3.0 dBFS — shield telegraph (distinct pitch/contour)
+- [ ] `sfx_weakness_hit` 0.6s peak -5.0 dBFS — weakness hit (bright ring)
+- [ ] `sfx_analysis_complete` 0.6s peak -10.0 dBFS — analysis complete
+- [ ] `sfx_boss_sweep` 0.6s peak -3.5 dBFS — boss sweep attack
+- [ ] `sfx_dawnbrand_arc` 0.7s peak -4.0 dBFS — two crossing Radiance arcs
+- [ ] `sfx_repair_start` 0.7s peak -9.0 dBFS — repair start
+- [ ] `sfx_boss_telegraph_sweep` 0.7s peak -2.5 dBFS — boss sweep telegraph
+- [ ] `sfx_boss_telegraph_pool` 0.7s peak -3.0 dBFS — boss pool telegraph
+- [ ] `sfx_boss_stagger` 0.7s peak -5.0 dBFS — weak-point stagger
+- [ ] `sfx_enemy_swarm_defeat` 0.8s peak -7.0 dBFS — swarm defeat (corruption dispersal)
+- [ ] `sfx_enemy_frontline_defeat` 0.8s peak -7.0 dBFS — frontline defeat (corruption dispersal)
+- [ ] `sfx_enemy_rusher_defeat` 0.8s peak -7.0 dBFS — rusher defeat (corruption dispersal)
+- [ ] `sfx_enemy_shield_defeat` 0.8s peak -7.0 dBFS — shield defeat (corruption dispersal)
+- [ ] `sfx_boss_telegraph_slam` 0.8s peak -2.0 dBFS — boss slam telegraph (loudest in chapter)
+- [ ] `sfx_save_confirm` 0.9s peak -8.0 dBFS — save confirm
+- [ ] `sfx_low_hp_warn` 0.9s peak -12.0 dBFS — low-HP warning (restrained, off-able)
+- [ ] `sfx_repair_complete` 0.9s peak -7.0 dBFS — repair complete
+- [ ] `sfx_blade_finisher` 1.0s peak -3.0 dBFS — finisher cross ring (Radiance warmth)
+- [ ] `sfx_dawnbrand_impact` 1.0s peak -2.5 dBFS — Radiance impact (loudest player sound)
+- [ ] `sfx_boss_slam` 1.0s peak -1.5 dBFS — boss slam impact
+- [ ] `sfx_sanctuary_cleanse` 1.1s peak -8.0 dBFS — cleanse/secured steady tone
+- [ ] `sfx_sanctuary_repair_confirm` 1.2s peak -8.0 dBFS — repair-in-sanctuary confirm (distinct from heal/save)
+- [ ] `sfx_level_up` 1.3s peak -7.0 dBFS — level up
+- [ ] `sfx_sanctuary_heal` 1.4s peak -7.0 dBFS — sanctuary heal
+- [ ] `sfx_dual_blades_assembly` 1.5s peak -5.0 dBFS — Dual Blades assembly (stereo split into two lines)
+- [ ] `sfx_gate_resonance_open` 1.6s peak -6.0 dBFS — resonance gate open
+- [ ] `sfx_death_transition` 1.8s peak -9.0 dBFS — death -> sanctuary fade (quiet, no respawn sting/text)
+- [ ] `sfx_sanctuary_secured` 2.0s peak -8.0 dBFS — sanctuary secured steady tone (post-boss)
+- [ ] `sfx_sanctuary_resonance` 2.2s peak -6.0 dBFS — resonance build (edge-first brightening)
+- [ ] `sfx_boss_rise` 2.6s peak -4.0 dBFS — Remnant rise/intro (no jump-scare)
+- [ ] `sfx_boss_defeat` 2.6s peak -6.0 dBFS — defeat dispersal (quiet; shrine light steadies)
+- [ ] `sfx_unlock_card` 2.8s peak -6.0 dBFS — unlock card stinger (West motif D-F-A-D, G-01 variant not a new track)
+- [ ] `sfx_sanctuary_hum_loop` 12.0s peak -21.83 dBFS LOOP: listen 2 cycles for click — shrine idle hum loop
+- [ ] `sfx_corruption_pool_loop` 16.0s peak -11.88 dBFS LOOP: listen 2 cycles for click — corruption pool proximity loop
+- [ ] `music_west_explore_stem` 26.667s peak -5.93 dBFS LOOP: listen 2 cycles for click — explore/title stem: sparse pluck+strings pad, West motif; 72bpm 8 bars loop 26.667s
+- [ ] `music_west_combat_stem` 26.667s peak -2.98 dBFS LOOP: listen 2 cycles for click — combat percussion stem (layer over explore); 72bpm 8 bars loop 26.667s
+- [ ] `music_west_boss_stem` 26.667s peak -4.34 dBFS LOOP: listen 2 cycles for click — boss stem: choir/bell + detuned corruption low layer; 72bpm 8 bars loop 26.667s
+- [ ] `music_west_sanctuary_stem` 26.667s peak -6.03 dBFS LOOP: listen 2 cycles for click — sanctuary/Briarford warm arrangement (same motif, major lift); 72bpm 8 bars loop 26.667s
+- [ ] `music_west_close_stem` 26.667s peak -5.5 dBFS LOOP: listen 2 cycles for click — close/title stinger variant: motif solo (G-01 variant, not a new track); 72bpm 8 bars loop 26.667s
+- [ ] `amb_briarford_day_loop` 40.0s peak -11.45 dBFS LOOP: listen 2 cycles for click — village day: ford water + orchard leaves (no voices)
+- [ ] `amb_interior_hearth_loop` 40.0s peak -12.52 dBFS LOOP: listen 2 cycles for click — interior hearth/soup (meal)
+- [ ] `amb_interior_night_loop` 40.0s peak -14.43 dBFS LOOP: listen 2 cycles for click — night close: hearth-quiet + crickets
+- [ ] `amb_road_ruins_loop` 40.0s peak -11.06 dBFS LOOP: listen 2 cycles for click — Banner Road wind+banners / ruins echo / graves quiet (gain by zone)
+- [ ] `amb_aldenmere_approach_loop` 40.0s peak -15.16 dBFS LOOP: listen 2 cycles for click — Aldenmere approach dread layer (warns before pools, not telegraph-like)
+- [ ] `amb_battlefield_loop` 60.0s peak -10.92 dBFS LOOP: listen 2 cycles for click — crater/approach/clearing bed 60s (wake near-silence = gain down in mix)
+
+## Checks per group
+- UI: tap/confirm/cancel distinct, none startling.
+- Combat: swing/hit/telegraph readable over music stem.
+- Loops: no click/gap at wrap, no obvious repeat <10s.
+- Ducking: dialogue/SFX over ambience (audio_duck).
+- Phone speaker + headphones, low volume pass.

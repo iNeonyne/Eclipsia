@@ -1,5 +1,7 @@
 # 05 — Ticket System
 
+> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+
 > **Eclipsia lock:** 3D isometric, pixel-texture, **mobile-only Android**
 > action RPG; Blazium/Godot + GDScript; Blender. Director: Neonyne —
 > he directs, decides identity/publish, and playtests; he does not control
@@ -27,7 +29,7 @@
 2. **Briefs must name playbook + role.** Find them first via
    `~/workspace/workflows/ROUTER.md` or
    `python3 ~/workspace/workflows/find_playbook.py "<task>"`
-   (`--grep "<term>"` searches inside playbooks; 67 routes, `--list` shows
+   (`--grep "<term>"` searches inside playbooks; 120 routes, `--list` shows
    all). Overlap/conflict: `~/workspace/workflows/BOUNDARIES.md` decides the
    owner. Every ticket brief names the
    relevant playbook file(s) in `~/workspace/workflows/` and the owning
@@ -44,7 +46,24 @@
    multi-iteration). A ticket bigger than M is split — hidden
    dependencies live inside big tickets. Estimate, forecast and
    commitment are different things and are labelled as such.
-6. **Neonyne gates are flagged on the ticket**, never discovered mid-work
+6. **Ticket contract (39 §18):** every ticket carries allowed/forbidden
+   paths+tools, budget, exit condition and rollback (template below);
+   out-of-scope discoveries queue, missing canon/spec escalates — never
+   invent. No ticket starts unless the token reserve covers build +
+   independent QC + digest.
+7. **Lane label (B pilot, 39 §19):** every ticket is `Vibe Spike`
+   (disposable/timeboxed, short form: question, timebox, keep/kill
+   signal, expiry; promotion gate before any production use) or
+   `Studio Production` (requirement IDs `R1…Rn` each mapped to
+   test/capture/evidence). Unlabelled = not Ready. Slice-focus,
+   WIP-cap, frozen-tree, isolation and senses-packet rules: 39 §19 /
+   `02-OPERATING-LOOP.md` §11.
+8. **Touch map + CHANGELOG + playable-by (GiantWaffle discipline,
+   `07-BEHAVIOUR-TOUCH-MAP.md`):** allowed/forbidden files/systems and
+   escalation named on the ticket; behaviour change gets a CHANGELOG line;
+   gameplay tickets name the cycle by which they are playable integrated
+   (or labelled spike) — docs-only never closes a gameplay ticket.
+9. **Neonyne gates are flagged on the ticket**, never discovered mid-work
    (`04-GATES-AND-QC.md` §2). A ticket carrying a publish/send/spend/
    canon-identity/listening/device/resume step without that exact go is
    BLOCKED on that step.
@@ -53,6 +72,9 @@
 
 ```text
 ID:            [phase-track-number, e.g. P1-A-03]
+Lane:          [Vibe Spike | Studio Production — 39 §19; spike = short
+                form question/timebox/keep-kill/expiry, production =
+                R1…Rn mapped to test/capture/evidence]
 Title:         [player-visible outcome in one line]
 Phase / gate:  [P0/P1/P2… + exit criterion this ticket feeds]
 Playbook(s):   [REQUIRED — e.g. workflows/29-mobile-only-android.md §2]
@@ -66,6 +88,11 @@ Scope IN:      [explicit]
 Scope OUT:     [explicit; Won't-list checked]
 Disjoint scope:[exact files / scenes / assets this ticket may touch;
                 shared files named with their single owner — §4]
+Touch map:     [allowed systems/files | FORBIDDEN systems/files |
+                escalation trigger+owner — 07-BEHAVIOUR-TOUCH-MAP.md]
+Design doc:    [canon §/spec pointer this implements; none = escalate]
+CHANGELOG:     [line owed: date/ticket/behaviour before→after/proof, or n/a why]
+Playable by:   [cycle/date integrated-playable or spike expiry; senses packet]
 Inputs:        [canon section, spec, budgets, reference captures — exact links]
 Dependencies:  [named deliverable + owner + needed-by phase; "art" is not
                 a dependency, "rigged Elyra v1 (owner: character track)
@@ -78,11 +105,19 @@ Neonyne gate?: [none / which §2 gate, and whether go is already given
 Acceptance criteria: [binary, a stranger could mark PASS/FAIL; numbers
                 in tables, not adjectives — "telegraph ≥0.45 s in data",
                 not "telegraph feels fair"]
-Evidence required:   [proof-ladder rungs owed: tests, capture, playtest,
+Evidence required:   [senses packet for gameplay tickets (39 §19.2):
+                replay/walked route + real capture + state/flag dump +
+                draws/primitives/frame time + log scan; proof-ladder
+                rungs owed: tests, capture, playtest,
                 BUILT read-back, device smoke… — 04-GATES-AND-QC.md §4]
 Stop conditions:     [gate hit, blocker, scope discovery beyond agreed
                 threshold, kill/pivot trigger — when to stop and report
                 instead of pushing on]
+Budget:        [tokens/time/steps cap + reserve check — 39 §18.2; max
+                2–3 repair rounds, then escalate/cut]
+Exit / rollback:[binary exit condition; how to undo cleanly if it fails]
+Checkpoint:    [state.json/progress-log entry + idempotency key for any
+                side-effecting step]
 
 Estimate basis: [comparable work / measured unit cost / assumptions stated]
 Actual:         [filled at close: size actual incl. rework/QC — this is
@@ -189,7 +224,8 @@ invisibly into every ticket.
 - [ ] Player-visible goal in one sentence; pillar(s) named; Won't checked
 - [ ] **Playbook(s) + role(s) named in the brief**; their checklists turned
   into ticket items
-- [ ] Scope in/out explicit; disjoint file/asset scope; integrator named
+- [ ] Scope in/out explicit; disjoint file/asset scope; integrator named;
+      touch map (allowed/forbidden/escalation) + design-doc pointer named
 - [ ] Inputs linked (canon section, spec, budgets); dependencies named as
   deliverables with owners; provisional-vs-blocked work stated
 - [ ] Acceptance criteria binary/testable; evidence rungs owed stated
@@ -212,6 +248,8 @@ invisibly into every ticket.
   verdict route preserved; no art-QC gate invented)
 - [ ] Regression test added for any bug fixed; save/legacy-save path
   checked if flags/format touched; canon oracles checked
+- [ ] CHANGELOG line written for any behaviour change (`07` §3);
+      NOT RUNs date-stamped with owner/unblock/age (`04` §4 aging rule)
 - [ ] Docs/backlog/decision log updated at source (mirror second);
   obsolete material deleted (verified, reported), not archived
 - [ ] Remaining limitations disclosed; follow-ups ticketed, not implied;

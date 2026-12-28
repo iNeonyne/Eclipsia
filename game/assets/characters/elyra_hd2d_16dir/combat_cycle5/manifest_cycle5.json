@@ -1,0 +1,48 @@
+{
+ "cell": [
+  256,
+  384
+ ],
+ "feet_pivot": [
+  128.0,
+  368.0
+ ],
+ "odd_dirs": [
+  "sse",
+  "ese",
+  "ene",
+  "nne",
+  "nnw",
+  "wnw",
+  "wsw",
+  "ssw"
+ ],
+ "source": "elyra_ch1 baked atlases, prev even neighbour",
+ "actions": {
+  "attack_dual": {
+   "frames": 4,
+   "fps": 14.0,
+   "loop": false
+  },
+  "attack_sword": {
+   "frames": 4,
+   "fps": 11.0,
+   "loop": false
+  },
+  "attack_scythe": {
+   "frames": 4,
+   "fps": 9.0,
+   "loop": false
+  },
+  "ultimate": {
+   "frames": 6,
+   "fps": 10.0,
+   "loop": false
+  },
+  "hurt": {
+   "frames": 3,
+   "fps": 10.0,
+   "loop": false
+  }
+ }
+}

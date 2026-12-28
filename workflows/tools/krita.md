@@ -6,13 +6,13 @@
 
 ## Eclipsia use
 - **Concept painting, colour scripts, paintovers** of Blazium screenshots / greybox captures — decide look before building.
-- **Texture paint (secondary):** large soft albedo work that will be downscaled/quantised into a pixel texture (e.g. painted stone/wood base, hand-painted variation overlay, emissive mask painting, roughness/AO touch-up). Paint at 2–4× final texture size, then reduce + palette-snap in Krita/PIL (54 recipe; LibreSprite deleted); never ship the soft original as a "pixel texture".
+- **Texture paint (secondary):** large soft albedo work that will be downscaled/quantised into a pixel texture (e.g. painted stone/wood base, hand-painted variation overlay, emissive mask painting, roughness/AO touch-up). Paint at 2–4× final texture size, then reduce + palette-snap in Krita/PIL/LibreSprite (54 recipe; LibreSprite revived 2026-12-28); never ship the soft original as a "pixel texture".
 - Reference sheets: Elyra/character turnaround paintover, prop colour variants, UI mood frames (final icons → Inkscape, 51).
 
 ## When NOT to use
-- Production pixel textures at final resolution: Krita touch-up/cluster surgery only per 54 (hard brush, palettize); LibreSprite is DELETED — never route.
+- Production pixel textures at final resolution: Krita touch-up/cluster surgery only per 54 (hard brush, palettize); route final pixel work to LibreSprite/Pixelorama (revived/installed 2026-12-28, tools/libresprite + 22).
 - UV unwrapping, baking, sculpting, retopo → Blender. Krita has no mesh/UV-island workflow for agents.
-- Normal-map generation → spritefusion-normals (default) / Laigter (hero exception); do not hand-paint normals.
+- Normal-map generation → Laigter hero-exception only (revived 2026-12-28; spritefusion-normals DELETED, no default generator — 04 SL rules govern); do not hand-paint normals.
 - Anything requiring a live GUI session as proof: agents are headless; a `.kra` nobody exported proves nothing.
 
 ## Step workflow
@@ -61,7 +61,7 @@ rm -rf .tmp .home   # always clean extraction cache
 - [ ] NOT RUN (state explicitly): device look, FPS, touch — Krita proves none of these.
 
 ## Verdict
-**KEEP — concept/texture-paint only.** Demote any "final pixel asset from Krita" claim on sight; final pixel work is 54 craft + in-engine QC (LibreSprite deleted 2026-12-27).
+**KEEP — concept/texture-paint only.** Demote any "final pixel asset from Krita" claim on sight; final pixel work is 54 craft + LibreSprite/Pixelorama + in-engine QC (revived/installed 2026-12-28).
 
 ## Sources
 - Local: `~/workspace/tools/APPS.md` (version, path, xcb/xvfb gotcha, recipe).

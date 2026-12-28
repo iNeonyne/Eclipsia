@@ -3,17 +3,21 @@ extends RefCounted
 ## Second Bowl (canon s31) quest logic: pure functions over a SaveGame
 ## state Dictionary. No nodes, no UI, no main.gd dependency.
 ##
-## INTEGRATION POINT (main.gd, not edited here): in _on_dialogue_finished,
-## call SecondBowlQuest.on_dialogue_finished(save_game.state, sequence_id,
-## skipped) INSTEAD of unconditionally marking seen_dialogue, then persist.
-## It sets flag_first_meal_done on ch1_briarford finish, applies delivery/
-## cart/complete state, journal+codex unlocks and the once-only reward,
-## and marks seen itself. If result.retry is true (meal skipped before
-## first viewing) do not persist seen; re-offer the meal interact.
-## Before DialogueBox.start_sequence(id), gate on can_start_sequence();
-## conditional bundles must go through select_*_line() + start_line(id).
-## Choice accept/defer `sets` may still use Main.apply_choice_sets, or
-## accept()/defer() here (accept also unlocks the accept journal lines).
+## INTEGRATION POINT (integrator, not edited here): connect
+## DialogueBox.dialogue_finished -> on_dialogue_finished(save.state,
+## sequence_id, skipped), then persist; connect choice_made ->
+## apply_choice_sets(save.state, sets). on_dialogue_finished applies
+## the trigger contract's sets_on_finish for main-chain sequences
+## (data/dialogue/triggers_ch1.json, loaded not hardcoded: wake/
+## fight/found/resonance/naming/boss/meal+west-open/close+chapter2/
+## early variants), delivery/cart/complete state, journal+codex
+## unlocks and the once-only reward, and marks seen itself. If
+## result.retry is true (meal skipped before first viewing) do not
+## persist seen; re-offer the meal interact. Start gating stays with
+## the registry (requires/forbids) + can_start_sequence() for side
+## sequences; conditional bundles go through select_*_line() +
+## start_line(id). Pot interact calls take_pot()/return_pot();
+## barks come from eligible_barks(state, DialogueBox barks).
 
 const PLAY_WINDOW_CHAPTER := 1
 const CONDITIONAL_SEQUENCES: Array[String] = [
@@ -23,10 +27,10 @@ const CONDITIONAL_SEQUENCES: Array[String] = [
 const PLAYABLE_SEQUENCES: Array[String] = [
 	"sq_second_bowl_offer", "sq_second_bowl_millow", "sq_second_bowl_ford",
 	"sq_second_bowl_cart", "sq_second_bowl_complete"]
-## Main-chain sequences (dialogue_ch1_main.json). Main routes EVERY
-## dialogue finish through on_dialogue_finished, so these are known
-## pass-throughs: mark seen, apply no quest state, and let Main apply
-## sets_on_finish. Anything outside PLAYABLE + MAIN (line ids from
+## Main-chain sequences (dialogue_ch1_main.json). The integrator
+## routes EVERY dialogue finish through on_dialogue_finished, which
+## applies each sequence's sets_on_finish from the trigger contract.
+## Anything outside PLAYABLE + MAIN (line ids from
 ## start_line, barks, typos) is refused and never marks seen.
 const MAIN_SEQUENCES: Array[String] = [
 	"ch1_wake", "ch1_first_fight", "ch1_found", "ch1_sanctuary",
@@ -41,6 +45,120 @@ const OBJ_MILLOW := "obj_sq_west_second_bowl_01_millow"
 const OBJ_FORD := "obj_sq_west_second_bowl_02_ford"
 const OBJ_CART := "obj_sq_west_second_bowl_03_cart"
 const OBJ_SIT := "obj_sq_west_second_bowl_04_sit"
+## Trigger contract (requires/forbids/sets_on_finish per sequence).
+## Loaded from data so flag wiring cannot drift from the writer
+## contract; MAIN_SEQUENCES above is only the known-id guard.
+const TRIGGER_RULES_PATH := "res://data/dialogue/triggers_ch1.json"
+## Closed objective types (Playbook 98): no new type without a scope
+## decision. Second Bowl is reach/talk/deliver/collect only; protect
+## is taught in Ch.2. No timers, no hidden fail states.
+const OBJECTIVE_TYPES: Array[String] = ["reach", "talk", "collect",
+	"deliver", "defeat", "protect", "defend-point", "survive", "cleanse"]
+const OBJECTIVE_CONTRACTS := {
+	OBJ_POT: {"type": "collect", "failure": "retry_in_place",
+		"retry": "pot_stays_in_kitchen_until_taken", "timer_visible": false},
+	OBJ_MILLOW: {"type": "deliver", "failure": "retry_in_place",
+		"retry": "pot_and_deliveries_persist", "timer_visible": false},
+	OBJ_FORD: {"type": "deliver", "failure": "retry_in_place",
+		"retry": "pot_and_deliveries_persist", "timer_visible": false},
+	OBJ_CART: {"type": "deliver", "failure": "retry_in_place",
+		"retry": "cart_waits_no_timer_no_fail", "timer_visible": false},
+	OBJ_SIT: {"type": "reach", "failure": "retry_in_place",
+		"retry": "table_waits_speakers_staged", "timer_visible": false},
+}
+static var _trigger_rules: Dictionary = {} ## sequence id -> rule dict
+static var _trigger_rules_loaded := false
+
+
+## Trigger rules by sequence id ({} when the contract is missing;
+## main finishes then refuse rather than fake flags).
+static func trigger_rules() -> Dictionary:
+	if _trigger_rules_loaded:
+		return _trigger_rules
+	_trigger_rules_loaded = true
+	if FileAccess.file_exists(TRIGGER_RULES_PATH):
+		var json := JSON.new()
+		if json.parse(FileAccess.get_file_as_string(TRIGGER_RULES_PATH)) == OK \
+				and typeof(json.data) == TYPE_DICTIONARY:
+			for rule_v: Variant in (json.data as Dictionary).get("sequences", []):
+				if typeof(rule_v) == TYPE_DICTIONARY:
+					var rule: Dictionary = rule_v
+					_trigger_rules[String(rule.get("sequence_id", ""))] = rule
+	return _trigger_rules
+
+
+static func sets_on_finish(sequence_id: String) -> Array:
+	var rule: Dictionary = trigger_rules().get(sequence_id, {})
+	var out: Array = []
+	for flag_v: Variant in rule.get("sets_on_finish", []):
+		out.append(String(flag_v))
+	return out
+
+
+static func objective_contract(objective_id: String) -> Dictionary:
+	var c: Dictionary = OBJECTIVE_CONTRACTS.get(objective_id, {})
+	var out := c.duplicate()
+	out["objective_id"] = objective_id
+	return out
+
+
+## Contracts for the objectives currently displayed (derived, 66 s7).
+static func displayed_objective_contracts(state: Dictionary) -> Array:
+	var out: Array = []
+	for oid: String in displayed_objectives(state):
+		out.append(objective_contract(oid))
+	return out
+
+
+## Objective failure (98/92): retry in place from objective start.
+## Story flags, deliveries and the carried pot are never touched;
+## death-to-sanctuary is SaveGame.respawn_at_sanctuary, not this.
+static func fail_objective(state: Dictionary, objective_id: String,
+		cause: String = "") -> Dictionary:
+	if objective_id not in displayed_objectives(state):
+		return {"ok": false, "reason": "objective_not_current",
+			"retry": false}
+	var c := objective_contract(objective_id)
+	return {"ok": true, "reason": "", "retry": true,
+		"objective_id": objective_id, "type": String(c.get("type", "")),
+		"failure": String(c.get("failure", "retry_in_place")),
+		"retry_rule": String(c.get("retry", "")),
+		"cause": cause, "story_flags_changed": false}
+
+
+## Main-chain start gate from the trigger contract (66 s6/s8):
+## requires all set, forbids all unset. The finish hook enforces the
+## same gate, so a fresh save can never skip to meal/close by firing
+## a finish out of order (registry trust alone was a soft-skip hole).
+static func can_start_main_sequence(state: Dictionary,
+		sequence_id: String) -> Dictionary:
+	if sequence_id not in MAIN_SEQUENCES:
+		return {"ok": false, "reason": "not_main_sequence",
+			"missing": [], "forbidden": []}
+	if is_retired(state):
+		return {"ok": false, "reason": "play_window_retired_ch1",
+			"missing": [], "forbidden": []}
+	var rule: Dictionary = trigger_rules().get(sequence_id, {})
+	if rule.is_empty():
+		return {"ok": false, "reason": "trigger_rule_missing",
+			"missing": [], "forbidden": []}
+	var flags := _flags(state)
+	var missing: Array[String] = []
+	for f_v: Variant in rule.get("requires_flags", []):
+		if not bool(flags.get(String(f_v), false)):
+			missing.append(String(f_v))
+	var forbidden: Array[String] = []
+	for f_v: Variant in rule.get("forbids_flags", []):
+		if bool(flags.get(String(f_v), false)):
+			forbidden.append(String(f_v))
+	if not missing.is_empty():
+		return {"ok": false, "reason": "requires_flags_missing",
+			"missing": missing, "forbidden": forbidden}
+	if not forbidden.is_empty():
+		return {"ok": false, "reason": "forbids_flags_present",
+			"missing": missing, "forbidden": forbidden}
+	return {"ok": true, "reason": "", "missing": missing,
+		"forbidden": forbidden}
 
 
 static func is_retired(state: Dictionary) -> bool:
@@ -110,6 +228,14 @@ static func can_start_sequence(state: Dictionary, sequence_id: String) -> Dictio
 				return {"ok": false, "reason": "already_complete"}
 			if qstate != "active" or not bool(q.get("cart_home", false)):
 				return {"ok": false, "reason": "complete_requires_cart_home"}
+			# Staging (quest data): both speakers physically at
+			# Briarford, no teleporting. SaveGame backfills both
+			# when cart_home lands, so this only refuses raw states
+			# where arrival was never recorded.
+			if not bool(q.get("npc_trader_at_briarford", false)) \
+					or not bool(q.get("npc_repairer_at_briarford", false)):
+				return {"ok": false,
+					"reason": "complete_requires_npcs_at_briarford"}
 	return {"ok": true, "reason": ""}
 
 
@@ -131,6 +257,84 @@ static func displayed_objectives(state: Dictionary) -> Array[String]:
 			out.append(OBJ_MILLOW)
 		if not bool(q.get("delivered_ford", false)):
 			out.append(OBJ_FORD)
+	return out
+
+
+## Pot interact (quest data transition take_pot_interact): the only
+## writer of pot=carried. Refuses unless active with pot in kitchen.
+static func take_pot(state: Dictionary) -> Dictionary:
+	if is_retired(state):
+		return {"ok": false, "reason": "play_window_retired_ch1"}
+	var q := quest(state).duplicate()
+	if String(q.get("state", "")) != "active":
+		return {"ok": false, "reason": "pot_requires_active_quest"}
+	if String(q.get("pot", "kitchen")) != "kitchen":
+		return {"ok": false, "reason": "pot_not_in_kitchen"}
+	q["pot"] = "carried"
+	_write_quest(state, q)
+	return {"ok": true, "reason": ""}
+
+
+## Leaving/dropping returns the pot to the kitchen, never deletes
+## it (deliveries persist). No-op refusal when not carried.
+static func return_pot(state: Dictionary) -> Dictionary:
+	var q := quest(state).duplicate()
+	if String(q.get("pot", "")) != "carried" \
+			or String(q.get("state", "")) == "complete":
+		return {"ok": false, "reason": "pot_not_carried"}
+	q["pot"] = "kitchen"
+	_write_quest(state, q)
+	return {"ok": true, "reason": ""}
+
+
+## DialogueBox.choice_made sets applier: the offer choice declares
+## {quest_state: active|offered}; route through accept()/defer() so
+## journal unlocks and the opens-after gate always apply. Unknown
+## keys/values refuse (fail closed, nothing half-applied).
+static func apply_choice_sets(state: Dictionary, sets: Dictionary) -> Dictionary:
+	if sets.is_empty():
+		return {"ok": true, "reason": "no_sets"}
+	for key: String in sets:
+		if key not in ["quest_state", "objective_index"]:
+			return {"ok": false, "reason": "unknown_choice_set_" + key}
+	match String(sets.get("quest_state", "")):
+		"active":
+			return accept(state)
+		"offered":
+			return defer(state)
+		"":
+			return {"ok": true, "reason": "no_quest_state_set"}
+		_:
+			return {"ok": false, "reason": "unknown_quest_state_set"}
+
+
+## Machine-readable bark eligibility (data gate fields, not the
+## prose `gate` string): requires_flags all set, quest state in
+## quest_states, pot match when declared. Returns eligible bark
+## ids in authored order; rotation/cooldown is session state for
+## the integrator. Retired chapter: no Ch.1 barks, ever.
+static func eligible_barks(state: Dictionary, barks: Array) -> Array[String]:
+	var out: Array[String] = []
+	if is_retired(state):
+		return out
+	var flags := _flags(state)
+	var q := quest(state)
+	for bark_v: Variant in barks:
+		if typeof(bark_v) != TYPE_DICTIONARY:
+			continue
+		var bark: Dictionary = bark_v
+		var eligible := true
+		for flag_v: Variant in bark.get("requires_flags", []):
+			if not bool(flags.get(String(flag_v), false)):
+				eligible = false
+		var states: Array = bark.get("quest_states", [])
+		if not states.is_empty() \
+				and String(q.get("state", "not_offered")) not in states:
+			eligible = false
+		if bark.has("pot") and String(q.get("pot", "kitchen")) != String(bark["pot"]):
+			eligible = false
+		if eligible and String(bark.get("id", "")) != "":
+			out.append(String(bark["id"]))
 	return out
 
 
@@ -236,7 +440,7 @@ static func select_reaccept_line(state: Dictionary) -> String:
 ## offer skip = defer; delivery/cart/complete skip still applies the
 ## physical beat already interacted with; meal skip before first viewing
 ## applies nothing and asks for retry so the gate flag is never faked.
-## Main-chain ids pass through (seen only); unknown/line ids refuse.
+## Main-chain ids apply sets_on_finish; unknown/line ids refuse.
 ## Returns {ok, reason, retry, applied:Array[String]}.
 static func on_dialogue_finished(state: Dictionary, sequence_id: String,
 		skipped: bool) -> Dictionary:
@@ -259,6 +463,21 @@ static func on_dialogue_finished(state: Dictionary, sequence_id: String,
 		state["seen_dialogue"] = []
 	var seen: Array = state["seen_dialogue"]
 	var q := quest(state).duplicate()
+	if sequence_id in MAIN_SEQUENCES:
+		var gate := can_start_main_sequence(state, sequence_id)
+		if not bool(gate["ok"]):
+			# Idempotent replay of a landed beat is a no-op success;
+			# anything else out of order refuses and changes nothing
+			# (no flags, no seen pollution, no chapter advance).
+			var landed := seen.has(sequence_id)
+			for f_v: Variant in sets_on_finish(sequence_id):
+				landed = landed and bool(_flags(state).get(String(f_v), false))
+			if landed:
+				return {"ok": true, "reason": "already_done",
+					"retry": false, "applied": applied}
+			return {"ok": false, "reason": String(gate["reason"]),
+				"retry": false, "applied": applied,
+				"missing": gate["missing"], "forbidden": gate["forbidden"]}
 
 	match sequence_id:
 		"ch1_briarford":
@@ -312,8 +531,15 @@ static func on_dialogue_finished(state: Dictionary, sequence_id: String,
 					"reason": "delivery_requires_carried_pot",
 					"retry": false, "applied": applied}
 			if not bool(q.get(key, false)):
+				var first_errand := not bool(q.get("delivered_millow", false)) \
+						and not bool(q.get("delivered_ford", false))
 				q[key] = true
 				_write_quest(state, q)
+				if first_errand:
+					# Canon s36.2 Seraphine trace: first errand only,
+					# journal records only "unknown" (no reveal).
+					_unlock(state, "journal_unlocked",
+							"jrnl_sq_west_second_bowl_sanctuary_light")
 				_unlock(state, "journal_unlocked",
 					"jrnl_sq_west_second_bowl_millow" if key == "delivered_millow"
 					else "jrnl_sq_west_second_bowl_ford")
@@ -326,6 +552,9 @@ static func on_dialogue_finished(state: Dictionary, sequence_id: String,
 					"retry": false, "applied": applied}
 			if not bool(q.get("cart_home", false)):
 				q["cart_home"] = true
+				# Trader travels WITH the cart; repairer arrival is
+				# backfilled by SaveGame._validate_quest on write.
+				q["npc_trader_at_briarford"] = true
 				_write_quest(state, q)
 				_unlock(state, "journal_unlocked", "jrnl_sq_west_second_bowl_cart")
 				applied.append("cart_home")
@@ -336,6 +565,14 @@ static func on_dialogue_finished(state: Dictionary, sequence_id: String,
 			elif String(q.get("state", "")) != "active" \
 					or not bool(q.get("cart_home", false)):
 				return {"ok": false, "reason": "complete_requires_cart_home",
+					"retry": false, "applied": applied}
+			elif not bool(q.get("npc_trader_at_briarford", false)) \
+					or not bool(q.get("npc_repairer_at_briarford", false)):
+				# Speakers must be staged at Briarford (quest data);
+				# cart finish + save backfill record arrival, so a
+				# raw state missing them never fakes the scene.
+				return {"ok": false,
+					"reason": "complete_requires_npcs_at_briarford",
 					"retry": false, "applied": applied}
 			else:
 				q["state"] = "complete"
@@ -350,6 +587,28 @@ static func on_dialogue_finished(state: Dictionary, sequence_id: String,
 					SaveGame.JOURNAL_SECOND_BOWL_COMPLETE)
 				_unlock(state, "codex_unlocked", SaveGame.CODEX_SECOND_BOWL)
 				applied.append("quest_complete_reward_granted_once")
+		_:
+			# Main chain + early variants: apply the trigger
+			# contract's sets_on_finish (loaded data, not a second
+			# hardcoded copy). Requires/forbids were enforced above
+			# by can_start_main_sequence; the registry gates start too.
+			# Skip applies too (skip visibility is UI policy,
+			# allowed_after_first_viewing) except the meal retry
+			# above. Missing contract = refuse, never fake flags.
+			if not trigger_rules().has(sequence_id):
+				return {"ok": false, "reason": "trigger_rule_missing",
+					"retry": false, "applied": applied}
+			for flag_v: Variant in sets_on_finish(sequence_id):
+				var flag := String(flag_v)
+				if not bool(_flags(state).get(flag, false)):
+					_flags(state)[flag] = true
+					applied.append(flag)
+			if sequence_id == "ch1_close" \
+					and int(state.get("chapter", 1)) == PLAY_WINDOW_CHAPTER:
+				# Chapter advance is part of the close beat;
+				# SaveGame.validate re-derives it for legacy saves.
+				state["chapter"] = PLAY_WINDOW_CHAPTER + 1
+				applied.append("chapter_advanced_to_2")
 
 	if not seen.has(sequence_id):
 		seen.append(sequence_id)

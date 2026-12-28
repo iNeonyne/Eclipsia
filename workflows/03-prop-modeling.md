@@ -54,6 +54,11 @@ are separate briefs, not dirtier defaults.
 
 ---
 
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns prop modelling craft; prop density/detail and size-vs-Elyra follow 04 EF1/EF2/EF6 (128 px/m town proposal, H-ratio props), not a local texel table.
+
+
 ## 0. Verdict in one page
 
 1. **A prop is a library citizen first, a model second** `[Proposal]`. Before any new mesh exists, the maker
@@ -885,7 +890,7 @@ capture, density lock, library audit or device proof exists yet for this system)
 
 ## 14. Open decisions (studio/Neonyne, not assumed)
 
-1. **Texel density lock** 32/64/128 px/m via well/stairs/house capture (04 owns; blocks sheet freeze and mass UV
+1. **Texel density lock** 04 EF1 128 px/m town proposal, A/B 64/96/128/160-hero (EF9 NOT RUN; blocks sheet freeze and mass UV
    work).
 2. **Camera pitch** −30°/45° vs −35.264°/45° phone A/B (50/01; blocks §3.2 minimum-thickness lock).
 3. **`part_` prefix + folders** adoption in 41 naming/validator (§5.3) — coordinator/41 owner, same change as

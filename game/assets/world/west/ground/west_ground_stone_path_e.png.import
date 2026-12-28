@@ -3,11 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4bks0t32ch54"
-valid=false
+path="res://.godot/imported/west_ground_stone_path_e.png-332887622b69ce91650f4a02c70f312c.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/world/west/ground/west_ground_stone_path_e.png"
+dest_files=["res://.godot/imported/west_ground_stone_path_e.png-332887622b69ce91650f4a02c70f312c.ctex"]
 
 [params]
 

@@ -27,6 +27,11 @@
 > Canon + master directive win on any conflict. Numbers without a
 > source are proposals, never quote them as facts.
 
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns interiors/occlusion; interior value band, zone tint and sprite readability floor follow 04 EF3/EF8 per-map presets, same density inside and out (EF1).
+
+
 ## 0. The one-paragraph answer
 
 Three different problems are routinely conflated; solve them separately

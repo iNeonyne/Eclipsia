@@ -191,7 +191,7 @@
      "speaker": "alba",
      "text": "One door fed. One still waiting, child.",
      "when": "one delivery done",
-     "next": "__end__",
+     "next": "dlg_sq_west_second_bowl_prog_01b",
      "play_window": "ch1"
     },
     {
@@ -222,7 +222,15 @@
    "play_window": "ch1",
    "conditional": true,
    "play_mode": "start_line_only",
-   "selector": "SecondBowlQuest.select_progress_line()"
+   "selector": "SecondBowlQuest.select_progress_line()",
+   "start_lines": [
+    "dlg_sq_west_second_bowl_reoffer_01",
+    "dlg_sq_west_second_bowl_prog_00a",
+    "dlg_sq_west_second_bowl_prog_00b",
+    "dlg_sq_west_second_bowl_prog_01a",
+    "dlg_sq_west_second_bowl_prog_02a",
+    "dlg_sq_west_second_bowl_prog_03a"
+   ]
   },
   {
    "id": "sq_second_bowl_millow",
@@ -383,7 +391,9 @@
    "on_finish_sets": {
     "state": "complete",
     "pot": "returned",
-    "reward_granted": true
+    "reward_granted": true,
+    "state_sq_west_second_bowl_complete": true,
+    "flag_shared_table_set": true
    },
    "skip_policy": "allowed_after_first_viewing; grant_on_finish_even_if_skipped_once_only"
   },
@@ -451,7 +461,16 @@
    "play_window": "ch1",
    "conditional": true,
    "play_mode": "start_line_only",
-   "selector": "SecondBowlQuest.select_abandon_line()/select_reaccept_line()"
+   "selector": "SecondBowlQuest.select_abandon_line()/select_reaccept_line()",
+   "start_lines": [
+    "dlg_sq_west_second_bowl_abandon_00",
+    "dlg_sq_west_second_bowl_abandon_01",
+    "dlg_sq_west_second_bowl_abandon_02",
+    "dlg_sq_west_second_bowl_reaccept_00",
+    "dlg_sq_west_second_bowl_reaccept_01",
+    "dlg_sq_west_second_bowl_reaccept_02",
+    "dlg_sq_west_second_bowl_reaccept_03"
+   ]
   }
  ],
  "objectives": [
@@ -460,7 +479,11 @@
    "id": "obj_sq_west_second_bowl_00_pot",
    "text": "Take Alba's pot.",
    "done_when": "Interact; `pot=carried`, dash off; dropping/leaving returns pot to kitchen, never deletes it",
-   "play_window": "ch1"
+   "play_window": "ch1",
+   "type": "collect",
+   "failure": "retry_in_place",
+   "retry": "pot_stays_in_kitchen_until_taken",
+   "timer_visible": false
   },
   {
    "index": 1,
@@ -468,7 +491,11 @@
    "text": "Carry a bowl to the repairers at Millow.",
    "done_when": "Door interact carrying pot, play §4.3; `delivered_millow`",
    "play_window": "ch1",
-   "order": "either_order_both_displayed_until_done"
+   "order": "either_order_both_displayed_until_done",
+   "type": "deliver",
+   "failure": "retry_in_place",
+   "retry": "pot_and_deliveries_persist",
+   "timer_visible": false
   },
   {
    "index": 2,
@@ -476,21 +503,33 @@
    "text": "Carry a bowl to the trader at the ford.",
    "done_when": "Camp interact carrying pot, play §4.4; `delivered_ford`",
    "play_window": "ch1",
-   "order": "either_order_both_displayed_until_done"
+   "order": "either_order_both_displayed_until_done",
+   "type": "deliver",
+   "failure": "retry_in_place",
+   "retry": "pot_and_deliveries_persist",
+   "timer_visible": false
   },
   {
    "index": 3,
    "id": "obj_sq_west_second_bowl_03_cart",
    "text": "Push the cart back to Briarford.",
    "done_when": "Both deliveries done; push interact, escort pace, no timer/fail, remnants do not target cart; `cart_home`",
-   "play_window": "ch1"
+   "play_window": "ch1",
+   "type": "deliver",
+   "failure": "retry_in_place",
+   "retry": "cart_waits_no_timer_no_fail",
+   "timer_visible": false
   },
   {
    "index": 4,
    "id": "obj_sq_west_second_bowl_04_sit",
    "text": "Sit and eat.",
    "done_when": "Interact with set place, §4.6 scene (skippable after first viewing); `state=complete` + reward",
-   "play_window": "ch1"
+   "play_window": "ch1",
+   "type": "reach",
+   "failure": "retry_in_place",
+   "retry": "table_waits_speakers_staged",
+   "timer_visible": false
   }
  ],
  "barks": [
@@ -499,56 +538,88 @@
    "speaker": "alba",
    "gate": "Alba, after-meal, before offer, ch1",
    "text": "Knock twice, child. Kettle's on.",
-   "play_window": "ch1"
+   "play_window": "ch1",
+   "requires_flags": [
+    "flag_first_meal_done"
+   ],
+   "quest_states": [
+    "not_offered"
+   ]
   },
   {
    "id": "bark_sq_west_second_bowl_alba_pre_02",
    "speaker": "alba",
    "gate": "Alba, after-meal, before offer, ch1",
    "text": "Kettle's on, child. Sit if the road let you.",
-   "play_window": "ch1"
+   "play_window": "ch1",
+   "requires_flags": [
+    "flag_first_meal_done"
+   ],
+   "quest_states": [
+    "not_offered"
+   ]
   },
   {
    "id": "bark_sq_west_second_bowl_alba_active_01",
    "speaker": "alba",
    "gate": "Alba, state=active, ch1",
    "text": "Level pot, warm doors. That's all.",
-   "play_window": "ch1"
+   "play_window": "ch1",
+   "quest_states": [
+    "active"
+   ]
   },
   {
    "id": "bark_sq_west_second_bowl_alba_active_02",
    "speaker": "alba",
    "gate": "Alba, state=active, ch1",
    "text": "Cart rolls back when it is fed, child.",
-   "play_window": "ch1"
+   "play_window": "ch1",
+   "quest_states": [
+    "active"
+   ]
   },
   {
    "id": "bark_sq_west_second_bowl_alba_return",
    "speaker": "alba",
    "gate": "Alba, active/abandoned, return within ch1",
    "text": "Road kept you, child. Soup kept too.",
-   "play_window": "ch1"
+   "play_window": "ch1",
+   "quest_states": [
+    "active",
+    "abandoned"
+   ]
   },
   {
    "id": "bark_sq_west_second_bowl_alba_post_01",
    "speaker": "alba",
    "gate": "Alba, complete, at table, ch1 play only",
    "text": "Table's set for whoever's road-worn.",
-   "play_window": "ch1"
+   "play_window": "ch1",
+   "quest_states": [
+    "complete"
+   ]
   },
   {
    "id": "bark_sq_west_second_bowl_alba_post_02",
    "speaker": "alba",
    "gate": "Alba, complete, at table, ch1 play only",
    "text": "Bowl's washed, child. It stays where hands find it.",
-   "play_window": "ch1"
+   "play_window": "ch1",
+   "quest_states": [
+    "complete"
+   ]
   },
   {
    "id": "bark_sq_west_second_bowl_elyra_pot",
    "speaker": "elyra",
    "gate": "Elyra, idle, pot=carried, rare, ch1",
    "text": "Warm. Heavy. Do not spill it.",
-   "play_window": "ch1"
+   "play_window": "ch1",
+   "quest_states": [
+    "active"
+   ],
+   "pot": "carried"
   }
  ],
  "journal": [
@@ -607,6 +678,13 @@
    "written_when": "complete",
    "text": "Alba fed me before she knew whether I would stay. I carried food to two doors. The pot was heavy. That seemed correct.",
    "play_window": "ch1"
+  },
+  {
+   "id": "jrnl_sq_west_second_bowl_sanctuary_light",
+   "speaker": "elyra",
+   "written_when": "first delivery",
+   "text": "On the first errand I passed the sanctuary. Its light was still lit after I left. Unknown.",
+   "play_window": "ch1"
   }
  ],
  "reward": [
@@ -619,7 +697,7 @@
   {
    "id": "rwd_sq_west_second_bowl_codex_body",
    "kind": "codex body",
-   "text": "Bread, herbs, water, patience. Alba measures nothing. Names fill the margins. No sermon in it.",
+   "text": "Bread, herbs, water, patience. Alba measures nothing; the pot knows the road it has travelled. Names fill the margins of her register — who came hungry, who came back, who left a bowl for someone still walking. Second helpings are not charity and not debt. Sit, eat, wash your bowl if your hands allow. No sermon in it. The table stays set for whoever arrives next.",
    "play_window": "ch1"
   },
   {

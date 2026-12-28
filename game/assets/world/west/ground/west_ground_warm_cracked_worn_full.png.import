@@ -3,11 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0g7h1w0fp0ud"
-valid=false
+path="res://.godot/imported/west_ground_warm_cracked_worn_full.png-4d1331f7c3cc3e8d81d4ffe209e3da19.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/world/west/ground/west_ground_warm_cracked_worn_full.png"
+dest_files=["res://.godot/imported/west_ground_warm_cracked_worn_full.png-4d1331f7c3cc3e8d81d4ffe209e3da19.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
 # Laigter — Playbook (Eclipsia)
 
-> ⚠️ **DELETED 2026-12-27 — historical record only. Do not run, do not re-download without Neonyne go.** See BOUNDARIES.md rule 7 and `~/workspace/tools/APPS.md`.
+> **REVIVED 2026-12-28** for HD-2D (Neonyne directed more tools): AppImage re-downloaded, sha256 verified, Elyra map smoke PASS. Hero-exception rules below still apply.
 
 
 ## Version / path / licence
@@ -8,22 +8,22 @@
 - Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**.
 
 ## Eclipsia use (hero exception only)
-- **Recorded-exception hero normals**: a single hero card/sprite/prop where spritefusion-normals (§A default) demonstrably fails and Laigter's stronger bevel/height controls fix it — proven by lit side-by-side, approved in the ticket.
+- **Recorded-exception hero normals**: a single hero card/sprite/prop where the 04 sprite-lighting route needs generated normal/spec/occlusion maps (spritefusion-normals is DELETED 2026-12-27, so there is no default generator) — proven by lit side-by-side vs hand/facet normals, approved in the ticket.
 - Preset-driven repeatability for that hero set (`-r preset.ini` exported from Laigter GUI settings, kept with the asset).
 - Specular/occlusion/parallax generation only if that same hero ticket adopts them (local test: occlusion near-all-white at default = weak, specular = blurry luminance — assume unusable until proven).
 
 ## When NOT to use
-- **Default/batch normals** → spritefusion-normals. Integrator evidence: Laigter RGB no-alpha output, 82 s/3 assets, harsh (p5 lit 0.047 on shrine), over-bevel vs spritefusion alpha-match 100%, even contrast, ~3 s/asset.
+- **Default/batch normals for a whole set** → no approved generator; hand/facet normals per 04 SL1–SL8, Laigter only as recorded hero exception. Historical integrator evidence vs deleted spritefusion: Laigter RGB no-alpha output, 82 s/3 assets, harsh (p5 lit 0.047 on shrine), over-bevel vs spritefusion alpha-match 100%, even contrast, ~3 s/asset.
 - **Never mix generators within a set/scene family.** Mixed normal styles read as inconsistent lighting — a hard consistency rule. One generator per asset family, recorded in manifest.
 - 3D mesh normal baking / tiling PBR normals from height → Blender/material pipeline. Laigter is a sprite tool.
 - Directory-mode batch without care: it can ingest its own outputs (`_n` of `_n`). Always pass explicit file lists.
 
 ## Step workflow
-1. Ticket records: hero asset, spritefusion failure evidence (lit capture), Laigter preset/parameters, scope (exactly which assets — no creep to the whole set).
+1. Ticket records: hero asset, why hand/facet normals (04) are insufficient (lit capture), Laigter preset/parameters, scope (exactly which assets — no creep to the whole set).
 2. Input = final cut diffuse (pixfix route, binary alpha). Keep a copy; Laigter writes suffix outputs beside/into `--location`.
 3. Run `--no-gui` CLI (below). Then **restore alpha**: Laigter maps come out without sprite transparency — copy diffuse alpha onto each map (PIL), verify size/alpha match 100%.
-4. Validate neutral flats, OpenGL green-up (light above/below test in Blazium; never invert Y twice — if spritefusion assets in same scene are correct and Laigter is inverted, fix Laigter output/preset, not engine).
-5. Lit day/night/torch capture vs spritefusion version side-by-side; independent QC decides hero exception stands or reverts to default.
+4. Validate neutral flats, OpenGL green-up (light above/below test in Blazium; never invert Y twice — if other assets in same scene are correct and Laigter is inverted, fix Laigter output/preset, not engine).
+5. Lit day/night/torch capture vs hand/facet-normal version side-by-side; independent QC decides hero exception stands or reverts.
 
 ## Exact headless / agent commands
 Wrapper already sets libEGL `LD_LIBRARY_PATH` (`tools/apps/libs`), `HOME` under `tools/laigter/.home`, and `xvfb-run -a` (xcb-only Qt). Do not bypass it with raw AppImage runs:
@@ -51,14 +51,14 @@ Wrapper already sets libEGL `LD_LIBRARY_PATH` (`tools/apps/libs`), `HOME` under 
 - GUI preset creation needs a display session; agents should reuse committed `.ini` presets, not invent GUI steps. New preset = spike under xvfb + commit the `.ini`.
 
 ## QC checklist
-- [ ] PASS/FAIL: hero-exception ticket with spritefusion failure + lit side-by-side evidence.
+- [ ] PASS/FAIL: hero-exception ticket with hand/facet insufficiency + lit side-by-side evidence.
 - [ ] PASS/FAIL: alpha restored, size/alpha match diffuse 100%, neutral flats, green-up verified lit.
 - [ ] PASS/FAIL: preset `.ini` + parameters committed/recorded; generator named in manifest; no mixed set.
 - [ ] PASS/FAIL: in-Blazium day/night capture beats default; independent QC sign-off.
 - [ ] NOT RUN (state it): specular/occlusion/parallax value, device perf, until separately proven.
 
 ## Verdict
-**DEMOTE — hero-exception only, never default, never mixed.** Default remains spritefusion-normals.
+**REVIVED 2026-12-28, DEMOTE scope — hero-exception only, never default/batch, never mixed.** No default generator (spritefusion-normals deleted); 04 SL rules govern.
 
 ## Sources
 - Local: `~/workspace/tools/APPS.md` (version/path/wrapper, tests, integrator verdict 2026-12-27).

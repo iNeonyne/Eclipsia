@@ -137,3 +137,51 @@ spright stronger packer = tool-evaluation ticket (GPL, tool-only),
 PIL stays validator. Palette PNG = no VRAM saving (RGBA8 convert).
 UID/sidecar hygiene: commit `.import`/`.uid`, external `.tres`
 SpriteFrames/materials, no `resource_local_to_scene` static copies.
+
+## Cycle4 integrator (2026-12-28)
+- Export diet: legacy 2D Elyra sheets, west enemy/cast
+  normal+emissive, cast Elyra bodies, UI screens, macro ground
+  excluded from APK (NPC cast bases + registry stay). Shipped
+  texture RGBA 842.7 -> 364.1 MiB (streamed, not resident).
+- Residency audit now measures worst resident = always 53.7 +
+  worst region (south) 43.0 = 96.7 MiB vs 80 hard: FAIL.
+  Lever: region atlas 512->256 (south -> ~11 MiB) or ASTC VRAM
+  for model tex after device A/B. Model tex mipmaps fixed on
+  (15 registry ground tex); 2D pixel pages stay mip-off.
+- Culled worst view (tools/perf_worst_view.gd, r=16 m): plaza
+  304 draws / 71k tris vs 180 budget: FAIL; spawn 152, ford 106.
+  Lever: merge Briarford statics like RegionModels ground merge.
+
+## Cycle5 integrator (2026-12-28)
+- Briarford static merge: repeated models -> MultiMesh per mesh
+  node (LOD0/LOD1 separate), unique models -> merge-by-material
+  (flat colours fold into one vertex-colour surface). Culled plaza
+  draws 304 -> 164 (budget 180), spawn 61, ford 30, alba_door 141;
+  all-resident tris unchanged (297,755, geometry preserved).
+  MultiMesh visibility range widened by spread radius (AABB-centre
+  culling hid near instances; caught on capture, fixed).
+- Region atlas residency: each model embedded its own copy of the
+  region atlas (south 79 byte-identical 512^2 files). Materials now
+  share one texture per *_atlas_512 family at load
+  (RegionModels.share_atlas_textures; audit hash-verifies each
+  family is single-hash, so zero quality loss). Residency audit now
+  also counts Briarford registry statics (always in main): worst
+  resident 53.65 always + 13.00 briarford + 8.25 west_ch1 =
+  74.9 MiB vs 80 hard PASS (was 96.7 on the looser cycle4 model).
+  APK shipped set unchanged (364.1 MiB streamed); deduping the
+  duplicate atlas files on disk is a separate export ticket.
+- Ch3-12 triggers in main: per-beat trigger points (zone entry /
+  interact verb / defeat with zone fallback), next-beat only,
+  chapter rollover respawns authored enemies; NPC idle staging
+  (procedural bob/sway on existing bodies, no frame art yet).
+
+## Cycle6 independent QC (2026-12-28)
+- Duplicate atlas diet done (tools/dedupe_atlas.py): 447 GLBs
+  rewritten embedded atlas -> uri shared/<family>.png, 447 sidecar
+  PNG+.import deleted (hash-verified single-hash families), 8
+  canonical in assets/models/registry/shared/ (mipmaps on).
+  Shipped RGBA 364.1 -> 131.1 MiB; worst resident unchanged
+  74.9 MiB (53.65 always + 13.00 briarford + 8.25 west_ch1) vs
+  80 hard PASS, 64 target still exceeded. Registry 72M -> 50M.
+  Remaining shipped duplicates: 86 groups pre-diet incl. var_*
+  GLB pairs + tex_tree_detail copies (next diet ticket).

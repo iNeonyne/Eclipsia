@@ -73,19 +73,19 @@ const CAST := {
 	## from the Ch.1 cast batch, honestly 1-frame idle, not animated.
 	"nia": {
 		"frames": "res://assets/world/west/cast/char_nia.png", "ppu": 256,
-		"cell": Vector2(512, 640), "foot": Vector2(256, 616),
+		"cell": Vector2(256, 320), "foot": Vector2(128, 308), # cycle7 diet
 		"idle_anim": "idle", "idle_min_frames": 1,
 		"note": "static single-frame candidate body; animation owed",
 	},
 	"maren": {
 		"frames": "res://assets/world/west/cast/char_maren.png", "ppu": 256,
-		"cell": Vector2(512, 640), "foot": Vector2(256, 616),
+		"cell": Vector2(256, 320), "foot": Vector2(128, 308), # cycle7 diet
 		"idle_anim": "idle", "idle_min_frames": 1,
 		"note": "static single-frame candidate body; Maren is a man; animation owed",
 	},
 	"alba": {
 		"frames": "res://assets/world/west/cast/char_alba.png", "ppu": 256,
-		"cell": Vector2(512, 640), "foot": Vector2(256, 616),
+		"cell": Vector2(256, 320), "foot": Vector2(128, 308), # cycle7 diet
 		"idle_anim": "idle", "idle_min_frames": 1,
 		"note": "static single-frame candidate body; animation owed",
 	},
@@ -306,3 +306,72 @@ static func validate() -> Dictionary:
 							atlas_tex.atlas.get_size()])
 	return {"ok": failures.is_empty(), "failures": failures,
 		"status": STATUS, "cast_ids": CAST.keys(), "checked": checked}
+
+## NPC-01 candidate low-poly staging bodies (NOT final, no art QC;
+## Neonyne look verdict NOT RUN). No suitable existing 3D NPC model
+## exists in registry/assets (only Elyra GLBs, MC lane stopped), so
+## NpcStaging builds these specs from code kit parts, one merged
+## vertex-colour mesh per NPC. Playbook 31: distinct dominant shape
+## + palette slot per role, no black/purple/white-hair (Elyra's).
+## hat: hood|hat|cap|bun|hair. extras: apron|pack|staff|scarf.
+const BODY_SPECS := {
+	"alba": {"height": 1.66, "cloak": Color(0.55, 0.52, 0.34),
+		"torso": Color(0.85, 0.78, 0.62), "skin": Color(0.87, 0.65, 0.52),
+		"hair": Color(0.35, 0.24, 0.16), "accent": Color(0.72, 0.55, 0.25),
+		"hat": "hood", "extras": ["scarf"], "flare": 0.34},
+	"nia": {"height": 1.45, "cloak": Color(0.16, 0.45, 0.48),
+		"torso": Color(0.72, 0.38, 0.24), "skin": Color(0.80, 0.58, 0.44),
+		"hair": Color(0.30, 0.18, 0.12), "accent": Color(0.90, 0.72, 0.35),
+		"hat": "hair", "extras": ["scarf"], "flare": 0.30},
+	"maren": {"height": 1.82, "cloak": Color(0.38, 0.48, 0.34),
+		"torso": Color(0.45, 0.36, 0.26), "skin": Color(0.78, 0.57, 0.43),
+		"hair": Color(0.25, 0.20, 0.16), "accent": Color(0.62, 0.72, 0.55),
+		"hat": "hair", "extras": ["staff", "pack"], "flare": 0.30},
+	"millow_repairer": {"height": 1.70, "cloak": Color(0.62, 0.45, 0.22),
+		"torso": Color(0.52, 0.40, 0.30), "skin": Color(0.72, 0.52, 0.40),
+		"hair": Color(0.20, 0.15, 0.12), "accent": Color(0.35, 0.30, 0.28),
+		"hat": "cap", "extras": ["apron", "pack"], "flare": 0.28},
+	"ford_trader": {"height": 1.74, "cloak": Color(0.48, 0.22, 0.24),
+		"torso": Color(0.80, 0.62, 0.34), "skin": Color(0.84, 0.62, 0.48),
+		"hair": Color(0.40, 0.28, 0.18), "accent": Color(0.85, 0.70, 0.30),
+		"hat": "hat", "extras": ["pack", "scarf"], "flare": 0.32},
+	"villager_woman": {"height": 1.62, "cloak": Color(0.66, 0.36, 0.38),
+		"torso": Color(0.88, 0.80, 0.68), "skin": Color(0.88, 0.66, 0.53),
+		"hair": Color(0.45, 0.30, 0.18), "accent": Color(0.95, 0.85, 0.70),
+		"hat": "bun", "extras": ["apron"], "flare": 0.38},
+	"villager_man": {"height": 1.76, "cloak": Color(0.34, 0.42, 0.52),
+		"torso": Color(0.58, 0.52, 0.44), "skin": Color(0.76, 0.55, 0.42),
+		"hair": Color(0.28, 0.22, 0.18), "accent": Color(0.45, 0.38, 0.30),
+		"hat": "cap", "extras": [], "flare": 0.28},
+	"villager_child": {"height": 1.08, "cloak": Color(0.82, 0.62, 0.20),
+		"torso": Color(0.40, 0.55, 0.42), "skin": Color(0.90, 0.68, 0.55),
+		"hair": Color(0.50, 0.34, 0.20), "accent": Color(0.75, 0.35, 0.28),
+		"hat": "hair", "extras": ["scarf"], "flare": 0.30},
+}
+
+
+static func npc_body_spec(npc_id: String) -> Dictionary:
+	return BODY_SPECS.get(npc_id, {})
+
+
+## Body-spec contract: every staged id specced, sane height, known
+## hat, distinct cloak palette slot (31 cast matrix, candidate).
+static func validate_bodies(staged_ids: Array) -> Array[String]:
+	var failures: Array[String] = []
+	var cloaks := {}
+	for npc_id: String in staged_ids:
+		var spec := npc_body_spec(npc_id)
+		if spec.is_empty():
+			failures.append("no body spec: " + npc_id)
+			continue
+		var h := float(spec.get("height", 0.0))
+		if h < 0.9 or h > 2.0:
+			failures.append("%s height %.2f outside 0.9..2.0" % [npc_id, h])
+		if not ["hood", "hat", "cap", "bun", "hair"].has(
+				String(spec.get("hat", ""))):
+			failures.append(npc_id + " unknown hat")
+		var cloak: Color = spec.get("cloak", Color.BLACK)
+		if cloaks.has(cloak):
+			failures.append("cloak palette shared: " + npc_id)
+		cloaks[cloak] = npc_id
+	return failures

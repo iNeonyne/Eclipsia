@@ -78,11 +78,11 @@ func test_sets_on_finish_chain_flags() -> void:
 		"flag_dawnbrand_resonance_done"))
 	assert_true(registry.sets_on_finish("ch1_briarford").has(
 		"flag_first_meal_done"))
-	# West-open is Main's post-meal step, not a dialogue-data flag and
-	# never a boss-outro flag.
+	# West-open is the meal beat's own flag (trigger contract +
+	# SecondBowlQuest finish applier), never a boss-outro flag.
 	assert_false(registry.sets_on_finish("ch1_boss_outro").has(
 		"flag_region_west_open"))
-	assert_false(registry.sets_on_finish("ch1_briarford").has(
+	assert_true(registry.sets_on_finish("ch1_briarford").has(
 		"flag_region_west_open"))
 
 

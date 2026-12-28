@@ -74,15 +74,25 @@ func _load_file(path: String) -> bool:
 		if seq_id == "" or trigger == "":
 			load_errors.append("sequence without id/trigger in " + path)
 			continue
+		if _by_sequence.has(seq_id):
+			load_errors.append("duplicate sequence id " + seq_id)
+			continue
 		if _by_trigger.has(trigger):
 			load_errors.append("duplicate trigger " + trigger)
+			continue
 		_by_trigger[trigger] = seq_id
 		var speakers: Array[String] = []
 		for line_v: Variant in seq.get("lines", []):
-			var speaker := String((line_v as Dictionary).get("speaker", ""))
-			if speaker != "" and speaker != "stage" \
-					and not speakers.has(speaker):
-				speakers.append(speaker)
+			var line: Dictionary = line_v
+			var line_speakers: Array = [String(line.get("speaker", ""))]
+			for opt_v: Variant in line.get("options", []):
+				line_speakers.append(
+					String((opt_v as Dictionary).get("speaker", "")))
+			for speaker_v: Variant in line_speakers:
+				var speaker := String(speaker_v)
+				if speaker != "" and speaker != "stage" \
+						and not speakers.has(speaker):
+					speakers.append(speaker)
 		_by_sequence[seq_id] = {"trigger": trigger, "speakers": speakers}
 		if path == MAIN_PATH:
 			_main_sequence_ids.append(seq_id)
@@ -101,7 +111,11 @@ func _load_rules() -> bool:
 	for rule_v: Variant in (json.data as Dictionary).get("sequences", []):
 		var rule: Dictionary = rule_v
 		var seq_id := String(rule.get("sequence_id", ""))
-		if seq_id != "":
+		if seq_id == "":
+			load_errors.append("trigger rule without sequence_id")
+		elif _rules.has(seq_id):
+			load_errors.append("duplicate trigger rule " + seq_id)
+		else:
 			_rules[seq_id] = rule
 	return true
 
@@ -116,8 +130,8 @@ func trigger_for_sequence(sequence_id: String) -> String:
 
 
 func speakers_for_sequence(sequence_id: String) -> Array:
-	return (_by_sequence.get(sequence_id, {}) as Dictionary) \
-		.get("speakers", [])
+	return ((_by_sequence.get(sequence_id, {}) as Dictionary) \
+		.get("speakers", []) as Array).duplicate()
 
 
 func triggers() -> Array:
@@ -144,8 +158,8 @@ func rule_for_sequence(sequence_id: String) -> Dictionary:
 ## Flags the integrator sets when this sequence finishes (incl. skip,
 ## so skipping can never soft-lock the authored chain).
 func sets_on_finish(sequence_id: String) -> Array:
-	return (_rules.get(sequence_id, {}) as Dictionary) \
-		.get("sets_on_finish", [])
+	return ((_rules.get(sequence_id, {}) as Dictionary) \
+		.get("sets_on_finish", []) as Array).duplicate()
 
 
 ## Pure main-chain gating from the writer trigger contract
@@ -188,6 +202,11 @@ func can_fire(trigger: String, state: Dictionary) -> Dictionary:
 		var main_flags: Dictionary = state.get("flags", {}) \
 			if typeof(state.get("flags", {})) == TYPE_DICTIONARY else {}
 		return can_fire_main_sequence(seq_id, seen, main_flags)
+	if not trigger.begins_with("second_bowl_"):
+		# Fail closed: a sequence that is neither main-chain nor
+		# Second Bowl has no gate contract here (66 s8/114).
+		return {"ok": false, "reason": "ungated_sequence",
+			"sequence_id": seq_id}
 	if ONE_SHOT_TRIGGERS.has(trigger) and seen.has(seq_id):
 		return {"ok": false, "reason": "already_seen", "sequence_id": seq_id}
 	if trigger.begins_with("second_bowl_"):
@@ -247,6 +266,75 @@ func validate() -> Dictionary:
 	for seq_id: String in _rules:
 		if not _by_sequence.has(seq_id):
 			failures.append("trigger rule for unknown sequence: " + seq_id)
+	# QUEST-01 content lint (114 / 66 s4,s6.1,s8,s12 V3-V6): flag
+	# writers/readers matrix, early-visit seen-only, speaker staging.
+	var writers: Dictionary = {} ## flag -> [sequence_id]
+	var readers: Dictionary = {} ## flag -> [sequence_id]
+	var waived: Dictionary = {} ## flag -> waiver reason (declared)
+	for seq_id: String in _rules:
+		var rule: Dictionary = _rules[seq_id]
+		if String(rule.get("play_window", "")) != "ch1":
+			failures.append("rule play_window not ch1: " + seq_id)
+		var requires: Array = rule.get("requires_flags", [])
+		var forbids: Array = rule.get("forbids_flags", [])
+		var sets: Array = rule.get("sets_on_finish", [])
+		for flag_v: Variant in requires + forbids + sets:
+			var flag := String(flag_v)
+			if not (flag.begins_with("flag_")
+					or flag.begins_with("state_")):
+				failures.append("flag grammar: " + flag + " in " + seq_id)
+		for flag_v: Variant in requires:
+			if forbids.has(flag_v):
+				failures.append("requires and forbids " + String(flag_v)
+					+ ": " + seq_id)
+			if not readers.has(String(flag_v)):
+				readers[String(flag_v)] = []
+			(readers[String(flag_v)] as Array).append(seq_id)
+		for flag_v: Variant in forbids:
+			if not readers.has(String(flag_v)):
+				readers[String(flag_v)] = []
+			(readers[String(flag_v)] as Array).append(seq_id)
+		for flag_v: Variant in sets:
+			if not writers.has(String(flag_v)):
+				writers[String(flag_v)] = []
+			(writers[String(flag_v)] as Array).append(seq_id)
+		var waivers: Dictionary = rule.get("flag_reader_waivers", {}) \
+			if typeof(rule.get("flag_reader_waivers", {})) \
+				== TYPE_DICTIONARY else {}
+		for flag_v: Variant in waivers:
+			waived[String(flag_v)] = String(waivers[flag_v])
+		# Early visits set ONLY their seen flag (66 s6.1): never a
+		# main-chain or quest flag, never nothing (repeat guard).
+		if seq_id.begins_with("ch1_early_"):
+			if sets.size() != 1 or not String(sets[0]).begins_with(
+					"flag_early_") or not String(sets[0]).ends_with(
+					"_seen"):
+				failures.append("early visit not seen-only: " + seq_id)
+		# Conditional bundles must be declared as such in data.
+		var declared_conditional := bool(rule.get("conditional", false))
+		if declared_conditional != (seq_id in CONDITIONAL_SEQUENCES):
+			failures.append("conditional declaration mismatch: " + seq_id)
+		# Second Bowl pot/delivery/cart/staging guards are not
+		# flag-expressible: the rule must name the quest machine
+		# as authoritative instead of implying flags suffice.
+		if seq_id.begins_with("sq_second_bowl_") \
+				and String(rule.get("quest_guard", "")) == "":
+			failures.append("second bowl rule without quest_guard: "
+				+ seq_id)
+		# Every speaker (incl. choice options) must be staged.
+		var actors: Array = rule.get("actors_present", [])
+		for speaker_v: Variant in speakers_for_sequence(seq_id):
+			if not actors.has(speaker_v):
+				failures.append("speaker not in actors_present: "
+					+ String(speaker_v) + " in " + seq_id)
+	for flag_v: Variant in readers:
+		if not writers.has(String(flag_v)):
+			failures.append("flag read-never-set: " + String(flag_v))
+	for flag_v: Variant in writers:
+		if not readers.has(String(flag_v)) \
+				and not waived.has(String(flag_v)):
+			failures.append("flag set-never-read (dead): "
+				+ String(flag_v))
 	return {"ok": failures.is_empty(), "failures": failures,
 		"counts": {"sequences": _by_sequence.size(),
 			"triggers": _by_trigger.size(),

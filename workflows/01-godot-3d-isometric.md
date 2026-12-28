@@ -4,6 +4,11 @@
 >
 > **How to read numbers in this file:** `[sourced]` = taken from a cited source below. `[Eclipsia start]` = a starting budget/decision for this project that an agent must validate in-engine/on-device, not a fact from the web. Never quote an `[Eclipsia start]` number to Neonyne as proven.
 
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns scene presentation/sorting (§11–§12) and the EF7/EF8 grounding/shared-light mechanics; 04 owns the cohesion numbers (density ratio, value/saturation bands, selout, H-scale).
+
+
 ## Purpose
 
 Give any agent one repeatable route from an empty scene to a playable isometric area: camera rig → scale/grid contract → Blender→glTF asset pipeline → modular town building (GridMap vs free placement) → movement/input mapping → collision/navigation → seeing Elyra behind roofs/walls → pixel-style look without destroying readability → capture/QC gate. If a step here conflicts with the master directive / canon, canon and the master directive win; flag the conflict instead of silently following this file.
@@ -51,17 +56,17 @@ Classic approach: a `Node3D` pivot at the fixed iso angle, `Camera3D` child pull
 - [ ] Follow: lerp pivot toward Elyra with frame-rate-independent smoothing, e.g. `pos = pos.lerp(target, 1.0 - exp(-speed * delta))` `[sourced pattern]`; add a small look-ahead in movement/aim direction `[Eclipsia start]`, clamped so the town edge never shows void.
 - [ ] **No free rotation** in normal play (locked iso). If a debug orbit is added, it must be debug-only and off in exports.
 - [ ] Camera bounds per area (min/max pivot XZ) + soft push at edges; interiors get their own bounds/zoom.
-- [ ] Test at 16:9, tall phone aspect, and desktop ultrawide-ish: ortho `size` fixes vertical view, horizontal view grows with aspect — check that combat telegraphs and UI safe areas still work on the narrowest phone.
+- [ ] Test at 16:9 and tall phone aspects (mobile-only; no desktop target): ortho `size` fixes vertical view, horizontal view grows with aspect — check that combat telegraphs and UI safe areas still work on the narrowest phone.
 
 **Pitfall:** moving an ortho camera closer does not zoom; agents repeatedly "fix framing" by moving the camera and only change near/far clipping. Zoom = `size`. Pan = pivot target.
 
 ### 3. Movement + input must be camera-relative
 
 - [ ] Elyra: `CharacterBody3D` + `CollisionShape3D` (capsule) + visual child. Defaults to know: `floor_max_angle` 45° (0.785 rad), `floor_snap_length` 0.1, `safe_margin` 0.001, `max_slides` 6 `[sourced]`. No built-in step-up: stairs need ramp colliders or explicit step logic `[sourced]`.
-- [ ] Convert stick/WASD input through camera yaw: screen-up = away from camera on the ground plane. With yaw 45°, raw input axes feel diagonal-wrong if this is skipped — this is the #1 iso movement bug.
+- [ ] Convert touch-stick input through camera yaw (editor WASD is debug only, never a target): screen-up = away from camera on the ground plane. With yaw 45°, raw input axes feel diagonal-wrong if this is skipped — this is the #1 iso movement bug.
 - [ ] Facing/aim: soft auto-aim direction is separate from movement direction; shard forms aim in world space, telegraphs drawn on ground plane.
 - [ ] Dash: fixed distance/time, i-frames per combat design, collision still resolved via `move_and_slide()` each physics tick; never teleport through walls to fake a dash.
-- [ ] Touch: virtual stick direction uses the same camera-relative transform as WASD; test diagonal movement speed is normalised (no √2 speed bonus).
+- [ ] Touch: virtual stick direction uses the camera-relative transform; test diagonal movement speed is normalised (no √2 speed bonus).
 - [ ] Slope/stair test strip in a test scene: ramp ≤45°, stair-as-ramp, curb, bridge edge, doorway. Record `floor_snap_length`/`safe_margin` changes with the failing case, not by vibes.
 
 ### 4. Blender → glTF → Blazium asset pipeline
@@ -154,8 +159,307 @@ Two independent levers — do not confuse them:
 5. **Lighting pass:** sun angle locked for iso readability (shadows fall where they ground objects, not across faces), baked lightmaps for static kit, lamps as emissive + few real lights.
 6. **Props + storytelling:** functional clusters, heraldry banners (consistent design), signs, clutter with collision only where it blocks.
 7. **NPC/enemy placement + nav test**, quest triggers, sanctuary/respawn point.
-8. **Capture set:** plaza, street, behind-house, interior, combat vs 3+ enemies, night/lamp shot if applicable — real renderer, phone aspect + desktop aspect.
+8. **Capture set:** plaza, street, behind-house, interior, combat vs 3+ enemies, night/lamp shot if applicable — real renderer, phone aspects (16:9 + tall).
 9. **Independent QC** (maker does not self-QC): checklist below signed by a different agent; PASS/FAIL/BLOCKED/NOT RUN reported honestly.
+
+### 11. 2D sprite characters in the 3D iso world (HD-2D research, 2026-12-28)
+
+> **Exists already — no new Playbook.** This topic was already owned here
+> (engine presentation) + `04` (HD-2D reference, previously *reject
+> sprite-in-3D*) + `30/31` (look/identity) + `05/25` (animation). Neonyne
+> stopped 3D MC model work 2026-12-28 and asked how the 2D Elyra style can
+> work in the 3D world; that reopens the technique as **research/proposal**,
+> not a locked pivot. Canon/identity change still needs Neonyne's verdict
+> after an in-engine A/B. Gates HD1–HD5 below NOT RUN.
+
+**Verdict `[Eclipsia start]`:** hybrid, never pure sprite cast. 3D town +
+pixel textures stay. Viable forms, ranked: **(A)** 3D Elyra/enemies +
+sprite townsfolk (already the shipped state: 8 NPC `Sprite3D` billboards in
+`npc_staging.gd`); **(B)** 8-direction sprite Elyra body (locomotion/cast
+only) + existing 3D shard MultiMesh/halo/VFX carrying form/skill identity;
+**(C)** sprites pre-rendered from a 3D rig. Reject full sprite cast:
+Elyra full scope ≈195 frames/dir-set → 975 unique mirrored 8-dir (1,560
+unmirrored), enemies 868–1,736; DQIII cut a battle-animation feature for
+pixel bandwidth, Eiyuden rationed cast animation, Hades II left
+pre-rendered sprites for real-time 3D `[sourced]`. Perf/memory do **not**
+decide it (sprite Elyra ≈3 draws vs 3D 12 surfaces; atlas ASTC ~4 MiB);
+animation workload × identity does.
+
+**Node/settings starting point `[sourced docs + Eclipsia start]`:**
+- `AnimatedSprite3D` default; `QuadMesh`+`StandardMaterial3D` only if
+  normal/emission maps prove necessary; MultiMesh+shader only crowds.
+- Vertical quad: `billboard=FIXED_Y`, or `DISABLED` + manual yaw to locked
+  camera azimuth (deterministic shadow plane; billboards face the scene
+  camera in shadow pass, undefined with multiple cameras `[sourced]`).
+  Reject `BILLBOARD_ENABLED` for bodies (depth geometry corrected in §12.2:
+  full billboard = one constant-depth plane; vertical quad head is nearer
+  in depth than feet). Vertical quad foreshortens ×0.816; A/B `scale.y` 1.0/1.12/1.225
+  about feet pivot (1.225 = square texels, door-height head).
+- `alpha_cut=DISCARD`, threshold 0.5 (test 0.35–0.5): depth-writes, no
+  sorting pops, casts shadow; alpha-blend cannot cast `[sourced]`.
+  Translucent scarf-glow/aura = separate blended sprite, no shadow.
+  Opaque-prepass only if Discard destroys silhouette; hash shimmers mobile.
+- `shaded=true` A/B vs unshaded+zone `modulate` tint; paint albedo
+  near-neutral or baked+dynamic double-darkens. Normal maps: hero/boss
+  only, generated; mirrored dirs must flip normal X. Existing derived
+  normal/emissive sprite sheets (285 MiB resident as-is) are dropped —
+  pack emissive mask small, ASTC atlas, 192×224–288 cells, 4–8 px atlas
+  padding/extrude, mipmaps on.
+- Grounding = real cast shadow **+** contact blob (r 0.32–0.42 m) always:
+  shadow sells direction, blob sells exact feet for telegraphs/dodging.
+  Sun azimuth 30–60° off camera azimuth, elevation ~50–65°,
+  `SHADOW_ORTHOGONAL`, shadow max distance ~40 m not 100 m default.
+  Octopath/Star Ocean R grounding came from point-light/shader shadows,
+  not sprite detail `[sourced]`.
+- Directions: Elyra 8 (4 snaps on diagonals), NPC 4, enemies 4–8.
+  Mirroring 8→5 flips scarf/halo/clasp/damage asymmetry — identity
+  verdict. Sector hysteresis 5–8°, preserve frame progress on row switch,
+  constant feet pivot, walk rate matched to stride or feet slide.
+- Elyra construction: body sprite; halo separate 3D/sprite (never baked
+  per frame); scarf/cloak layered; **12 shards stay separate nodes**
+  (orbit/assemble/light; §12 supersedes "real 3D" — current working form
+  is 12 separate white 2D crystal sprites); damage state = overlay/palette/emissive cracks, never
+  second full set. Bloom thresholded on shards/halo/VFX only; gameplay
+  DOF/tilt-shift rejected mobile (telegraph readability + fill cost;
+  DQIII dialled DOF back `[sourced]`), cutscene/sanctuary only.
+- Risks: facing quantisation vs continuous shard aim; plane slicing at
+  wall corners (capsule ≥0.35 m, visual offset ≤0.08 m test); height/
+  stairs foot-pivot tracking; flat lighting tint vs form; whole-quad
+  stagger. Depth buffer handles roof/wall occlusion per-pixel; roof
+  cutaway volumes preferred over material fade (blend pipeline cost).
+
+**Existing assets (audited 2026-12-28):** `ch1-assets/elyra/` 464 frames
+16-dir (band transforms, no limb articulation, 5-shard layer — not canon
+12); `cast_enemies_vfx_ui/` 8 NPC + 9 enemy single-pose sets; new
+`elyra-2d-mc/char_elyra_mc_2d.png` 877×1446 single pose = style candidate,
+~6× oversampled for gameplay. None is an animation-ready set.
+
+**Prototype before any pivot:** one Briarford street/plaza scene, Elyra
+8-dir idle/walk placeholder + 20 NPC sprites + 12 3D shards + door/stairs/
+bridge/roof-behind test; A/B billboard mode, scale.y, shaded, alpha mode,
+shadow/blob, night lamp; capture gameplay camera + POCO device.
+Gates: **HD1** feet planted/no slicing all facings; **HD2** proportion/
+identity Neonyne verdict incl. mirroring; **HD3** shadow+blob agree,
+telegraphs readable; **HD4** 60 fps/20 NPCs/draws/memory on device;
+**HD5** frame budget signed before cast commitment. All NOT RUN.
+
+Sources: Godot SpriteBase3D https://docs.godotengine.org/en/stable/classes/class_spritebase3d.html ·
+Octopath https://www.unrealengine.com/spotlights/octopath-traveler-s-hd-2d-art-style-and-story-make-for-a-jrpg-dream-come-true ·
+Octopath II https://www.unrealengine.com/developer-interviews/octopath-traveler-ii-builds-a-bigger-bolder-world-in-its-stunning-hd-2d-style ·
+Triangle Strategy https://nintendoeverything.com/triangle-strategy-devs-on-how-the-game-uses-accurate-hd-2d/ ·
+Star Ocean R https://www.pushsquare.com/features/interview-star-ocean-the-second-story-r-devs-on-remaking-an-underrated-ps1-psp-rpg ·
+DQIII bandwidth https://www.inverse.com/gaming/dragon-quest-3-remake-interview-hd-2d-final-fantasy-vi ·
+Hades II https://www.digipen.edu/showcase/news/hades-2-graphic-programmer
+
+## 12. HD-2D depth / sorting / occlusion contract (Scout topic 2, 2026-12-28)
+
+> **Scope / no duplication:** §11 owns whether sprite-in-3D is adopted and
+> its art/animation cost; `43` owns roof/interior reveal policy and state
+> machine; `50` owns design-level depth readability + ISO-8 test intent;
+> `55` owns dialogue staging. This section owns only the **engine contract**:
+> exact node/material/depth/priority rules so a 2D Elyra, 12 separate white
+> 2D crystals, NPCs/enemies and 3D town sort correctly. Working context
+> `[Eclipsia start]`: ortho camera `size = 9` (supersedes §2's 10–14 start
+> for current captures, not a lock), Elyra sprite canvas **256×384**, mobile
+> Android, Blazium 0.9.149 / Godot 4.x semantics. All gates §12.8 **NOT RUN**.
+
+### 12.1 Mental model — there is no Y-sort in 3D
+
+- **No `z_index`, no Y-sort node, no CanvasItem rules** for `Sprite3D` /
+  `AnimatedSprite3D` / meshes. 2D Y-sort sorts whole sprites by feet
+  screen-Y (painter's algorithm); in 3D the **depth buffer resolves opaque
+  pixels per-pixel** `[sourced]`. Feet-truth (50) is preserved by putting
+  the node origin at the feet (§12.2), not by sorting code.
+- **Opaque + alpha-scissor/hash** geometry: drawn in opaque pass, depth
+  test **and** depth write on. Draw order does not decide visibility;
+  nearest surface per pixel wins. This is the only correct way for bodies
+  to pass in front of/behind each other, trees, walls and roofs.
+- **Alpha-blend** geometry: drawn **after** all opaque, sorted
+  **back-to-front by node origin** (or AABB centre if
+  `sorting_use_aabb_center`), **not per-vertex/per-pixel** `[sourced]`.
+  Two overlapping blended quads therefore flip as a whole when their
+  origins cross — the classic HD-2D sorting pop. Blended things must be
+  small, non-interpenetrating, and never carry gameplay silhouettes.
+- `render_priority` (−128…127 `[sourced]`) only reorders **transparent**
+  draws relative to each other; it does **not** move anything in front of
+  opaque geometry, and on `SpriteBase3D` it only applies when
+  `alpha_cut = ALPHA_CUT_DISABLED` `[sourced]`. Raising Elyra's priority
+  to "fix" a roof hiding her does nothing — she is scissor/opaque-pass.
+- `VisualInstance3D.sorting_offset` is in **metres**: higher = sorted as
+  if nearer / drawn on top of same-spot transparent objects `[sourced]`.
+  It changes sort order only, never the depth buffer.
+- Ortho depth is linear along camera forward; size does not shrink with
+  distance, so depth separation must be real world separation. Keep
+  `near` as large / `far` as small as the area allows (mobile depth
+  buffers may be 16-bit; coplanar surfaces z-fight) `[sourced]`. Never
+  place two visible surfaces coplanar and "fix" it with priority.
+- Sort-depth key for reasoning/tests:
+  `d = dot(world_pos − camera_pos, camera_forward)`; smaller `d` = nearer.
+  For a ground point at fixed camera yaw this is a fixed linear mix of
+  X/Z plus a height term — moving "north/far" and moving **up** both
+  change `d`. That height term is §12.2's main trap.
+
+### 12.2 Actor quad geometry (Elyra 256×384, NPC, enemy)
+
+- **Billboard mode:** bodies use `billboard = FIXED_Y` (yaw to camera,
+  quad stays vertical) or `DISABLED` + manual yaw to the locked camera
+  azimuth `[Eclipsia start, §11]`. Reject full `BILLBOARD_ENABLED` for
+  bodies: the quad becomes one **constant-depth plane** through the
+  origin, tilted back at camera pitch — the whole body slices as a unit
+  against walls/rails/shards and its feet leave the ground plane.
+  `FIXED_Y` quad depth varies with height: at pitch 35.264° the head of
+  a 1.7 m quad is `1.7·sin(35.264°) ≈ 0.98 m` nearer in depth than the
+  feet `[derived]`. Consequence: a low wall/rail/prop can correctly hide
+  feet while the head draws in front of a farther tall object — and a
+  wall plane intersecting the quad cuts it along a diagonal. Keep the
+  quad plane at capsule centre and let collision (radius ≥0.35 m, §11)
+  keep it out of wall/rail planes; never offset the visual toward camera
+  to cheat occlusion (breaks feet-truth and door/stair alignment).
+- **Origin = feet ground point**, always: node at capsule base, sprite
+  `offset.y = +192 px` for a 256×384 canvas whose feet sit on the bottom
+  edge (offset = feet-row distance from canvas centre in px; recompute if
+  padding/feet row changes; `offset.y` up = +Y world `[sourced]`).
+  `sorting_use_aabb_center = false` on actors so any blended child layer
+  sorts by feet, not by belly-height AABB centre `[Eclipsia start]`.
+- **Scale `[derived, Eclipsia start]`:** quad height `384·pixel_size`.
+  For 1.7 m quad: `pixel_size ≈ 0.00443`, quad width ≈1.13 m, projected
+  height at pitch 35.264° ≈1.39 m ≈ **15.4% of ortho-9 screen height**.
+  For square-texel compensation (×1.225, §11): `pixel_size ≈ 0.00542`,
+  quad ≈1.39×2.08 m, projected ≈1.70 m ≈ **18.9% of screen height**, head
+  depth lead ≈1.20 m. Pick by §11 A/B; record `pixel_size` per cast
+  family — mixing per-character `pixel_size` breaks relative height.
+  Canvas width is mostly transparent padding: crop atlases tight where
+  possible, because discard still costs fragment/overdraw on mobile tile
+  GPUs even where pixels are thrown away.
+- `fixed_size = false`, `no_depth_test = false`, `double_sided = false`
+  (quad always faces camera azimuth; backface is never legitimately
+  seen), `shaded` per §11 A/B, `texture_filter` nearest + mipmaps per
+  §8/§11. `cast_shadow = ON` only with scissor/hash (blend cannot cast
+  `[sourced]`); contact blob always (§11).
+
+### 12.3 Alpha mode decision table (exact)
+
+| Mode | Depth write | Sorts per-pixel | Casts shadow | Use in Eclipsia | Ban |
+|---|---|---|---|---|---|
+| Opaque (`TRANSPARENCY_DISABLED`) | yes | yes | yes | 3D town, roofs, walls, stairs, bridges, trunks, solid props | — |
+| Alpha scissor / `ALPHA_CUT_DISCARD`, threshold 0.5 (test 0.35–0.5) | yes | yes | yes | **Elyra/NPC/enemy bodies, crystal cores, canopy cards, fences, banners, sprite props** — hard silhouette, no sorting pops `[sourced]` | soft/glowing edges (they will be cut) |
+| Alpha hash / `ALPHA_CUT_HASH` | yes | yes (dithered) | yes | Roof/canopy dither-fade alternative (43), hair-like fringe only if scissor destroys silhouette | bodies (shimmer on mobile, §11); large screen areas |
+| Depth pre-pass (`TRANSPARENCY_ALPHA_DEPTH_PRE_PASS` / `ALPHA_CUT_OPAQUE_PREPASS`) | opaque pixels only | mostly | yes | Only if a body layer truly needs soft alpha **and** scissor failed the §11 test; pay the extra pass consciously | default choice; crowds |
+| Alpha blend (`TRANSPARENCY_ALPHA` / `ALPHA_CUT_DISABLED`) | **no** (depth test on, `depth_draw_never`/disabled) | **no — per-object origin** | **no** `[sourced]` | Glow/aura/trails, telegraph fill, water/glass, particles, blob shadow quad, x-ray, prompts | bodies, roofs, walls, canopy, anything that must occlude or be occluded correctly |
+
+Shader equivalents `[sourced]`: `depth_draw_opaque` = scissor/opaque
+behaviour, `depth_draw_never` + `blend_mix`/`blend_add` = blend layer,
+`depth_prepass_alpha` = depth pre-pass, `depth_test_disabled` = x-ray/
+prompt only. A custom shader that writes `ALPHA < 1` without discard is
+blend, whatever it is named — audit by render mode, not by intent.
+
+### 12.4 Render-priority + sorting-offset bands (transparent only)
+
+Exact bands `[Eclipsia start]`; gaps are for future layers, do not invent
+per-asset values. Higher = drawn later = in front of other transparent.
+
+| Priority | Layer | Depth test / write | `sorting_offset` |
+|---|---|---|---|
+| −20 | Water surface, glass panes | test on / write off | 0 |
+| −10 | Telegraph fill, AoE ground fill | test on / write off | 0 (raise quad 0.02–0.03 m off ground instead of offset) |
+| −5 | Blob/contact shadow quad, ground ring | test on / write off | 0 |
+| 0 | Default blend: banner cloth, scarf-glow, aura | test on / write off | 0 |
+| +5 | Crystal trails, projectile trails | test on / write off | 0 |
+| +10 | Crystal glow halos, impact glow (additive) | test on / write off | +0.03 vs own core only |
+| +20 | Hit/heal VFX, particles that must read over bodies | test on / write off | 0 |
+| +30 | X-ray silhouette (Elyra/enemy through occluder, 43) | **test off** / write off | 0 |
+| +40 | Interact prompt / `Label3D` nameplate that must never hide | **test off** / write off | 0 |
+
+Rules: (1) scissor/opaque layers keep priority 0 — it is ignored there
+and setting it hides bugs. (2) `sorting_offset` only as a same-spot
+tie-break, `|offset| ≤ 0.10 m` for gameplay layers (decals excepted,
+§12.5); needing more means the geometry/origin is wrong. (3) `no_depth_test`
+layers still lose to transparent drawn **after** them — that is why x-ray
++30 / prompt +40 sit above all blend VFX. (4) Priority never substitutes
+for 43's roof fade: a blended glow behind a roof is correctly depth-
+blocked by the roof; only x-ray/prompt layers may show through.
+
+### 12.5 Entity rules table
+
+| Entity | Node / geometry | Alpha | Origin / sorting | Occlusion rule |
+|---|---|---|---|---|
+| Elyra body | `AnimatedSprite3D`, `FIXED_Y`, 256×384 | scissor 0.5 | feet origin, AABB-centre sort off, priority 0 | Depth vs town exact; behind roof = hidden until 43 fade + x-ray +30 |
+| 12 white crystals | **12 separate `Sprite3D`**, `FIXED_Y` (same plane family as body), each at real orbit/assemble position | core scissor; glow child blend +10 | each own origin at crystal centre; never one merged sheet (single origin = whole-form sort pop) | Crystal behind body is depth-hidden by body, in front covers body — both correct; assembled blade/scythe overlap resolves per-pixel |
+| Halo / scarf layer | separate sprite, `FIXED_Y` | scissor (halo), blend 0 (scarf glow) | follows head/torso anchor, not feet | Must not use priority to jump over roofs |
+| NPC / enemy body | as Elyra, own canvas/`pixel_size` family | scissor | feet origin | Crowd overlap per-pixel, no per-actor priority; enemy telegraph visibility per 43/50 |
+| Tree | 3D trunk opaque + canopy cards (crossed quads) scissor, or 3D canopy | scissor only | trunk base origin; canopy `sorting_use_aabb_center = true` if any blend layer added | Canopy bottom above head height or canopy is a 43 fade group; crossed cards intersecting an actor slice diagonally — keep cards out of walk lanes |
+| Prop (3D) | mesh opaque | opaque/scissor for cutout parts | base-contact pivot (§1) | Low camera-side props may hide feet only where 50 allows (never in combat) |
+| Prop (sprite) | `Sprite3D` `FIXED_Y` | scissor | base-contact origin | Same as actor quad: no blend props in walk space |
+| Roof / wall / front stub | 3D mesh, split groups (43) | opaque; fade = Bayer discard / alpha-hash in opaque pass | building origin; fade per-instance uniform | **Alpha-blend building banned** (43): sorted, no shadow, washes palette. Discarded fragments reveal Elyra; remaining fragments still depth-write |
+| Stairs | 3D steps opaque + ramp collider (§3) | opaque | — | Actor origin Y = floor height on ramp; quad must not intersect step nosings/side wall — capsule clearance decides, test DS-6 |
+| Bridge | deck + underside + rails as separate opaque/scissor groups | opaque deck, scissor rails | — | Over/under decided by real depth (deck thickness modelled); actor under bridge hidden by deck except x-ray; actor on bridge never depth-fights deck (feet origin on deck top) |
+| Telegraph / blob / ring | ground quad or `Decal` | blend −10/−5, or decal | centre origin | Decal: Mobile/Forward+ only, ≤8 per mesh on Mobile, `cull_mask` excludes actors/props, short projection extents, `sorting_offset` is a guideline not strict priority `[sourced]`; quad: raise 0.02–0.03 m, conform/clip at height edges (50) |
+| Particles / trails | `GPUParticles3D` billboard | blend/additive +5…+20 | emitter origin; `sorting_use_aabb_center = false` for controlled order `[sourced]` | Depth test on so roofs/walls occlude; cap screen area (overdraw, 50/08) |
+| Prompt / nameplate | `Label3D` or UI projection | blend +40, `no_depth_test` | head anchor + offset (55: survives depth sorting, clear of thumbs) | Only layer allowed to ignore depth besides x-ray |
+
+### 12.6 Failure modes to recognise on sight
+
+- **Whole-sprite pop** when two characters cross → a body is blend, not
+  scissor. Fix alpha mode, never priority.
+- **Head through roof / feet behind wall, body sliced diagonally** →
+  quad plane intersecting geometry (§12.2 height-depth term) or full
+  billboard. Fix clearance/placement/billboard mode, never offset.
+- **Glow visible through house** → glow has `no_depth_test` or priority
+  was mistaken for depth. Depth test back on.
+- **Crystal form flips front/back as one sheet** → crystals merged into
+  one transparent sprite or sharing one origin. Split into 12 nodes.
+- **Telegraph under floor / z-fighting shimmer** → coplanar quad. Raise
+  0.02–0.03 m or use decal; tighten camera near/far.
+- **Faded roof still hides Elyra in stripes** → fade material is blend
+  (depth-sorted, no discard) or discard threshold wrong. Bayer/hash
+  discard in opaque pass (43).
+- **Shadow is a rectangle** → blend body (no shadow) replaced by quad
+  shadow, or scissor threshold eating silhouette. Scissor + blob (§11).
+- **Canopy eats actor head** → crossed card plane through walk lane.
+  Raise canopy, move card, or make it a fade group.
+- **Prompt under VFX** → priority band violation (§12.4); prompts +40.
+
+### 12.7 Sorting failure test scene (permanent, extends 50 ISO-8)
+
+One Briarford-like test street, real Blazium renderer, ortho size 9,
+phone aspect, captured in motion (stills lie). Each case: walk Elyra
+through, both directions, with 12 crystals orbiting + assembled.
+
+| ID | Setup | Pass condition |
+|---|---|---|
+| DS-1 | Elyra crosses NPC + enemy, all 4 diagonal approaches | No whole-sprite pop; nearer body wins per-pixel at every overlap |
+| DS-2 | Elyra behind house, inside house, behind tree, behind stall (43 matrix) | Fade + x-ray reveal; glow/telegraph depth-blocked correctly; no prompt loss |
+| DS-3 | Crystals orbit: behind body / in front / assembled blade + scythe through enemy + wall corner | Per-crystal occlusion correct; no sheet flip; glow never through wall |
+| DS-4 | Low wall, fence, market counter in front of feet; tall banner behind | Feet hidden only by design (50), head/body order correct, no diagonal slice |
+| DS-5 | Bridge: Elyra on deck, under deck, enemy under while Elyra on top | Over/under by depth; telegraph on correct level only |
+| DS-6 | Stairs up/down + landing + rail, dash on stairs | Feet planted on ramp height, quad never intersects nosing/rail plane |
+| DS-7 | Telegraph + blob + ring + trail + heal VFX overlapping on slope/stair edge | Band order §12.4 holds; edge readable; no z-fight shimmer |
+| DS-8 | Faded roof + canopy + particles + damage numbers + prompt together | No strobe, prompt on top, numbers readable, roof shadow solid (43) |
+| DS-9 | 20 NPC sprites + Elyra + enemy group in plaza, camera pan | No pops, no AABB culling vanish (set `extra_cull_margin` on glow/particles if culled), 60 fps target on device (08) |
+
+### 12.8 Gates — all NOT RUN
+
+- **DS-G1** DS-1…DS-9 captured in real Blazium renderer at ortho 9,
+  reviewed by non-maker. **NOT RUN.**
+- **DS-G2** Elyra `pixel_size` / scale.y A/B (§11 HD1–HD2) with §12.2
+  numbers; identity/mirroring verdict is Neonyne's. **NOT RUN.**
+- **DS-G3** POCO device: plaza worst case (DS-9) frame time + overdraw
+  with discard bodies + blend glow stack. **NOT RUN.**
+- **DS-G4** Roof/canopy fade interaction (DS-2/DS-8) signed against 43
+  gates I1–I2. **NOT RUN.**
+
+Sources (§12): SpriteBase3D (billboard, alpha_cut, render_priority limits,
+offset, no_depth_test): https://docs.godotengine.org/en/4.0/classes/class_spritebase3d.html ·
+Transparency sorting + depth precision (origin sort, scissor advice,
+near/far): https://godot-docs-cn.pages.dev/_sources/tutorials/3d/3d_rendering_limitations.rst.txt ·
+VisualInstance3D sorting_offset / sorting_use_aabb_center: https://docs.godotengine.org/en/4.3/classes/class_visualinstance3d.html ·
+Material render_priority range/scope: https://docs.godotengine.org/en/stable/classes/class_material.html ·
+BaseMaterial3D transparency/depth-draw modes: https://docs.godotengine.org/en/4.1/classes/class_basematerial3d.html ·
+StandardMaterial3D transparency guide (blend no shadow, scissor foliage,
+depth pre-pass): https://docs.godotengine.org/en/4.3/tutorials/3d/standard_material_3d.html ·
+Spatial shader depth render modes: https://docs.godotengine.org/en/4.4/tutorials/shaders/shader_reference/spatial_shader.html ·
+Decals (Mobile limit, cull_mask, sorting guideline): https://docs.godotengine.org/en/4.2/tutorials/3d/using_decals.html ·
+GeometryInstance3D cast_shadow modes: https://docs.godotengine.org/en/4.1/classes/class_geometryinstance3d.html
 
 ## Checklists
 
@@ -169,7 +473,7 @@ Two independent levers — do not confuse them:
 
 ### New area / Briarford street
 - [ ] Blockout captured and approved for layout before kit art
-- [ ] Camera rig instance (locked angle), bounds set, phone+desktop aspect checked
+- [ ] Camera rig instance (locked angle), bounds set, phone aspects checked
 - [ ] Movement camera-relative; dash/aim tested in street and plaza
 - [ ] Collision layers from table; no invisible walls in open-looking space
 - [ ] Navmesh baked, Visible Navigation checked, NPC route walked end-to-end
@@ -206,7 +510,7 @@ Two independent levers — do not confuse them:
 - **Changing GridMap cell size / lightmap settings after painting/baking** — misalignment and stale UV2; set before, or rebuild.
 - **Trimesh collision everywhere** — snagging, cost, navmesh noise. Simple shapes + ramp stairs.
 - **Shared material mutation for fades/flashes** — whole street/enemy group changes. Unique instance or shader uniform.
-- **Forward+-only shader designed as core look** (normal-roughness outlines, SDFGI, SSAO/SSR) — silently absent on Mobile renderer; design for Mobile, enhance on desktop only if it degrades gracefully.
+- **Forward+-only shader designed as core look** (normal-roughness outlines, SDFGI, SSAO/SSR) — silently absent on Mobile renderer; design for Mobile renderer only (mobile-only; no desktop enhance path).
 - **Pixel-perfect SubViewport without camera snapping** — shimmering edges in motion; stills lie, test moving.
 - **All-GridMap town** — repetitive grid look Neonyne rejects. Kit for structure, hand-placed hero pieces for identity.
 - **Template/editor version mismatch on Android** — instant-close builds; 0.9.149 + matching templates + delete stale `android/build` `[sourced]`.

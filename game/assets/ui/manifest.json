@@ -2312,7 +2312,7 @@
  {
   "id": "icon_sword_locked",
   "category": "icons",
-  "file": "icons/icon_sword_locked.png",
+  "file": "icons/icon_skill_locked.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -2332,7 +2332,7 @@
  {
   "id": "icon_scythe_locked",
   "category": "icons",
-  "file": "icons/icon_scythe_locked.png",
+  "file": "icons/icon_skill_locked.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -2552,7 +2552,7 @@
  {
   "id": "icon_shield",
   "category": "icons",
-  "file": "icons/icon_shield.png",
+  "file": "icons/icon_defense.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -2632,7 +2632,7 @@
  {
   "id": "icon_void_locked",
   "category": "icons",
-  "file": "icons/icon_void_locked.png",
+  "file": "icons/icon_skill_locked.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -3072,7 +3072,7 @@
  {
   "id": "icon_quest",
   "category": "icons",
-  "file": "icons/icon_quest.png",
+  "file": "markers/marker_quest.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -3472,7 +3472,7 @@
  {
   "id": "icon_mobility",
   "category": "icons",
-  "file": "icons/icon_mobility.png",
+  "file": "icons/icon_dash.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -3632,7 +3632,7 @@
  {
   "id": "marker_quest_emissive",
   "category": "markers",
-  "file": "markers/marker_quest_emissive.png",
+  "file": "icons/icon_quest_emissive.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -3732,7 +3732,7 @@
  {
   "id": "marker_danger",
   "category": "markers",
-  "file": "markers/marker_danger.png",
+  "file": "icons/icon_danger.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -3752,7 +3752,7 @@
  {
   "id": "marker_fast_travel",
   "category": "markers",
-  "file": "markers/marker_fast_travel.png",
+  "file": "icons/icon_fast_travel.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -3772,7 +3772,7 @@
  {
   "id": "marker_fast_travel_emissive",
   "category": "markers",
-  "file": "markers/marker_fast_travel_emissive.png",
+  "file": "icons/icon_fast_travel_emissive.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -3792,7 +3792,7 @@
  {
   "id": "marker_inn",
   "category": "markers",
-  "file": "markers/marker_inn.png",
+  "file": "icons/icon_inn.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -3812,7 +3812,7 @@
  {
   "id": "marker_trader",
   "category": "markers",
-  "file": "markers/marker_trader.png",
+  "file": "icons/icon_trader.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -4092,7 +4092,7 @@
  {
   "id": "tab_codex",
   "category": "inventory",
-  "file": "inventory/tab_codex.png",
+  "file": "icons/icon_codex.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -4112,7 +4112,7 @@
  {
   "id": "tab_bread",
   "category": "inventory",
-  "file": "inventory/tab_bread.png",
+  "file": "icons/icon_bread.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -4132,7 +4132,7 @@
  {
   "id": "tab_herb",
   "category": "inventory",
-  "file": "inventory/tab_herb.png",
+  "file": "icons/icon_herb.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -4152,7 +4152,7 @@
  {
   "id": "tab_quest",
   "category": "inventory",
-  "file": "inventory/tab_quest.png",
+  "file": "markers/marker_quest.png",
   "w": 128,
   "h": 128,
   "variant": "day",
@@ -4172,7 +4172,7 @@
  {
   "id": "tab_key",
   "category": "inventory",
-  "file": "inventory/tab_key.png",
+  "file": "icons/icon_key.png",
   "w": 128,
   "h": 128,
   "variant": "day",

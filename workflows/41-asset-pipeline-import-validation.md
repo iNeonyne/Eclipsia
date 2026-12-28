@@ -1,5 +1,7 @@
 # 41 — Asset Production Pipeline + Import Validation (Eclipsia)
 
+> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+
 > **Project lock:** Eclipsia — 3D isometric story action RPG, Blazium
 > 0.9.149 (Godot 4.8 line) / GDScript, Blender models, pixel-style
 > textures, **mobile-only Android, no desktop** (Neonyne lock
@@ -21,6 +23,11 @@
 > limits → Godot import → automated validation → in-engine/device
 > proof → manifest/provenance. Craft depth stays in `02/03/04/12/30`;
 > this file owns the contract between stages and the gates.
+
+> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
+> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns import validation/budgets; declared texel density is validated against 04 EF1 (never silently upscaled 64→128) and character atlas/memory against §17 + 04 EF9 device leg.
+
 
 ## 0. Verdict in one page
 
@@ -66,7 +73,8 @@
 **Use for:** every new/changed 3D asset — prop, kit piece, house,
 character, enemy, shard form, vegetation, scatter set — and every
 batch import, kit assembly, or "why did this import wrong / run slow
-on phone" investigation.
+on phone" investigation. **256×384 character atlas/memory/streaming
+production is §17** (Scout approved topic 4, 2026-12-28).
 
 **Not for:** modelling craft (`12`), character topology (`02`),
 texture painting (`04`), art direction/palette law (`30`), level
@@ -354,13 +362,13 @@ silent drift.
 
 | Metric | Design target `[proposal]` | Hard review | Source of tension |
 |---|---:|---:|---|
-| Draw calls incl. shadow/UI/VFX | ≤150 | >300 review; >500 ship-block unproven | `08` ≤150 vs `28` ≤350 (60 FPS) / ≤200 (120 FPS) — design to the stricter, prove on device |
+| Draw calls incl. shadow/UI/VFX | **≤120** | **>150 review; >300 ship-block** | BOUNDARIES authoritative table (52/41/29); 150/180/350/500 superseded |
 | Visible tris pre-shadow | ≤250k | >500k | `28` ≤500k/300k by mode; sourced scene 100–250k |
-| Rendered primitives/frame | ≤1.2M (60) / ≤750k (120) | — | Shadow+prepass redraw = 2–3× scene verts `[local 28]` |
+| Rendered primitives/frame | **≤750k** (60) | **>750k review; >1.2M ship-block unproven** | 250k visible × ≤3 shadow/prepass redraw; BOUNDARIES table |
 | Skinned characters on screen | ≤12 (60) / ≤8 (120) | — | `28` |
 | Shadow-casting dynamic lights | 1 dir + ≤2 local (60); 1 dir (120) | — | Lamps mostly emissive/fake `[local 08]` |
 | Resident texture VRAM (streamed set) | ≤350 MB | — | `28`; pixel textures should land far below |
-| 3D render scale | 0.85–1.0 (60) / 0.66–0.8 (120) | — | Bilinear on Mobile; UI native res `[local 08]` |
+| 3D render scale | **0.67 Medium preset @60** (design range 0.67–0.85; Low 0.50 / High 0.85 presets) | — | 52 §9.1 owns presets; UI native res |
 
 - Count UI draw calls (busy HUD can eat 30–60) `[local 28]`.
   Automatic instancing of identical `MeshInstance3D` is Forward+-
@@ -369,6 +377,167 @@ silent drift.
   `[sourced, local 08]`.
 - File size ≠ FPS. A 900 KB GLB with 276 meshes can cost more than
   a 1.4 MB GLB with 6 meshes. Optimise node/surface count first.
+
+### 5.3 Where the tris go inside one asset `[proposal]`
+
+A budget is an allocation, not a total to fill. Spend in this order;
+cut from the bottom up:
+
+1. **Silhouette curvature** — outline the iso camera actually sees
+   (roof ridge, cloak hem, hair bell, well ring). A curve that reads
+   as a polygon corner at gameplay size needs sides; one that does
+   not, does not (segment table: `12` Topology).
+2. **Deformation** — joint/cloak/scarf loops (`02`/`12`); geometry
+   that bends needs rings, geometry that does not, does not.
+3. **Layer separation** — real offset surfaces where layers overlap
+   (lining, skirt over legs, trim bands); this is what stops
+   clothing/props reading flat (`02` clothing volume).
+4. **Hard-edge highlights** — 1–2 segment bevels on hero edges only.
+5. **Interior detail** — last; texture/normal/paint first, geometry
+   only if it changes silhouette or catches light at gameplay size.
+
+Screen-size test `[proposal]`: at ortho 12 m on a ~1080p phone,
+1 m ≈ 90 px vertical, Elyra ≈ 160 px, her head ≈ 25 px. Any tri
+whose screen area is < ~4 px², or feature < ~2 px, is texture
+territory — geometry there is waste and can shimmer. Sub-pixel tris
+also waste fragment lanes (GPUs shade 2×2 quads), so dense
+AI/external meshes hurt twice: vertex cost + quad overdraw
+`[sourced §14.15]`. Judge at gameplay camera, never beauty zoom.
+
+Worked calibration (ours, candidate): well 596 tris reads correctly
+(bucket, water, roof, collision); a free 19.7k-tri well is ~33×
+that for close-up stone detail the iso camera cannot show. Ours
+wins; external detail is salvage/reference, not a reason to swap.
+
+### 5.4 Counting honestly (tris ≠ verts ≠ primitives ≠ draw calls)
+
+- **Tris**: triangulated, modifier-applied, evaluated mesh — never
+  base-mesh quads (1 quad = 2 tris; Subsurf L2 = ×16 faces).
+- **GPU verts** > Blender verts: splits at UV seams, sharp edges,
+  flat shading, material borders (`12` Vertex splits). Measure on
+  the exported GLB.
+- **Primitives/frame** (engine monitor) = tris redrawn by shadow +
+  prepass, typically 2–3× visible tris (§5.2). Budget against this
+  on device, not the Blender number.
+- **Draw calls** = surfaces × instances not merged/instanced;
+  usually the binding mobile cost before tris (§5.2). A 19k-tri
+  1-mesh external prop can be cheaper to draw than a 2k-tri
+  60-mesh kit — and still wrong for us on vertex/overdraw/style.
+- Record all four in the manifest for hero assets; tris alone is
+  not a performance claim. Device proof arbitrates (`08`).
+
+### 5.5 External / AI / free-model triage (wireframe first)
+
+Before download-as-production (licence first, §10/Playbook 41
+provenance): read the wireframe, not the render. Reject or
+salvage-only if: fused single shell where we need separable parts
+(hair/dress/hands), triangulated soup with no joint loops on a
+deforming character, density clumps beside bare patches, slivers/
+zero-area tris, non-manifold edges, interior/hidden geometry,
+>3× our class budget with detail only visible in close-up.
+
+Route by job `[sourced §14.15]`:
+- **Static prop, healthy mesh, too dense** → Decimate Collapse in
+  steps (0.5→0.2→0.1), Delimit UV, protect silhouette tips,
+  silhouette-check each step. Planar for coplanar hard-surface.
+- **Deforming character / face / joints** → retopology (manual or
+  quad remesh + hand-fix joints); decimation preserves shape/UVs
+  but creates no deformation loops. Bake detail to texture.
+- **Fused sculpt/scan** → voxel remesh only as intermediate; it
+  wipes UVs, needs re-UV + bake. Never ship raw.
+- Merge-by-distance before any reduction: split-vertex GLBs
+  decimate into shreds. Re-check non-manifold/slivers after.
+
+### 5.6 Wireframe review pass (one sitting, six signs)
+
+Run on every hero/external asset; static props need signs 1/4/6,
+deforming characters all six `[sourced §14.15, adapted]`:
+
+1. **Flow follows form** — edges stream along folds/limbs/ridges,
+   not across them; tris sit on flat stretches.
+2. **Loops ring the bends** — joints, mouth/eyes if animated,
+   cloak columns, skirt panels (`02` minimums).
+3. **Poles off bend/silhouette** — 3/5-edge verts in flat/hidden
+   areas only; a pole in a crease pinches when animated.
+4. **Density even for the role** — no clumps beside bare patches;
+   gradual gradients, every loop earns its place (`12`).
+5. **Seams agree with structure** — UV cuts hide in turns/trim,
+   not across a cheek or cloak front.
+6. **Budget matches role** — §5.1 class row; over-budget needs a
+   written reason + device proof, not a nicer render.
+
+Evidence: wireframe screenshot at gameplay distance + tri/vert/
+surface counts + acceptance poses for deforming meshes. A pretty
+render with bad wireframe is a candidate, never final.
+
+Gates (all NOT RUN): **TB1** screen-size tri audit on Briarford
+plaza worst view (primitives + draw calls on device); **TB2**
+wireframe six-sign pass recorded for Elyra + well + one external
+salvage; **TB3** decimate-vs-retopo A/B on one external prop
+(silhouette at gameplay camera, counts, time).
+
+### 5.7 Polygon distribution — where density lives `[proposal]`
+
+Distribution is not uniform. Density follows, in order: **screen
+area × curvature × deformation × focal importance × time visible**,
+divided by **copies on screen**. Flat, hidden, covered, or
+texture-readable areas get the least; silhouette curves, bends,
+layer rims, and identity features get the most `[sourced §14.16]`.
+Uniform subdivision is the classic failure: it multiplies flat
+areas exactly as much as folds/face/hair, so a 100k-tri model can
+still look plain where it matters and wasteful where it does not.
+Add tris as targeted loops/clumps/folds, never blanket Subsurf.
+
+Gradients: adjacent zones step edge length by ≤~2× per ring;
+use transition rings, poles in flat/hidden areas (§5.6). A density
+clump beside a bare patch is a defect even inside budget.
+
+Hero character allocation (iso gameplay camera, % of total;
+scale to any total — 12k runtime or Neonyne's 100k quality master):
+
+| Zone | Share | Why |
+|---|---:|---|
+| Dress/cloak/scarf/armour (folds, layers, hems) | 32–42% | Biggest silhouette mass; flat clothing reads 2D (`02`) |
+| Hair (cap + solid clumps) | 12–18% | Identity + top-of-head is most-seen iso surface |
+| Legs/feet/boots | 10–14% | Stride silhouette, knee/ankle bends |
+| Arms/hands | 8–12% | Elbow/wrist bends; skin hands are an Elyra tell |
+| Head/face/eyes | 8–12% | Focal, but ~25 px at gameplay — less than close-up games |
+| Torso/body visible under clothing | 5–10% | Mostly covered; delete covered geometry |
+| Halo/ear units/gems/shards/trim props | 5–10% | Small, rigid, identity — crisp, not dense |
+
+NPC/enemy: shift ~5% from face/hair to clothing silhouette.
+Child/elder/species variants keep the same shares; proportions
+change, distribution logic does not. Face ≈3× body *density*
+(tris per area) is a close-up calibration `[sourced §14.16]` —
+at iso distance cap it by the screen-size test (§5.3).
+
+Prop/building allocation: silhouette rim/curves/roof 35–50%,
+openings/functional/interact parts 20–30%, layer thickness/rims/
+contact shadow geometry 10–15%, flat walls/interior detail
+10–20% (texture first), hidden/bottom/covered 0–2% (delete).
+
+Scene allocation (worst view, §5.2 envelope): environment/terrain
+45–55%, characters 25–35%, interactive props 10–15%, VFX meshes
+~5%, keep ~10% unallocated reserve. Copies multiply: a 1k prop
+×20 visible costs like a hero character — instance/merge/LOD it
+or cut its share. One 100k hero alone is ~40% of the 250k scene
+target: quality master ≠ shipped density until device proof.
+
+LOD redistribution: cut interior/flat first, then secondary folds,
+preserve silhouette + deformation loops last. LOD1 ≈40–50%,
+LOD2 ≈15–25% of LOD0 `[sourced §14.6]`; shares shift toward
+silhouette as total falls. Never concentrate a dense cluster in
+a low LOD.
+
+Audit (per hero/external asset): per-part tri table with % share,
+wireframe heat view at gameplay distance, gradient/pole check,
+acceptance poses. Any zone >1.5× its share needs a written
+reason; any identity zone under share is fixed before adding
+detail elsewhere. Gates (NOT RUN): **PD1** Elyra per-part
+distribution audit vs table; **PD2** plaza scene-share audit on
+device; **PD3** LOD redistribution check (silhouette kept,
+interior cut first) on one character + one building.
+
 
 ## 6. LOD and collision decisions
 
@@ -918,6 +1087,38 @@ Existing playbooks consulted: `README, 01, 02, 03, 04, 12, 22, 28,
 - https://docs.godotengine.org/en/4.3/tutorials/3d/mesh_lod.html
 - https://appliedmanifold.com/mesh/lod-godot/
 
+### 14.15 Tris/wireframe/triage (2026-12-28 expansion)
+- Mobile character/prop tri calibration + edge-flow/pole rules:
+  bitsoulhosting character topology guide; bevelfish Blender character
+  guide (mobile 3k–10k). Calibration only; §5.1 rows govern.
+- Draw calls/micro-tri quad overdraw, LOD ratios/screen thresholds:
+  Mint LOD/draw-call guide (docs.mint.gg). Vendor guide, numbers
+  cross-checked against §5.2, not adopted wholesale.
+- Six-sign wireframe inspection: meshy.cn good-topology page
+  (vendor disclosure noted; signs adapted, generation pitch ignored).
+- Decimate vs retopology measured: 3dgene.ai retopology-vs-decimation;
+  voyager.so AI retopology; creatuneagency polycount reduction.
+  Static=decimate, deforming=retopo+bake; merge verts first.
+- Godot LOD/meshoptimizer/primitives monitor: Godot docs internal
+  rendering architecture; appliedmanifold Godot polycount guide.
+
+### 14.16 Polygon distribution (2026-12-28 expansion)
+- Density uneven by camera/deformation (face/hands more, back/
+  lower legs less), silhouette consciously distributed:
+  https://truetech.dev/games-development/services/3d-modeling
+- Face ~3× body density, head/hands/body calibration, loops are
+  the budget: https://raw.githubusercontent.com/scenario-labs/skills/HEAD/skills/dcc/blender/scenario-blender-retopology/SKILL.md
+- Curvature-adaptive density, silhouette over interior, judge at
+  screen size: https://academy.aukimi.com/courses/2-rebuild-clean-topology-with-retopo ·
+  https://www.lowpoly3d.com/en/blog/low-poly-polygon-budgets-mobile-webgl-console
+- Scene-envelope allocation by system, copies/role/screen size,
+  vertex cost: https://www.messypoly.com/learn/polygon-budgets-mobile-games
+- Micro-tri screen-area waste, LOD cut flat first/keep silhouette:
+  https://github.com/ryanjbrant/xrai/blob/HEAD/KnowledgeBase/_UNITY_3D_ART_OPTIMIZATION_MOBILE.md ·
+  https://gameassetly.com/optimize-3d-assets-for-mobile-games/
+- Percentages in §5.7 are Eclipsia proposals derived from the
+  above + iso camera maths, not quoted industry standards.
+
 ### 14.7 Texture import: ETC2/ASTC, mipmaps, Detect 3D
 - https://docs.godotengine.org/cs/4.x/_sources/tutorials/assets_pipeline/importing_images.rst.txt
 - https://docs.godotengine.org/en/4.2/classes/class_resourceimportertexture.html
@@ -940,8 +1141,9 @@ Existing playbooks consulted: `README, 01, 02, 03, 04, 12, 22, 28,
    here before the corresponding ban/allowance changes.
 5. Lossless vs VRAM-compressed per texture class (§7.3) with
    palette-shift comparison captures.
-6. Draw-call design target reconciliation `08` (≤150) vs `28`
-   (≤350/≤200) from Briarford plaza device counters (§5.2).
+6. Draw-call/primitives device proof against BOUNDARIES authoritative
+   table (≤120 / >150 / >300; primitives ≤750k) from Briarford plaza
+   device counters (§5.2) — reconciliation done 2026-12-28, proof NOT RUN.
 7. Validator implementation ticket: Layer A `bpy` audit + Layer B
    JSON-chunk checker + Layer C scene-walk script + known-bad
    fixtures, wired into `tools/verify.sh` (`40`). Until built,
@@ -1229,8 +1431,8 @@ per-instance overrides on instanced kit pieces scanned
 signature** = distinct (transparency, cull, normal on/off,
 emission, vertex colour, skinning, blend shapes, shading)
 combinations; proposed ≤12 signatures worst view; new
-signature flagged for 52. Clarify whether ≤120 draw calls
-is total-monitor (recommended — measurable) and report both
+signature flagged for 52. ≤120 draw calls is the total-monitor
+count incl. shadow/UI/VFX (BOUNDARIES table); report both
 visible surfaces and monitor count; ratio exposes shadow/
 prepass multiplication. Transparency: cutout = alpha
 scissor never blend (blend slowest, no shadow casting,
@@ -1621,3 +1823,336 @@ https://www.openstemlibrary.com/industrial-and-official-statistics-chapter-5 ·
 https://bugnet.io/blog/how-to-use-visual-snapshot-testing-for-game-ui-regressions ·
 https://coursys.sfu.ca/2026sp-cmpt-473-e1/pages/MutationSeeding ·
 https://testmuai-qa.com/blog/llm-evaluation-framework/
+
+## 17. 256×384 character atlas, memory + streaming production (2026-12-28)
+
+> Scout approved topic 4. Context `[canon/local 04]`: detailed 2D
+> cast in the 3D iso world, Elyra gameplay cell **256×384**,
+> detailed v3 portrait, crystals 2D; NPC/enemy same cell is the
+> working context for this section. **8 directions = core,
+> 16 = stretch.** Draw budget unchanged: **≤120 design /
+> >150 review** (§5.2). Every number below is `[proposal]` or
+> labelled arithmetic until the §17.9 gates run — **all NOT RUN**.
+
+### 17.1 Ownership — what this section does not re-decide
+
+- `41` (here): frame/atlas production contract — frame economy,
+  pack sizes, packing, naming/manifest, per-pack import preset,
+  character residency sub-budgets, validation. Generic texture
+  traps stay §7.3/§16.5; this section applies them to characters.
+- `52`: renderer, filtering doctrine, ASTC-vs-lossless look,
+  draw-call/thermal proof. `113`: residency/hitch contract,
+  warm-up, spike log. `20`: streaming rings, threaded loading,
+  PSS/texture ceilings. `04`: cast↔environment cohesion, density
+  ratio, grounding/shared light, mirror-asymmetry verdict (PX9).
+  `67`: portrait craft. Conflict → stricter number wins, record it.
+
+**Verdict:** at 256×384 the atlas *is* the character budget.
+Uncompressed full-set residency is arithmetically impossible
+(§17.3); production = lean frame sets + ASTC + packs split by
+residency + mirror/trim for non-hero cast. A single monolith
+atlas per character, or lossless gameplay atlases, FAIL review.
+
+### 17.2 Frame economy — lean core sets `[proposal]`
+
+Authored frames, 8-dir, before mirroring. Counts are starting
+budgets to A/B in-engine (feel owners: `25/47/61`), not canon;
+exceeding a row needs a written reason + memory re-sum (§17.3).
+
+| Set | Breakdown | Frames |
+|---|---|---:|
+| Elyra locomotion (always resident) | idle 8×2, walk 8×6, run 8×6, dash 8×3, hurt/death 8×2 | **152** |
+| Elyra combat body (shared across shard forms) | light combo 3 hits ×8×5, skill cast 8×6, ultimate 8×8, interact/heal 8×4 | **264** |
+| Elyra total lean | locomotion + combat body | **416** |
+| NPC core | idle 8×2, walk 8×6, gesture 8×2, hurt/death shared 8 | **88** |
+| Enemy core | idle 8×2, move 8×6 (walk/run = playback-rate scale), attack 8×5, hurt/death 8×2 | **120** |
+| Boss core | idle 8×4, move 8×6, attacks 3×8×6, hurt/death 16 | **240** |
+
+Rules that keep the table true:
+
+- **Never bake form × direction × combo.** Elyra's body combat
+  set is shared; Dual Blades/Sword/Scythe differ by the shard/
+  weapon layer pack (§17.6), only the equipped form resident.
+  Baking 3 forms of body combat triples 264 → 792 frames.
+- **Mirror before authoring more:** author 5 directions
+  (S, SE, E, NE, N), mirror 3 (SW, W, NW) = ×0.625 frames.
+  Default for NPC/enemy; Elyra/boss author 8 only if the PX9
+  asymmetry verdict (scarf, halo, shard side) demands it.
+  Mirrored normal layer needs normal.x inverted in shader
+  (§17.6) or light comes from the wrong side.
+- **16-dir is locomotion-only stretch:** idle/walk/run at
+  16 dirs adds (2+6+6)×8 = **+112 frames** over 8-dir for Elyra
+  (+14.0 MiB ASTC 4×4+mips, §17.3); combat/dash/hurt stay 8-dir
+  with sector snap. Prefer rig/interpolated in-betweens (§17.6)
+  over 112 hand-authored frames. 16-dir combat = reject.
+- Held poses over unique frames: anticipation/impact/recovery
+  timing via per-frame duration (§17.6), smear/afterimage via
+  shader/VFX layer — not extra 256×384 cells.
+- Direction tokens: `n ne e se s sw w nw` (16-dir adds
+  `nne ene ese sse ssw wsw wnw nnw`). Sector boundaries and
+  hysteresis are gameplay (`60`), the atlas just names them.
+
+### 17.3 Worked memory math — raw vs compressed `[arithmetic]`
+
+One frame = 256×384 = **98,304 px**. Mip chain ≈ ×4/3 (+33%)
+`[sourced §17.10]`. MiB = 1,048,576 B. Estimates exclude
+driver alignment, SpriteFrames/AtlasTexture resources, and
+CPU-side copies — measure, don't quote (§17.9 CA2).
+
+| Format | bpp | Per frame base | Per frame +mips | 152 f (Elyra loco) | 416 f (Elyra lean) | 88 f (NPC) |
+|---|---:|---:|---:|---:|---:|---:|
+| RGBA8 lossless/uncompressed | 32 | 0.375 MiB | **0.500 MiB** | 76.0 MiB | **208.0 MiB** | 44.0 MiB |
+| ASTC 4×4 / ETC2 RGBA | 8 | 0.094 MiB | **0.125 MiB** | 19.0 MiB | **52.0 MiB** | 11.0 MiB |
+| ASTC 6×6 | 3.56 | 0.042 MiB | 0.056 MiB | 8.4 MiB | 23.1 MiB | 4.9 MiB |
+| ASTC 8×8 | 2 | 0.023 MiB | 0.031 MiB | 4.8 MiB | 13.0 MiB | 2.8 MiB |
+| ETC2 RGB (no alpha — unusable for cast) | 4 | 0.047 MiB | 0.063 MiB | — | — | — |
+
+Read the table as the design constraint:
+
+- Elyra lean albedo alone: **208 MiB lossless vs 52 MiB
+  ASTC 4×4+mips** — lossless gameplay atlases are dead on
+  arrival against `20` texture ceilings (≤180/260/380 MiB
+  low/mid/high for *everything*). Lossless survives only for
+  portraits/UI (§17.5) and small palette textures (§16.5).
+- Even ASTC 4×4 Elyra-total (52 MiB) + normal/mask layers
+  (§17.6: +9.0 MiB at half-res) = **≈61 MiB if all resident** —
+  hence pack-splitting (§17.8): locomotion pack ≈22.3 MiB
+  all-layers always-resident; combat pack ≈38.7 MiB loaded by
+  context, not by default.
+- Distinct-type residency is the town/encounter killer:
+  3 NPC types + 4 enemy types unmirrored/untrimmed ASTC 4×4
+  albedo = 3×11 + 4×15 = **93 MiB**. Lever stack `[proposal,
+  multiplicative estimate]`: mirror ×0.625 × trim-to-bbox
+  ×~0.6 (avg bbox ≈160×340 = 55% of cell; measure per set)
+  × ASTC 6×6 ×0.444 ≈ **×0.17** → ≈16 MiB for the same roster.
+  Each lever needs its quality gate (§17.9); none is free.
+- PNG source size and `.godot/imported` size are **not**
+  residency. Budget from format bpp × atlas px × 4/3, verify
+  against `Performance` VRAM monitors on device (`52/113`).
+
+**Cast sub-budgets `[proposal, inside 20 ceilings]`:**
+Elyra always-resident ≤24 MiB all layers; NPC+enemy resident
+pool ≤32 MiB mid / ≤16 MiB low (distinct types, after levers);
+portraits ≤8 MiB; **total cast ≤64 MiB mid / ≤32 MiB low**.
+POCO X6 Pro (8/12 GB, Mali-G615 `[sourced §17.10]`) is the
+proof device, **not** the floor — budgets are set POCO-class
+and below, per `20` tier table.
+
+### 17.4 Atlas sizes + packing `[proposal]`
+
+Pack unit = residency unit. Prefer 2048-wide packs: fine
+streaming granularity, fast threaded load, no all-or-nothing
+4096² (21.3 MiB ASTC 4×4+mips / 85.3 MiB RGBA+mips resident
+to show one frame).
+
+| Atlas | Grid frames (untrimmed) | RGBA8+mips | ASTC 4×4+mips | ASTC 6×6+mips | Use |
+|---|---:|---:|---:|---:|---|
+| 2048×1536 | 32 (8×4) | 16.0 MiB | 4.0 MiB | 1.8 MiB | One animation × 8-dir block (4 f/dir) |
+| **2048×3072** | **64 (8×8)** | 32.0 MiB | **8.0 MiB** | 3.6 MiB | **Default pack**: walk+run, or combat chunk |
+| 4096×3072 | 128 (16×8) | 64.0 MiB | 16.0 MiB | 7.1 MiB | Elyra locomotion class only, if load proof passes |
+| 2048×4096 | 80 grid (8×10, 93.8% util) | 42.7 MiB | 10.7 MiB | 4.7 MiB | Trimmed MaxRects roster pack |
+| 4096×4096 | 160 grid | 85.3 MiB | 21.3 MiB | 9.5 MiB | Cap; boss/hero only with written reason |
+
+Packing rules:
+
+- **Cap 4096 per side** until floor-device max-texture proof;
+  never 8192 character atlases `[proposal]`.
+- Untrimmed grid for Elyra locomotion/combat (pivot stability,
+  trivial frame-index UV maths §17.6). Trimmed MaxRects +
+  recorded margin/offset for NPC/enemy/portrait/rig parts,
+  where the ×~0.6 saving pays for the manifest complexity.
+  Trimmed frame without margin restoration = FAIL (feet swim).
+- **Safe margin inside the cell:** art bbox ≤240×368, ≥8 px
+  transparent border, alpha-border dilation/extrude on pack.
+  At iso zoom the cast minifies ~1.8× (384 authored → ~210
+  screen px at ortho 9 m/1080p `[local 04]`), so mip 1–2 is
+  sampled in normal play; 8 px gutter survives mip 2 bleed
+  and ASTC 4×4 blocks straddling cells. Art touching a cell
+  edge = packer FAIL, not an artist note.
+- Sort packs by residency class first, character second
+  (§17.8): a pack must never mix always-resident locomotion
+  with boss-only ultimate frames.
+- Utilization gate: ≥85% grid packs (2048×3072 = 100% by
+  construction), ≥70% trimmed packs, else repack smaller —
+  empty atlas px still cost full bpp.
+- One pack = one import preset (§17.5). Mixing portrait
+  (lossless, no mips) into a gameplay pack forces the worst
+  preset on both.
+
+### 17.5 Compression, mipmaps, import presets `[sourced + proposal]`
+
+Engine facts `[sourced §17.10]`: Godot VRAM Compressed +
+`compress/high_quality=true` → ASTC on mobile; `false` → ETC2.
+Project `rendering/textures/vram_compression/import_etc2_astc
+=true` + **reimport** (§7.3 trap). ASTC is the preferred
+primary on modern Android, ETC2 the fallback; ASTC support
+>80% of Play devices, ETC2 >95% `[sourced]`. Newer Godot
+lines expose `compress/high_quality_mode` (ASTC 4×4 max
+quality / 6×6 compressed / 8×8 max compression, automatic by
+channel count) — **verify it exists in Blazium 0.9.149**
+before any preset below relies on 6×6/8×8 (§17.9 CA1); if
+absent, ASTC = 4×4 only and §17.3 6×6/8×8 rows are void.
+
+| Pack class | Preset `[proposal]` | Mips | Why |
+|---|---|---|---|
+| Elyra/boss albedo | VRAM Compressed, HQ, ASTC 4×4 | ON | Detailed painterly cell, alpha edge quality; ETC2 alpha damage §16.5 |
+| NPC/enemy albedo | VRAM Compressed, HQ, ASTC 6×6 test (4×4 if look fails) | ON | Roster residency lever; smaller on screen, crowd distance |
+| Normal layer (half-res 128×192/f) | ASTC 6×6 test | ON | Soft lighting response, not identity detail (`04`) |
+| Mask layer (half-res, channel-packed) | ASTC 8×8 test | ON | Rim/emissive/shard masks are low-frequency |
+| Portrait/expression | Lossless, no VRAM compression | OFF if fixed UI size | UI-scale, palette/face exactness; mip chain is +33% for nothing at fixed size |
+| Rig parts / shard layer | As albedo class of owner | ON | In-world, minified like body |
+
+- **ETC2 is a floor-device decision, not a preset:** ETC2 RGBA
+  costs the same 8 bpp as ASTC 4×4 with worse alpha/palette
+  behaviour (§16.5 measured damage). Open decision: ASTC-
+  required minimum spec vs ETC2 build variant vs dual-format
+  shipping — Godot export/Play texture-targeting support for
+  dual variants is `[verify]`, do not assume it (`52` §8.1).
+- Mipmaps ON for every in-world pack (bandwidth/cache/shimmer
+  `[sourced]`); alpha-coverage preservation on import
+  (`mipmaps/preserve_alpha_test_coverage` where available)
+  `[verify in Blazium]` — alpha-scissor cast thinning at
+  zoom-out is the failure it prevents.
+- Filter per class is asserted from the `52/04` decision
+  (detailed ≠ chunky pixel: nearest is not assumed); the
+  validator checks the locked value, makers don't pick per pack.
+- Detect-3D auto-switching must not override these presets
+  (§7.3); `.import` sidecars are committed and diff-reviewed.
+
+### 17.6 SpriteFrames, layered quad, rig layers, portraits
+
+- **Single-layer actors** (NPC/enemy/portrait/VFX): generated
+  `SpriteFrames` (`.tres`) of `AtlasTexture` frames — region +
+  margin (trim restoration) + `filter_clip` — built by script
+  from the pack manifest, never hand-clicked per frame
+  `[sourced §17.10]`. Animation name = `<action>_<dir>`
+  (`walk_se`), one speed per animation + per-frame relative
+  duration for held poses, loop flags from the manifest.
+  `AnimatedSprite3D` playback; pivot/offset on the node, since
+  AtlasTexture/SpriteFrames carry no pivot `[sourced]`.
+- **Layered actors** (Elyra/boss: albedo + normal + mask +
+  shard layer): one custom quad + spatial shader (`04` stack),
+  **one frame-index uniform drives every layer's UV** from the
+  same grid/manifest rect. Three `AnimatedSprite3D` nodes
+  frame-synced by script = 3 draws + desync risk = reject.
+  Mirroring flips quad UV and inverts normal.x via uniform.
+- **Rig layers** (Skeleton2D/SubViewport, hero/named only per
+  `04`): parts live in a trimmed parts atlas (limb/cloak/hair
+  pieces at authored size, not full 256×384 cells per part);
+  rig is the 16-dir/idle-breathing route, frame atlas is the
+  combat route — a character uses one per action class,
+  recorded in the manifest, never both for the same action.
+- **Crystals/shards:** separate shared layer pack + one
+  MultiMesh for all shards (`04`); never baked into body
+  frames (form swap would re-bake the body set, §17.2).
+- **Portraits:** separate pack per speaking character,
+  expressions trimmed, loaded on dialogue entry (§17.8),
+  unloaded after; example arithmetic `[proposal]`: 8
+  expressions at 512×768 lossless no-mips = 8×1.5 = 12 MiB —
+  over the 8 MiB portrait sub-budget, so trim expressions to
+  face/bust bbox or ASTC 4×4 test (8×0.375 = 3.0 MiB) with a
+  face-quality gate. Portrait size itself is `67`'s call.
+
+### 17.7 Naming + manifest `[proposal, extends §3]`
+
+```text
+tex_char_elyra_loco_a_2048x3072.png      (albedo pack)
+tex_char_elyra_loco_n_1024x1536.png      (normal, half-res)
+tex_char_elyra_loco_m_1024x1536.png      (mask, half-res)
+tex_char_elyra_combat_a_2048x3072.png
+tex_npc_briarford_roster_a_2048x4096.png (area roster pack)
+tex_enemy_briar_wolf_a_2048x3072.png
+tex_char_elyra_portrait_a_2048x2048.png
+frames: elyra_walk_se_03  npc_alba_idle_s_01  wolf_attack_e_04
+anims:  walk_se  run_nw  attack1_e  ult_s
+```
+
+Manifest entry per pack (extends §10): pack id, owner(s),
+residency class (§17.8), atlas px, format/bpp, mip on/off,
+frame list (name, rect, margin, pivot, duration), authored
+dirs + mirror map, layer companions (a/n/m paths), estimated
+resident MiB (formula §17.3), source hash. Validator
+recomputes MiB from px×bpp×4/3 and FAILs drift >5% from the
+manifest claim; estimates drifting >20% from device monitors
+get fixed in tooling (`20` rule).
+
+### 17.8 Streaming residency, load/unload, draw allocation
+
+Residency classes `[proposal]`; rings/threading stay `20`,
+warm-up/hitch stay `113`:
+
+| Class | Packs | Load trigger | Unload |
+|---|---|---|---|
+| Pinned | Elyra locomotion a/n/m, shard layer, HUD | Boot/title | Never in session |
+| Context | Elyra combat body, equipped-form layer | Combat-capable area entry / form equip | Safe town interior, form swap (old form) |
+| Area roster | NPC roster pack(s) for current + neighbour chunk | Chunk ring entry (`20`), predictive by heading | Ring exit + hysteresis (≥1 chunk beyond or ≥5 s) |
+| Encounter | Enemy/boss packs from spawn table | Spawn-table arming, before aggro range | Encounter cleared + ring exit |
+| Dialogue | Portrait pack | Dialogue entry (prefetch on approach) | Dialogue exit, LRU 1 character |
+
+- Load via `ResourceLoader.load_threaded_request` from one
+  manager; `load_threaded_get` only at `THREAD_LOAD_LOADED`
+  (early get blocks like `load()`) `[sourced, local 20]`.
+  First draw of every pack is warmed behind a transition/
+  fade (`113`) — **never load on first attack, telegraph, or
+  dialogue line**; that hitch is a FAIL, not a tuning note.
+- Unload = drop **all** references: node, `SpriteFrames`,
+  every `AtlasTexture` (one kept frame pins the whole atlas),
+  shader uniforms. Verify VRAM actually returns on the
+  monitor (§17.9 CA6); cached resources outliving the cell
+  is the known leak shape (`20` §10.3).
+- LRU cap in **MiB, not pack count** (packs differ 4×):
+  context+roster+encounter+dialogue ≤ cast sub-budget
+  (§17.3); low tier sheds roster neighbour ring and portrait
+  LRU first, never Elyra pinned or active-encounter packs.
+- Fast travel/sanctuary: preload destination roster+context
+  during the transition; origin packs unload after arrival
+  proof, not before (failed travel must not strand Elyra
+  textureless).
+- **Draw allocation `[proposal, inside ≤120 design]`:** cast
+  ≤30 draws worst view — body quad 1/actor + shadow pass
+  1/actor (alpha-scissor casters only, `04`), crystals 1
+  MultiMesh total, blob shadows instanced/merged, portrait/UI
+  counted in UI. 12 actors ≈ 25 cast draws; a 13th actor or a
+  per-actor weapon-layer draw needs the view re-summed against
+  120/150, not waved through. Atlas sharing cuts texture
+  binds/state, **not** actor draws in 3D (`52` §4) — do not
+  claim otherwise in tickets. Tight quad geometry to frame
+  bbox (UV sub-rect) to cut transparent overdraw (`52` §7).
+
+### 17.9 Validation gates — all NOT RUN
+
+| Gate | Check | PASS shape |
+|---|---|---|
+| CA1 Import truth | Blazium 0.9.149: `high_quality_mode` 6×6/8×8 exists? alpha-coverage mip setting? ETC2/ASTC dual-variant export? | Recorded yes/no per item; presets §17.5 revised to match |
+| CA2 Memory truth | One 2048×3072 pack per format on POCO: VRAM monitor delta vs §17.3 estimate | Within 20%; manifest formula corrected if not |
+| CA3 Look A/B | ASTC 4×4 vs 6×6 vs lossless Elyra + NPC at gameplay zoom, pale/dark/busy backgrounds (`04` EF method) | Neonyne look verdict; per-class format locked |
+| CA4 Pack audit | Scripted: cell margin ≥8 px, utilization, trim margins, mirror map, naming regex, `.import` preset pair (mode+HQ) | 0 FAIL on Briarford roster + Elyra packs |
+| CA5 Frame economy | Manifest frame counts vs §17.2 rows; 16-dir only locomotion; no form-baked body sets | Counts ≤ rows or written exception + re-sum |
+| CA6 Streaming drill | Ring crossing, fast travel, dialogue in/out, form swap: load hitch log (`113`), VRAM return after unload, border-oscillation thrash count | No first-use hitch; VRAM returns ±5%; 0 thrash |
+| CA7 Worst-view draws | Briarford plaza combat, design-max cast: total draws incl. shadow/UI/VFX | ≤120 design (150 = review, §5.2) |
+| CA8 Device soak | POCO + one weaker/Adreno device: FPS, thermal minute-20, PSS vs `20` ceilings, low-tier shed order | `52` gates; POCO pass alone ≠ floor proof |
+
+### 17.10 Sources for §17
+
+- Godot texture importer (HQ→ASTC mobile, non-HQ→ETC2, mips
+  +33%, VRAM Compressed for 3D): https://docs.godotengine.org/en/4.2/classes/class_resourceimportertexture.html
+- Android texture guidance (atlases, mipmaps +33%, ASTC
+  primary / ETC2 fallback): https://developer.android.com/games/optimize/textures
+- Play texture-format targeting (ASTC >80%, ETC2 >95% device
+  support, block-size trade-off): https://developer.android.com/guide/playcore/asset-delivery/texture-compression
+- ASTC/ETC2 bpp by block size (4×4=8, 6×6=3.56, 8×8=2,
+  ETC2 RGBA=8): https://gamedevcheatsheet.com/texture-compression
+  and block/mip arithmetic: https://gamedevdb.com/blog/bc7-astc-ktx2-gpu-vram-texture-compression-guide
+- Godot `high_quality_mode` ASTC block sizes (verify in
+  Blazium, CA1): https://raw.githubusercontent.com/WolffsRoom/godot4-psvita/main/doc/classes/ResourceImporterTexture.xml
+- SpriteFrames/AtlasTexture region+margin, pivot on node:
+  https://spriteworkbench.com/guides/godot-atlastexture/
+  and https://raw.githubusercontent.com/skulitom/Pixelbolt/main/docs/game-integration.md
+- ResourceLoader threaded load/cache semantics:
+  https://docs.godotengine.org/en/4.3/classes/class_resourceloader.html
+- POCO X6 Pro (Dimensity 8300-Ultra, Mali-G615, 8/12 GB):
+  https://www.mi.com/my/product/poco-x6-pro/specs/
+- Local: `04` §environment-fit EF1–EF9 (256×384 cell, 128 px/m town density proposal, PX9
+  mirror verdict, layered-quad stack), `20` §10–11 (rings,
+  ceilings), `52` §4/§8.1 (draws, compression), `113`
+  (warm-up/hitch), §7.3/§16.5 above (import traps, ETC2 damage).

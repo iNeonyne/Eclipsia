@@ -3,11 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c00akjyhhrwls"
-valid=false
+path="res://.godot/imported/west_ground_cracked_marble_flip.png-6ce17480554704dab77079dac3e3e546.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/world/west/ground/west_ground_cracked_marble_flip.png"
+dest_files=["res://.godot/imported/west_ground_cracked_marble_flip.png-6ce17480554704dab77079dac3e3e546.ctex"]
 
 [params]
 

@@ -130,3 +130,77 @@ Beehave 2.9.4-dev. All MIT pure GDScript, no GDExtension; device
 NOT RUN. Integration must add autoloads (DialogueManager +
 Beehave metrics/debugger). Defer Phantom/LimboAI/Terrain3D
 (GDExtension spike), skip Dialogic/inkgd.
+
+## Update 2026-12-28 (HD-2D / 2D rig tools, Neonyne directed research+install)
+
+Direction: HD-2D liked, bigger/better 2D characters than Octopath,
+3D MC model stopped. Owners: 01 §11 presentation, 05 §16D 2D rig,
+04 pixel density, 41 atlas/import. Native Skeleton2D stays production
+runtime; no GDExtension skeletal runtime (Android arm64 unproven).
+
+Installed + smoke PASS 2026-12-28 (record: tools/APPS.md):
+- **COA Tools 2 2.2.1** (GPL-3.0-or-later, Blender addon) in
+  `tools/blender-config/scripts/addons/coa_tools2`, source
+  `tools/hd2d/coa_tools2` @ a7f2634. Authoring aid only: cutout
+  rig/weights in Blender → own converter/bake to native
+  Skeleton2D/Polygon2D. Godot importer in repo unverified for
+  Blazium — do not depend on it. Enable PASS Blender 5.2.4 headless.
+- **Pixelorama 1.2.5** (MIT) `tools/pixelorama/pixelorama`, official
+  Linux 64-bit tar.gz sha256 a0fa82ea…abc9. Bigger-sprite
+  authoring/frame/tag management, headless sheet+JSON export.
+  Version smoke PASS.
+- **LibreSprite 1.3** (GPL-2.0) `tools/apps/LibreSprite.AppImage`
+  94 MB sha256 fd90bdd…f30. **Revived** after 2026-12-27 deletion:
+  HD-2D reopens indexed/palette/tag/.ase + batch CLI need.
+  `--version` PASS. Krita stays primary painting for bigger
+  painted characters; these are frame/palette/cluster tools.
+- **Importality 0.4.0 tag** (MIT, plugin.cfg still says 0.3.0)
+  `tools/hd2d/importality` — editor-only GDScript importer
+  Pixelorama/LibreSprite/Krita/Piskel → SpriteFrames/AnimatedSprite3D.
+  NOT integrated into game project yet; headless Blazium editor
+  load PASS in scratch project. Zero Android runtime footprint.
+- **rectpack 0.2.2** (Apache-2.0) + Pillow venv
+  `tools/hd2d/rectpack-venv` — deterministic atlas packing core;
+  we own PNG+JSON+SpriteFrames .tres generation, identical
+  diffuse/normal packing, no rotation/unrecorded trim for characters.
+
+Rejected/spike-only: Spine (paid runtime licence), DragonBones/
+LoongBones (paid cloud editor, GDExtension Android unproven),
+Rigby2D/OpenBone (beta, no Android build — spike gated on arm64
+proof), Live2D/Rive (proprietary/free-tier traps, no Linux/Godot),
+Synfig/OpenToonz (bake-only), Aseprite/TexturePacker (paid;
+LibreSprite+Importality cover), Piskel/ShoeBox/AwesomeBump/
+Materialize (stale/wrong problem). Normal maps: Laigter/
+spritefusion-normals spike on Elyra sheet judged lit in-engine;
+CanvasTexture normals are 2D-only (SubViewport-internal), 3D-lit
+normals need QuadMesh+StandardMaterial3D or custom shader.
+NoClipSprite3D (MIT) spike for billboard clipping vs native Fixed-Y.
+
+## Update 2026-12-28 (more HD-2D cleanup/atlas/lighting tools)
+Topic already existed (22 tools, 120 cleanup, 04 lighting maps,
+41 atlas/memory) — expanded owners, no new Playbook, counts
+120 topics / 120 routes / 31 tool files (env-fit route added 2026-12-28).
+Installed + smoke PASS on Elyra 256×384 sprite:
+- **Laigter 1.13.1 REVIVED** (GPL-3.0-or-later) `tools/laigter/laigter`
+  AppImage sha256 775572e0…a7c verified vs GitHub digest (1.14.0
+  still no Linux asset). Normal/spec/occlusion maps PASS same size,
+  no alpha (copy diffuse alpha). Hero-exception only, never mixed
+  generators in a set (tools/laigter.md).
+- **free-tex-packer-core 0.5.0** (MIT) `tools/node-tools`
+  (`npm --ignore-scripts`) — MaxRects atlas, padding+extrude
+  (anti-bleed), trim/multipack, GodotAtlas exporter. Smoke: 2 Elyra
+  sprites → atlas PNG + .tpsheet PASS. Character rule unchanged:
+  no rotation, no unrecorded trim (41); rectpack stays deterministic
+  core, this is extrude/exporter cross-check. Maintenance-mode
+  upstream; TinyPNG service never used (network/spend).
+- **colorgram.py 1.2.0** (MIT) in `tools/hd2d/rectpack-venv` —
+  palette extraction/proportions for 120/04 audits. Smoke PASS;
+  mask transparent pixels first or transparent-black dominates.
+Not installed: Unfaker/Pixel Snapper clones in `tools/hd2d/` failed
+an execution-risk check 2026-12-28 — do not build/run them without
+Neonyne explicit go despite the check (120 verdicts stand as
+research). rembg/BiRefNet (heavy models), waifu2x/Real-ESRGAN
+(upscale ≠ cleanup), Lit 2D (Forward+ only, mobile/Compatibility
+unsupported), GameAssetStudio/GameForge MCP (GPU/MCP, security
+review gate), Aseprite/TexturePacker/SpriteIlluminator (paid).
+PixelLight 2D already in project (MIT, few hand lights only).

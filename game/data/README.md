@@ -17,8 +17,8 @@ unconditionally marking `seen_dialogue`, gate starts with
 | File | Contents |
 |---|---|
 | `dialogue_index.json` | Counts, speaking-ledger note, status |
-| `dialogue_ch1_main.json` | 15 sequences / 122 lines: wake, first fight, found, sanctuary (Dawnbrand resonance), naming (one `[Accept the name]` choice), boss intro/outro, Briarford meal, close, 6 early-arrival sequences. IDs/triggers/speakers verbatim from `cycle6-writer/main/01-main-dialogue-text.md` |
-| `dialogue_sq_west_second_bowl.json` | Side quest `sq_west_second_bowl`: 7 sequences / 44 spoken lines + 1 choice node (2 options) (offer with accept/defer choice, progress, Millow + ford deliveries in either order, cart push, complete, abandon/re-accept), 5 objectives, 8 barks, 8 journal lines, 3 reward strings, state schema, gates. Verbatim from `cycle6-writer/side/01-second-bowl-polished.md` |
+| `dialogue_ch1_main.json` | 15 sequences / 123 lines: wake, first fight, found, sanctuary (Dawnbrand resonance), naming (one `[Accept the name]` choice), boss intro/outro, Briarford meal, close, 6 early-arrival sequences. IDs/triggers/speakers verbatim from `cycle6-writer/main/01-main-dialogue-text.md` |
+| `dialogue_sq_west_second_bowl.json` | Side quest `sq_west_second_bowl`: 7 sequences / 44 spoken lines + 1 choice node (2 options) (offer with accept/defer choice, progress, Millow + ford deliveries in either order, cart push, complete, abandon/re-accept), 5 objectives, 8 barks, 9 journal lines, 3 reward strings, state schema, gates. Verbatim from `cycle6-writer/side/01-second-bowl-polished.md` |
 
 Rules held in the data:
 

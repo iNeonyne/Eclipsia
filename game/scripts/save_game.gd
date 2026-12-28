@@ -28,6 +28,13 @@ const COMPLETION_FLAG_SECOND_BOWL := "state_sq_west_second_bowl_complete"
 const CODEX_SECOND_BOWL := "codex_west_alba_soup"
 const JOURNAL_SECOND_BOWL_COMPLETE := "jrnl_sq_west_second_bowl_complete"
 const JOURNAL_SECOND_BOWL_TITLE_COMPLETE := "jrnl_sq_west_second_bowl_title_complete"
+const JOURNAL_SECOND_BOWL_TITLE_ACCEPT := "jrnl_sq_west_second_bowl_title_accept"
+const JOURNAL_SECOND_BOWL_ACCEPT := "jrnl_sq_west_second_bowl_accept"
+const JOURNAL_SECOND_BOWL_MILLOW := "jrnl_sq_west_second_bowl_millow"
+const JOURNAL_SECOND_BOWL_FORD := "jrnl_sq_west_second_bowl_ford"
+const JOURNAL_SECOND_BOWL_CART := "jrnl_sq_west_second_bowl_cart"
+const JOURNAL_SECOND_BOWL_ABANDON := "jrnl_sq_west_second_bowl_abandon"
+const FLAG_SHARED_TABLE_SET := "flag_shared_table_set"
 ## Chapter 1 progression flag IDs (pinned: dialogue data + Main read
 ## these exact strings; renaming one is a save-compat break, Q-14).
 const FLAG_FIRST_MEAL_DONE := "flag_first_meal_done"
@@ -74,6 +81,8 @@ const MAX_SCAN := 8192 ## entries scanned per collection, valid or not
 const MAX_SANCTUARY_POS := 100000.0 ## |x|,|y| bound; world is ~3400x1500
 const MAX_PLAYTIME_SEC := 1000000000.0
 const MAX_SAVED_AT_UNIX := 4102444800 ## 2100-01-01
+const MAX_SLOTS := 3 ## save slots 0..2, each with own .bak fallback
+const MAX_DEATH_LOG := 32 ## recent death causes kept (92: hint trigger)
 
 var state: Dictionary = default_state()
 var last_load_source := "" ## "primary" | "backup" | "default" after load_now().
@@ -103,6 +112,7 @@ static func default_state() -> Dictionary:
 		"seen_dialogue": [], ## sequence ids already viewed (skip gating)
 		"journal_unlocked": [], ## journal entry ids, persist past ch1 close (canon s31.3)
 		"codex_unlocked": [], ## codex ids; unlocked stays readable, locked never unlocks late
+		"death_log": [], ## [{cause, sanctuary_id}] recent deaths (92)
 		"playtime_sec": 0.0,
 		"saved_at_unix": 0,
 	}
@@ -166,8 +176,9 @@ static func validate(raw: Variant) -> Dictionary:
 		for key: Variant in (raw_flags as Dictionary):
 			scanned_flags += 1
 			if scanned_flags > MAX_SCAN \
-					or flags.size() >= MAX_QUEST_FLAGS - 1:
-				break # reserve one slot for the completion mirror
+					or flags.size() >= MAX_QUEST_FLAGS - 3:
+				break # reserve slots: completion mirror, shared
+				# table, west-open rehydration mirrors below
 			var value: Variant = (raw_flags as Dictionary)[key]
 			if typeof(value) == TYPE_BOOL and _as_string(key) != "" \
 					and String(key).length() <= MAX_ID_LENGTH:
@@ -221,12 +232,17 @@ static func validate(raw: Variant) -> Dictionary:
 			quests[String(qid)] = _sanitise_plain(q, 0)
 	out["quests"] = quests
 
+	# Reserve backfill slots (<=15 seen-from-flags, 8 journal,
+	# 1 codex) so rehydration below can never push a list past
+	# MAX_ID_LIST.
+	# A save with no usable seen list at all (legacy/corrupt) is
+	# distinct from a current save whose seen list simply lacks an
+	# entry; the boss-intro backfill below keys off that.
+	var seen_missing := typeof(migrated.get("seen_dialogue")) != TYPE_ARRAY
 	out["seen_dialogue"] = _sanitise_id_list(
-		migrated.get("seen_dialogue", []))
-	# Reserve backfill slots (2 journal + 1 codex) so the completion
-	# backfill below can never push a list past MAX_ID_LIST.
+		migrated.get("seen_dialogue", []), MAX_ID_LIST - 24)
 	out["journal_unlocked"] = _sanitise_id_list(
-		migrated.get("journal_unlocked", []), MAX_ID_LIST - 2)
+		migrated.get("journal_unlocked", []), MAX_ID_LIST - 8)
 	out["codex_unlocked"] = _sanitise_id_list(
 		migrated.get("codex_unlocked", []), MAX_ID_LIST - 1)
 	# Completion flag is a mirror of quest state, never an independent truth.
@@ -242,9 +258,79 @@ static func validate(raw: Variant) -> Dictionary:
 				(out["codex_unlocked"] as Array).append(CODEX_SECOND_BOWL)
 		# Ch.2+: locked codex/journal must NOT unlock late (s31.3); reward
 		# guard was already forced true in _validate_quest.
+		flags[FLAG_SHARED_TABLE_SET] = true # world mirror of completion
 	else:
 		flags.erase(COMPLETION_FLAG_SECOND_BOWL)
+	# Rehydrate derived narrative state (Playbook 66 §14): facts with
+	# one writer are re-derived on load, never trusted as copies.
+	# First meal opens the West atomically; a legacy save with only
+	# the meal flag must not strand Second Bowl shut forever.
+	if bool(flags.get(FLAG_FIRST_MEAL_DONE, false)):
+		flags[FLAG_REGION_WEST_OPEN] = true
+	# Journal unlocks implied by quest progress, Ch.1 only (no late
+	# unlocks after close). Covers saves written before a journal
+	# hook existed or with the unlock list lost/truncated.
+	if int(out["chapter"]) == 1:
+		var journal: Array = out["journal_unlocked"]
+		var qstate := String(sb.get("state", "not_offered"))
+		var implied: Array[String] = []
+		if qstate in ["active", "abandoned", "complete"]:
+			implied.append(JOURNAL_SECOND_BOWL_TITLE_ACCEPT)
+			implied.append(JOURNAL_SECOND_BOWL_ACCEPT)
+		if bool(sb.get("delivered_millow", false)):
+			implied.append(JOURNAL_SECOND_BOWL_MILLOW)
+		if bool(sb.get("delivered_ford", false)):
+			implied.append(JOURNAL_SECOND_BOWL_FORD)
+		if bool(sb.get("cart_home", false)):
+			implied.append(JOURNAL_SECOND_BOWL_CART)
+		if qstate == "abandoned":
+			implied.append(JOURNAL_SECOND_BOWL_ABANDON)
+		for jid: String in implied:
+			if not journal.has(jid):
+				journal.append(jid)
+	# Seen-dialogue history implied by story flags (skip gating must
+	# not replay a beat whose flag already landed). ch1_boss_intro
+	# sets no flag of its own, so any downstream boss/meal/close
+	# flag implies it was already viewed; early sequences backfill
+	# from their own seen-only flags (never inferred from progress:
+	# a player may simply not have visited early).
+	var seen: Array = out["seen_dialogue"]
+	for pair: Array in [
+			["flag_ch1_wake_done", "ch1_wake"],
+			["flag_ch1_first_fight_done", "ch1_first_fight"],
+			["flag_ch1_found_done", "ch1_found"],
+			[FLAG_DAWNBRAND_RESONANCE_DONE, "ch1_sanctuary"],
+			["flag_elyra_named", "ch1_naming"],
+			["flag_remnant_boss_defeated", "ch1_boss_intro"],
+			["flag_remnant_boss_outro_done", "ch1_boss_intro"],
+			[FLAG_FIRST_MEAL_DONE, "ch1_boss_intro"],
+			[FLAG_CH1_CLOSE_DONE, "ch1_boss_intro"],
+			["flag_remnant_boss_outro_done", "ch1_boss_outro"],
+			[FLAG_FIRST_MEAL_DONE, "ch1_briarford"],
+			[FLAG_CH1_CLOSE_DONE, "ch1_close"],
+			["flag_early_briarford_seen", "ch1_early_briarford_solo"],
+			["flag_early_briarford_escort_seen",
+				"ch1_early_briarford_escort"],
+			["flag_early_millow_seen", "ch1_early_millow_solo"],
+			["flag_early_millow_escort_seen",
+				"ch1_early_millow_escort"],
+			["flag_early_veywatch_seen", "ch1_early_veywatch_solo"],
+			["flag_early_veywatch_escort_seen",
+				"ch1_early_veywatch_escort"]]:
+		if bool(flags.get(String(pair[0]), false)) \
+				and not seen.has(String(pair[1])):
+			seen.append(String(pair[1]))
+	# Pre-defeat boss intro on a seen-missing save: no flag
+	# distinguishes "intro viewed, boss not yet defeated" from
+	# "intro not yet viewed", so a legacy/corrupt save with no
+	# seen list at all and naming already landed is treated as
+	# intro-viewed rather than re-firing it. Current saves always
+	# carry a seen list, so a first viewing is never skipped.
+	if seen_missing and bool(flags.get("flag_elyra_named", false)) \
+			and not seen.has("ch1_boss_intro"):
+		seen.append("ch1_boss_intro")
 	out["quest_flags"] = flags
+	out["death_log"] = _sanitise_death_log(migrated.get("death_log", []))
 	out["playtime_sec"] = clampf(
 		_as_float(migrated.get("playtime_sec", 0.0), 0.0),
 		0.0, MAX_PLAYTIME_SEC)
@@ -292,6 +378,25 @@ static func derived_objective_index(quest: Dictionary) -> int:
 			or bool(quest.get("delivered_ford", false)):
 		return 1
 	return 0
+
+
+## Death log: plain {cause, sanctuary_id} dicts only, newest kept.
+static func _sanitise_death_log(raw: Variant) -> Array:
+	var out: Array = []
+	if typeof(raw) == TYPE_ARRAY:
+		for item_v: Variant in raw:
+			if typeof(item_v) != TYPE_DICTIONARY:
+				continue
+			var cause := _as_string((item_v as Dictionary).get("cause", ""))
+			var sid := _as_string(
+				(item_v as Dictionary).get("sanctuary_id", ""))
+			if cause == "" or cause.length() > 64 \
+					or sid.length() > MAX_ID_LENGTH:
+				continue
+			out.append({"cause": cause, "sanctuary_id": sid})
+	while out.size() > MAX_DEATH_LOG:
+		out.pop_front()
+	return out
 
 
 static func _sanitise_id_list(raw: Variant,
@@ -406,13 +511,47 @@ static func _migrate(src: Dictionary, from_version: int) -> Dictionary:
 
 # --------------------------------------------------------------- save IO
 
-## Atomic: write .tmp, copy current primary to .bak, rename tmp into
-## place. On any failure the previous primary/backup is left intact.
+## Schema version of a save file, or -1 when unreadable/not an
+## object/no integral version. Read-only; never mutates the file.
+static func _file_schema_version(path: String) -> int:
+	if not FileAccess.file_exists(path):
+		return -1
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(path)) != OK \
+			or typeof(json.data) != TYPE_DICTIONARY:
+		return -1
+	var version: Variant = (json.data as Dictionary).get(
+		"schema_version", null)
+	return int(version) if _is_integral(version) else -1
+
+
+## True when the file at `path` parses and validates as a save this
+## build can load. Only such a primary may rotate into .bak.
+static func _file_validates(path: String) -> bool:
+	if not FileAccess.file_exists(path):
+		return false
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(path)) != OK:
+		return false
+	return bool(validate(json.data)["ok"])
+
+
+## Atomic (PB20 §6.3): write .tmp, read it back and verify, rotate
+## the current primary to .bak ONLY if it validates (a corrupt
+## primary must never overwrite the last good backup), then rename
+## tmp over the primary in one step — the primary is never removed
+## first, so readers see the whole old or whole new file. A
+## newer-schema primary is refused byte-identical (PB20 §7: an
+## older build must never clobber a future save). On any failure
+## the previous primary/backup is left intact.
 ## Returns {ok, error, path}.
 static func save_state(raw_state: Dictionary, path: String = SAVE_PATH) -> Dictionary:
 	var checked := validate(raw_state)
 	if not bool(checked["ok"]):
 		return {"ok": false, "error": str(checked["errors"]), "path": path}
+	if _file_schema_version(path) > SCHEMA_VERSION:
+		return {"ok": false, "path": path,
+			"error": "existing save schema is newer than this build; refused"}
 	var to_write: Dictionary = checked["state"]
 	to_write["saved_at_unix"] = int(Time.get_unix_time_from_system())
 	var tmp_path := path + ".tmp"
@@ -422,21 +561,22 @@ static func save_state(raw_state: Dictionary, path: String = SAVE_PATH) -> Dicti
 		return {"ok": false, "error": "cannot open temp save: " + str(FileAccess.get_open_error()), "path": path}
 	file.store_string(JSON.stringify(to_write, "\t"))
 	file.flush()
+	var write_err := file.get_error()
 	file.close()
-	if FileAccess.file_exists(path):
+	if write_err != OK or not _file_validates(tmp_path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
+		return {"ok": false, "error": "temp save write/verify failed: " + str(write_err), "path": path}
+	if _file_validates(path):
 		var copy_err := DirAccess.copy_absolute(
 			ProjectSettings.globalize_path(path), ProjectSettings.globalize_path(bak_path))
 		if copy_err != OK:
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
 			return {"ok": false, "error": "backup copy failed: " + str(copy_err), "path": path}
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	var rename_err := DirAccess.rename_absolute(
 		ProjectSettings.globalize_path(tmp_path), ProjectSettings.globalize_path(path))
 	if rename_err != OK:
-		# Restore last good save so a failed write never loses progress.
-		if FileAccess.file_exists(bak_path) and not FileAccess.file_exists(path):
-			DirAccess.copy_absolute(ProjectSettings.globalize_path(bak_path),
-				ProjectSettings.globalize_path(path))
+		# Primary was never removed, so the old save is still whole.
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
 		return {"ok": false, "error": "rename into place failed: " + str(rename_err), "path": path}
 	return {"ok": true, "error": "", "path": path}
 
@@ -452,6 +592,13 @@ static func load_state(path: String = SAVE_PATH) -> Dictionary:
 		if not FileAccess.file_exists(candidate_path):
 			errors.append(candidate[1] + ": no file")
 			continue
+		# Newer schema: refuse the slot outright (PB20 §7). Falling
+		# back to an older .bak would let the next autosave clobber
+		# the future save; the file stays byte-identical.
+		if _file_schema_version(candidate_path) > SCHEMA_VERSION:
+			errors.append(candidate[1] + ": save schema newer than this build; refused")
+			return {"ok": false, "source": "default", "recovered": true,
+				"errors": errors, "state": default_state()}
 		var json := JSON.new() # JSON.new().parse stays quiet on corrupt saves
 		if json.parse(FileAccess.get_file_as_string(candidate_path)) != OK:
 			errors.append(candidate[1] + ": corrupt JSON")
@@ -468,6 +615,123 @@ static func load_state(path: String = SAVE_PATH) -> Dictionary:
 		"errors": errors, "state": default_state()}
 
 
+# --------------------------------------------------------------- slots
+## Slot paths are disjoint files: corrupting one slot (or its .bak)
+## can never touch another slot. Slot 0 is the legacy single save.
+static func slot_path(slot: int) -> String:
+	if slot < 0 or slot >= MAX_SLOTS:
+		return ""
+	return SAVE_PATH if slot == 0 else \
+		"user://eclipsia_save_slot%d.json" % slot
+
+
+static func save_slot(raw_state: Dictionary, slot: int) -> Dictionary:
+	var path := slot_path(slot)
+	if path == "":
+		return {"ok": false, "error": "invalid_slot", "path": ""}
+	var r := save_state(raw_state, path)
+	r["slot"] = slot
+	return r
+
+
+static func load_slot(slot: int) -> Dictionary:
+	var path := slot_path(slot)
+	if path == "":
+		return {"ok": false, "source": "default", "recovered": true,
+			"errors": ["invalid_slot"], "state": default_state(),
+			"slot": slot}
+	var r := load_state(path)
+	r["slot"] = slot
+	return r
+
+
+## Pure slot classification for load screens. A slot whose files
+## exist but none validate is "corrupt" — never "empty": presenting
+## it as empty lets New Game silently overwrite recoverable data.
+static func slot_status(ok: bool, source: String,
+		primary_exists: bool, backup_exists: bool) -> String:
+	if ok:
+		return "recovered" if source == "backup" else "occupied"
+	return "corrupt" if primary_exists or backup_exists else "empty"
+
+
+## Read-only slot summary for a load screen; never mutates live state.
+## status: empty|occupied|recovered|corrupt; errors carries why a
+## corrupt/recovered slot did not load cleanly (surface, don't hide).
+static func slot_summary(slot: int) -> Dictionary:
+	var r := load_slot(slot)
+	var s: Dictionary = r["state"]
+	var path := slot_path(slot)
+	return {"slot": slot, "ok": bool(r["ok"]),
+		# An out-of-range slot is "invalid", never "empty": empty
+		# invites a New Game write to a slot that does not exist.
+		"status": "invalid" if path == "" else slot_status(
+			bool(r["ok"]), String(r["source"]),
+			FileAccess.file_exists(path),
+			FileAccess.file_exists(path + ".bak")),
+		"errors": (r["errors"] as Array).duplicate(),
+		"source": String(r["source"]),
+		"chapter": int(s.get("chapter", 1)),
+		"sanctuary_id": String(s.get("sanctuary_id", "")),
+		"playtime_sec": float(s.get("playtime_sec", 0.0)),
+		"saved_at_unix": int(s.get("saved_at_unix", 0))}
+
+
+## Death respawn (92/95): wake at the last sanctuary, full HP, cause
+## logged; story flags, quest state and carried quest items persist
+## untouched. Repeated same-cause deaths (>=3) raise hint=true for
+## the integrator's hint/rest suggestion; difficulty never changes
+## silently. Non-combat failure recovers in place (quest fail_*),
+## never through here. Mutates and returns the respawn contract.
+static func respawn_at_sanctuary(state: Dictionary,
+		cause: String = "unknown") -> Dictionary:
+	var checked := validate(state)
+	if not bool(checked["ok"]):
+		# Unvalidatable state (e.g. newer schema): leave the caller's
+		# dict untouched. Wiping it to a fresh default here would
+		# destroy story progress while claiming it was preserved,
+		# and the integrator's persist would then save the wipe.
+		return {"ok": false, "reason": "state_not_validatable",
+			"errors": checked["errors"],
+			"sanctuary_id": _as_string(state.get("sanctuary_id", "")),
+			# Full HP for the in-session wake; nothing is persisted
+			# from a state this build cannot validate.
+			"sanctuary_pos": [],
+			"hp": clampf(_as_float(state.get("max_hp", 100.0), 100.0),
+				1.0, 100000.0),
+			"cause": cause,
+			"death_count_same_cause": 0, "hint": false,
+			"story_preserved": true}
+	var s: Dictionary = checked["state"]
+	s["hp"] = s["max_hp"]
+	var sid := String(s.get("sanctuary_id", "western_awakening"))
+	var discovered: Array = s.get("discovered_sanctuaries", [])
+	if not discovered.has(sid):
+		discovered.append(sid) # respawn anchor is a discovered node
+		s["discovered_sanctuaries"] = discovered
+	var clean_cause := cause.strip_edges().substr(0, 64)
+	if clean_cause == "":
+		clean_cause = "unknown"
+	var log: Array = s.get("death_log", [])
+	log.append({"cause": clean_cause, "sanctuary_id": sid})
+	while log.size() > MAX_DEATH_LOG:
+		log.pop_front()
+	s["death_log"] = log
+	var same := 0
+	for entry_v: Variant in log:
+		if String((entry_v as Dictionary).get("cause", "")) == clean_cause:
+			same += 1
+	# Write back into the caller's dict (integrator holds the ref).
+	state.clear()
+	for key: Variant in s:
+		state[key] = s[key]
+	return {"ok": true, "sanctuary_id": sid,
+		"sanctuary_pos": (s.get("sanctuary_pos", []) as Array).duplicate(),
+		"hp": float(s["hp"]), "cause": clean_cause,
+		"death_count_same_cause": same, "hint": same >= 3,
+		"story_preserved": true}
+
+
 # ---------------------------------------------------------- instance API
 
 func load_now(path: String = SAVE_PATH) -> Dictionary:
@@ -481,6 +745,12 @@ func load_now(path: String = SAVE_PATH) -> Dictionary:
 func save_now(path: String = SAVE_PATH) -> Dictionary:
 	var result := save_state(state, path)
 	if bool(result["ok"]):
+		# Canonicalise live state to what was written: derived
+		# mirrors/rehydrated unlocks/objective_index are visible
+		# immediately, not only after a reload.
+		var checked := validate(state)
+		if bool(checked["ok"]):
+			state = checked["state"]
 		saved.emit(path)
 	return result
 
@@ -496,6 +766,12 @@ func set_flag(flag: String, value: bool = true) -> void:
 	if not flags.has(flag) and flags.size() >= MAX_QUEST_FLAGS:
 		return
 	flags[flag] = value
+	# First meal opens the West atomically (§36): the pair lands in
+	# the same call, never diverged in live state until a reload.
+	# One-way: clearing the meal flag never re-closes the West.
+	# The mirror bypasses the cap (validate reserves slots for it).
+	if flag == FLAG_FIRST_MEAL_DONE and value:
+		flags[FLAG_REGION_WEST_OPEN] = true
 	state["quest_flags"] = flags
 
 

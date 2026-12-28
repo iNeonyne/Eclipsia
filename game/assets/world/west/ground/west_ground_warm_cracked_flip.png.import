@@ -3,11 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bodpit18m3c60"
-valid=false
+path="res://.godot/imported/west_ground_warm_cracked_flip.png-6bc2fdc77186b0c4357e7e6daee586f7.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/world/west/ground/west_ground_warm_cracked_flip.png"
+dest_files=["res://.godot/imported/west_ground_warm_cracked_flip.png-6bc2fdc77186b0c4357e7e6daee586f7.ctex"]
 
 [params]
 
