@@ -72,5 +72,5 @@ def main():
 - PASS / FAIL / NOT RUN / BLOCKED: NOT RUN
 - Reason: [Evidence-backed result]
 """,encoding="utf-8")
- print(out.relative_to(ROOT))
+ print(out.relative_to(ROOT) if out.is_relative_to(ROOT) else out)
 if __name__=="__main__": main()
