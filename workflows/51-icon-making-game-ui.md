@@ -1,8 +1,8 @@
 # 51 — Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 51 — Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 51 — Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 51 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
@@ -25,7 +25,7 @@ pure low-res pixel icons until a 5-icon proof (§6.3) says otherwise.
 
 - 63 icons in `game/assets/ui/icons/`, all 128×128 PNG,
   procedural (`make_ui.py`), status candidate/usable, plus emissive
-  variants for a subset; atlas `ui_atlas0.png` (spright, padding 2).
+  variants for a subset; atlas `ui_atlas0.png` (padding 2; spright tool file deleted/NOT INSTALLED — historical origin only, never a route; pack with spritepacker/Pillow per BOUNDARIES).
 - Import: Lossless, mipmaps **off**, Fix Alpha Border on.
 - Spot check: `icon_dual_blades.png` is thin pale linework — on a dark `#14101C`
   disc it may read, on light/bright backgrounds it nearly vanishes.

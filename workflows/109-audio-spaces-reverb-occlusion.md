@@ -1,7 +1,7 @@
 # 109 — Audio Spaces: Reverb, Occlusion & Ambience Layers
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: how places sound (reverb zones/occlusion/ambience layers). Neighbours: 14 music/SFX/buses, 43 interiors, 99 surface/footstep material response (pointer only), 72 atmosphere state. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: how places sound (reverb zones/occlusion/ambience layers). Neighbours: 14 music/SFX/buses, 43 interiors, 99 surface/footstep material response (pointer only), 72 atmosphere state. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 109 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -39,7 +39,8 @@ Few zones, authored, crossfaded — no per-wall simulation.
   installed audio conversion tool (no Audacity/LMMS/sox).
 
 ## 2. Chapter 1 slice
-Plaza, street, orchard, ford, shrine interior, sanctuary:
+Plaza, street, orchard, ford, shrine terrace (open structure,
+43 — not an interior), sanctuary:
 six signatures, one walk demonstrates all.
 
 ## 3. Ticket checklist

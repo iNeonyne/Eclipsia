@@ -1,7 +1,7 @@
 # 95 — Sanctuary System & Services
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns sanctuary system+closed service list (96 healing, 92 death, 46 travel UX, 78 cooking/rest). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: this file owns sanctuary system+closed service list (96 healing, 92 death, 46 travel UX, 78 cooking/rest). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 95 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -46,4 +46,4 @@ flag audit · shrine/sanctuary icon split · activation staging/skip.
 
 ## 4. Gates (NOT RUN)
 Owner: 95 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-SN1 0 aggro/telegraph/hazard inside radius (log) · SN2 ledger authored-only · SN3 respawn anchor = battlefield sanctuary in Ch1 · SN4 shrine grants 0 sanctuary services · SN5 exit not camped (leash test) · SN6 save integrity (20).
+SN1 0 aggro/telegraph/hazard inside radius (log) · SN2 ledger authored-only · SN3 respawn anchor = battlefield sanctuary in Ch1 · SN4 (BLOCKED on LEDGER D4 ruling, §1 — not a plain NOT RUN) shrine grants 0 sanctuary services · SN5 exit not camped (leash test) · SN6 save integrity (20).

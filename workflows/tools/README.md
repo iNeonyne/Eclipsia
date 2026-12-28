@@ -45,7 +45,8 @@ spriteterrain, sox, laigter, lmms, audacity.
 | [unfaker.md](unfaker.md) |
 | [uv.md](uv.md) |
 
-Cross-links: asset route [../41-asset-pipeline-import-validation.md](../41-asset-pipeline-import-validation.md) ·
+`APPS.md` cited in per-tool files = repo-root `../../tools/APPS.md`
+(not in this directory). Cross-links: asset route [../41-asset-pipeline-import-validation.md](../41-asset-pipeline-import-validation.md) ·
 engine [../28-engine-blazium-godot-deep.md](../28-engine-blazium-godot-deep.md) ·
 find any Playbook: `../ROUTER.md` or `python3 ../find_playbook.py "<task>"`.
 Repository automation (`tools/studio/validate_studio.py`,

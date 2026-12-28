@@ -1,7 +1,7 @@
 # 91 — Breakables, Destruction & Physics Props
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns breakables/physics props (03 prop craft, 60 physics, 79 restoration state). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: this file owns breakables/physics props (03 prop craft, 60 physics, 79 restoration state). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 91 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -38,4 +38,4 @@ debris pool · perf capture.
 
 ## 4. Gates (NOT RUN)
 Owner: 91 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-BR1 state persists/resets right · BR2 respawned breakables drop 0 loot · BR3 ≤12 awake physics props, pooled debris within 52 budget · BR4 collision matches visual · BR5 NPC-property break sets 81 deed · BR6 break response ≤2 frames from hit, debris pooled (capture/log).
+BR1 state persists/resets right · BR2 respawned breakables drop 0 loot · BR3 (DEFERRED — physics props are post-Ch1 scope, §1) ≤12 awake physics props, pooled debris within 52 budget; Ch1 leg = pooled debris within 52 budget · BR4 collision matches visual · BR5 NPC-property break sets 81 deed · BR6 break response ≤2 frames from hit, debris pooled (capture/log).

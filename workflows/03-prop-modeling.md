@@ -1,8 +1,8 @@
 # 03 — Prop Modelling Craft & Reuse Library System (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 03 — prop modelling craft + reuse/parts library. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 03 — prop modelling craft + reuse/parts library. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 > Summary: 0. Verdict in one page; 1. Reference games & pipelines — take / adapt / reject; 2. Prop classes / taxonomy; 3. Silhouette-first craft & detail budget by screen size; 4. Form craft: bevels, weighted normals, topology (prop scale); 5. The reuse library system (core); 6. Variant production — the 3-variants rule; 7. Shared materials, trim & atlas (interface to 54); 8. LOD, collision, occlusion & ground contact per prop class; 9. Interactable & destructible props (meshes for 42's systems); 10. Production workflow (single prop / assembly); 11. Production cost tiers & Chapter 1 prop bill (counted proposal); 12. QC gates — PASS / FAIL / NOT RUN / BLOCKED; 13. Anti-patterns (instant review flags).
 
@@ -101,7 +101,7 @@ look copied (30 §8).
 - **Take:** contract-first (grid/pivot/density locked before volume production), proxy greybox = library
   blockouts at final dimensions, trim/atlas sharing, variant counts, functional naming.
 - **Adapt:** densities in those guides (512–1024 px/m) are painted- style numbers and are **superseded** here by
-  the 64 px/m [superseded → 128 px/m town] pixel candidate `[Canon — BOUNDARIES]`; pivot convention follows 41 §3.2 (ground-contact centre
+  the locked 128 px/m town pixel density `[Canon — BOUNDARIES]`; pivot convention follows 41 §3.2 (ground-contact centre
   for props, hinge for doors/gates, inner corner for corners), not the corner-pivot convention of UE kits — one
   convention per family, recorded, never mixed.
 - **Reject:** UE-specific tooling, Megascans/photogrammetry surfaces, decal-heavy breakup (alpha cost on tile; Decals rationed per 24/28)
@@ -248,8 +248,8 @@ without re-deriving them.
 ### 4.1 Bevel policy `[Proposal, after 12 §Bevels]`
 
 A mathematically sharp 90° edge catches no highlight and reads card-like; a small chamfer draws the highlight
-line that sells solidity `[Sourced via 12]`. But bevels multiply faces, and at 64 px/m [superseded → 128 px/m town] candidate density one
-texel ≈ 1.6 cm — a bevel narrower than ~1 texel may shimmer.
+line that sells solidity `[Sourced via 12]`. But bevels multiply faces, and at locked 128 px/m town density one
+texel ≈ 0.78 cm — a bevel narrower than ~2 texels (≈1.6 cm) may shimmer.
 
 | Class | Bevel | Width proposal |
 |---|---|---|
@@ -507,8 +507,8 @@ Prop-side duties:
 
 - Decision order per prop (54 §10): share a trim strip → tiling field → atlas cell → unique texture (justified
   exception only). Unique-by-default is the draw-call and inconsistency failure.
-- Briarford starting sheets (54 §12.1 proposal): one 256² trim sheet + one 256² prop atlas at the 64 px/m [superseded → 128 px/m town]
-  candidate; strip heights snap to texel grid; heraldry lives in **one atlas cell** (#14101C field + small red cross)
+- Briarford starting sheets (54 §12.1 proposal): one 256² trim sheet + one 256² prop atlas at locked 128 px/m town
+  (256 px = 2 m of surface); strip heights snap to texel grid; heraldry lives in **one atlas cell** (#14101C field + small red cross)
   — every banner maps there.
 - One shared material per sheet (`mat_briar_trim`, `mat_briar_props`); per-prop material copies are future
   inconsistency with a delay (30 §5.2). Emissive only for reserved signals: lamp/window warmth, sanctuary white,

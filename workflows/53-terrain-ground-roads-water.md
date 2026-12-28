@@ -1,8 +1,8 @@
 # 53 — Terrain, Ground, Roads & Water Production (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 53 — Terrain, Ground, Roads & Water Production (Eclipsia). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 53 — Terrain, Ground, Roads & Water Production (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 **Number labelling (per 44):** every number below is tagged `[Sourced]` (external primary/credible source, §17), `[Canon]`
 (Neonyne/canon/master-directive lock), `[Proposal]` (Eclipsia starting value to test), or `[Verify]` (must be measured in Blazium 0.9.149 / on device

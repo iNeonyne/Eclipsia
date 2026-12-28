@@ -64,7 +64,7 @@ telegraphs).
 | Identity/canon | Canon, Neonyne, role 02 | Who they are, faction, story beats, locked traits |
 | Design spec | Topics 31/04/30 | Size/proportions, palette law, density/cohesion rules |
 | Animation needs | Role 08 | Clip list, direction set, part splits if cutout-assisted |
-| Combat tells | Role 04 | Telegraph language (white/purple/red RED), threat read |
+| Combat tells | Role 04 | Telegraph language (RED shape+colour, never purple fill — PB-D5), threat read |
 | Town context | Roles 03/06 | Ground values, lighting states, scale reference captures |
 | Budgets | Role 12 / topic 41 | Atlas/memory caps, import settings |
 

@@ -1,8 +1,8 @@
 # 68 — Post-Launch Chapter Content Update Pipeline
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Post-launch chapter/content-update pipeline and save compatibility across chapters. 35 owns Play steps, 20 save format. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/01 + roles/12; unblock = named evidence in body.
+> Owner: Post-launch chapter/content-update pipeline and save compatibility across chapters. 35 owns Play steps, 20 save format. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = roles/01 + roles/12; unblock = named evidence in body.
 
 **68 resolution:** Accessibility IN SCOPE for every chapter update (regression includes it); no release/APK/push without explicit Neonyne approval; save-compat gates are measurable (golden saves) and owned below.
 

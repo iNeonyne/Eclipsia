@@ -1,8 +1,8 @@
 # 52 — Rendering: Godot/Blazium on Mobile (Android)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 52 — Rendering: Godot/Blazium on Mobile (Android). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 52 — Rendering: Godot/Blazium on Mobile (Android). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 52 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 Researched 2026-12-27, three parallel tracks (Godot renderer/pipeline ·
@@ -263,13 +263,15 @@ LightmapGI bake works in the Blazium editor before committing.
 - `[Proposal — pixel-art specific]` **MSAA 2× is the default candidate**:
   it cleans model silhouettes (roof lines, stairs) without blurring pixel
   texels. FXAA blurs deliberate pixel edges — likely wrong as default.
-  SMAA is the fallback if MSAA proves costly at a given scale. No AA at
+  There is no SMAA/FXAA fallback in gl_compatibility; if MSAA proves
+  costly, the lever is render scale. No AA at
   reduced scale may pass on this panel but shimmers in motion — judge in
   motion, never from stills. Cutout edges need alpha-to-coverage (Mobile)
   to benefit from MSAA; Compatibility cutouts stay hard-edged.
 - `[Proposal]` Test matrix on POCO + one Adreno device: (a) 1.0 no AA ·
   (b) 0.85 + MSAA 2× · (c) 0.75 + MSAA 2× · (d) 0.75 + MSAA 4× ·
-  (e) 0.75 + SMAA · (f) Compatibility 0.75 + MSAA 2×. Pick by sustained
+  (e) 0.75 no AA · (f) 0.67 + MSAA 2× (Medium preset). All arms
+  gl_compatibility — SMAA arms are impossible, not deferred. Pick by sustained
   frame time + motion shimmer.
 
 ### 6.4 Dynamic resolution controller
@@ -422,9 +424,9 @@ atlas/material batching, counted ≤12 until proven batched.
 | 3D scale | 0.50 | 0.67 | 0.85 | 1.00 |
 | Dynamic resolution | On 0.45–0.60 | On 0.60–0.80 | On 0.75–0.95 | Off/fixed |
 | MSAA 3D | Off | 2× | 2×–4× | 4× |
-| Screen-space AA | Off | SMAA (Mobile only) | SMAA | SMAA |
+| Screen-space AA | Off | Off | Off | Off (SMAA/FXAA/TAA absent in gl_compatibility — no preset may name them) |
 | Directional shadow | Low res/short | Medium | High | High |
-| Shadow-casting lights | 1 | 1–2 | 2–3 | 3+ |
+| Shadow-casting lights | 1 dir + 0 | 1 dir + ≤1 local | 1 dir + ≤2 local | 1 dir + ≤2 local (BOUNDARIES cap; Ultra buys scale/MSAA, not lights) |
 | Glow | Off/cheap | On | On | On |
 | Particle density | 50% | 75% | 100% | 100% |
 | LOD/visibility | Short | Medium | Long | Long |

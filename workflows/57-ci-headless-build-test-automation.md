@@ -1,8 +1,8 @@
 # 57 — CI / Headless Build & Test Automation (local-first)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 57 — CI / Headless Build & Test Automation (local-first). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 57 — CI / Headless Build & Test Automation (local-first). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 57 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 Researched/written 2026-12-27. Eclipsia: **HD-2D iso, mobile-only
@@ -93,16 +93,16 @@ out; and who triages which red stage.
 - **Independent QC:** maker runs pipeline; independent checker
   reruns proof claims. Hooks are convenience, never the gate.
 
-## 3. Current state — re-verified read-only 2026-12-28 at HEAD 6dff073 `[Local]`
+## 3. Snapshot — verified read-only 2026-12-28 at HEAD 6dff073 `[Local]` (re-verify before quoting; dirty worktree will differ)
 
-Inspected, not modified; nothing built, no APK produced, no push.
+Inspected, not modified; nothing built, no APK produced, no push. Counts below are at HEAD, not the working tree.
 
 | Fact | Evidence |
 |---|---|
 | `game/tools/proof_ladder.sh` **exists** (tracked at HEAD 6dff073) | `game/tools/` also holds `asset_validator.py`, `capture_ui.gd`, `residency_audit.py`, `resource_streamer.gd`, `run_blazium.sh`, `sprite_validator.py`, allowlist. There is **no** `tools/proof_ladder.sh` at repo root — root `tools/` holds only `APPS.md` + `studio/` |
 | `game/tools/proof_ladder.sh` rungs | STATIC→IMPORTED→AUTOTEST→RUNTIME→BUILT→DEVICE; optional `--with-apk` / `--json`; DEVICE always NOT RUN there. Cite this exact path in tickets — never `tools/proof_ladder.sh` (does not exist) |
 | `game/tools/run_blazium.sh` exists | subcommands `import|autowork|autotest|playthrough|run|all` (verify in script before quoting timeouts/flags) |
-| Autowork config present | `.autoworkconfig.json` = `{"include_subdirectories":true,"test_directories":["res://tests/gdscript"]}`; 19 `test_*.gd` files under `tests/gdscript/` |
+| Autowork config present | `.autoworkconfig.json` = `{"include_subdirectories":true,"test_directories":["res://tests/gdscript"]}`; 64 `test_*.gd` files under `game/tests/gdscript/` at HEAD (earlier 19 was stale; recount before quoting) |
 | Playthrough harness present | HISTORICAL claim — re-verify: current run_blazium.sh playthrough = `-s tools/playthrough_ch1_3d.gd`; autotest = `--aw-dir=res://tests/gdscript` |
 | No `lefthook.yml`, no `gdlintrc`/`.gdlintrc` in project | absent from project root listing — lint/format/hook config is unadopted, not merely unwired |
 | Preset `Android` | `com.eclipsia.game`, arm64-v8a only, `gradle_build/use_gradle_build=false`, version code 1 / name `0.1.0` |

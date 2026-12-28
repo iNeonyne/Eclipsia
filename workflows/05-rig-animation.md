@@ -1,8 +1,8 @@
 # 05 — 2D Rig + Animation Craft: HD-2D Sprite Cast (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 05 — 2D rig/animation craft (§16D/§16E). Combat feel/frame data 25; combat rules 07; shard choreography 70; sprite production 02. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 05 — 2D rig/animation craft (§16D/§16E). Combat feel/frame data 25; combat rules 07; shard choreography 70; sprite production 02. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
 
@@ -118,14 +118,12 @@ Every combat clip carries markers: `windup_start`, `active_start`,
 
 ## Tools (installed truth)
 
-Installed: Blazium 0.9.149, Blender (town/props only here), Git LFS,
-JDK 17, Android SDK/adb, ImageMagick, gitleaks, Unfaker, Tiled,
-Python+Pillow, ffmpeg, ripgrep, Node, `tools/bin` (gdtoolkit, godot_universal_spritepacker,
-oxipng, pngquant, gltfpack, glTF-Transform, KTX, rfxgen, actionlint,
-shellcheck, pre-commit). Cleanup = Unfaker only; **Pixel Snapper BANNED**
-(mention only as banned). NOT installed: Krita, Inkscape, Audacity, LMMS,
-Material Maker, LibreSprite, laigter, sox, astcenc — onion-skin/preview
-via Pillow scripts + Blazium capture, never claimed otherwise.
+Tool status truth = BOUNDARIES Tool Status (single source; do not
+restate the installed list here). This file uses: Python+Pillow,
+ImageMagick, Unfaker (cleanup only; **Pixel Snapper BANNED**, mention
+only as banned), Blazium capture; Blender is town/props only here.
+Onion-skin/preview via Pillow scripts + Blazium capture — NOT-installed
+editors (BOUNDARIES) are never claimed.
 
 ## Validation
 

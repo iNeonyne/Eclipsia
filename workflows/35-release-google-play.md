@@ -1,8 +1,8 @@
 # 35 — Release & Google Play Playbook (AAB, Tracks, Signing, Rollout)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: release/Google Play owner: AAB, tracks, signing, declarations, rollout. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: release/Google Play owner: AAB, tracks, signing, declarations, rollout. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -148,8 +148,9 @@ App content declarations **[P checklist]**: privacy policy URL (live,
 reachable, matches actual behaviour), Data safety form (§7), content
 rating questionnaire (dark fantasy violence — answer accurately;
 rating is an outcome, not a choice), target audience, ads declaration
-(truthful — monetization decision is a Neonyne gate; declaration must
-match the shipped build), app category, contact email, permissions
+(truthful — monetization excluded per BOUNDARIES rule 6, so declare
+no ads/IAP; any change is a fresh Neonyne decision + file revision
+before Console work, and declaration must match the shipped build), app category, contact email, permissions
 declaration if any sensitive permission is requested (goal: none
 beyond essentials; every permission needs a feature justification).
 
@@ -358,8 +359,9 @@ blocker; do not convert BLOCKED into a schedule promise.
 4. Tablet/foldable support declared or phone-only listing?
 5. Analytics/crash SDK: none (recommended **[P]**) vs named SDK with
    Data safety consequences.
-6. Monetization/pricing: **Neonyne gate, undecided here** — must be
-   settled before listing/App content can be finalised truthfully.
+6. Monetization: **excluded** (BOUNDARIES rule 6 — no ads/IAP to
+   declare). Pricing (free vs paid) remains a Neonyne gate, settled
+   before listing/App content can be finalised truthfully.
 7. Countries/regions for first release; staged country rollout?
 8. Open testing before production (if account allows) or closed-only?
 9. Privacy policy host/URL and contact email ownership.

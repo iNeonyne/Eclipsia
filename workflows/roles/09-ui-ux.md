@@ -631,8 +631,8 @@ role's research or production without explicit go.
 Accessibility is IN scope for Eclipsia and role 09 is its accountable
 owner (not deferred polish, not another role's afterthought). Role 09
 owns: contrast (measured, white/gold on ink), text scaling, touch
-target sizes, colour-independent meaning (white/purple/red RED
-telegraphs also differ by shape/fill/audio cue — colour alone never
+target sizes, colour-independent meaning (RED telegraphs, never purple fill —
+PB-D5 — also differ by shape/fill/audio cue; colour alone never
 carries danger), reduced motion/flash, remappable/scalable touch
 controls, and subtitle-equivalent cues for audio information (with
 role 10). Roles 04 (telegraphs), 02 (readability criteria), 10 (audio

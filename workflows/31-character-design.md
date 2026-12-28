@@ -1,8 +1,8 @@
 # 31 — Character Design: HD-2D Sprite Cast, Silhouette, Mobile Iso Read
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: character design: 2D sprite cast, Elyra identity/damage. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: character design: 2D sprite cast, Elyra identity/damage. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -336,7 +336,7 @@ Design consequences:
 Scout topic 5, approved 2026-12-28. This section owns *what Elyra's
 damage looks like and how it reads* in the detailed 2D presentation
 (§7.12). It does not re-own neighbours: `02` owns 3D topology/shader-mask
-damage, `05` §16A.6/§16E owns posture,
+damage, `05` §16E owns posture animation,
 limp/arm-clutch/head-tilt additives and the 2D rig/part-swap technique,
 `30` §8A.5 owns the production-sheet requirement to show both states,
 `67` owns portrait expression sets/crop (coordinator crosslinks 67; this
@@ -446,7 +446,8 @@ floored at 1 HP — it can never kill her.
 
 ### 6A.3 HP thresholds `[Eclipsia proposal — not canon]`
 
-Aligned to `05` §16A.6's existing ~70/40/15% posture thresholds so
+Thresholds ~70/40/15% are defined here (§6A.3 table; no `05` §16A
+posture table exists — earlier cross-ref was dead) so
 body, posture and portrait change together; `48` may retune the
 numbers, but stages must stay synchronised across files.
 
@@ -524,7 +525,7 @@ pulse sync only. If DMG2 cannot be told from DMG0 at phone size in the
   120–200 ms seam-light travel along the new opening. No interrupt,
   no input lock, no camera move. Crossing two stages in one hit shows
   only the final stage (one beat, not two).
-- **Healing reverses in reverse order, visibly** (`05` §16A.6):
+- **Healing reverses in reverse order, visibly** (§6A.3 hysteresis):
   last-opened closes first; seam light runs gold-white (sanctuary/
   crystal white family, never purple, never green cliché unless `30`
   colour law adopts it) as panels reseat and glove cloth mends; gloves
@@ -579,15 +580,15 @@ cues). Never cut by baking stages into frames.
 ### 6A.8 Gates (all `NOT RUN`)
 > Gate status 2026-12-28: NOT RUN until run; owner: 31 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
-Maker checks + Neonyne look verdict; no art-QC gate re-imposed.
+Maker checks + Neonyne look verdict; no art-QC gate re-imposed. Gate status lives only in §10.2 — rows here define the check, §10.2 carries PASS/FAIL/NOT RUN (no duplicate status to drift).
 
 | Gate | Check | PASS evidence | Status |
 |---|---|---|---|
-| G31-14 Stage sort | Naive viewer sorts shuffled DMG0–DMG3 captures at phone gameplay size, 3 backgrounds (§5.5) | Captures + sort result | `NOT RUN` |
-| G31-15 Identity hold | §6A.2 invariants verified at DMG3/DMG4 incl. black-fill + greyscale; still unmistakably Elyra in crowd (§5.6) | Captures + verdict | `NOT RUN` |
-| G31-16 Portrait matrix | Every `67` expression × DMG0–DMG3 overlay, no baked frames, expression still readable | Matrix sheet | `NOT RUN` |
-| G31-17 Sync beats | Stage-up on hit flash, heal reversal + hysteresis, ultimate threshold-cross and 1 HP DMG4, death/respawn DMG0 | Clips + HP log | `NOT RUN` |
-| G31-18 Budget/atlas | ≤75 drawings, ≤10% atlas, same-page, swap hitch measured on device | Count + profile | `NOT RUN` |
+| G31-14 Stage sort | Naive viewer sorts shuffled DMG0–DMG3 captures at phone gameplay size, 3 backgrounds (§5.5) | Captures + sort result | see §10.2 (single status) |
+| G31-15 Identity hold | §6A.2 invariants verified at DMG3/DMG4 incl. black-fill + greyscale; still unmistakably Elyra in crowd (§5.6) | Captures + verdict | see §10.2 (single status) |
+| G31-16 Portrait matrix | Every `67` expression × DMG0–DMG3 overlay, no baked frames, expression still readable | Matrix sheet | see §10.2 (single status) |
+| G31-17 Sync beats | Stage-up on hit flash, heal reversal + hysteresis, ultimate threshold-cross and 1 HP DMG4, death/respawn DMG0 | Clips + HP log | see §10.2 (single status) |
+| G31-18 Budget/atlas | ≤75 drawings, ≤10% atlas, same-page, swap hitch measured on device | Count + profile | see §10.2 (single status) |
 
 ---
 

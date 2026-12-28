@@ -14,13 +14,15 @@
 
 ## Eclipsia use
 
-- **Final audio encode**: WAV masters (LMMS/Audacity/SoX/jsfxr) →
+- **Final audio encode**: WAV masters (installed route: rfxgen/ffmpeg;
+  LMMS/Audacity/SoX/jsfxr NOT INSTALLED — historical only) →
   OGG Vorbis music/ambience/long SFX; WAV stays WAV for short SFX.
 - **Loudness**: measure (`ebur128`) and normalise (`loudnorm`, two-pass)
   to playbook 14 §5.1 proposal ≈ −18 LUFS ±2 integrated, ≤ −1 dBTP,
   over representative play — not per-file −18 on every stem/SFX.
 - **Capture/encode**: Blazium `--write-movie` frames/AVI, Xvfb screen
-  capture, scrcpy device recordings → MP4 (H.264/AAC) for Neonyne
+  capture, device recordings (scrcpy NOT INSTALLED — adb route only
+  until a role-12 ticket installs it) → MP4 (H.264/AAC) for Neonyne
   review/trailer, GIF for short loops when asked.
 - **Probe/QC**: `ffprobe` streams/duration/bitrate; `astats`/
   `volumedetect` peak/RMS; frame extraction for visual QC stills.
@@ -29,8 +31,9 @@
 
 ## When NOT to use FFmpeg
 
-- **Composing/editing/synthesis** — LMMS/Audacity/jsfxr create, SoX
-  batches; ffmpeg encodes/measures/captures.
+- **Composing/editing/synthesis** — not ffmpeg; installed synthesis
+  route is rfxgen (LMMS/Audacity/jsfxr/SoX NOT INSTALLED, historical
+  only). ffmpeg encodes/measures/captures.
 - **MP3 loops** — ffmpeg can encode MP3, still forbidden for loops
   (encoder padding, playbook 14 §7). OGG Vorbis is the loop format.
 - **Single-pass `loudnorm` as final master** — dynamic mode pumps/
@@ -50,10 +53,12 @@
    ambience 64–96k, long SFX 80–112k) → re-probe + `ebur128` verify.
    Stems: same gain decision for the set, never loudnorm each stem.
 3. **Loop safety**: encode whole-file loops only (trim/crossfade done
-   in Audacity/SoX first); Blazium import loop on, offset 0, BPM set.
+   in the installed rfxgen/ffmpeg route first — Audacity/SoX NOT
+   INSTALLED); Blazium import loop on, offset 0, BPM set.
    Verify duration unchanged (±1 frame) after encode.
 4. **Capture**: prefer deterministic Blazium `--write-movie`
-   (fixed-fps) for trailers/QC; scrcpy/Xvfb for real-device/perf proof.
+   (fixed-fps) for trailers/QC; Xvfb/adb for device/perf proof
+   (scrcpy NOT INSTALLED).
    Label which — movie frames are not device FPS proof.
 5. **Video encode**: H.264 `libx264`, CRF 18–20 review / 20–23 share,
    `yuv420p`, AAC 128–192k, `+faststart`. Pixel-texture look: integer

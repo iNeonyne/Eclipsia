@@ -1,8 +1,8 @@
 # 72 — Weather + Day/Night as a Gameplay System (conditional)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Weather + day/night as a system (clock/phases/couplings) — conditional on Neonyne adopting gameplay weather/time. 24 owns look. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/03 + roles/04; unblock = named evidence in body.
+> Owner: Weather + day/night as a system (clock/phases/couplings) — conditional on Neonyne adopting gameplay weather/time. 24 owns look. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = roles/03 + roles/04; unblock = named evidence in body.
 
 **72 resolution:** Telegraphs **RED** in all weather/light; weather/time never recolours danger purple, never hides telegraph edge, pitch/cell/move/buffer locks unchanged. Accessibility IN SCOPE (flash/contrast/motion options with owners).
 

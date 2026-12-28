@@ -300,7 +300,8 @@ Briarford (village), Millow, Veywatch Post, Aldenmere (West capital
 direction) — West is the opening subregion; Banner Road sanctuary was
 demoted to shrine by studio decision. Build the Briarford kit + ground +
 plaza to final quality before later regions. Existing well + stairs
-(Sculta/Blender, procedural 256 px pixel textures, Closest) are the
+(historical Sculta/Blender provenance — Sculta deleted/NOT INSTALLED,
+not a current route; procedural 256 px pixel textures, Closest) are the
 style/technical reference pieces until a recorded decision replaces them.
 Chapter 1 asset list (116 entries with lore look) is the scope source;
 ask writers when asset details are needed.
@@ -457,7 +458,7 @@ No separate VFX role file.
   corruption tells, sanctuary/healing (sanctuary+draughts), cooking
   Ch1 (steam/fire/food), weather/sky couplings, impact/hit feedback
   surfaces with 04/106; telegraph marker material family execution
-  (white/purple/red RED — shape+fill+colour, never colour alone;
+  (RED shape+fill+colour, never purple fill or colour alone — PB-D5;
   accessibility sign-off role 09); sprite lighting-map consumption
   and clamped response with topic 04 (no banned/deleted normal
   generators: Pixel Snapper BANNED, spritefusion/laigter/pixellight

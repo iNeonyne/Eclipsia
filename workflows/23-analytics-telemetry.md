@@ -1,8 +1,8 @@
 # 23 — Analytics, Telemetry, Privacy & Playtest Metrics
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: analytics events/metrics only; privacy programme = 38, Play declaration = 35. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: analytics events/metrics only; privacy programme = 38, Play declaration = 35. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
 
@@ -162,7 +162,7 @@ emits one summary event per scene/session — never a stream of frame times.
 - **IP address:** any HTTPS endpoint sees the client IP. Requirement for a
   remote sink: IP not stored, or truncated/hashed with a rotating salt and
   deleted within days; never used for location beyond coarse country, and only
-  if a question needs country (e.g. localisation) `[Proposal]`.
+  if a named question needs country `[Proposal]` (localisation is excluded, BOUNDARIES rule 6 — never the justification).
 - **Session definition:** starts at first interactive frame after launch; ends
   on quit, or after 30 min backgrounded/inactive (next activity starts a new
   session) `[Sourced pattern]`. Record `end_reason`: `quit`, `background_timeout`,

@@ -1,8 +1,8 @@
 # 71 — Inventory, Items, Consumables & Key Items
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Inventory/items/consumables/key items: taxonomy, caps, lifecycles, data contract. Ch1 cooking at Second Bowl + sanctuary hearths, 7 recipes, meals buff-only, rest heal sanctuary-only (78). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/04 + roles/09 + roles/18; unblock = named evidence in body.
+> Owner: Inventory/items/consumables/key items: taxonomy, caps, lifecycles, data contract. Ch1 cooking at Second Bowl + sanctuary hearths, 7 recipes, meals buff-only, rest heal sanctuary-only (78). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = roles/04 + roles/09 + roles/18; unblock = named evidence in body.
 
 **71 resolution (71 vs 78):** **Ch1 cooking single truth (71 = 78): cooking exists in Ch1 at exactly two hearths — the Second Bowl hearth and the sanctuary hearth; 7 recipes (Alba soup, orchard pie, ford fish, banner stew, herb tea, Maren's plant broth, 1 secret recipe); meals give buffs only, never heal; rest heals at sanctuary only (plus limited draughts, PB-D9). No field cooking, no inn/home/campfire heal.** Materials are used only at those hearths/workbench — no field crafting/cooking. Draughts: capped carry, restock at sanctuary/table/vendor, timed use, no paused-menu heal. No longer an open decision.
 

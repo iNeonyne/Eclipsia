@@ -1,8 +1,8 @@
 # 76 — Status Effects, Elements & Poise/Stagger
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: status-effect taxonomy/stacking, elemental application & reactions, poise/stagger/interrupt system. 07 owns combat rules, 48 owns numbers/dominance math, 49 owns skill nodes, 61 owns which…. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: status-effect taxonomy/stacking, elemental application & reactions, poise/stagger/interrupt system. 07 owns combat rules, 48 owns numbers/dominance math, 49 owns skill nodes, 61 owns which…. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 **76 resolution:** Status/danger language: RED = danger/telegraph, purple = corruption only, white = Elyra/sanctuary; every status readable without colour alone (accessibility).
 
@@ -149,12 +149,13 @@ Eclipsia counts/timings are [Proposal] until ST gates run.
 
 ## 11. Worked Chapter 1 slice [Proposal]
 
-Player statuses: burn (Cinder skills), sever-bleed (Dual Blades),
-exposed (Sword lane skill), slow (Scythe ring edge) + corruption
-(73) + stagger. Enemy-applied: corruption buildup, slow root from
+Player statuses in Ch1: sever-bleed (Dual Blades, Ch1-available
+per 70 §15) + corruption (73) + stagger. Burn (Cinder, Ch2),
+exposed (Sword, Ch2) and slow (Scythe, Ch4) are taxonomy rows
+for later forms — not Ch1 slice content, not Ch1 icons. Enemy-applied: corruption buildup, slow root from
 one elite, nothing else in Ch1. Boss: poise break window is the
-exam reward; control durations halved, never immune. Icons: 4 +
-corruption + stagger, all shape-distinct at phone size.
+exam reward; control durations halved, never immune. Ch1 icons: sever-bleed + corruption + stagger,
+all shape-distinct at phone size (later-form icons with their forms).
 
 ## 12. Ticket checklist
 

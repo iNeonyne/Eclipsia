@@ -1,8 +1,8 @@
 # 28 — Engine Deep Dive: Blazium / Godot for HD-2D Mobile
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Blazium engine truth for HD-2D cast + 3D town. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: Blazium engine truth for HD-2D cast + 3D town. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict in one page
 
@@ -610,16 +610,16 @@ single biggest cost. Render scale 0.75 → 1.86 Mpx (−44%); 0.66 → ~1.44 Mpx
 | Worst-case view (town/combat) | 60 FPS mode | 120 FPS mode |
 |---|---|---|
 | Draw calls/frame incl. shadow/UI/VFX | (BOUNDARIES pointer) | (BOUNDARIES pointer) |
-| Visible triangles pre-shadow/prepass | ≤ 500k | ≤ 300k |
-| `RENDER_TOTAL_PRIMITIVES_IN_FRAME` | ≤ 1.2M | ≤ 750k |
+| Visible triangles pre-shadow/prepass | ≤ 250k (BOUNDARIES/41) | ≤ 250k, tighter only on device proof |
+| `RENDER_TOTAL_PRIMITIVES_IN_FRAME` | ≤ 750k design; >750k review, >1.2M ship-block unproven (BOUNDARIES/41) | ≤ 750k |
 | 2D cast sprites on screen | ≤ 12 | ≤ 8 |
 | Shadow-casting dynamic lights | 1 dir + ≤2 local | 1 dir only |
-| 3D render scale | 0.85–1.0 | 0.66–0.8 |
+| 3D render scale | 52 §9.1 presets (Medium 0.67, design range 0.67–0.85) | 0.66–0.8 experimental |
 | Resident texture VRAM (streamed set) | ≤ 350 MB | same |
 
 Cast has no triangle budget (256×384 sprites; atlas budget in 41).
-3D per-asset triangles: modular building piece 300–2.5k, prop 100–1.5k,
-vegetation card-based ≤1k. Hit draw-call budget (BOUNDARIES pointer)
+3D per-asset triangles: 41 §5.1 is the only per-asset table
+(pointer — no second ranges here). Hit draw-call budget (BOUNDARIES pointer)
 via shared materials/atlases, merged static HLOD per chunk, MultiMesh
 repeats, visibility ranges, few pooled transparent VFX. Count UI too.
 

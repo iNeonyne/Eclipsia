@@ -152,7 +152,8 @@ never compose final music for an undesigned space and hope.
 | # | Output | Format / where |
 |---|---|---|
 | 1 | Audio design doc / "audio bible" | Sonic identity (3 adjectives), music state table, SFX taxonomy, bus layout, loudness target, naming convention, budgets — settled *before* asset production (S) |
-| 2 | Music deliverables | Stems/layers per state (same tempo/key/length within a set), loop points documented, stingers, intro/outro segments; project files (LMMS) + exported WAV masters |
+| 2 | Music deliverables | Stems/layers per state (same tempo/key/length within a set), loop points documented, stingers, intro/outro segments; source project/preset files from the installed route (rfxgen/ffmpeg;
+LMMS/Audacity NOT INSTALLED) + exported WAV masters |
 | 3 | SFX deliverables | WAV masters (48 kHz/24-bit archive, S), variation pools per event, provenance/licence note per non-original sound |
 | 4 | Ambience deliverables | Beds (looping, crossfade-safe) + spot emitters per zone, zone/trigger map handed back to Level |
 | 5 | Implementation | Bus layout in project, `Audio` autoload/singleton API (`play_sfx(id)`, `set_music_state(name)`, `set_volume(bus, linear)` pattern, S), event table mapping code events → sounds, parameters |

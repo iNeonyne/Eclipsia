@@ -1,8 +1,8 @@
 # 12 — Blender 3D Modeling Deep Reference (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 12 — deep Blender technique for town/props. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 12 — deep Blender technique for town/props. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 > Summary: Purpose and scope; The mental model (read this first); Pipeline stages and gates; Scale, proportions, pivots; Blockout craft; Topology deep dive; Hard surface vs soft surface; Bevels and normals (shading craft); Modifier catalogue (what to reach for); Sculpting; Retopology deep dive; UV unwrapping deep dive; Baking deep dive; Texture painting (in Blender).
 
@@ -1218,7 +1218,7 @@ full chain; Elyra/cast = 2D sprite production (02/121), never this
 
 - **Greybox from the kit itself:** lock grid module, pivot convention,
   texel density first; block out with kit proxies so final pieces swap
-  in without rebuilding the level [S41]. Eclipsia: 64 px/m [superseded → 128 px/m town] lock.
+  in without rebuilding the level [S41]. Eclipsia: locked 128 px/m town density (04/BOUNDARIES).
 - **Trim sheets + tiling + decals + vertex paint:** one shared sheet
   mapped by UV bands gives dozens of objects one material/draw call;
   tiling carries large flats, decals/vertex colour break repetition

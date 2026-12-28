@@ -1,8 +1,8 @@
 # 63 — Character Arcs & Antagonist Design: Earning Change in Playable Scenes
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Character arcs over chapters, antagonist dramaturgy, arc quotas/ledgers. 18 owns boss mechanics, 31 owns look. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/02 + roles/13; unblock = named evidence in body.
+> Owner: Character arcs over chapters, antagonist dramaturgy, arc quotas/ledgers. 18 owns boss mechanics, 31 owns look. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = roles/02 + roles/13; unblock = named evidence in body.
 
 **63 resolution — Corvin decision (canon-consistent):** **Corvin LIVES.** Defeated Ch.9, not killed; enhancements burn out, Selene strips office, confined to guarded waystation service, absent from epilogue table (canon §14.2 + §25.5, superseding older killed text). Ledger/epilogue staging → [65](65-branching-consequence-endings.md); this file owns arc sheets/quotas only.
 

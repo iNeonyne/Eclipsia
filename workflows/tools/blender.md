@@ -110,7 +110,8 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
 1. Brief      ticket + playbook 02/03/12 section: silhouette, dimensions
               (metres, module grid), tri budget, texture size/density,
               origin/pivot rule, naming. No brief = no modelling.
-2. Blockout   scripted primitives or Sculta reference; proportions
+2. Blockout   scripted primitives / Blender reference (Sculta deleted,
+              NOT INSTALLED — not a route); proportions
               checked against Elyra scale figure + iso camera framing.
 3. Model      bpy script (versioned .py beside the .blend) and/or GUI
               session under Xvfb for judgement-heavy shaping. Save

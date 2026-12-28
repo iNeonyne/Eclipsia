@@ -1,8 +1,8 @@
 # 24 — Shader & Lighting: HD-2D Cast in 3D Isometric Town
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: shader/lighting for HD-2D cast in 3D town under gl_compatibility. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: shader/lighting for HD-2D cast in 3D town under gl_compatibility. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 ## Renderer lock (fact-checked)
 
@@ -646,9 +646,9 @@ Extends workflow 08; shader-specific discipline:
   (§11), prewarm combat materials before fights (first-use hitch).
 - [ ] **Vertex cost:** hull outlines (props only) + shadow + main pass;
   cast sprites are quads — keep shadow casters simplified.
-- [ ] **Resolution scale** is the big lever: 3D scale High 1.0 /
-  Medium 0.85 / Low 0.67–0.75, bilinear (FSR Forward+-only, unavailable)
-  `[Sourced, workflow 08]`; UI native. Pixel textures tolerate
+- [ ] **Resolution scale** is the big lever: preset ladder owned by
+  52 §9.1 (Medium 0.67; BOUNDARIES design range 0.67–0.85), bilinear
+  (FSR Forward+-only, unavailable); UI native. No second ladder here. Pixel textures tolerate
   scale-down better than PBR detail — use that.
 - [ ] **Quality tiers** map to: resolution scale, MSAA 2×/off,
   shadow atlas 2048/1024, shadow distance, real lamp count,

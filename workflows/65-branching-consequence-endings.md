@@ -1,8 +1,8 @@
 # 65 — Branching, Consequence & Endings: Choice Architecture for a Fixed Story
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Branching strategy, long-range payoff ledger, endings/epilogue design. 13 owns choice classes, 20 save format. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/02 + roles/13; unblock = named evidence in body.
+> Owner: Branching strategy, long-range payoff ledger, endings/epilogue design. 13 owns choice classes, 20 save format. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = roles/02 + roles/13; unblock = named evidence in body.
 
 **65 resolution — Corvin decision (canon-consistent):** **Corvin LIVES** (defeated Ch.9, not killed, office stripped, waystation confinement; canon §14.2/§25.5). This file is the **single owner** of payoff ledger + epilogue staging for 62–66; siblings point here, do not restate.
 

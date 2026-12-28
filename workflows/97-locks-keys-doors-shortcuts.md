@@ -1,7 +1,7 @@
 # 97 — Locks, Keys, Doors & Shortcuts
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns door/gate states+shortcuts (21 macro gating, 71 key items, 80 secrets). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: this file owns door/gate states+shortcuts (21 macro gating, 71 key items, 80 secrets). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 97 maker; unblock = named evidence in body.
 
 ## 0. Verdict

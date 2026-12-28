@@ -1,8 +1,8 @@
 # 73 — Corruption System: Design, Production, and Chapter 1 Scope
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Corruption system: stage ladder, spread/cleanse/sever/absorb rules. 59 owns truth/reveal, 70 shard/absorb presentation. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/02 + roles/04 + roles/13; unblock = named evidence in body.
+> Owner: Corruption system: stage ladder, spread/cleanse/sever/absorb rules. 59 owns truth/reveal, 70 shard/absorb presentation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = roles/02 + roles/04 + roles/13; unblock = named evidence in body.
 
 **73 resolution:** Purple = corruption (+Elyra scarf) only; danger/telegraphs **RED**, white = Elyra/sanctuary; fallen white banners read by damage/absence. Accessibility IN SCOPE (non-colour stage reads mandatory).
 

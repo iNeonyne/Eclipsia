@@ -28,6 +28,11 @@ stubs deleted 2026-12-28) — narrative, HD-2D cast, VFX, pipeline and accessibi
 
 ## Ownership matrix — roles × coverage topics 61–121
 
+Topics 01–60: accountable role = the ROUTER.md Role column for that
+topic's route (every topic is routed; verified cycle 5) plus the role
+purpose above — this matrix only extends coverage to 61–121, it does
+not replace ROUTER accountability for 01–60.
+
 Roles own RACI/handoffs; topics own rules/numbers (BOUNDARIES).
 Coverage ownership (accountable role per subject; topic files own
 numbers): writer/narrative → role 02 (13 continuity, 09 surfaces);
@@ -52,6 +57,6 @@ role 12 (01 delivery, 11 QC, 16 topology); accessibility → role 09
 | [12](12-performance-release.md) | performance/release + pipeline/tools | 68, 69, 72, 83, 84, 86, 87, 91, 100, 102, 103, 109, 111–115, 117, 118 |
 | [13](13-docs-continuity.md) | docs/canon continuity | 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity) |
 | [14](14-team-making.md) | team making+leading, single RACI/capacity truth | 62, 66, 68, 74, 84, 88, 98, 104, 112, 114 |
-| [16](16-agents-game-making.md) | agent orchestration/pipeline | 66, 68, 70, 74, 84, 104, 112, 114–120 (agent pipeline incl. sprite cleanup) |
+| [16](16-agents-game-making.md) | agent orchestration/pipeline | 66, 68, 70, 74, 84, 104, 112, 114–121 (agent pipeline incl. sprite cleanup/contract routing) |
 | [17](17-playbook-scout.md) | playbook gaps/index hygiene | 61–121 (whole range for gap/overlap audit; esp. 67, 69–74, 84, 112, 114, 120, 121) |
 | [18](18-balance-designer.md) | balance coherence | 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110 |

@@ -1,8 +1,8 @@
 # 78 — Cooking, Food & Rest (Elyra learns to enjoy eating)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Cooking/food/rest: Ch1 cooking at Second Bowl + sanctuary hearths, meal buffs only, 7 recipes, sanctuary-only rest heal. 71 owns items/draught cap, 19 prices, 72 phases, 20 save. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: Cooking/food/rest: Ch1 cooking at Second Bowl + sanctuary hearths, meal buffs only, 7 recipes, sanctuary-only rest heal. 71 owns items/draught cap, 19 prices, 72 phases, 20 save. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 **78 resolution (71 vs 78):** **Ch1 cooking single truth (71 = 78): cooking exists in Ch1 at exactly two hearths — the Second Bowl hearth and the sanctuary hearth; 7 recipes (Alba soup, orchard pie, ford fish, banner stew, herb tea, Maren's plant broth, 1 secret recipe); meals give buffs only, never heal; rest heals at sanctuary only (plus limited draughts, PB-D9). No field cooking, no inn/home/campfire heal.** Healing = sanctuary rest + limited draughts (71 owns draught item/cap); meals never heal and never gate main-path healing. No hunger punishment.
 
@@ -47,7 +47,7 @@ while app backgrounded.
 | Sharp | shard-charge / cooldown small gain | 76 resource class, one source |
 | Steady | poise/stagger resist small | 76; never immunity |
 | Warm | corruption buildup slower | 73; never plaza-style immunity |
-| Restful | sanctuary rest also clears a status | convenience, not power |
+| Restful | meal buff persists through sanctuary rest (base rest already clears statuses, §4) | convenience, not power |
 
 - Buffs are **horizontal comfort**, sized so 48 balance assumes
   *no meal* — a meal is margin, not entry ticket (34 difficulty).

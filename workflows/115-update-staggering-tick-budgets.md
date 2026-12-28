@@ -1,7 +1,7 @@
 # 115 — Update Staggering & Tick Budgets
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: per-system update scheduling (tick rates/time-slicing/ms budgets). Neighbours: 08/52 perf, 17 AI, 47 NPC, 86 wildlife, 119 fixed tick. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: per-system update scheduling (tick rates/time-slicing/ms budgets). Neighbours: 08/52 perf, 17 AI, 47 NPC, 86 wildlife, 119 fixed tick. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 115 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -18,7 +18,10 @@ spread across frames so no single frame pays for everything.
   ambient NPCs 10 Hz near / 4 Hz neighbour ring ≤0.3 ms;
   wildlife 8 Hz / 2 Hz ≤0.2 ms; VFX logic ≤1.0 ms; streaming/
   spatial-index upkeep ≤0.5 ms; audio logic ≤1.0 ms (109).
-  Total staggered (non-combat) work ≤2.5 ms in any frame;
+  Per-system figures are ceilings, not simultaneous entitlements:
+  total staggered (non-combat) work ≤2.5 ms in any frame is the
+  binding aggregate (ceilings sum above it; shed order below
+  enforces the aggregate, TB1 measures aggregate + ceilings);
   over-budget shed order: wildlife → ambient → dormant →
   alerted rate, never combat/telegraph/Elyra. Move speed
   4.5 m/s and 200 ms input buffer are never tick-quantised.

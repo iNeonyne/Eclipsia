@@ -1,8 +1,8 @@
 # 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 Researched 2026-12-27. Locks = BOUNDARIES PB-D1–PB-D15 (header); Chapter 1 (Briarford/West) first, vertical slice next.
 
@@ -52,7 +52,7 @@ Colour law = BOUNDARIES PB-D4/PB-D5 (navy/blue violation; purple corruption; whi
 
 ### 1.3 The camera fact that shapes everything
 - Ortho camera `size` **~9 m** locked (PB-D7; supersedes old 10–14/size-12 proposals). Zoom = `size`, not camera distance.
-- Consequence 1 — **screen ground area roughly constant**: at size ~9, landscape 16:9–20:9, visible patch ≈ **16–20 m wide × ~15.6 m deep** (9/sin 35.264°) `[derived — measure in real rig]`. §9 budgets are per that patch and must be re-derived from it (they were drafted at size 12; counts stay [Proposal] until re-derived + device proof).
+- Consequence 1 — **screen ground area roughly constant**: at size ~9, landscape 16:9–20:9, visible patch ≈ **16–20 m wide × ~15.6 m deep** (9/sin 35.264°) `[derived — measure in real rig]`. §9.1 counts were re-derived for that patch 2026-12-28 (size-12 draft ×0.5625); they stay [Proposal] until device proof.
 - Consequence 2 — **distance LOD barely varies across one screen** (ortho): LOD/impostors earn keep at streaming ring/backdrop, not top-vs-bottom of view; prefer chunk-ring distance-to-Elyra over `visibility_range_end` (§8.3).
 - Consequence 3 — **player sees tops**: canopy/hedge tops and grass-tip colour carry the read; budget effort accordingly (§5).
 ---
@@ -341,18 +341,18 @@ Assumes §1.3 screen patch, combat happening, plaza/street/field worst case. Low
 
 | Class | Instances on screen | Tris each (LOD0) | Tris subtotal |
 |---|---:|---:|---:|
-| Trees (all variants) | ≤ 24 | ≤ 800 | ≤ 19,200 |
-| Bushes/hedge segments | ≤ 60 | ≤ 200 | ≤ 12,000 |
-| Grass tufts | ≤ 1,500 | ≤ 18 (9 blades × 2) | ≤ 27,000 |
-| Flowers (patch instances) | ≤ 250 | ≤ 8 | ≤ 2,000 |
-| Ferns/undergrowth cards | ≤ 120 | ≤ 14 | ≤ 1,680 |
-| Reeds/crops (when present, replaces grass share) | ≤ 800 | ≤ 12 | ≤ 9,600 |
-| **Vegetation total** | — | — | **≤ ~60,000 tris** |
+| Trees (all variants) | ≤ 14 | ≤ 800 | ≤ 11,200 |
+| Bushes/hedge segments | ≤ 34 | ≤ 200 | ≤ 6,800 |
+| Grass tufts | ≤ 850 | ≤ 18 (9 blades × 2) | ≤ 15,300 |
+| Flowers (patch instances) | ≤ 140 | ≤ 8 | ≤ 1,120 |
+| Ferns/undergrowth cards | ≤ 68 | ≤ 14 | ≤ 952 |
+| Reeds/crops (when present, replaces grass share) | ≤ 450 | ≤ 12 | ≤ 5,400 |
+| **Vegetation total** | — | — | **≤ ~35,500 tris** |
 
-- 60k ≈ 24% of the 250k visible-tris design target `[local 41]` — vegetation is the biggest single environment consumer and must not starve characters/combat. If a scene needs more, it takes from backdrop/props with a written reason, not silently.
+- ~35.5k ≈ 14% of the 250k visible-tris design target `[local 41]` (counts re-derived 2026-12-28 for ortho ~9 patch: size-12 draft × (9/12)² = ×0.5625, rounded; density per m² unchanged, §9.3 chunk caps unaffected) — vegetation is the biggest single environment consumer and must not starve characters/combat. If a scene needs more, it takes from backdrop/props with a written reason, not silently.
 - **Vegetation draw calls ≤ 20** in worst screen `[Proposal]`: ~4–9 chunks × 2–3 kinds + hero trees + backdrop. Exceeding it means chunking/material discipline broke (§8.1), not that the budget is wrong.
 - **Card screen coverage:** alpha-card plants (fern/flower/reed/ivy) together cover **≤ 15% of screen pixels** in worst view, overdraw debug view mostly ≤ 2–3 layers over characters `[Eclipsia proposal, aligned with local 15 transparent-coverage discipline]`. Solid canopy coverage is opaque and exempt from this cap but bound by occlusion rules (§10).
-- Shadow pass: only trees/bushes/hedges cast (§6.4); their tris count again in shadow rendering — rendered primitives budget is `41 §5.2`, vegetation casters ≤ 30k tris `[Proposal]`.
+- Shadow pass: only trees/bushes/hedges cast (§6.4); their tris count again in shadow rendering — rendered primitives budget is `41 §5.2`, vegetation casters ≤ 18k tris `[Proposal]` (trees+bushes share at ortho ~9).
 
 Sanity check against sourced calibration: realistic hero trees run 9,000–26,000 tris with 2048px atlases `[Sourced: Mint foliage guide, accessed 2026-12-27]` — Eclipsia's ≤800-tri pixel tree is two orders of magnitude below that, which is correct for iso phone scale and must not creep upward "for quality". Quality here is silhouette, palette and placement.
 
@@ -510,14 +510,14 @@ Status language `[local 41 §11]`: **PASS** = checked with evidence (capture/pro
 | **V7 States** | Season/story tint swap, corruption stages, sanctuary restoration, night read | Before/after captures per state; colour-law check (no purple/white-crystal violations) |
 | **V8 Streaming** | Chunk ring load/unload, no pop-in at screen edge, deterministic return identical, backdrop never walkable-looking | Boundary-crossing capture + bake determinism log (`26`/`20`) |
 
-Current status at writing (2026-12-27): **V1–V8 all NOT RUN** — no vegetation assets, scatter bake or device profile exist yet under this playbook. Chapter 1 vegetation is not final, not candidate, not started; this file is the plan it will be built and judged against. Any status claim beyond NOT RUN needs the evidence column filled.
+Current status at writing (2026-12-27; re-verify before quoting, NOT-RUN aging per BOUNDARIES rule 7, owner 45): **V1–V8 all NOT RUN** — no vegetation assets, scatter bake or device profile exist yet under this playbook. Chapter 1 vegetation is not final, not candidate, not started; this file is the plan it will be built and judged against. Any status claim beyond NOT RUN needs the evidence column filled.
 
 ### Checklists (copy into tickets)
 **Maker — per species/batch:** brief with budgets ☐ construction per §3.2 ☐ tight cards/binary alpha/dilation ☐ vertex-colour contract ☐ one shared material/atlas ☐ collision/shadow/fade decisions ☐ GLB validator green ☐ strip-scene + gameplay captures day/night/wind ☐ counts vs §9 recorded ☐ **Independent code/technical QC only:** re-run validator ☐ counts/profile re-run for batch gate ☐ PASS/FAIL/NOT RUN/BLOCKED per technical gate with evidence links ☐ **User look verdict (art):** captures at gameplay zoom on phone resolution ☐ readability questions (§10.3) ☐ keep-clear/colour-law look ☐ **Per area:** ecotope/species list ☐ authored beats placed ☐ scatter bake within chunk budgets ☐ transition corridors ☐ arena/path/plaza keep-clear verified in playtest ☐ backdrop/gating read ☐ worst-screen profile ☐
 
 ## 16. Open decisions (for Neonyne / studio — not assumed)
 1. **Canopy construction** — solid vs card, decided by §4 A/B test evidence, not preference. Until then: NOT RUN.
-2. **Landscape confirmation** — ortho size ~9 m is locked (PB-D7); §9.1 counts drafted at size 12 must be re-derived for the §1.3 patch before they can PASS.
+2. **Landscape confirmation** — ortho size ~9 m is locked (PB-D7); §9.1 counts re-derived for the §1.3 patch 2026-12-28; PASS still needs device profile (V5), not arithmetic.
 3. **Texel density** — 128 px/m town (BOUNDARIES; 64 superseded); atlas cells/card chunkiness authored to it, 04 owns any reopening.
 4. **Grass player-bend** (§7.1) — in or out for Chapter 1/vertical slice; cost is one uniform + shader branch, risk is telegraph noise.
 5. **Per-instance canopy fade** for instanced groves (§10.2) — prototype shader route or accept placement-only solution.

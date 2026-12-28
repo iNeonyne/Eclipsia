@@ -1,8 +1,8 @@
 # 61 — Enemy & Creature Roster Design
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Roster owner: which enemies/creatures exist, combat jobs, composition, corruption stages, per-enemy cost. Ch1 proposal: 7 regular types + elite/rare/boss family reuse. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/04 + roles/05; unblock = named evidence in body.
+> Owner: Roster owner: which enemies/creatures exist, combat jobs, composition, corruption stages, per-enemy cost. Ch1 proposal: 7 regular types + elite/rare/boss family reuse. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = roles/04 + roles/05; unblock = named evidence in body.
 
 **61 resolution:** Enemies are **2D sprites** (HD-2D cast family, 256×384 frame contract 8/16 dirs) — production spec pointer: **[121](121-hd2d-sprite-cast-contract.md) (new enemy-sprite spec)**; no 3D enemy models/rigs/skinning. Telegraphs are **RED** (fill+edge+pose/audio); purple = corruption/scarf only, never danger. White/red-cross heraldry replaces all former banner colour. Damage robotics LOCKED for Elyra; black cloth gloves with gold trim (torn by damage).
 
@@ -557,7 +557,7 @@ Failing ROS1–ROS3 blocks "final" for the type; failing ROS4–ROS7 blocks chap
 | OD-4 | Chapter 3 dragon-like monster: placement, foreshadowing line, lesser wyrm-thing approval (§8.3) | writers + [59](59-lore-worldbuilding-canon-continuity.md); canon gate | Chapter 2 roster lock |
 | OD-5 | Church/human hunter enemies: who, why, from which chapter (§4.3) | writers; canon gate | Chapter 3 roster lock |
 | OD-6 | Grave Mites origin and tone (carrion creature vs corrupted pest) | writers | Mites final art |
-| OD-7 | Banner heraldry: white/red-cross cloth (locked palette) | writers/art 31 | Warden/Standard final art |
+| OD-7 | Banner heraldry: RESOLVED — white/red-cross replacement decided (studio LEDGER D14, BOUNDARIES approvals record; PB-D4/PB-D5 palette) | writers/art 31 apply, no open decision | Warden/Standard final art |
 | OD-8 | Sniper/summoner/splitter exact Chapter 2 forms (South family) | roster + writers | Chapter 2 planning |
 | OD-9 | Elite marking language that spends no reserved colour (§6.8) | art [30](30-art-direction-bible.md) / [31](31-character-design.md) | elite production |
 | OD-10 | Measured agent production unit (§9.4) after first finished enemy | studio integrator | any roster growth ticket |

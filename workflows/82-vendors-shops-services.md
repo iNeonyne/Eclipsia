@@ -1,7 +1,7 @@
 # 82 — Vendors, Shops & Services
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns vendors/shops/service presentation+stock (95 sanctuary services, 93 repair rules, 19 prices, 71 items). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: this file owns vendors/shops/service presentation+stock (95 sanctuary services, 93 repair rules, 19 prices, 71 items). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 82 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -19,13 +19,13 @@ gear shop ever [Canon no conventional gear].
 |---|---|---|
 | General stall | consumables, ingredients (78) | Briarford market, restoration-linked (79) |
 | Repairer stall | presents repair service (rules/outputs: 93), project help (79) | artificial-being repairer is a story person, not a menu |
-| Inn / hearth | NPC-served meals, rumours (78/13); player cooking Ch1 = sanctuary only (95/78) | Second Bowl is the Ch1 heart; inn meal = buff, not HP heal (96) |
+| Inn / hearth | NPC-served meals, rumours (78/13); player cooking Ch1 = Second Bowl + sanctuary hearths only (78 single truth; 95 sanctuary services) | Second Bowl is the Ch1 heart; inn meal = buff, not HP heal (96) |
 | Travelling trader | rotating regional goods, rare ingredient | appears by phase/route (47/72), cart-home flag exists in quest data |
 | Faction service | archive, blessing, passage (81) | standing-gated, often non-coin cost |
 | Sanctuary keeper | — not a vendor; sanctuary services owned by 95 (pointer only) | never sells power; no shop UI at sanctuary |
 
 Services are verbs with scenes where it matters (repair = short
-beat + bark), instant where it doesn't (buy draughts up to carry cap, 96). No service
+beat + bark), instant where it doesn't (refill Alba's flask charges up to cap, 71 item / 48 numbers / 96 source pool). No service
 requires a minigame; no haggling system in Chapter 1 [Proposal] —
 prices are honest, standing/quests change them (81), players don't
 argue with a slider.
@@ -42,9 +42,9 @@ argue with a slider.
 - **Never sold:** unique secret rewards (80), recipes (78 learned
   from people), key items, skill unlocks, gear, corruption goods
   in Briarford plaza [Canon]. Healing is LOCKED: sanctuary rest +
-  limited draughts only (96 owns caps; 93 crafting feeds same pool).
-  Draught stock here is capped per restock [Proposal: 3] so vendors
-  cannot bypass the cap.
+  limited draughts only (71 flask item, 48 cap numbers, 96 source
+  pool; 93 alchemy refills the same charges). Vendors refill flask
+  charges to cap only — no draught stockpile to bypass the cap.
 - Sell-back: player can sell consumables/ingredients at a loss
   (19 rate); quest/key/recipe items unsellable; selling a gift from
   a named NPC triggers a bark if witnessed (81 deed, small).
@@ -100,7 +100,7 @@ Owner: 82 maker; checker ≠ maker (independent code QC for code/proof; art look
 
 - VD1 Ch1 vendor list = the 4 named in §9, keepers carded, routines placed.
 - VD2 stock/state/price validator + economy sheet signed (19/48).
-- VD3 buy/sell/undo phone capture; ≤2 menu depth, ≤3 taps to buy 1 draught, undo toast 5 s.
+- VD3 buy/sell/undo phone capture; ≤2 menu depth, ≤3 taps to refill flask, undo toast 5 s.
 - VD4 restoration/standing stock changes visible + explained.
 - VD5 exploit simulation: no infinite coin/consumable loop.
 - VD6 closed-shop and keeper-absent states honest in capture.

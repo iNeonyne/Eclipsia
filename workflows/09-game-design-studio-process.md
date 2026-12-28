@@ -1,8 +1,8 @@
 # 09 — Game Design Studio Process: GDD + Preproduction
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 09 — game design process, pillars, GDD, slice content. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 09 — game design process, pillars, GDD, slice content. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -154,7 +154,7 @@ Owner: [name/role] | Version: [x.y] | Last updated: [YYYY-MM-DD] | Status: Conce
 - Story structure (acts/chapters, main quest chain):
 - Regions/zones (count + one line each):
 - Main characters (one line + link to character page):
-- Dialogue format (text only?), localisation plan:
+- Dialogue format (text only?): (localisation excluded, BOUNDARIES rule 6 — never re-propose)
 
 ## 6. Level / content structure
 - World structure (open / hub / mission / chapter):
@@ -180,7 +180,7 @@ Owner: [name/role] | Version: [x.y] | Last updated: [YYYY-MM-DD] | Status: Conce
 - Pipelines (art, level, dialogue, build):
 - Save system, offline/online, backend (or none):
 - Performance budgets: quote only the BOUNDARIES authoritative perf table
-  (draws ≤120/>150/>300, tris ≤250k, primitives ≤750k; owners 52/41/29/08) —
+  (BOUNDARIES PB-D15 draw tiers + perf table; owners 52/41/29/08) —
   never a second budget table in a GDD/spec:
 
 ## 10. Scope & production plan
@@ -464,7 +464,7 @@ Decisions: fix / adjust / cut / retest — owner + date
 | **Publisher/demo slice** | Built to impress a meeting/screenshot, not to be played | Honest playable build first, capture second; stranger installs and plays it |
 | **Vague done** | "Combat feels good", "nearly done" meaning 3 different things | Binary exit criteria a stranger can mark pass/fail |
 | **Playtesting opinions** | Asking friends "was it fun?", helping testers, reusing testers for onboarding | One question, fresh target players, silent observation, behaviour over words |
-| **Designing in prose** | Balance/lore/dialogue all in paragraphs; numbers unfindable | Balance = tables/diagrams; dialogue = localisation tables; narrative = wiki |
+| **Designing in prose** | Balance/lore/dialogue all in paragraphs; numbers unfindable | Balance = tables/diagrams; dialogue = string/ID tables (56; localisation excluded); narrative = wiki |
 | **No decision trace** | Same idea re-pitched monthly; nobody knows why combat works this way | Decision log + cut list with reasons, append-only |
 | **Skipping preproduction** | Full content production before loop/art/tech are proven; expensive rework | Small prepro team, prototypes, slice, then scale content |
 | **Alpha/beta drift** | New features in beta; content added after "lock" | Publish phase exit criteria; formal change process after alpha |

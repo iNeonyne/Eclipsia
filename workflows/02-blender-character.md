@@ -1,8 +1,8 @@
 # 02 — Sprite-Cast Production: Detailed 2D Cast for the 3D Iso Town (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 02 — sprite-cast production. Blender town/props stay 03/12; look/identity 31; pixel craft 04; rig/animation 05. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 02 — sprite-cast production. Blender town/props stay 03/12; look/identity 31; pixel craft 04; rig/animation 05. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
 
@@ -45,10 +45,9 @@ executes them repeatably.
 
 ## Tools (installed truth)
 
-Installed locally: Blazium 0.9.149, Blender, Git LFS, JDK 17, Android
-SDK/adb, ImageMagick, gitleaks, Unfaker, Tiled, Python+Pillow, ffmpeg,
-ripgrep, Node, and `tools/bin` (gdtoolkit, godot_universal_spritepacker, oxipng, pngquant,
-gltfpack, glTF-Transform, KTX, rfxgen, actionlint, shellcheck, pre-commit).
+Tool status truth = BOUNDARIES Tool Status (single source; do not
+restate the installed list here). This file uses: Unfaker, Python+Pillow,
+ImageMagick, `~/workspace/tools/bin/godot_universal_spritepacker`, Blazium capture.
 
 - **Drawing/cleanup:** generated or hand-authored source art cleaned with
   **Unfaker** (fake-pixel cleanup; **Pixel Snapper is BANNED — mention only
@@ -59,8 +58,7 @@ gltfpack, glTF-Transform, KTX, rfxgen, actionlint, shellcheck, pre-commit).
   only where palette/alpha checks still pass.
 - **Preview/proof:** Blazium real-renderer capture at gameplay zoom in the
   town scene (01 §11), phone aspects. No mock/PIL composite as visual proof.
-- **NOT installed:** Krita, Inkscape, Audacity, LMMS, Material Maker,
-  LibreSprite, laigter, sox, astcenc. Never claim them; routes below use
+- **NOT installed** (BOUNDARIES list): never claim them; routes below use
   only the installed set. A missing free tool is a tools ticket, not a
   reason to invent a command.
 

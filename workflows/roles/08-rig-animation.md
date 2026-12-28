@@ -160,7 +160,7 @@ not asserted.
   sets, budgeted separately. Maren's corrupted arm animates as its
   own tell in epilogue variants.
 - **Combat readability:** ≤6 enemies, ≤3 telegraphs, soft auto-aim,
-  buffer 200 ms; white/purple/red RED telegraph language; cooking
+  buffer 200 ms; RED shape+colour telegraphs, never purple fill (PB-D5); cooking
   Ch1 interact clips and sanctuary/draught healing clips are Ch1
   scope, not polish-later.
 - **Mobile:** `gl_compatibility`, mobile-only; performance claims

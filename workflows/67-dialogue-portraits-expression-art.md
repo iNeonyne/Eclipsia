@@ -1,8 +1,8 @@
 # 67 — Dialogue Portraits & Expression Art (2D portraits LOCKED)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Dialogue portraits & expression art: 2D portraits LOCKED, expression counts, consistency, pipeline/atlas/import, cost. 31 look, 30 palette, 13 words, 55 staging, 16 layout. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: Dialogue portraits & expression art: 2D portraits LOCKED, expression counts, consistency, pipeline/atlas/import, cost. 31 look, 30 palette, 13 words, 55 staging, 16 layout. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 **67 resolution:** **2D portraits LOCKED** — detailed 2D dialogue portraits matching the 2D cast; **no 3D-render portraits**, no decision-blocked options. Elyra: black cloth gloves with gold trim, damage robotics LOCKED, white crystals never purple, white/purple/red only. Production with installed tools only (Python+Pillow/ImageMagick/Unfaker/Blazium import); Krita/Inkscape NOT installed, never prescribed.
 
@@ -182,7 +182,7 @@ PASS requires evidence (capture/parade/device result) attached to the ticket; ma
 
 ## 14. Open decisions — exact asks for Neonyne
 
-1. **Portraits at all?** Options: (i) stay A+E nameplate+staging, (ii) adopt after proof, (iii) defer decision to Chapter 2. Recommendation [Proposal]: (ii) proof now, decide on evidence; Chapter 1 ships A+E either way.
+1. **Portraits exist: RESOLVED** (PB-D10 detailed 2D, never 3D-render; §0/§4). Open only: Ch1 proof-set scope/timing (§11) vs nameplate+staging fallback for crowd/missing frames — proof + Neonyne look verdict decide scope, not existence.
 2. Route: RESOLVED 2D portraits (section 4); no open route decision.
 3. **Tier scope:** named T2+ only, or named T1+T2+? Recommendation: T2+ first, extend to T1 only if G5 shows confusion there.
 4. **Expression counts:** §5 sets (8/7/5/2/0) or smaller (6/5/4/0/0)? Recommendation: §5 for hero/major, smaller is acceptable if proof timings blow §10.

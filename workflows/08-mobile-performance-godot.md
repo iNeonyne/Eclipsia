@@ -1,8 +1,8 @@
 # 08 — Mobile Performance for Godot / Blazium 3D
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 08 — mobile performance proof/profiling gate. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 08 — mobile performance proof/profiling gate. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
 
@@ -56,21 +56,21 @@ rendering/environment/ssil/quality=0
 ```
 
 - [ ] Glow/bloom: off or minimal by default; emissive materials + halo sprites fake crystal glow first. Fullscreen post multiplies pixel work `[Sourced, general mobile]`.
-- [ ] AA: test MSAA 2× on device (near-free on some tiled GPUs, restrictions apply `[Sourced]`) vs FXAA vs none-with-pixel-look. Pixel-style route (workflow 01 §8) may want AA off — decide from moving capture, not stills.
+- [ ] AA: test MSAA 2× on device (near-free on some tiled GPUs, restrictions apply `[Sourced]`) vs none-with-pixel-look. FXAA/SMAA/TAA do not exist in gl_compatibility (24/28/52) — never put them in a test matrix. Pixel-style route (workflow 01 §8) may want AA off — decide from moving capture, not stills.
 - [ ] Frame cap: `Engine.max_fps = 60` baseline `[Sourced]`; 120 FPS is a high-end option only if frame time + thermals prove it (120 FPS = 8.3 ms budget, 60 = 16.6 ms, 30 = 33.3 ms `[Sourced]`). Uncapped chasing refresh rate burns battery → throttling spikes that look like random lag `[Sourced]`. Expose 30/60/(120 if proven) in settings.
 - [ ] Physics ticks: one guide suggests 30/s `[Sourced]`, but Eclipsia combat (dash, shard hits, input buffer) may need 60. `[Proposal — budget]` Start 60, profile physics time; only drop ticks with a combat-feel test, never as a blind "mobile tweak".
-- [ ] 3D resolution scaling: Bilinear available in all renderers; FSR 1.0/2.2 are Forward+-only `[Sourced]` — on gl_compatibility, scaling = bilinear (or nearest-style integer scaling if the build proves support). Scale is per-axis: 0.5 scale = ¼ the megapixels (1080p 2.07 MPix → 960×540 0.52 MPix) `[Sourced]`. `[Proposal — budget]` Quality presets: High 1.0, Medium 0.85, Low 0.67–0.75, plus dynamic step-down if sustained frame time misses. UI stays native res.
+- [ ] 3D resolution scaling: Bilinear available in all renderers; FSR 1.0/2.2 are Forward+-only `[Sourced]` — on gl_compatibility, scaling = bilinear (or nearest-style integer scaling if the build proves support). Scale is per-axis: 0.5 scale = ¼ the megapixels (1080p 2.07 MPix → 960×540 0.52 MPix) `[Sourced]`. `[Proposal — budget]` Quality presets are owned by 52 §9.1 (Low 0.50 / Medium 0.67 / High 0.85 / Ultra 1.00; BOUNDARIES design range 0.67–0.85) — do not restate a second ladder here; dynamic step-down if sustained frame time misses. UI stays native res.
 - [ ] Occlusion culling project setting on + baked occluders for town blocks (§6); benefit on gl_compatibility, which has no depth prepass `[Sourced]`.
 
 ### 3. Budgets (guardrails, then device proof)
 
 | Budget | Value | Status |
 |---|---|---|
-| Frame time | 16.6 ms @60 FPS (8.3 @120, 33.3 @30) | `[Sourced]` maths |
+| Frame time | p95 ≤16.7 ms @60 sustained (BOUNDARIES; 8.3 @120, 33.3 @30 maths) | BOUNDARIES |
 | Draw calls | BOUNDARIES.md only (pointer; no restated budget in this file) | Measure worst combat view on device |
 | RAM | ~512 MB mid-range budget / <300 MB total target for safe mid-range in one guide | `[Sourced]` guide values → `[Proposal — budget]` track static+VRAM in overlay, investigate growth, not just absolute |
-| Textures | ≤1024² props, ≤2048² hero/large env; power-of-two; mobile GPUs typically ≤4096² | `[Sourced]` |
-| Dynamic lights | 1 directional (shadowed) + 2–3 dynamic omni/spot visible; shadowed omni ~3–5 / spot ~2–4 caps in lighting guides | `[Sourced]` ranges → `[Proposal — budget]` Briarford night: 1 shadowed directional (moon) max, lamps mostly emissive/fake |
+| Textures | Per-class caps in 41/BOUNDARIES (hero atlas 256², 512 only on proof; lossless pixel/UI/hero, ASTC large tiling only); power-of-two | 41 owns; guide caps ≤1024²/2048² are `[Sourced]` calibration, not Eclipsia budgets |
+| Dynamic lights | 1 directional (shadowed) + ≤2 shadow-casting local lights (BOUNDARIES/41); guide ranges of 2–3 dynamic / 3–5 shadowed omni are `[Sourced]` calibration above the Eclipsia cap | `[Sourced]` ranges → `[Proposal — budget]` Briarford night: 1 shadowed directional (moon) max, lamps mostly emissive/fake |
 | Shadow distance | As short as gameplay allows; example cuts directional max distance 100 → 40, orthogonal single cascade on mobile | `[Sourced]` example → tune to iso view size (camera sees limited ground, shadows beyond view+margin are waste) |
 | Transparent overdraw | Few, small, short-lived | `[Sourced]` principle; shard trails/particles capped in §7 |
 
@@ -176,12 +176,12 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 | Item | Start value | Status |
 |---|---|---|
 | Renderer (Android) | `gl_compatibility` LOCKED | BOUNDARIES lock |
-| Frame budget | 16.6 ms @60 / 8.3 @120 / 33.3 @30 | `[Sourced]` |
+| Frame budget | p95 ≤16.7 ms @60 (BOUNDARIES) / 8.3 @120 / 33.3 @30 maths | BOUNDARIES |
 | Draw calls | BOUNDARIES.md only (pointer) | Measure worst view on device |
 | Shadow atlases | 2048 directional + positional (vs 4096 default) | `[Sourced]` example |
 | Directional shadow distance | ~40 example, orthogonal cascade | `[Sourced]` example, tune to iso view |
-| Resolution scale presets | 1.0 / 0.85 / 0.67–0.75 bilinear | `[Proposal — budget]`; scale maths `[Sourced]` |
-| Texture caps | 1024² props, 2048² hero, POT, ETC2/ASTC + mipmaps | `[Sourced]` |
+| Resolution scale presets | 52 §9.1 ladder (pointer; Medium 0.67) bilinear | `[Proposal — budget]`; scale maths `[Sourced]` |
+| Texture caps | 41 per-class table (pointer); POT; compression per class, never blanket VRAM on pixel atlases | 41/BOUNDARIES |
 | Dynamic lights visible | 1 directional + 2–3 omni/spot | `[Sourced]` guide range |
 | Physics ticks | 60 start (30 only with feel test) | `[Proposal — budget]`; 30 is `[Sourced]` suggestion |
 | Thermal soak | 30 min continuous | `[Sourced]` checklist |

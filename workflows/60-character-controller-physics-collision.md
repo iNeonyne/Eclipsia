@@ -1,8 +1,8 @@
 # 60 — Character Controller, Physics & Collision (3D Movement System)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 60 — Character Controller, Physics & Collision (3D Movement System). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 60 — Character Controller, Physics & Collision (3D Movement System). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 60 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 **Status:** candidate · **Date:** 2026-12-27 · **Chapter 1 first, not ready, Gate 1A 0/2, device NOT
@@ -82,7 +82,7 @@ arena + gates. It does not tune final speeds (25/48 own feel/balance), does not 
 
 ---
 
-## 1. Where we actually are (ground truth, 2026-12-28, HEAD 6dff073)
+## 1. Snapshot (2026-12-28, HEAD 6dff073; re-verify before quoting — dirty worktree differs)
 
 `[Observed]` read-only from HEAD files (dirty worktree ignored);
 nothing was run for this update, so every PHY gate stays NOT RUN —

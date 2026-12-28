@@ -1,8 +1,8 @@
 # 64 — Scene-Writing Craft: Beats, Subtext, Silence, Phone Dialogue
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Scene-level writing craft: subtext, beats, silence, phone dialogue economy. 13 owns the writing system, 55 staging. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/02 + roles/13; unblock = named evidence in body.
+> Owner: Scene-level writing craft: subtext, beats, silence, phone dialogue economy. 13 owns the writing system, 55 staging. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = roles/02 + roles/13; unblock = named evidence in body.
 
 **64 resolution:** Ledger/epilogue → [65](65-branching-consequence-endings.md) pointer only; this file owns scene craft. Accessibility IN SCOPE (readable text, pause/skip, remappable/assist options owned with 16/29 — never excluded).
 
@@ -329,7 +329,7 @@ Each decided via ticket + recorded, not filled by drift; canon/ identity/publish
 - TTS flat-read allowed as diagnostic (§13.6) or banned to avoid VO drift? Spend/tooling gate if any.
 - Human comprehension tester pool for §14 (who, how many, device) vs agent-cohort pre-screen only for Ch.1 internal milestone — readiness claim depends on this answer.
 - Elyra avg-words/line arc targets per chapter (voice widening) — proposal from writing lead, continuity check, not canon.
-- BOUNDARIES/ROUTER/finder/studio sync for Playbook 64 (Scout owns, Lead E checks) — not done in this file. ---
+- BOUNDARIES/ROUTER/finder sync for Playbook 64: done (ownership row + route present, verified cycle 5). ---
 
 ## 20. Sources (researched 2026-12-27, own-wording synthesis)
 

@@ -1,7 +1,7 @@
 # 118 — Pooling & Allocation Discipline
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: object-pool + allocation discipline ONLY. Residency/shader warm-up/hitch = 113 (pointer). Neighbours: 15 VFX, 100 projectiles, 106 feedback, 40 coding. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: object-pool + allocation discipline ONLY. Residency/shader warm-up/hitch = 113 (pointer). Neighbours: 15 VFX, 100 projectiles, 106 feedback, 40 coding. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 118 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -31,7 +31,8 @@ One pool owner per kind; caps are budgets, not suggestions.
   never hold references past return (stale-ref = 104 log).
 
 ## 2. Chapter 1 slice
-Pools for shards/projectiles/telegraphs/feedback in
+Pools for projectiles/telegraphs/feedback in (Elyra's 12 shards
+are persistent separate sprites, 70/121 — never pooled/spawned)
 Briarford combat pocket, warm-up list, exhaustion drill.
 
 ## 3. Ticket checklist

@@ -1,8 +1,8 @@
 # 20 — Save System + World Streaming (in depth)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 20 — save/streaming/transitions implementation. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 20 — save/streaming/transitions implementation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 > Summary: Purpose; When to use / when not; 0. Decision questions (44: decision-first); 1. Reference games — take / adapt / reject; Tools; Part A — Save system; Part B — World streaming; Part C — Transitions and loading UX; Part D — Scope, workflow, testing, gates; Anti-patterns (ban list); Open decisions; Checklist (per save/streaming ticket); 19. Sources (verbatim URLs).
 

@@ -1,7 +1,7 @@
 # 98 — Quest Objective Types & Objective Failure
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns objective types+objective failure (92 death, 87 event-ignore, 13 quest writing, 66 flags). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: this file owns objective types+objective failure (92 death, 87 event-ignore, 13 quest writing, 66 flags). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 98 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -42,4 +42,4 @@ matrix · timer visibility audit · marker-per-type table (46).
 
 ## 4. Gates (NOT RUN)
 Owner: 98 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-OB1 type list closed/validated in data · OB2 protect HP+threat direction visible in phone capture (shape+colour) · OB3 failure retry restores objective-start state, flags unchanged · OB4 0 story soft-locks in reachability audit · OB5 0 hidden timers/fail states · OB6 Ch2 protect: every threat wave answerable with dash/forms in test log (07).
+OB1 type list closed/validated in data · OB2 (DEFERRED with OB6 — 0 protect in Ch1, §2) protect HP+threat direction visible in phone capture (shape+colour) · OB3 failure retry restores objective-start state, flags unchanged · OB4 0 story soft-locks in reachability audit · OB5 0 hidden timers/fail states · OB6 (DEFERRED to Ch2, not an aging Ch1 NOT RUN) Ch2 protect: every threat wave answerable with dash/forms in test log (07).

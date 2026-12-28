@@ -1,7 +1,7 @@
 # 86 — Wildlife & Ambient Animals
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns ambient wildlife/reactions (61 enemies, 17 AI, 47 town life). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: this file owns ambient wildlife/reactions (61 enemies, 17 AI, 47 town life). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 86 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -40,4 +40,4 @@ phase/weather table (72) · audio cap · chunk pooling · plaza-ban check.
 
 ## 4. Gates (NOT RUN)
 Owner: 86 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-WL1 each of 5 Ch1 sets identifiable in phone-size capture · WL2 ≤24 visible, perf cap on device · WL3 0 path/telegraph blocks in sweep · WL4 ≥4/5 testers read bird-silence as danger cue · WL5 phase table matches day/night log · WL6 0 corrupted/purple animals in plaza capture.
+WL1 each of 5 Ch1 sets identifiable in phone-size capture · WL2 ≤24 visible, perf cap on device · WL3 0 path/telegraph blocks in sweep · WL4 ≥4/5 testers in the 27 playtest cohort (pool/method owned by 27, undefined here = gate cannot run yet) read bird-silence as danger cue · WL5 phase table matches day/night log · WL6 0 corrupted/purple animals in plaza capture.

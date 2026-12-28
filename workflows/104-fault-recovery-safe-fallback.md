@@ -1,7 +1,7 @@
 # 104 — Fault Recovery & Safe Fallback
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: runtime fault containment + safe fallback incl. Android lifecycle; save-corruption recovery policy (20 owns save format/streaming). Neighbours: 27 QA, 83 front-end, 84 dev tools, 38 privacy. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: runtime fault containment + safe fallback incl. Android lifecycle; save-corruption recovery policy (20 owns save format/streaming). Neighbours: 27 QA, 83 front-end, 84 dev tools, 38 privacy. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 104 maker; unblock = named evidence in body.
 
 ## 0. Verdict

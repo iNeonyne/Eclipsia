@@ -1,8 +1,8 @@
 # 29 — Mobile-Only Android: Touch, Performance, Play Store
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: mobile touch/performance only; release/Play = 35, privacy = 38. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: mobile touch/performance only; release/Play = 35, privacy = 38. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 ## 1. What mobile-only changes
 
@@ -230,21 +230,19 @@ Never design around sustained 120.**
 
 ### Draw calls, triangles, overdraw
 
-`[S]` Sources disagree; conservative end wins. Low (Mali-G52/Adreno 610):
-120–250k tris, 50–80 draws. Mid: 350–700k tris, 80–150 draws; other guide
-60–90 draws / 80–150k tris @60. Godot guide: <~100 draws mid; <200 safe,
-200–500 borderline, >500 throttles budget chips. Per-asset (town/props only; cast is 2D sprites, no player tris):
-background prop 200–900 tris, interactive 1.5–4k, hero prop 5–12k. Tris
-<~8–16 px on screen waste quad shading.
+`[S]` Guide ranges disagree and sit above Eclipsia's caps (e.g. mid
+350–700k tris / 80–150 draws, hero prop 5–12k) — calibration only,
+never budgets. Eclipsia numbers: BOUNDARIES perf table + 41 §5.1
+per-asset table (pointers). Tris <~8–16 px on screen waste quad shading.
 
 `[P]` **Perf budgets: BOUNDARIES pointer only** — draw calls, tris,
 frame time and renderer numbers live in BOUNDARIES (single source);
 29 owns device tiers/touch, 08 owns device-proof method, 52 frame
 cost. No second perf table in this file.
 
-`[P]` Cast = 256×384 sprites (no triangle caps); 3D LOD0 caps: building
-module 1–4k shared; tree 800–2,500 (alpha foliage = overdraw); small
-prop 100–600; shards are separate sprites, not instanced meshes.
+`[P]` Cast = 256×384 sprites (no triangle caps); 3D LOD0 caps live in
+41 §5.1 (vegetation shares in 45 §9) — no second per-asset table here.
+Shards are separate sprites, not instanced meshes.
 LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
 
 - `[S]` MultiMesh = thousands of instances, one draw; no per-instance

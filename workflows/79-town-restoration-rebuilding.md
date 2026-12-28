@@ -1,8 +1,8 @@
 # 79 — Town Restoration & Rebuilding Progression
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: restoration projects, town-state progression, before/after world dressing, repair costs/verbs. 47 owns town life/ routines, 32 dressing grammar, 69 kit pieces, 13 quests, 19 costs, 20/66…. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: restoration projects, town-state progression, before/after world dressing, repair costs/verbs. 47 owns town life/ routines, 32 dressing grammar, 69 kit pieces, 13 quests, 19 costs, 20/66…. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 **79 resolution:** Restoration materials exist Ch1 sanctuary-only economy (71/78); town dressing white/red-cross heraldry, no former banner colour.
 

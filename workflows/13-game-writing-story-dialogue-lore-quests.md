@@ -1,8 +1,8 @@
 # 13 — Game Writing: Story, Dialogue, Lore, Quests
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 13 — writing, dialogue, quests, lore registers. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 13 — writing, dialogue, quests, lore registers. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 > Summary: 1. Writing vs narrative design; 2. Story architecture; 3. Characters and voice; 4. Quest writing; 5. Lore and worldbuilding; 6. Tools and data format (revised 2026-12-27; supersedes Yarn-best-fit); 7. ID law, save compatibility, automated validation; 8. Production workflow (agent team); 9. QC checklist (maker never self-QCs substantial writing); 10. Common failures; 10A. Foreshadowing & setup/payoff (added 2026-12-27); Sources (researched 2026-12-27, own-wording synthesis).
 

@@ -1,7 +1,7 @@
 # 108 — Celestial Cycle: Eclipse, Moon & Stars
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: celestial state decision (eclipse/moon/stars/story sky) ONLY. Rendering sky/horizon/fog = 102 (pointer). Neighbours: 72 day/night+weather, 24 lighting, 59 lore. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: celestial state decision (eclipse/moon/stars/story sky) ONLY. Rendering sky/horizon/fog = 102 (pointer). Neighbours: 72 day/night+weather, 24 lighting, 59 lore. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 108 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -38,4 +38,4 @@ readability at darkest state · lore name audit · 102 handoff.
 
 ## 4. Gates (NOT RUN)
 NOT RUN as of 2026-12-28; unblock = evidence named below.
-CE1 celestial states authored-only (no random timer/phase stat unpriced by 48) in state-table audit · CE2 darkest state keeps RED telegraphs/paths readable in 102-rendered capture · CE3 Neonyne look verdict on eclipse beat (no art-QC gate). Owner: 108 maker; checker 102/24 for CE2. NOT RUN.
+CE1 celestial states authored-only (no random timer/phase stat unpriced by 48) in state-table audit · CE2 darkest state keeps RED telegraphs/paths readable in 102-rendered capture · CE3 (DEFERRED — no eclipse beat in Ch1, §2; not an aging Ch1 NOT RUN) Neonyne look verdict on eclipse beat (no art-QC gate). Owner: 108 maker; checker 102/24 for CE2. NOT RUN.

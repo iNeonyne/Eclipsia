@@ -1,7 +1,7 @@
 # 81 — Factions, Reputation & Standing (memory, not meters)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns faction standing/deed model (59 truth/culture, 13 dialogue, 82 services). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: this file owns faction standing/deed model (59 truth/culture, 13 dialogue, 82 services). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 81 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -117,7 +117,7 @@ secret deeds instantly known · named NPCs as respawning fodder.
 Owner: 81 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 
 - FA1 faction cards + deed sets authored; no numeric rep in save.
-- FA2 split-faction choice: ≥4/5 testers state who gains/loses standing; witness deed logged (66).
+- FA2 split-faction choice: ≥4/5 testers in the 27 playtest cohort (pool/method owned by 27) state who gains/loses standing; witness deed logged (66).
 - FA3 hostile state leaves main path; telegraph before combat.
 - FA4 capture shows all 3 feedback channels changed: bark + journal entry + service line.
 - FA5 Ch1 canon cap: church traces only, no faction management UI.

@@ -1,7 +1,7 @@
 # 105 — Screen Transitions & Loading Presentation
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: transition presentation (fades/cards/dissolves/loading state). Neighbours: 83 screens, 20 load mechanics, 55 staging, 92 death, 95 sanctuary, 104 failed-load fallback. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: transition presentation (fades/cards/dissolves/loading state). Neighbours: 83 screens, 20 load mechanics, 55 staging, 92 death, 95 sanctuary, 104 failed-load fallback. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 105 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -34,8 +34,10 @@ never a hiding place for a stall or a story beat.
   104 message + stay in current area, never a stuck fade.
 
 ## 2. Chapter 1 slice
-Wake fade-in, Second Bowl sanctuary dissolve, death return,
-one chapter card. No loading screen expected in Briarford.
+Wake fade-in, Second Bowl meal fade (not a sanctuary — 95:
+exactly 1 Ch1 sanctuary, battlefield), death-return sanctuary
+dissolve, one chapter card. No fast-travel dissolve in Ch1
+(no network, 95); no loading screen expected in Briarford.
 
 ## 3. Ticket checklist
 Transition table (from→to, type, lock, commit point) · input-

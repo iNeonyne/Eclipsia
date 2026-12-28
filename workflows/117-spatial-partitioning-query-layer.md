@@ -1,7 +1,7 @@
 # 117 — Spatial Partitioning & Query Layer
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: spatial lookup contract (grid/hash/broadphase/query API). Neighbours: 08 perf, 60 collision, 77 targeting, 42 interaction, 103 spawning. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: spatial lookup contract (grid/hash/broadphase/query API). Neighbours: 08 perf, 60 collision, 77 targeting, 42 interaction, 103 spawning. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 117 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -45,4 +45,4 @@ spawn/despawn hooks · staleness rules · tie-break test.
 
 ## 4. Gates (NOT RUN)
 NOT RUN as of 2026-12-28; unblock = evidence named below.
-QP1 no scene-tree/group scans for proximity (code audit); queries capped + allocation-free · QP2 targeting exact, ambient ≤1-slot stale; tie-break by stable id (119) · QP3 streaming-cell (64 m) eviction clean, worst-view query cost inside §1/08 budget. Owner: 117 maker, independent code QC. NOT RUN.
+QP1 no scene-tree/group scans for proximity (code audit); queries capped + allocation-free · QP2 targeting exact, ambient ≤1-slot stale; tie-break by stable id (119) · QP3 streaming-cell (64 m) eviction clean, worst-view query cost inside 08/115 budget (no ms budget is stated in §1 here). Owner: 117 maker, independent code QC. NOT RUN.

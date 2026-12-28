@@ -1,7 +1,7 @@
 # 113 — Memory & Shader-Compile Stutter
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: residency + shader-compile hitch contract ONLY. Pooling/allocation discipline = 118 (pointer). Neighbours: 08/52 perf, 20 streaming, 41 import budgets. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Owner: residency + shader-compile hitch contract ONLY. Pooling/allocation discipline = 118 (pointer). Neighbours: 08/52 perf, 20 streaming, 41 import budgets. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 113 maker; unblock = named evidence in body.
 
 ## 0. Verdict
@@ -44,8 +44,8 @@ chunk residency table, spike log on dev build.
 Warm-up manifest · residency budget table · spike-log drill ·
 low-tier shed order test. (Alloc audit = 118.)
 
-## 4. Gates (NOT RUN)
-NOT RUN as of 2026-12-28; unblock = evidence named below.
+## 4. Gates (MS2 FAIL on current evidence; MS1/MS3 NOT RUN)
+NOT RUN as of 2026-12-28 except MS2 FAIL below; unblock = evidence named below.
 MS1 no first-use hitch: warm-up manifest covers 100% of
 incoming-area shaders/materials, spike log 0 frames >2× median
 (and none >33.4 ms) in drill · MS2 residency ceilings held in

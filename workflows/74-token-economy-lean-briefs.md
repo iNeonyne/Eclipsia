@@ -1,8 +1,8 @@
 # 74 — Token Economy & Lean Briefs (agent cost without quality loss)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: token/context cost of agent work — brief size, context inheritance, step/tool-output budgets, fan-out cost decision, cost-per-accepted-work measurement. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: token/context cost of agent work — brief size, context inheritance, step/tool-output budgets, fan-out cost decision, cost-per-accepted-work measurement. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 **74 resolution:** Accessibility IN SCOPE — never list it as excluded in briefs; lean briefs still carry lock line + gate owner.
 

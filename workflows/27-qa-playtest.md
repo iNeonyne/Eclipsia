@@ -1,8 +1,8 @@
 # 27 — QA + Playtest
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: QA/playtest proof; accessibility checks in scope (§7.5). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: QA/playtest proof; accessibility checks in scope (§7.5). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
 
@@ -372,10 +372,9 @@ for design, labelled by tier, not silent passes.
       cutscenes actually stop) `[Sourced]`
 - [ ] Difficulty/assist options if designed: each selectable, persistent,
       actually changes the stated parameters, changeable mid-chapter
-- [ ] Localisation readiness (if/when in scope): no hard-coded strings in
-      UI, text expansion fits, RTL/BiDi shaping checked in engine,
-      numbers/dates formatted — `[Proposal]` until a language
-      list is decided; do not claim localisation PASS before that
+- [ ] Localisation: excluded (BOUNDARIES rule 6) — no readiness
+      checklist, no PASS claim; string IDs stay stable for 56 data
+      validation only.
 
 ### 7.6 Audio (evidence for listening gate, not the verdict)
 

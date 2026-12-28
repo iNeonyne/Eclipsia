@@ -1,8 +1,8 @@
 # 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 54 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
@@ -141,7 +141,7 @@ Blender) with silhouette readable untextured at gameplay zoom.
 yes/no (§11).
 - [ ] Palette file version named (04/30 own the palette; §6 is how to
 *use* it without drift).
-- [ ] Density class confirmed from 04 (candidate 64 px/m [superseded → 128 px/m town]; hero atlas
+- [ ] Density class confirmed from 04 (locked 128 px/m town; hero atlas
 256², 512 only on proof `[Proposal via BOUNDARIES]`). This file does not re-decide density; it paints correctly at
 whatever 04 locks.
 - [ ] Proof-sheet reference set open (§13.2): well/stairs/house corner/
@@ -302,16 +302,17 @@ fallback route, not a failure.
 - Albedo value range stays inside headroom: no pure black/white albedo (except canon white crystal), so day light can
   brighten and night can darken without clipping `[Sourced §20.10]`.
 
-## 7. Pixel-cluster craft at candidate density
-Density numbers: 04. At the 64 px/m [superseded → 128 px/m town] candidate `[Proposal via 04]`, a 1 m wall is 64 texels; a door (~1.2 m clear, 41)
-is ~77 texels wide; a stone course of 0.25 m is 16 texels. If 04 locks 32 or 128 instead, every cluster size below
-scales ×0.5 / ×2 — the *rules* do not change.
+## 7. Pixel-cluster craft at locked density
+Density numbers: 04. At locked 128 px/m town, a 1 m wall is 128 texels; a door (~1.2 m clear, 41)
+is ~154 texels wide; a stone course of 0.25 m is 32 texels. Cluster sizes below are
+texel counts at 128 px/m (re-derived 2026-12-28 from the superseded 64 px/m draft, ×2
+to hold world size) — if BOUNDARIES ever reopens density, rescale counts, rules unchanged.
 
 ### 7.1 Design clusters, not pixels
 A cluster is touching texels of one colour; design few, large, clean clusters; orphan single texels read as dirt/noise
 and are deleted, merged, or grown into a 2–3 texel shape; allowed orphans (specular glint, eye, spark) are budgeted,
 roughly ≤1 per small object `[Sourced §20.6]`.
-- Minimum readable mark `[Proposal]`: 2×2 or 3-texel L/bar at 64 px/m [superseded → 128 px/m town]. Nails, rivets, keyholes below that size are
+- Minimum readable mark `[Proposal]`: 4×4 or 6-texel L/bar at 128 px/m (≈3.8 screen px at 1080p/ortho 9). Nails, rivets, keyholes below that size are
   omitted or enlarged into deliberate punctuation — never sprinkled.
 - Diagonal-only contact is weak: clusters joined only at corners break up under minification. Overlap by one texel
   `[Sourced §20.6]`.
@@ -322,12 +323,12 @@ roughly ≤1 per small object `[Sourced §20.6]`.
 ### 7.2 Pattern recipes (starting cluster sizes) [Proposal]
 | Surface | Course/unit | Cluster language |
 |---|---|---|
-| Stone wall | course ~12–16 texels tall | large blocks, 1-texel mortar shadow line, 1-texel top edge light, occasional chip cluster (2–3 texels, darker) |
-| Plaster | field, no course | calm mid field, large soft-edged value patches (≥6 texels), crack = 2–3 texel dashes, never hairline webs |
-| Timber/planks | plank ~10–14 texels wide | grain = long 2-texel dashes along length, knots = 2×2 dark + light crescent, end grain on cut faces |
-| Roof shingle/thatch | row ~8–12 texels | overlapping row shadow line, vertical breaks staggered per row, moss only in AO/low rows |
-| Cloth/banner | field | dark `#14101C` field calm, weave invisible at density (do not paint weave noise), one small red cross, edge hem 2-texel darker band, fold shading by plane not stripes |
-| Ground/path | tile field | quiet band values (30), busy/quiet variant tiles, clusters ≥2 texels, no unique feature inside repeating tile (§10) |
+| Stone wall | course ~24–32 texels tall (0.19–0.25 m) | large blocks, 2-texel mortar shadow line, 2-texel top edge light, occasional chip cluster (4–6 texels, darker) |
+| Plaster | field, no course | calm mid field, large soft-edged value patches (≥12 texels), crack = 4–6 texel dashes, never hairline webs |
+| Timber/planks | plank ~20–28 texels wide | grain = long 4-texel dashes along length, knots = 4×4 dark + light crescent, end grain on cut faces |
+| Roof shingle/thatch | row ~16–24 texels | overlapping row shadow line, vertical breaks staggered per row, moss only in AO/low rows |
+| Cloth/banner | field | dark `#14101C` field calm, weave invisible at density (do not paint weave noise), one small red cross, edge hem 4-texel darker band, fold shading by plane not stripes |
+| Ground/path | tile field | quiet band values (30), busy/quiet variant tiles, clusters ≥4 texels, no unique feature inside repeating tile (§10) |
 | Metal | field | dark value separated from black cloak (30), edge highlight clusters on rims, rust only as story wear, never orange speckle |
 
 These are starting sizes to prove on the house (§15), not locks. Record what the proof capture actually supports and
@@ -340,8 +341,8 @@ clusters are placed, not scattered by noise filters; generated/noise layers in U
 ramp steps, and cluster-cleaned in Pillow/ImageMagick before export — raw noise layers never ship.
 
 ### 7.4 Edges and outlines in texture
-30 §3.3 owns the outline decision (open). Texture-side rules either way `[Proposal]`: 1-texel lightest-step highlight
-on top/outer edges and 1-texel darkest-step line under overhangs fake bevel light where geometry bevel is sub-texel
+30 §3.3 owns the outline decision (open). Texture-side rules either way `[Proposal]`: 2-texel lightest-step highlight
+on top/outer edges and 2-texel darkest-step line under overhangs fake bevel light where geometry bevel is sub-texel
 (04); do not paint full black outlines around every island (visible-grid/flat look); separation comes from value +
 contact shadow first.
 
@@ -393,7 +394,7 @@ agent (§16).
 
 ### 8.5 Curvature without a curvature bake
 If PAWS curvature is unavailable in a session, edge wear is painted by hand along modelled bevels/edges (§9.2) —
-slower, same result. Do not substitute MaterialMaker for masks: NOT installed. brief]. Procedural tiling generation generally is 04's route; this file's default is hand-painted with bake masks.
+slower, same result. Do not substitute MaterialMaker for masks: NOT installed. Procedural tiling generation generally is 04's route; this file's default is hand-painted with bake masks.
 
 
 ## 9. Painting the stack: wear, grime, story

@@ -1,8 +1,8 @@
 # 40 — Coding: GDScript, Godot Architecture, Testing, Code Optimization
 
 > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: GDScript architecture/testing/optimization; independent code QC. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Owner: GDScript architecture/testing/optimization; independent code QC. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Current state (checked 2026-12-27, read-only) — HISTORICAL snapshot, re-verify before use
 
@@ -571,7 +571,7 @@
   `autoload/`, `core/` (`physics_layers.gd`, `groups.gd`, `ids.gd`,
   `rng_streams.gd`, `input_buffer.gd`), `components/` (`.gd`+`.tscn`
   together), `scripts/directors/`, `data/definitions/`,
-  `data/localization/`. Lowercase `snake_case` files (PCK is
+  (no `data/localization/` — localisation excluded, BOUNDARIES rule 6). Lowercase `snake_case` files (PCK is
   case-sensitive), root node `PascalCase` matching file, IDs `StringName`.
   `scripts/demo/` quarantined: shipped code never references demo; demo
   deleted before milestone builds, not archived in-project.
@@ -824,8 +824,7 @@ the gate and records PASS/FAIL/NOT RUN with counts + log paths.
 - **Timeouts everywhere** (`timeout <n>`, stdin `< /dev/null`): a hung test
   is a FAIL with log tail, not a stuck studio.
 - **Static audits** agents break: every `res://` path in
-  `.tscn/.tres/.gd` exists; signal connections valid; localization keys
-  exist; no placeholder-named assets in production dirs; banned patterns
+  `.tscn/.tres/.gd` exists; signal connections valid; string/content IDs resolve (56; localisation excluded); no placeholder-named assets in production dirs; banned patterns
   (global RNG in logic, debug `print(` in production, TODO without ticket).
   `@warning_ignore` count tracked; growth without review note fails.
 - **Clean-room:** weekly/milestone verify from fresh worktree/clone with
