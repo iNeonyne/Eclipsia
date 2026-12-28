@@ -1000,11 +1000,20 @@ INTENT_BOOSTS = [
     (r"\bstudio ledger\b|\bledger (decision|queue|entry|d[0-9]+)\b",
      {"Studio operations": 40}),
     # Credential-secrets intent is gitleaks/38, never 80's in-game
-    # secrets/collectibles ("secret scan" alone used to land on 80).
+    # secrets/collectibles ("secret scan" alone used to land on 80;
+    # cycle 29: "secret committed git history" and "pre-commit staged
+    # secret check" also landed on 80). Require a credential noun plus
+    # a scan/history/commit context so in-game secret/collectible
+    # queries ("hidden secret area") still route to 80.
     (r"\bgitleaks?\b|\bsecret scan\b|\bcredential leak\w*\b|"
      r"\bleaked (secret|credential|token|password)\b|"
      r"\bscan\b.*\b(secret|credential)\b|"
-     r"\b(secret|credential)\b.*\bscan\b",
+     r"\b(secret|credential)\b.*\bscan\b|"
+     r"\b(secret|credential|token|password|keystore)\b.*"
+     r"\b(committed|git history|history|pre commit|staged|rotate|revoke)\b|"
+     r"\b(pre commit|staged|committed|git history)\b.*"
+     r"\b(secret|credential|token|password)\b|"
+     r"\b(rotate|revoke)\b.*\b(secret|credential|token|password)\b",
      {"Tool: gitleaks": 60, "Security / privacy": 24}),
     # Role 16's own title phrasing ("AI agents making games",
     # "agents game making orchestration") is 39/role-16 orchestration,

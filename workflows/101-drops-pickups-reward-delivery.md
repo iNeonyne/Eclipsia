@@ -34,9 +34,19 @@ Remnant crystal-fragment drops + orchard ingredient pickups + Second Bowl
 reward direct-to-inventory; no random key items.
 
 ## 3. Ticket checklist
-Drop schema + tables · pity test · magnet/collect test ·
-persistence test · anti-farm audit · overflow conversion test.
+- [ ] Drop schema + tables (56 data; closed classes §1)
+- [ ] Pity/guarantee test
+- [ ] Magnet/collect test (no button press in combat)
+- [ ] Persistence test (encounter + chunk unload + save, 20/66)
+- [ ] Anti-farm audit (repeat-kill income ≤ first-clear)
+- [ ] Overflow conversion test (full stack → fragments, never deleted)
 
 ## 4. Gates (NOT RUN)
-NOT RUN as of 2026-12-28; unblock = evidence named below.
-DP1 story reward never missable/random (data audit: 100% quest-critical direct-to-inventory) · DP2 anti-farm + overflow conversion proven in sim vs 19 curves (repeat-kill income ≤ first-clear) · DP3 pickup persists save/reload + reads at phone size in capture. Owner: 101 maker, independent code QC checker; evidence: sim output + capture. NOT RUN.
+NOT RUN as of 2026-12-28; owner = 101 maker, checker = independent
+code QC (maker ≠ checker, PB-D14); unblock = evidence named below.
+- DP1 story reward never missable/random (data audit: 100%
+  quest-critical direct-to-inventory).
+- DP2 anti-farm + overflow conversion proven in sim vs 19 curves
+  (repeat-kill income ≤ first-clear).
+- DP3 pickup persists save/reload + reads at phone size in capture.
+Evidence: sim output + capture. NOT RUN.

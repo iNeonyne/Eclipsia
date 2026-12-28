@@ -1,7 +1,7 @@
 # Krita — Playbook (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: Krita. Status (verified 2026-12-28): NOT INSTALLED. Replacement: installed sprite route (Unfaker + Pillow/ImageMagick + spritepacker). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: Krita. Status (verified 2026-12-28): NOT INSTALLED. Replacement: installed sprite route (Unfaker + Pillow/ImageMagick + spritepacker). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ## Version / path / licence
 - Historical record only: **5.3.5** was once recorded at a former AppImage path (removed) — **NOT INSTALLED / not present now** (BOUNDARIES Tool Status); do not cite that path as current. **GPL-3.0** upstream.

@@ -1,7 +1,7 @@
 # Team Roles — Eclipsia
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: role index + coverage matrix (ownership, not companion claims); coverage matrix below assigns every topic 61–128 an accountable role; topic files own their numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: role index + coverage matrix (ownership, not companion claims); coverage matrix below assigns every topic 61–128 an accountable role; topic files own their numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 16 role workflow references (researched 2026-12-27; roles 07→06 and
 15→14 merged and stubs deleted 2026-12-28). Each: purpose, responsibilities, inputs/outputs, workflow, checklist, handoffs, QC gates PASS/FAIL/NOT RUN, anti-patterns, Eclipsia specifics, sources.

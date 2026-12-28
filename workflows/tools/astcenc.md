@@ -1,7 +1,7 @@
 # astcenc — Playbook (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: astcenc. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Blazium import compression (ETC2/ASTC via editor import, topic 41) + KTX-Software `toktx` (installed). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: astcenc. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Blazium import compression (ETC2/ASTC via editor import, topic 41) + KTX-Software `toktx` (installed). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ## Version / path / licence
 - Historical record only: **astcenc 5.7.1** (Arm ASTC Encoder) was

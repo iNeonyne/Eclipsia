@@ -1,7 +1,7 @@
 # Tool Playbooks — index
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: coordinator (status); per-tool files own commands/gotchas; install policy/index: 22. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: coordinator (status); per-tool files own commands/gotchas; install policy/index: 22. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 NOT INSTALLED banner (2026-12-28): a per-tool file for a tool BOUNDARIES
 marks NOT INSTALLED is a historical reference — do not run its commands

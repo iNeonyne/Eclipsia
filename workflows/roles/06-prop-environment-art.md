@@ -1,10 +1,10 @@
 # Role 06 — Prop/Environment Art + Texture/Material + VFX/Tech-Art (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: prop/environment art + texture/material (ex-07) + VFX/tech-art; coverage 69, 72, 73, 79, 80, 86, 89–91, 95, 97, 99, 102, 108 (isometric 3D town). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: prop/environment art + texture/material (ex-07) + VFX/tech-art; coverage 69, 72, 73, 79, 80, 86, 89–91, 95, 97, 99, 102, 108 (isometric 3D town). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
-> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
 
 **Scope:** isometric 3D town (Blender) + texture/material + VFX/tech-art. Elyra/NPCs are detailed 2D sprites (PB-D1, roles 05/08) — never modelled as 3D cast. Precedence: `../../studio/OPERATING-CONTRACT.md` §1.
 Topic workflows: `../03-prop-modeling.md` (modelling/modular kit detail),

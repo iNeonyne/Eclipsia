@@ -1,7 +1,7 @@
 # 13 — DOCS / CONTINUITY Role — Eclipsia
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: docs/canon continuity; coverage 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: docs/canon continuity; coverage 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = role 13; unblock = body evidence (§8).
 
 **Project lock:** Eclipsia — HD-2D action RPG (detailed 2D cast in a 3D

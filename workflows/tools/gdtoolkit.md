@@ -1,7 +1,7 @@
 # gdtoolkit (gdlint/gdformat/gdparse/gdradon) — Playbook (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: gdtoolkit (gdlint/gdformat/gdparse/gdradon). Status (verified 2026-12-28): INSTALLED. gdtoolkit 4.8.0. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: gdtoolkit (gdlint/gdformat/gdparse/gdradon). Status (verified 2026-12-28): INSTALLED. gdtoolkit 4.8.0. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ## Verified commands (2026-12-28)
 

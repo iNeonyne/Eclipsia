@@ -1,7 +1,7 @@
 # pixfix — Playbook (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: pixfix. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Pillow/ImageMagick chroma-key/despill scripts (independent code QC) + Unfaker cleanup. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: pixfix. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Pillow/ImageMagick chroma-key/despill scripts (independent code QC) + Unfaker cleanup. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ## Version / path / licence
 - Historical record only: **0.2.0** (lovelaced/pixfix) was once recorded at a former machine-local `~/workspace/tools/bin/pixfix` — **NOT INSTALLED / not present now** (BOUNDARIES Tool Status); do not re-download without Neonyne go. **MIT** upstream.

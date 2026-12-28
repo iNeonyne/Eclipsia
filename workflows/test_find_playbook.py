@@ -437,12 +437,19 @@ class AuditLaneETests(unittest.TestCase):
         # Cycle 26: credential-secrets queries must not land on
         # 80-secrets-collectibles; gitleaks tool route first, 38 second.
         for query in ("gitleaks", "gitleaks secret scan before push",
-                      "secret scan", "scan for leaked credentials"):
+                      "secret scan", "scan for leaked credentials",
+                      # Cycle 29 (seed 29): history/staged phrasings
+                      # also landed on 80 before the intent fix.
+                      "secret committed git history",
+                      "pre-commit staged secret check",
+                      "password in git history",
+                      "rotate leaked token"):
             tops = top(query, 2)
             self.assertEqual(tops[0][0], "tools/gitleaks.md", (query, tops))
             self.assertTrue(tops[1][0].startswith("38-"), (query, tops))
         # In-game secrets still route to 80.
         self.assert_top("hidden secrets collectibles", "80-")
+        self.assert_top("secret area hidden chest", "80-")
 
     def test_agents_game_making_orchestration_routes_39(self):
         # Cycle 27 (seed 27, role 16 sampled): role 16's title phrasing

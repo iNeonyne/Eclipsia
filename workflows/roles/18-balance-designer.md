@@ -1,7 +1,7 @@
 # 18 — BALANCE DESIGNER Role — Eclipsia
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: balance coherence (numbers owner topic 48); coverage 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: balance coherence (numbers owner topic 48); coverage 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: Ch1 legs NOT RUN; full-kit/ultimate/post-launch legs DEFERRED (2026-12-28); owner = this role; unblock = §7 evidence.
 
 Publish/spend/signup, or MCP/network service — Neonyne gates (locks/precedence: header + BOUNDARIES).

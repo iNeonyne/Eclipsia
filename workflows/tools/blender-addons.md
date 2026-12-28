@@ -1,7 +1,7 @@
 # Tool Playbook — Blender Addons (Rigify, Node Wrangler, glTF, TexTools, PolyQuilt, Mio3 UV, 3D Print Toolbox)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: Blender Addons (Rigify, Node Wrangler, glTF, TexTools, PolyQuilt, Mio3 UV, 3D Print Toolbox). Status (verified 2026-12-28): INSTALLED. Blender 5.2.4 LTS + addons/config. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: Blender Addons (Rigify, Node Wrangler, glTF, TexTools, PolyQuilt, Mio3 UV, 3D Print Toolbox). Status (verified 2026-12-28): INSTALLED. Blender 5.2.4 LTS + addons/config. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ## 1. Version / path / licence
 

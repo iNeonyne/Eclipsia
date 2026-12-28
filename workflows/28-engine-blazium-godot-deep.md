@@ -4,7 +4,7 @@
 > Owner: Blazium engine truth for HD-2D cast + 3D town. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
 
 > Summary: 0. Verdict in one page; 1. What Blazium is, and the fork risk; 2. Engine architecture agents must internalise; 3. Rendering: the three renderers and the decision; 4. Movement and physics; 5. Navigation; 6. Animation — 2D sprite cast; 7. Instancing, LOD, culling; 8. Streaming and loading; 9. Language: GDScript vs C# vs GDExtension; 10. Android export pipeline; 11. Mobile budgets, profiling, display, thermal; 12. Agent workflow: headless CLI, Autowork, MCP off; 13. glTF asset contract: Blender → Blazium [Sourced] (see 01–05); 14. Pinning, upgrade, fallback; 15. Pitfalls checklist + proof gates; 16. Sources.
 
