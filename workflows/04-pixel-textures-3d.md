@@ -341,7 +341,7 @@ chase perfect texel alignment per plane.
   ambient and fog colour animate from one time-of-day gradient (24/72 own).
   Smooth fog creates off-palette gradients — quantise/dither or keep density low.
   Sparse hard-edged emissive/glow; half-res glow can flicker as camera steps.
-- **Outlines:** inverted hull (`next_pass`, grow) robust on both renderers but
+- **Outlines:** inverted hull (`next_pass`, grow) robust under `gl_compatibility` but
   doubles outlined draw/vertex cost, width varies — heroes/characters only.
   Depth-edge post = uniform 1 px, no geometry, but renderer/depth handling +
   foliage noise [Verify]. Texture-painted edge lines are the default.
@@ -850,8 +850,8 @@ sheet residency problem. Rules:
   with uniforms, no per-character `#define` variants (52 §8.2
   variant discipline).
 - Phone proof is part of the gate, not an afterthought: POCO X6
-  Pro 5G frame time with full cast + town, Mobile and Compatibility
-  (52 bake-off protocol owns thresholds).
+  Pro 5G frame time with full cast + town, `gl_compatibility` only
+  (52 §10 protocol owns thresholds).
 
 ### Authoring pipeline — free tools only
 

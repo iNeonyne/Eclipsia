@@ -6,7 +6,7 @@
 
 **Gate ownership:** owner = 52 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 Researched 2026-12-27, three parallel tracks (Godot renderer/pipeline ·
-mobile GPU optimisation · bake-off/profiling/presets), synthesised by one
+mobile GPU optimisation · profiling/presets), synthesised by one
 writer. Direction: Eclipsia is a **3D isometric, pixel-textured, dark-fantasy
 action RPG, mobile-only Android** (Neonyne locks 2026-12-27), Blazium
 0.9.149 (Godot 4.8 line), 60 FPS design target, POCO X6 Pro current test
@@ -16,7 +16,7 @@ device. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order).
 Eclipsia recommendation or starting budget, **not measured** ·
 `[Verify]` must be confirmed in Blazium 0.9.149 / on device before being
 claimed. Nothing in this file is device proof; every Eclipsia performance
-number is **NOT RUN** until the bake-off in §10 executes.
+number is **NOT RUN** until the §10 device protocol executes.
 
 **Boundaries — who owns what.** This playbook owns the *renderer pipeline
 and frame cost*: renderer choice, draw calls, culling/LOD, resolution/AA,
@@ -81,9 +81,8 @@ docs may describe post-4.8 changes. https://docs.blazium.app/tutorials/rendering
 
 Traps that bite in practice:
 
-- **SSAO exists in Compatibility but not Mobile** — an SSAO-based look
-  built in the current `gl_compatibility` project silently vanishes when
-  flipping to Mobile. SSAO cannot be part of the shared look.
+- **SSAO exists in Compatibility but not Mobile** (matrix context only;
+  no flip is planned, PB-D6) — cost it here before any look depends on it.
 - **FSR is Forward+-only.** On Mobile/Compatibility, dynamic resolution
   is bilinear `scaling_3d_scale` only (§6). There is no FSR safety net.
 - **Automatic instancing is Forward+-only.** Identical MeshInstance3D +
@@ -91,8 +90,7 @@ Traps that bite in practice:
   Compatibility. Sharing materials cuts state changes, not draw calls.
   MultiMesh is the portable instancing path (§4).
 - **Compatibility shadowed lights change appearance** (sRGB multi-pass):
-  retune light energy per renderer; expect the two arms to need separate
-  lighting values, captured in per-renderer goldens (§9.5).
+  tune light energy for `gl_compatibility` only, captured in goldens (§9.5).
 - Docs disagree on Compatibility depth (24-bit with vs without reverse-Z).
   `[Verify]` in-engine; don't design around either claim. Iso camera with
   a tight near/far range makes this mostly moot — keep depth range tight.
@@ -301,8 +299,8 @@ video.
 `[Proposal]` Decide per texture class and test at scale 0.67: nearest
 preserves crunch but shimmers at non-integer scales; linear+mipmaps is
 stable but soft. This single art decision drives mip/aniso/AA/DRS choices
-throughout — lock it with 04/24 before the bake-off, then capture both
-renderers (§9.5).
+throughout — lock it with 04/24 before device proof, then capture
+goldens (§9.5).
 
 ## 7. Transparency, particles, overdraw
 
@@ -337,9 +335,9 @@ renderers (§9.5).
   ambient effects, pooled emitters (no per-hit instantiation), fewer
   richer flipbooks over many plain ones, shrink/fade near camera, no
   full-screen flash quads. Sort-order bugs: `sorting_offset`/render
-  priority deliberately, tested in both renderers. Trails/SDF collision
-  are Mobile-only — shard trails need a Compatibility fallback (ribbon/
-  stretched billboard/CPU particles).
+  priority deliberately, tested under `gl_compatibility`. Trails/SDF
+  collision are Mobile-only (absent here) — shard trails use ribbon/
+  stretched billboard/CPU particles.
 - `[Proposal — starting gates, unmeasured]` Worst combat view: opaque
   overdraw ≲1.5× average, total ≲2.5×, no large region >~4×; transparent
   VFX coverage ≲30–40% of screen at ≤2 layers average. Measure with
@@ -415,9 +413,9 @@ atlas/material batching, counted ≤12 until proven batched.
   no per-frame `queue_redraw`/layout thrash in HUD, keep UI out of glow
   unless intended. UI native-res under scaled 3D is a feature — protect it.
 
-## 9. Presets, fallback flavour, capture regression
+## 9. Presets, single-renderer settings, capture regression
 
-### 9.1 Preset ladder `[Proposal — starting values, tune from bake-off]`
+### 9.1 Preset ladder `[Proposal — starting values, tune from §10 device runs]`
 
 | Knob | Low | Medium (default target) | High | Ultra |
 |---|---|---|---|---|
@@ -432,8 +430,8 @@ atlas/material batching, counted ≤12 until proven batched.
 | LOD/visibility | Short | Medium | Long | Long |
 | FPS cap | 60 (30 option) | 60 | 60 | 60 (120 experimental, off default) |
 
-Glow note `[Proposal]`: crystal glow is Eclipsia's signature but breaks
-Mobile subpasses — keep it, few levels, threshold-driven so only
+Glow note `[Proposal]`: crystal glow is Eclipsia's signature — keep it,
+few levels, threshold-driven so only
 emissives bloom; measure glow on/off frame cost on POCO. Depth/height fog
 hides streaming/LOD transitions and works everywhere — use it.
 
@@ -442,13 +440,11 @@ hides streaming/LOD transitions and works everywhere — use it.
 - One `GraphicsSettings` resource/autoload = single source of truth;
   presets are named value bundles; touching any knob → "Custom". Persist
   versioned `user://settings.cfg`.
-- Split **runtime-applicable** knobs (viewport scale/MSAA/screen AA, glow/
-  fog, shadow toggles, particle ratios, `Engine.max_fps`) from
-  **restart-required** (renderer choice). Label restart honestly, offer
-  "Restart now".
-- Renderer-aware UI: hide/disable knobs the current renderer can't do
-  (no SMAA row in Compatibility, no SSAO row in Mobile) — never silent
-  no-ops.
+- All preset knobs are **runtime-applicable** (viewport scale/MSAA, glow/
+  fog, shadow toggles, particle ratios, `Engine.max_fps`); there is no
+  renderer-choice knob (PB-D6 lock).
+- Settings UI names only knobs `gl_compatibility` can do (no SMAA/FXAA/
+  TAA row) — never silent no-ops.
 - First-boot auto-detect from a 10 s worst-view micro-benchmark (or
   device-tier table fallback); never auto-*raise* mid-session, only lower
   for thermals.
@@ -456,23 +452,20 @@ hides streaming/LOD transitions and works everywhere — use it.
   via `OS.has_feature(...)`. Use for build-flavour defaults, not
   per-device logic. https://docs.godotengine.org/en/latest/tutorials/export/feature_tags.html
 
-### 9.3 Fallback flavour strategy `[Proposal, in preference order]`
+### 9.3 Single-renderer strategy (PB-D6 — no fallback flavour)
 
-1. **Single APK, Mobile primary, engine fallback enabled** — requires
-   forced-failure test passing (§10 G5), designed Compatibility look,
-   renderer-adaptive settings UI, telemetry segmented by actual
-   renderer+driver+GPU.
-2. **+ in-settings renderer toggle** (restart-required) for buggy-but-
-   initialising Vulkan drivers — the failure engine fallback can't catch.
-   `[Verify]` override mechanism in Blazium.
-3. **Two flavours** (separate export presets/APKs) only if (1) proves
-   broken or store targeting forces it. Double QA matrix forever.
-- Boot-marker safety net: write "boot started, renderer=X" early, clear
-  after main menu + 10 s stable; stale marker next launch → offer/force
-  Compatibility. GDScript runs after renderer init, so init crashes are
-  only detectable next launch — exactly what the marker does.
-- Maintain a GPU/driver denylist *process* from telemetry/tester reports;
-  empty list at launch is fine.
+- **One APK, one renderer: `gl_compatibility`** (PB-D6, §1). No Mobile
+  primary, no engine-fallback tier, no in-settings renderer toggle, no
+  two-flavour export — none is built, tested, or maintained.
+- Settings/preset UI (§9.2) exposes only `gl_compatibility` knobs;
+  features absent here (SMAA/FXAA/TAA, FSR, Mobile trails) are designed
+  around, never waited for or toggled toward.
+- Boot-marker safety net stays for crash detection only: write "boot
+  started" early, clear after main menu + 10 s stable; a stale marker
+  next launch offers safe preset (Low) + diagnostics — it never switches
+  renderer.
+- Maintain a GPU/driver denylist *process* from telemetry/tester reports
+  for preset defaults; empty list at launch is fine.
 
 ### 9.4 Frame pacing and refresh rate
 
@@ -490,16 +483,15 @@ hides streaming/LOD transitions and works everywhere — use it.
   cap low or stop rendering 3D behind full-screen UI — pure heat otherwise.
 - `[Verify]` How Blazium requests refresh rate on Android (Frame Rate API/
   Swappy setting presence + default) — without it a "120 FPS" toggle may
-  do nothing. A/B frame pacing in the bake-off; pacing bugs masquerade as
-  renderer slowness. Measure present-to-present histograms, not avg FPS.
+  do nothing. A/B frame pacing in §10 device runs; pacing bugs masquerade
+  as renderer slowness. Measure present-to-present histograms, not avg FPS.
 
 ### 9.5 Capture / screenshot regression
 
 `[Proposal]` Fixed hero poses (plaza, combat, interior, night/lamps, UI)
-× renderer × preset; deterministic seed, frozen animation, DRS frozen at
-preset scale, fixed viewport. Compare against **per-renderer goldens**
-(never cross-renderer pixel equality — colour precision, AA, mipmap bias
-legitimately differ). Metrics: % pixels beyond threshold + perceptual
+× preset, `gl_compatibility` only; deterministic seed, frozen animation,
+DRS frozen at preset scale, fixed viewport. Compare against **goldens**
+for that renderer/preset. Metrics: % pixels beyond threshold + perceptual
 score + human review of flagged diffs. Internal real-renderer captures
 mandatory for visual work, sent to Neonyne only on ask (standing rule).
 Golden shifts require explicit accept-and-rebaseline in the digest.
@@ -509,25 +501,26 @@ Golden shifts require explicit accept-and-rebaseline in the digest.
 ## 10. gl_compatibility acceptance gates
 **Gates status (2026-12-28):** owner = 52 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
-### 10.1 Protocol `[Proposal]`
+### 10.1 Protocol `[Proposal]` — single arm, no bake-off
 
-**Arms** (same content, same commit, same assets): A Compatibility
-(current baseline) · B Mobile (proposed primary) · C Mobile with fallback
-forced (proves §9.3, not benchmarked). Mobile/Forward+ excluded (§1).
+**Arm (only one):** `gl_compatibility` (PB-D6 lock, §1) at each preset
+(§9.1). Mobile/Forward+ are excluded — there is no renderer bake-off,
+no proposed-primary arm, and no fallback arm to prove (§9.3).
 
-**Two modes, never mixed:** *iso-feature* (identical settings both arms →
-"which is faster for the same picture?") and *iso-quality* (each tuned to
-its best 60 FPS picture → "which picture do we ship?"). Record both.
+**Modes:** *preset comparison* (Low/Medium/High/Ultra, same content →
+"which preset holds 60 FPS?") and *regression* (same preset vs last
+accepted run → "did this change cost frame time?"). Record both.
 
-**Controls:** same APK content hash except renderer; same device/OS build;
+**Controls:** same APK content hash; same device/OS build;
 battery ≥80% start; airplane mode; fixed brightness, auto-brightness off;
 Game Turbo state recorded and held constant; case off; ambient temp
 noted; device cooled to defined start state between runs. Record the
-*actual* renderer/driver at runtime, not the project setting. `[Verify]`
+*actual* renderer/driver at runtime, not the project setting — it must
+read `gl_compatibility`, else the run is invalid. `[Verify]`
 `RenderingServer.get_current_rendering_method()` /
 `get_current_rendering_driver_name()` in Blazium.
 
-**Runs per arm:** cold (fresh install/cleared data — shader/pipeline
+**Runs per preset:** cold (fresh install/cleared data — shader/pipeline
 stutter) · ≥5 warm repeats, discard run 1, median-of-runs · 30-min soak
 (the only run that speaks to sustained 60 FPS).
 
@@ -538,14 +531,13 @@ frozen >700 ms; "slow sessions" >25% frames missing target.
 https://developer.android.com/google/play/vitals/render
 Also: draw calls, primitives, objects/frame, VRAM, pipeline compilations
 during gameplay, RAM PSS, battery Δ, thermal timeline, screenshot set,
-feature-parity checklist (what silently disappeared per renderer).
+feature-parity checklist (no absent-renderer feature depended on, G5).
 
 **Decision rule — pre-register before seeing results** `[Proposal]`:
-Mobile becomes primary only if at iso-quality (a) soak p95 ≤16.7 ms,
-(b) cold run has no frame >100 ms after loading, (c) no identity feature
-missing (crystal glow, shadow readability), (d) fallback arm C boots and
-is playable. If Mobile wins warm but loses the soak, Compatibility stays
-primary and Mobile becomes the "High" flavour.
+the default preset is the highest whose soak p95 ≤16.7 ms, cold run has
+no frame >100 ms after loading, and no identity feature is missing
+(crystal glow, RED telegraphs, shadow readability). If Medium fails the
+soak, Low becomes default — the renderer never changes to fix it.
 
 ### 10.2 Benchmark scene — worst view, not average view `[Proposal]`
 
@@ -565,7 +557,7 @@ proves nothing):
    boundaries — hitches, pipeline compiles, texture uploads.
 Plus cold-start capture: install → first controllable frame → first combat.
 
-Freeze content hash per bake-off; any content change re-baselines. Log
+Freeze content hash per §10 run set; any content change re-baselines. Log
 route phase markers into the CSV so spikes attribute ("t=23.4 s, ultimate
 cast"). The benchmark is a budget-enforcement tool: content that breaks
 the gate doesn't merge until optimised or the budget is consciously
@@ -585,7 +577,7 @@ gates currently **NOT RUN**.
 | G3 | Cold start | First controllable frame ≤ agreed budget; zero >100 ms hitches in first combat |
 | G4 | Dynamic resolution | Holds G1 within preset bounds; >2 direction changes/min = FAIL |
 | G5 | Renderer lock | project.godot gl_compatibility both keys; no Mobile/Forward+ feature dependency in scene/shaders |
-| G6 | Visual parity | Per-renderer goldens accepted; no identity feature missing either arm |
+| G6 | Visual parity | `gl_compatibility` goldens accepted per preset; no identity feature missing |
 | G7 | Thermal | 30-min soak ends below THERMAL_STATUS_SEVERE; last-5-min p95 degradation ≤15% vs first-5-min |
 | G8 | Battery | Drain ≤ agreed %/hour at Medium (set from first soak, then frozen) |
 | G9 | Memory | PSS + VRAM in budget, no growth trend across soak |
@@ -609,7 +601,7 @@ gates currently **NOT RUN**.
   (own delta timing), draw calls, primitives, objects, VRAM, scale/
   preset, thermal status if exposed; buffered CSV/JSON to `user://bench/`,
   flushed at route end so I/O doesn't pollute the trace. This — not the
-  editor profiler — produces bake-off/gate numbers, because it runs in the
+  editor profiler — produces §10 gate numbers, because it runs in the
   release export on the real device. Profiler runs are for attribution,
   never headline numbers (profiling itself costs).
 
@@ -651,7 +643,7 @@ one low-end Compatibility device, cold and after 20 min.
   benchmark. A build holding 60 cold and collapsing to 40 hot has failed.
   Leave headroom: target ~12–13 ms GPU time in the worst scene at default
   settings, not 16.6, so clock reduction doesn't immediately break pacing.
-- `[Proposal]` Soak protocol per arm/preset: start ≥90% battery,
+- `[Proposal]` Soak protocol per preset: start ≥90% battery,
   **unplugged** (charging adds heat, invalidates both), airplane mode,
   fixed brightness, case off, ambient noted, pre-cooled. Loop worst-view +
   combat 30 min. Per-minute: frame p50/p95, DRS scale, thermal status/
@@ -668,12 +660,12 @@ one low-end Compatibility device, cold and after 20 min.
 
 ## 13. Failure modes (seen in sources / project history)
 
-- Flipping renderer late and re-lighting everything (Compatibility sRGB
-  shadow blending, glow differences, mipmap bias) — decide via bake-off
-  before mass content, per 24/28.
-- Designing the look around SSAO/FXAA/trails, then discovering the other
-  renderer doesn't have them (§2 traps).
-- Trusting auto-fallback without a forced-failure test (§9.3).
+- Re-opening the renderer choice late and re-lighting everything —
+  `gl_compatibility` is locked (PB-D6); a flip needs a new user lock,
+  not a bake-off result.
+- Designing the look around features absent in `gl_compatibility`
+  (FXAA/SMAA/TAA, FSR, Mobile trails — §2 traps).
+- Building a fallback flavour/toggle "just in case" (§9.3 — banned tier).
 - Native-resolution default on a 3.31 MPix panel; thermal collapse at
   minute 20 (§6.1, §12).
 - Transparent foliage/water/VFX layers stacking into full-screen overdraw;
@@ -691,19 +683,18 @@ one low-end Compatibility device, cold and after 20 min.
 
 ## 14. Implementation order (tickets) `[Proposal]`
 
-1. **Renderer parity spike**: Mobile + Compatibility export/run on POCO;
-   actual method/driver at runtime; FSR list under Mobile; ubershader
-   monitors; SSAO/PCSS/trails presence; LightmapGI bake; glow difference.
-   Closes the `[Verify]` list (§15) or files fork bugs.
+1. **Renderer-lock spike**: `gl_compatibility` export/run on POCO;
+   actual method/driver at runtime; warm-up/pipeline monitors;
+   LightmapGI bake; glow cost. Closes the `[Verify]` list (§15).
 2. **Benchmark recorder + worst-view route** (§10.2, §11.1) in release
    export; CSV schema frozen.
-3. **Bake-off** (§10.1) with pre-registered decision rule; ratify preset
-   ladder (§9.1) and budget caps (G10) from data.
-4. **GraphicsSettings + preset UI** (§9.2), renderer-aware, persisted.
+3. **Device protocol** (§10.1, single arm) with pre-registered preset
+   rule; ratify preset ladder (§9.1) and budget caps (G10) from data.
+4. **GraphicsSettings + preset UI** (§9.2), `gl_compatibility` knobs only, persisted.
 5. **Dynamic resolution controller** (§6.4) + debug overlay.
 6. **Warm-up scene** (§8.2) per area; cold-start gate G3.
-7. **Fallback proof** (§9.3): forced failure, boot marker, settings toggle.
-8. **Capture regression** (§9.5) per-renderer goldens in verify pipeline (40).
+7. **Boot-marker proof** (§9.3): stale marker → safe preset, no renderer switch.
+8. **Capture regression** (§9.5) goldens in verify pipeline (40).
 9. **Thermal/battery soak** (§12) as milestone gate; ADPF/thermal plugin
    decision.
 10. **Content budgets enforced**: draw calls/overdraw/material archetypes
@@ -713,8 +704,8 @@ one low-end Compatibility device, cold and after 20 min.
 
 Decisions for Neonyne/studio:
 
-1. Minimum-device floor: if Compatibility must run well on genuinely old
-   phones, budgets tighten vs "rare fallback."
+1. Minimum-device floor: how old a phone must `gl_compatibility` hold
+   60 FPS on? That floor sets the budgets (no fallback tier exists).
 2. Is 90/120 FPS a marketed feature or a settings extra? Decides whether
    sustained high-refresh is a release gate.
 3. Pixel-texture filtering doctrine (nearest everywhere vs mixed) — drives
@@ -723,8 +714,8 @@ Decisions for Neonyne/studio:
 
 Verify in Blazium 0.9.149 / on POCO:
 
-1. FSR availability under Mobile; Swappy frame-pacing setting/default;
-   ubershader + pipeline precompilation; renderer/driver API names.
+1. Swappy frame-pacing setting/default under `gl_compatibility`;
+   pipeline warm-up behaviour; renderer/driver API names.
 2. Renderer-lock audit: gl_compatibility keys + no absent-feature dependency.
 3. AGI + Arm Performance Advisor capture on POCO X6 Pro / Mali-G615.
 4. Thermal API exposure path and headroom values on HyperOS.
@@ -743,8 +734,8 @@ Verify in Blazium 0.9.149 / on POCO:
       not empty scene, not average FPS.
 - [ ] Frame-time percentiles + draw calls/primitives/overdraw recorded;
       cold and warm; soak if preset/renderer touched.
-- [ ] Both renderers captured (per-renderer goldens); parity checklist
-      reviewed for silent feature loss.
+- [ ] `gl_compatibility` goldens captured per preset; checklist reviewed
+      for absent-feature dependencies (G5/G6).
 - [ ] Scale/AA/DRS state logged; DRS oscillation checked.
 - [ ] Pipeline compilations during gameplay = 0 after loading (warm-up).
 - [ ] Thermal/battery impact stated; NOT RUN named honestly.

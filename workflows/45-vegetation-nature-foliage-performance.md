@@ -457,7 +457,7 @@ Each region sheet (`21`) records: species list, canopy silhouette family, palett
 Stages, increasing toward corrupted zones, transition via ash buffer + lobed spread `[local 21]`:
 1. **Stressed:** desaturated, drooping tint, sparse leaves (canopy scale/tint), dry grass. No purple yet.
 2. **Touched:** purple veining in bark/ground darkening, purple-tipped dead branches, flowers gone. First purple is a deliberate reveal.
-3. **Corrupted:** dead black-purple trees, purple crystal-adjacent growths are corruption VFX/props (`15 §9.1`), not plants; ground ash/purple overwrite. No healthy green inside stage 3 except story exceptions.
+3. **Corrupted:** dead black-purple trees, purple corruption growths (never purple crystals — crystals stay white) are corruption VFX/props (`15 §9.1`), not plants; ground ash/purple overwrite. No healthy green inside stage 3 except story exceptions.
 4. **Sanctuary-restored:** healthy green returns around sanctuary, pale/gold accents, white crystal only at the sanctuary itself `[Canon]`. Restoration state change (Alabaster Dawn lesson §2.1) is a story beat with authored planting swap, not scatter randomness. Corruption never in Briarford plaza `[Canon]`; scatter corruption mask has a hard zero there, validator-checked (§15). Purple flowers/plants as decoration anywhere healthy = FAIL.
 
 ## 13. Blender → GLB route & validation

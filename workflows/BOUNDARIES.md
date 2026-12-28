@@ -302,7 +302,7 @@ if an old checklist lists it; the HD-2D sprite cast is not dead scope.
 **Authoritative perf budget table (audit order 1, 2026-12-28).** This table is the only
 scene/perf budget to quote. Owners: **52** frame cost/renderer/presets, **41** per-asset
 and scene counts, **29** device tiers, **08** device-proof method; this file tie-breaks
-until device proof (08/52 bake-off, NOT RUN) replaces a row. Draw-call tiers are single-source here: **design ≤120 / target ≤150 / ship-block >300**. Superseded for authoring: 150-as-design, **180** (measured count/stale cap, never a budget), 200/350 (28), 500 ship-block (08/41), "few hundred" (52).
+until device proof (08/52 §10 protocol, NOT RUN) replaces a row. Draw-call tiers are single-source here: **design ≤120 / target ≤150 / ship-block >300**. Superseded for authoring: 150-as-design, **180** (measured count/stale cap, never a budget), 200/350 (28), 500 ship-block (08/41), "few hundred" (52).
 Other Playbooks keep ≤5-line summary + link here, never a second table.
 
 | Knob | Canonical provisional | Source owner |

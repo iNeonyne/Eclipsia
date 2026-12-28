@@ -251,7 +251,7 @@ out-diffs real regression; strict SSIM 0.99 flagged 20.8% unchanged pages); **di
 `[Proposal]` **Visual QC contract:** **deterministic capture or NOT RUN** (fixed camera matrix,
 seed, time/weather, animation frame, resolution, renderer/settings, masked dynamics, **capture
 manifest** — scene, camera, seed, frame, renderer/driver, build/commit; no manifest = not evidence;
-goldens per-renderer/device-class, desktop never clears device). **Region/component goldens** over
+goldens per preset/device-class under `gl_compatibility`, desktop never clears device). **Region/component goldens** over
 full-world frames (character pose, prop contact sheet, UI screen, one plaza vista), tight per-region
 thresholds, **diff clusters reviewed regardless of global ratio**; report changed count/ratio + SSIM
 + diff image. **Maker never updates own golden** (QC approval, before/after/diff); diff failure =
@@ -798,7 +798,7 @@ ceremony for trivial work).
   checker availability, else confidence labelling (§3).
 - Device tiers + unsupported floor (with 29/08) before Chapter 1 acceptance (§11).
 - Debt-register home/format in ticket system; bug-curve cadence per gate (§13).
-- Golden-capture set: views/regions, thresholds, per-renderer baselines (with 27/52/57) (§7).
+- Golden-capture set: views/regions, thresholds, `gl_compatibility` baselines per preset (with 27/52/57) (§7).
 - Art QC (§11A): reconcile 54 §17/§21.2, 51 §11.3, STATUS headline with no-art-QC-gate ruling;
   retire/redefine art "final"; first gold standards per class (Neonyne calibration verdict);
   colour-law cut-offs + ΔE enforcement; five-second/readability bars + viewer; density

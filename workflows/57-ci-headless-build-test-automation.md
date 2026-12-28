@@ -36,7 +36,7 @@ failure-triage ownership. It does **not** re-own:
 | Version control / backup / milestone mirror mechanics | **37** | state pipeline consequences (local-first, no routine push) |
 | Google Play release, AAB, tracks | **35** | gate the release stage off; never describe Play steps |
 | Security/secrets policy | **38** | apply it to keystores/logs/artifacts |
-| Renderer choice / bake-off | **52** | record renderer in every report; never flip it |
+| Renderer lock / device protocol | **52** | record renderer in every report; never flip it (PB-D6) |
 | Device performance proof / profiling gate | **08** (+29 tiers) | define the adb interface; verdict stays 08/Neonyne |
 | Per-tool commands/gotchas | `workflows/tools/blazium.md`, `workflows/tools/android-toolchain.md`, `workflows/tools/scrcpy-adb.md` (scrcpy NOT INSTALLED, adb installed), `workflows/tools/gitleaks.md` | records in workflows/tools/ — NOT installed proof; BOUNDARIES Tool Status wins |
 
@@ -633,10 +633,9 @@ Each ticket: maker ≠ QC, QC re-runs the relevant mode.
     Neonyne go.
 11. Timing pass: replace `[Proposal]` budgets with measured medians;
     parallelise stage 1 / shard parse stage if budgets breach.
-12. Renderer-flip readiness: when 52's bake-off flips
-    any renderer change (none planned; gl_compatibility locked), re-baseline goldens + floors in that
-    ticket; pipeline change is config, not code (report already
-    records renderer).
+12. Renderer-lock audit: pipeline asserts `gl_compatibility` in every
+    report (PB-D6; no flip ticket exists). A renderer change would need
+    a new user lock, then re-baseline goldens + floors in that ticket.
 
 Explicitly **not** tickets: GitHub Actions workflow (only at approved
 milestone push, §4.3), GUT/GdUnit4 adoption (§4.2), release/AAB
