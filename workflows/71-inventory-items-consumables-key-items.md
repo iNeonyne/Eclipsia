@@ -40,12 +40,12 @@
 
 ## 1. Canon frame — the constraints items must obey
 
-- `[Canon]` **No conventional gear.** No swords/armour drops, no rarity loot treadmill, no vendor-trash (19 §1). Shards visibly assemble into Dual Blades / Sword / Scythe; never a solid standalone weapon item, never a hilt in the bag (BOUNDARIES §2).
+- `[Canon]` **No conventional gear.** No swords/armour drops, no rarity loot treadmill, no vendor-trash (19 §1). Shards visibly assemble into Dual Blades / Sword / Scythe (12 white shards on a separate 2D layer, BOUNDARIES PB-D2); never a solid standalone weapon item, never a hilt in the bag (no solid weapon mesh/hilt, 70 §16).
 - `[Canon]` **Three forms, 3 skills + ultimate each; ultimate enhances the form, damages enemies, and damages Elyra, floor 1 HP.** Any healing item is therefore also an ultimate-cost refund mechanism and must be audited as one (48 §5.5).
 - `[Canon]` **Sanctuaries** are checkpoint, heal, save boundary and free sanctuary-to-sanctuary fast travel (42 §9.4, 19 §6.3). Items must not make sanctuaries pointless (infinite field healing) or mandatory after every fight (no field recovery at all on long routes) — 48 owns that dial, this file owns the item shapes that turn it.
 - `[Canon]` **Story beats items must serve, not flatten:** Elyra learns to enjoy food and rest; Alba's soup, table and recipe; Second Bowl as care/restoration with visible town change (13 §4.0); Maren the travelling healer, who in the epilogue — corrupted arm, healing magic gone — learns healing via plants.
 - `[Canon]` **Colour law** (30 via 51 §4): white crystal = Elyra/sanctuary only, never generic heal/rarity/currency; purple = corruption + Elyra's scarf only, never magic/rarity/ Scythe; red = danger/low-HP/lethal cost + heraldic accent, never ordinary damage or a health-potion colour by default. Item icons, pickup glows and toasts obey it (§11.4).
-- `[Canon]` **Corruption never in Briarford plaza;** no item, drop or container may imply otherwise (BOUNDARIES §2).
+- `[Canon]` **Corruption never in Briarford plaza;** no item, drop or container may imply otherwise (73 §5.2, §10.1).
 - `[Canon]` Mobile-only Android, landscape, thumbs. Input buffer 200 ms. The action cluster is already full — Attack, Dash, Skill×3, Ultimate, form swap, contextual Interact (16 §5.3) — so an item button is a real estate decision, not a free addition (§11.2).
 ### 1.1 The four jobs items are allowed to do `[Proposal]`
 

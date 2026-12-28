@@ -65,7 +65,18 @@ Neonyne. Report redacted: rule id, file, commit — never the secret value.
 2. `gitleaks dir` on the working tree / artifact folder.
 3. Triage findings: real secret → stop/rotate (above). False positive →
    narrow allowlist (`.gitleaks.toml` path+rule, or `.gitleaksignore`
-   fingerprint) with a comment why; re-run to green.
+   fingerprint) with a comment why; re-run to green. Fingerprints are
+   mode- and invocation-specific (verified cycle 32, synthetic tree):
+   `git` = `<commit>:<file>:<rule>:<line>` (stable), but `dir` embeds
+   the scanned path verbatim (`x.txt:…` from repo root with target
+   `.`, `repo/x.txt:…` relative, `/abs/path/x.txt:…` absolute) — an
+   entry generated one way does not match another, and a `dir`
+   fingerprint never covers the `git` finding (or vice versa). So:
+   generate ignore entries only with the canonical gate invocation
+   below (repo root, `REPO=.`), add **both** the `git` and `dir`
+   fingerprints for the same false positive, never commit an
+   absolute-path fingerprint (breaks other checkouts, leaks the local
+   path), and re-run both modes exactly as the gate will.
 4. Save redacted JSON reports with the milestone record.
 5. Proceed to approval gate. Record scan version + result in digest.
 
@@ -128,6 +139,10 @@ if a ticket adds one; never set env config silently in scripts.
   inside a zip in the tree won't be found. Unzip-then-scan artifacts.
 - Allowlist creep: path-wide allowlists hide real leaks. Prefer
   fingerprint-level `.gitleaksignore` entries with a reason comment.
+  But a fingerprint only matches the mode + target-path form that
+  generated it (see Step workflow 3): a green re-run with a different
+  invocation (absolute path, other cwd) proves nothing about the
+  gate invocation, and vice versa.
 - Baseline amnesty: a baseline records known findings to fail only on new
   ones — it is a triage list, not forgiveness. Real secrets in a baseline
   still need rotation.
@@ -160,6 +175,12 @@ approval ≠ skip scan.
   exit 2 under `--exit-code 2`, redacted JSON report, target
   `.gitleaksignore` fingerprint, and `dir` `.git/`+symlink skips
   re-verified on a synthetic temp tree (no real secret; fixture deleted).
+- Cycle 32 (2026-12-28): `dir` fingerprint embeds the scanned path
+  verbatim (relative vs absolute target = different fingerprint;
+  `git` fingerprint is `<commit>:<file>:<rule>:<line>` and stable),
+  error exit 1 under `--exit-code 2` (bad target path), leak exit 2 —
+  re-verified on a synthetic temp tree (no real secret; fixture
+  deleted). Canonical-invocation + dual-fingerprint rule above.
 - gitleaks: https://github.com/gitleaks/gitleaks
 - Cross-link: `workflows/37-version-control-backup.md` (mirror/backup rules),
   `workflows/tools/git-lfs.md` (public LFS exposure).

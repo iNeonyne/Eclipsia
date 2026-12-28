@@ -104,6 +104,43 @@ class GoldenRoutingTests(unittest.TestCase):
                      "ffmpeg", "gitleaks"):
             self.assertEqual(finder._not_installed_notes(tool), [], tool)
 
+    def test_uv_graphics_vs_python_tool(self):
+        # Cycle 32: UV texture coordinates are not the uv runner.
+        for query in ("blender 3d modeling topology uv baking",
+                      "uv map unwrapping", "uv layers blender",
+                      # Unmasked (no blender/mesh context to rescue
+                      # the match): plurals + channel/set forms.
+                      "uv layers", "uv maps", "uv coordinates",
+                      "uv channel", "uv islands", "uv seams",
+                      "uv textures", "uv texels", "uv packs",
+                      "uv editors", "uv unwraps", "uv channels",
+                      "uv set", "uv sets", "second uv channel",
+                      # Graphics noun after use/using uv wins over
+                      # Python-tool phrasing; stretching/packer stems.
+                      "use uv map", "using uv layers in blender",
+                      "how to use uv unwrapping", "uv stretching",
+                      "uv packer"):
+            self.assertEqual(finder._not_installed_notes(query), [],
+                             query)
+            self.assertNotIn("tools/uv.md", top(query, 1)[0], query)
+        for query in ("uv python runner venv", "install uv",
+                      "uv pip install package", "uvx ruff",
+                      # Bare use/using uv (no graphics noun), plain
+                      # uv python and bare uvx stay the Python runner.
+                      "use uv", "using uv", "uv python", "uvx"):
+            self.assertTrue(any("NOT INSTALLED" in n for n in
+                                finder._not_installed_notes(query)),
+                            query)
+            self.assertIn("tools/uv.md", top(query, 1)[0], query)
+        # Bare "uv" alone is the tool name, not UV coordinates: the
+        # uv route must be top (not the engine-CLI route it tied
+        # 5-5), with the NOT INSTALLED note still present.
+        for query in ("uv", " UV "):
+            self.assertTrue(any("NOT INSTALLED" in n for n in
+                                finder._not_installed_notes(query)),
+                            query)
+            self.assertEqual(top(query, 1)[0], ["tools/uv.md"], query)
+
 
 class Cycle6RealisticQueryTests(unittest.TestCase):
     """Realistic phrasings probed 2026-12-28 cycle 6 (finder robustness)."""
@@ -365,6 +402,16 @@ class AuditLaneETests(unittest.TestCase):
             h1 = re.sub(r"^\d+ — ", "", h1)
             h1 = re.sub(r" \(Eclipsia\)$", "", h1)
             self.assertEqual(title, h1, link)
+
+    def test_tools_index_matches_28_tool_files(self):
+        tools = {p.name for p in (ROOT / "tools").glob("*.md")}
+        tools.discard("README.md")
+        self.assertEqual(len(tools), 28)
+        index = (ROOT / "tools" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("28 tool files", index)
+        rows = re.findall(r"^\| \[([^\]]+)\]\(([^)]+)\) \|$",
+                          index, re.M)
+        self.assertEqual({link for _text, link in rows}, tools)
 
     def test_router_in_sync_with_routes(self):
         router = (ROOT / "ROUTER.md").read_text(encoding="utf-8")

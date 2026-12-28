@@ -460,9 +460,9 @@ Internal owners (read for this file): `121-hd2d-sprite-cast-contract.md`
 (EF1–EF9 cohesion, SL1–SL8 lighting maps, PX gates, sampling/screen
 maths), `54-hand-painted-pixel-texture-production.md` (paint craft,
 flat albedo, cluster/trim discipline), `06-level-town-design.md`
-(Briarford nodes, occlusion-by-design, metrics), `43-interiors-roof-
-occlusion-transitions.md` (systems A/B/C, reveal states, I-gates),
-`BOUNDARIES.md` (PB-D1–PB-D15, header spec, budgets/tool-status
+(Briarford nodes, occlusion-by-design, metrics),
+`43-interiors-roof-occlusion-transitions.md` (systems A/B/C, reveal
+states, I-gates), `BOUNDARIES.md` (PB-D1–PB-D15, header spec, budgets/tool-status
 pointers). External HD-2D evidence (flat-sheet problem, sprite
 lighting/shadow integration, per-map presets) is sourced in 04's
 Sources and not re-cited here.

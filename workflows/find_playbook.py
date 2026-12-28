@@ -877,14 +877,51 @@ def _warnings(query):
                    "contract/production instead.")
     return out
 
+# Graphics nouns that make "uv" the texture coordinate, not the
+# Python runner (shared by _uv_is_graphics and the uv intent boost;
+# normalised queries singularise plurals, raw queries take the s?).
+_UV_GRAPHICS_NOUN = (
+    r"(?:map|mapping|layer|unwrap|unwrapping|bake|baking|"
+    r"texture|texel|island|seam|stretch|stretching|coordinate|space|"
+    r"editor|pack|packing|packer|channel|set)")
+
+def _uv_is_graphics(query):
+    """'UV' the texture coordinate (map/layer/unwrap/bake), not the
+    uv Python tool — cycle 32: 'blender UV baking' must not warn
+    that the uv runner is NOT INSTALLED. Explicit Python-tool
+    phrasing (uvx, uv python/pip/run/..., install uv) wins, but a
+    graphics noun right after uv wins over use/using phrasing:
+    'use uv map' / 'using uv layers' / 'how to use uv unwrapping'
+    are texture work, while bare 'use uv' is the runner."""
+    q = " " + query.lower().replace("-", " ") + " "
+    if re.search(r"\buvx\b|\buv (python|pip|run|sync|add|lock|venv|"
+                 r"tool|init|version)\b|\binstall uv\b", q):
+        return False
+    if re.search(r"\b(?:use|using) uv " + _UV_GRAPHICS_NOUN + r"s?\b", q):
+        return True
+    if re.search(r"\b(?:using|use) uv\b", q):
+        return False
+    return bool(re.search(
+        r"\buv " + _UV_GRAPHICS_NOUN + r"s?\b|"
+        r"\b(blender|mesh|texture|texel|"
+        r"bake|baking|unwrap|unwrapping)\b[^.]*\buv\b|"
+        r"\buv\b[^.]*\b(blender|mesh|texture|texel|bake|baking|"
+        r"unwrap|unwrapping)\b", q))
+
 def _not_installed_notes(query):
     q = " " + query.lower().replace("-", " ") + " "
     notes = []
     seen_paths = set()
     for name, path in sorted(NOT_INSTALLED.items()):
+        if name == "uv" and _uv_is_graphics(query):
+            continue  # UV coordinates, not the uv Python runner
         if path in seen_paths:
             continue  # duplicate note for same file: print once
-        if f" {name.replace('-', ' ')} " in q or f" {name} " in q:
+        # uvx is the uv runner's tool-invocation alias (e.g.
+        # "uvx ruff"): it routes to tools/uv.md, so it must carry
+        # the same NOT INSTALLED note as bare "uv".
+        if f" {name.replace('-', ' ')} " in q or f" {name} " in q \
+                or (name == "uv" and " uvx " in q):
             seen_paths.add(path)
             notes.append(
                 f"⚠️ NOT INSTALLED (2026-12-28, BOUNDARIES Tool Status): "
@@ -940,7 +977,18 @@ INTENT_BOOSTS = [
      {"Tool: Android export": 60}),
     (r"\binklecate\b", {"Tool: inklecate": 60}),
     (r"\bjsfxr\b", {"Tool: jsfxr": 60}),
-    (r"^uv\b|\buvx\b|\buv python\b", {"Tool: uv": 60}),
+    # uv the Python runner only — leading "uv" + graphics words is
+    # UV texture coordinates (uv map/layers/baking, cycle 32), but
+    # bare "uv" alone is the tool name: boost it past the engine-CLI
+    # route it otherwise ties 5-5 (and loses on ROUTES order). A
+    # graphics noun after use/using uv ("use uv map", "using uv
+    # layers") is texture work and must not boost the runner;
+    # bare "use uv" (no graphics noun) still does.
+    (r"^\s*uv\s*$|"
+     r"^\s*uv (python|pip|run|sync|add|lock|venv|tool|init|version)\b|"
+     r"\buvx\b|\binstall uv\b|"
+     r"\b(?:using|use) uv\b(?!\s+" + _UV_GRAPHICS_NOUN + r"s?\b)",
+     {"Tool: uv": 60}),
     (r"\bstudio (ops|operations|operating contract)\b|\boperating contract\b|\bticket\b.*\bledger\b",
      {"Studio operations": 60}),
     (r"\bsprite validator\b|\bvalidate sprite\b",

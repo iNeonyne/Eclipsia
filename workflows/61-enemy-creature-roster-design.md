@@ -476,7 +476,7 @@ Playtest method and proof ladder are owned by [27](27-qa-playtest.md); QC verdic
 ## 12. QC gates — all NOT RUN
 **Gates (2026-12-28): NOT RUN;** owner = roles/04 + roles/05; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
-`[Proposal]` Independent code QC; makers never self-QC code. Art has no independent art-QC gate — maker conformance + Neonyne look verdict decide art. Every gate below is **NOT RUN** as of 2026-12-27 (Chapter 1 not ready, Gate 1A 0/2, device NOT RUN).
+`[Proposal]` Independent code QC; makers never self-QC code. Art has no independent art-QC gate — maker conformance + Neonyne look verdict decide art. Every gate below is **NOT RUN** as of 2026-12-28 (header/§12 gate date; Chapter 1 not ready, Gate 1A 0/2, device NOT RUN — verify current in `../studio/STATUS.md`).
 
 | Gate | Check | Evidence |
 |---|---|---|

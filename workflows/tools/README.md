@@ -10,7 +10,7 @@ banned); Unfaker is allowed and installed — see [unfaker.md](unfaker.md).
 
 ## Index
 
-27 tool files (+ this README), reconciled 2026-12-28. Deleted
+28 tool files (+ this README; pixelorama added 2026-12-28), reconciled 2026-12-28. Deleted
 2026-12-28 (no per-tool file; NOT INSTALLED truth in BOUNDARIES):
 material-maker, pixellight-2d, sculta, spright, spritefusion-normals,
 spriteterrain, sox, laigter, lmms, audacity.
@@ -37,6 +37,7 @@ spriteterrain, sox, laigter, lmms, audacity.
 | [libresprite.md](libresprite.md) |
 | [oxipng-pngquant.md](oxipng-pngquant.md) |
 | [pil-fonttools.md](pil-fonttools.md) |
+| [pixelorama.md](pixelorama.md) |
 | [pixfix.md](pixfix.md) |
 | [ripgrep-node-python.md](ripgrep-node-python.md) |
 | [scrcpy-adb.md](scrcpy-adb.md) |

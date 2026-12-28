@@ -142,7 +142,7 @@ Counting discipline:
   it; later chapters count only their delta.
 - **Rework is a unit.** QC failures, look-verdict rejections, and
   balance re-tunes observed in actuals become an explicit rework
-  allowance (§4.3), not a surprise. A unit that failed QC returns
+  allowance (§4, "Rework loops + cause"), not a surprise. A unit that failed QC returns
   to remaining work at its rework size, not its original size.
 - **Cut/deferred units leave the count in the open** (§9): scope
   log entry with date and decider (10 §8). Quietly dropping a unit

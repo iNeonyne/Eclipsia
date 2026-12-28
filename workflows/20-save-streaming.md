@@ -905,4 +905,4 @@ Reference games (§1):
 
 *All prose above is written for Eclipsia in this project's own wording; sources informed the engine facts, reference-
 game behaviour, and starting budgets. Numbers marked `[Proposal]` are unvalidated until device proof replaces them;
-gates in §18 are NOT RUN as of 2026-12-27 — HISTORICAL snapshot.*
+gates in §18 are NOT RUN as of 2026-12-28 (header gate date).*
