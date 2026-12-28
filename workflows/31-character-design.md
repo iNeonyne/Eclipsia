@@ -9,9 +9,10 @@
 **Elyra user approval (DECIDED 2026-12-28):** "Elyra approve" — user
 look verdict **PASS** for the Elyra candidate/identity as presented
 (PB-D14: user's look verdict decides art; no independent art-QC gate).
-This approval does **not** claim transparent/shard defects are fixed
-and does **not** settle the 123-Q1 D24–D26 conflict above — the
-identity flag remains until reconciliation is explicitly ruled.
+Direction approval only: it does **not** claim defects are fixed,
+does not make any candidate final/integrated, and does not settle
+the cycle-18 merged candidate (validator PASS, look NOT RUN —
+CURRENT). Identity locks are D24–D26 / BOUNDARIES PB-D2/D4/D5.
 
 > Summary: 1. Purpose; 2. Principles; 3. Step workflow (per character); 4. Proportions and construction; 5. Readability at iso mobile zoom — the test battery; 6. Elyra — locked identity and protection rules; 6A. Elyra damage-state visual system — detailed 2D gameplay + portrait; 7. Cast family consistency; 8. Enemies and bosses; 9. Production sheet (template); 10. Checklists and QC gates; 11. Anti-patterns; 12. Open decisions; 13. Sources.
 
@@ -398,7 +399,7 @@ floored at 1 HP — it can never kill her.
    purple scarf band intact (never torn, never darkened into cloak);
    black light-armour/cloak masses and the §6 iso signature stack
    unchanged (gloves alone progress: intact → torn → mostly gone, gold
-   trim remnants persisting); 12 white shards present, never purple
+   trim remnants persisting); 0 floating crystals in idle; Dual daggers white, never purple, combat only
    (count never drops — losing a shard is not
    a mechanic, `70`). A stage that breaks an invariant is rejected,
    however dramatic.

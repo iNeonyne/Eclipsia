@@ -116,7 +116,7 @@ parts, 121 §4/§8).
   (121 §5, production = 123). A crystal/dagger layer in a body file
   is a FAIL at review, however convenient for preview; preview with
   a reference image, export without it. PB 12-shard layers are the
-  flagged conflict side, not sheet content.
+  paused/spec-ready side, not sheet content.
 - **DMG overlays** (Elyra DMG1–DMG3, 121 §4) are their own
   part files/`.pxo` set grouped by stage/part in the manifest
   (10/28/33 parts), composited unmirrored over DMG0 base frames
@@ -249,7 +249,7 @@ python3 tools/studio/sprite_validator.py --tier elyra --json cleaned/   # repo r
   settings (lossless, sampling/mipmaps, alpha-scissor body,
   `Fix Alpha Border` state) are 41/01's — sheet-making records
   what it produced, it does not choose import policy.
-- **Residency adoption = GO**, and residency is not atlas count
+- **Residency adoption EXECUTED cycle 18 (audit FAIL/G6 NOT PASS, CURRENT)**, and residency is not atlas count
   (121 §7): per-state-group load/evict proof against 41/113 budgets
   is owed before production counts lock (NOT RUN); a packed atlas is
   not a perf PASS. 12 GB is an optimize target, no hard cap (124) —

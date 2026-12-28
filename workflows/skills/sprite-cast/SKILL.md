@@ -13,9 +13,7 @@ directions, state sets, damage variants, shard layering, sorting,
 atlas/overdraw, validator). This pack only sequences it; on conflict
 121 wins. Locks: BOUNDARIES PB-D1–PB-D15; tool status: BOUNDARIES.
 
-⚠️ Identity conflict (121 header, 2026-12-28): LEDGER D24/D25 (idle
-0 crystals, no ear units, no chest core) vs PB-D2/PB-D4/121. Do not
-draw final identity from 121 alone until 123-Q1 reconciliation.
+Identity locks (D24–D26, BOUNDARIES reconciled cycle 19): idle 0 crystals, no ear units, no chest/side core, spine core back-only, Dual daggers combat-only.
 Elyra look verdict PASS (2026-12-28) covers Elyra as presented only;
 it does not pass gate SC1 or fix transparent/shard defects.
 
@@ -48,13 +46,11 @@ it does not pass gate SC1 or fix transparent/shard defects.
 ```sh
 # from repo root; tier/directions per batch (121 §9)
 python3 tools/studio/sprite_validator.py --tier elyra --json <png-or-dir>
-python3 tools/studio/sprite_validator.py --tier shard --expect-shards 12 <dir>
+# idle crystal/shard files FAIL by default (D24 idle-0); dagger layer checks per 123 §12 — never --expect-shards 12
 ```
 - Batch handoff runs **without** `--no-directions` (single-file /
   partial checks only). Exit 0 = no FAIL, 1 = FAIL, 2 = usage/IO.
-- Known validator caveats — label, never silently drop: old
-  navy/blue FAIL is superseded by PB-D4 (blue core false-FAILs
-  until the studio update lands); DMG overlay grouping is **not
+- Known validator caveats — label, never silently drop: navy/blue is allowed (PB-D4/D21, validator updated cycle 11); DMG overlay grouping is **not
   yet implemented** (121 §9 check 5), so DMG counts 10/28/33 and
   zero-DMG4 are a manifest/manual check until then.
 - Known-bad test: a wrong-cell or copy-not-mirror fixture must

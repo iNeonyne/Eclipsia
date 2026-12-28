@@ -7,7 +7,9 @@ extends AutoworkTest
 ## residency_report() (unique pages, RGBA w*h*4 audit model):
 ## named-only 6 pages / 36.0 MiB (cycle18 idle split halves;
 ## was 3 cast8dir atlases / 90.0 MiB before adoption),
-## all 6 detailed bound +204 pages / +78.75 MiB. Release is
+## all 6 detailed bound +174 pages / +67.5 MiB (cycle20:
+## walk frame3 aliased to byte-identical frame1, was
+## +204 pages / +78.75 MiB). Release is
 ## proven by refcount delta across unbind (order-independent:
 ## load() shares the cached frames with other tests/scenes)
 ## plus weakref-free whenever this test is sole holder.
@@ -20,8 +22,8 @@ const PLAZA := Vector3(0, 0, 2)
 const FAR := Vector3(100, 0, 100)
 const NAMED_PAGES := 6 ## 3 named x 2 idle dirhalves
 const NAMED_MIB := 36.0 ## 3 x cast:<id>:idle 12 MiB
-const DETAILED_PAGES := 204 ## 6 ids x 34 frame pages
-const DETAILED_MIB := 78.75 ## 6 x 13.125
+const DETAILED_PAGES := 174 ## 6 ids x 29 unique frame pages (cycle20 alias)
+const DETAILED_MIB := 67.5 ## 6 x 11.25 (cycle20 alias)
 
 
 func _make_layer() -> Array:

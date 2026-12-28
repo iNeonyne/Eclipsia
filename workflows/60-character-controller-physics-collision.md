@@ -515,7 +515,7 @@ only during active frames (S9, S4, S16). 60 law:
 - `HitboxComponent extends Area3D`: layer = own hitbox layer, mask = opposing hurtbox layer,
   `monitoring=true`, `monitorable=false`. Active only in the strike window; carries `HitData` from
   attack definition (56 data); **one hit per target per activation** via activation-ID set cleared
-  on activate — prevents the multi-tick overlap triple-hit `[Sourced failure S9]` and 12-shard
+  on activate — prevents the multi-tick overlap triple-hit `[Sourced failure S9]` and weapon-layer
   double-hits.
 - Damage applied once, by hurtbox owner → `HealthComponent` (40). Ultimate self-damage routes
   through Elyra's own health with `source_id=&"ultimate_self"`, HP floor 1 `[Canon]` — never through
@@ -547,7 +547,7 @@ feel fair.
 
 ### 7.3 Shards and projectiles `[Proposal]`
 
-12 shards are visual + form-state, never 12 bodies/Areas (40: one area per active form/attack, not
+Dual daggers are visual + form-state, never per-weapon bodies/Areas (0 idle crystals) (40: one area per active form/attack, not
 per shard). Assembled forms strike as one hitbox/query with form shape; orbiting shards have no
 collision (they must never block movement or catch on doorframes — visual only). Thrown/returning
 shard skills: one swept query per shard *group* along its path segment per tick, mask

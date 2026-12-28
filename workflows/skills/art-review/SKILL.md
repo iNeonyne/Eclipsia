@@ -13,8 +13,7 @@ sequences it; on conflict 126 wins. Look/identity = 31, cleanup =
 120, cast contract = 121, portraits = 67, verdict system = 58 §11A.
 Locks: BOUNDARIES PB-D1–PB-D15 (PB-D14: no independent art-QC gate).
 
-⚠️ Identity conflict (126 header, 2026-12-28): LEDGER D24/D25 vs
-PB-D2/PB-D4/31/121 — reconciliation owed (123-Q1); do not finalise
+Identity locks (D24–D26, BOUNDARIES PB-D2/D4/D5 reconciled cycle 19): idle 0 crystals, no ear/chest core, spine core back-only, Dual daggers combat-only; do not finalise
 identity from this pack. Elyra approval (2026-12-28) covers Elyra
 as shown only; every other cast member needs their own verdict,
 and changed pixels are a new candidate (126 §9.4).

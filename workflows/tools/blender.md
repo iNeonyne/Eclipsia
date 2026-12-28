@@ -30,7 +30,7 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
   props, terrain pieces — modelled to the scale/grid contract in
   playbook 01 (1 unit = 1 m, 2 m planning module `[Eclipsia start]`).
   Elyra/NPCs/enemies are detailed 2D sprites (PB-D1, 121 contract)
-  and the 12 shards are a separate 2D layer (PB-D2): no cast mesh,
+  and Dual daggers are a separate combat-only 2D layer (PB-D2, 0 idle crystals): no cast mesh,
   no shard-weapon mesh.
 - **Retopology, UVs, texel-density control** for pixel textures: UVs
   must give crisp, even pixel density at iso distance (playbook 04).
@@ -325,7 +325,7 @@ proves the GLB is well-formed; only Blazium proves it works in game.
 - **Pixel-texture UVs:** even texel density across a kit, islands
   snapped/aligned where possible (Mio3/TexTools), padding between
   islands so mip bleeding doesn't smear colours at iso distance.
-- **Shard forms:** the 12 white crystal shards are a separate 2D
+- **Weapon forms:** Dual crystal daggers are a separate combat-only 2D
   sprite layer (PB-D2, topic 70) — never Blender objects/bones and
   never merged into any mesh.
 

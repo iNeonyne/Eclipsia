@@ -483,8 +483,13 @@ risk/reward route pairs on at least one leg per region `[Proposal]`.
 
 Canon: ordered main-quest chain, diegetic/soft gating, free exploration inside the unlocked
 danger band, optional quest-marker toggle, regional-band scaling `[Canon]`. Never hard
-invisible walls. Edges are readable geography: river, ridge, cliff, wall, corruption scar,
-closed gate with a keeper, dragon terms.
+invisible walls. **D28 (2026-12-28) overrides any border reading below: NO BORDERS —
+traversal is open, sealed gates can be walked around by design; gating is soft only
+(`sealed_by_story` locks the gate interactable/shortcut, quest machines refuse
+early/out-of-order beats with no flag set, danger/band scaling teaches the route).
+Never add a border/wall ring or story-flag load gate. Border FAIL legs are removed
+(empty plain = content debt, vista fallback = G3 collision debt); G2/G3/G9/G10
+still NOT PASS (CURRENT).** Edges below are readable geography/soft cues, not enclosures.
 
 | Gate type | How it reads in world | Where `[Proposal on Canon]` | Opens by |
 |---|---|---|---|

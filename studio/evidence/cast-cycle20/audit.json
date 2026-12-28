@@ -11,12 +11,10 @@
     0.0
    ],
    "bbox_bottom_after": [
-    368,
-    377,
-    378
+    368
    ],
    "opaque_frac_after": [
-    0.1836,
+    0.1833,
     0.3107
    ],
    "atlas_px": [
@@ -36,12 +34,10 @@
     0.0
    ],
    "bbox_bottom_after": [
-    368,
-    377,
-    378
+    368
    ],
    "opaque_frac_after": [
-    0.2846,
+    0.284,
     0.4848
    ],
    "atlas_px": [
@@ -220,6 +216,13 @@
     "death_sw",
     "death_w"
    ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 1.0,
+    "hurt": 1.0,
+    "death": 1.0
+   },
    "contract_ok": true
   },
   "husk_runner": {
@@ -390,6 +393,13 @@
     "death_sw",
     "death_w"
    ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 1.0,
+    "hurt": 1.0,
+    "death": 1.0
+   },
    "contract_ok": true
   },
   "grave_mite": {
@@ -560,6 +570,13 @@
     "death_sw",
     "death_w"
    ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 1.0,
+    "hurt": 1.0,
+    "death": 1.0
+   },
    "contract_ok": true
   },
   "banner_warden": {
@@ -730,6 +747,13 @@
     "death_sw",
     "death_w"
    ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 1.0,
+    "hurt": 1.0,
+    "death": 1.0
+   },
    "contract_ok": true
   },
   "pool_acolyte": {
@@ -901,6 +925,13 @@
     "death_sw",
     "death_w"
    ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 0.9984,
+    "hurt": 0.995,
+    "death": 0.9983
+   },
    "contract_ok": true
   },
   "standard_remnant": {
@@ -1072,6 +1103,13 @@
     "death_sw",
     "death_w"
    ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 0.9967,
+    "hurt": 0.9899,
+    "death": 0.9974
+   },
    "contract_ok": true
   },
   "battlefield_brute": {
@@ -1243,6 +1281,13 @@
     "death_sw",
     "death_w"
    ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 0.9981,
+    "hurt": 0.9929,
+    "death": 0.9978
+   },
    "contract_ok": true
   },
   "corrupted_remnant_boss": {
@@ -1414,6 +1459,13 @@
     "death_sw",
     "death_w"
    ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 0.999,
+    "hurt": 0.9965,
+    "death": 0.9994
+   },
    "contract_ok": true
   }
  },
@@ -1490,16 +1542,80 @@
    "path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_guard_captain_spriteframes.tres",
    "kit_fallback": false,
    "tres_exists": true,
-   "anims": [],
-   "walk_dirs": [],
+   "anims": [
+    "dir_e",
+    "dir_n",
+    "dir_ne",
+    "dir_nw",
+    "dir_s",
+    "dir_se",
+    "dir_sw",
+    "dir_w",
+    "idle",
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "portrait",
+    "portrait_talk",
+    "talk",
+    "walk_e",
+    "walk_n",
+    "walk_ne",
+    "walk_s",
+    "walk_se"
+   ],
+   "walk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "s",
+    "se"
+   ],
    "talk_dirs": []
   },
   "innkeeper": {
    "path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_innkeeper_spriteframes.tres",
    "kit_fallback": false,
    "tres_exists": true,
-   "anims": [],
-   "walk_dirs": [],
+   "anims": [
+    "dir_e",
+    "dir_n",
+    "dir_ne",
+    "dir_nw",
+    "dir_s",
+    "dir_se",
+    "dir_sw",
+    "dir_w",
+    "idle",
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "portrait",
+    "portrait_talk",
+    "talk",
+    "walk_e",
+    "walk_n",
+    "walk_ne",
+    "walk_s",
+    "walk_se"
+   ],
+   "walk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "s",
+    "se"
+   ],
    "talk_dirs": []
   },
   "maren": {
@@ -1540,8 +1656,40 @@
    "path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_messenger_boy_spriteframes.tres",
    "kit_fallback": false,
    "tres_exists": true,
-   "anims": [],
-   "walk_dirs": [],
+   "anims": [
+    "dir_e",
+    "dir_n",
+    "dir_ne",
+    "dir_nw",
+    "dir_s",
+    "dir_se",
+    "dir_sw",
+    "dir_w",
+    "idle",
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "portrait",
+    "portrait_talk",
+    "talk",
+    "walk_e",
+    "walk_n",
+    "walk_ne",
+    "walk_s",
+    "walk_se"
+   ],
+   "walk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "s",
+    "se"
+   ],
    "talk_dirs": []
   },
   "millow_repairer": {
@@ -1616,24 +1764,120 @@
    "path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_scout_cartographer_spriteframes.tres",
    "kit_fallback": false,
    "tres_exists": true,
-   "anims": [],
-   "walk_dirs": [],
+   "anims": [
+    "dir_e",
+    "dir_n",
+    "dir_ne",
+    "dir_nw",
+    "dir_s",
+    "dir_se",
+    "dir_sw",
+    "dir_w",
+    "idle",
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "portrait",
+    "portrait_talk",
+    "talk",
+    "walk_e",
+    "walk_n",
+    "walk_ne",
+    "walk_s",
+    "walk_se"
+   ],
+   "walk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "s",
+    "se"
+   ],
    "talk_dirs": []
   },
   "shrine_keeper": {
    "path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_shrine_keeper_spriteframes.tres",
    "kit_fallback": false,
    "tres_exists": true,
-   "anims": [],
-   "walk_dirs": [],
+   "anims": [
+    "dir_e",
+    "dir_n",
+    "dir_ne",
+    "dir_nw",
+    "dir_s",
+    "dir_se",
+    "dir_sw",
+    "dir_w",
+    "idle",
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "portrait",
+    "portrait_talk",
+    "talk",
+    "walk_e",
+    "walk_n",
+    "walk_ne",
+    "walk_s",
+    "walk_se"
+   ],
+   "walk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "s",
+    "se"
+   ],
    "talk_dirs": []
   },
   "smith": {
    "path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_smith_spriteframes.tres",
    "kit_fallback": false,
    "tres_exists": true,
-   "anims": [],
-   "walk_dirs": [],
+   "anims": [
+    "dir_e",
+    "dir_n",
+    "dir_ne",
+    "dir_nw",
+    "dir_s",
+    "dir_se",
+    "dir_sw",
+    "dir_w",
+    "idle",
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "portrait",
+    "portrait_talk",
+    "talk",
+    "walk_e",
+    "walk_n",
+    "walk_ne",
+    "walk_s",
+    "walk_se"
+   ],
+   "walk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "s",
+    "se"
+   ],
    "talk_dirs": []
   },
   "villager_child": {

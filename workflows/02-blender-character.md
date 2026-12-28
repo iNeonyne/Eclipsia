@@ -26,10 +26,10 @@ executes them repeatably.
 - **Canvas:** Elyra/NPC gameplay sprite **256×384**; **8 directions
   guaranteed, 16 stretch**. Enemies use the same canvas family unless 61
   records a deliberate exception.
-- **12 white shards = separate sprite layer, LOCKED.** One node/sprite per
-  shard, own origin at crystal centre, never merged into the body sheet,
-  never painted into a solid weapon. Forms (Dual Blades/Sword/Scythe) are
-  shard arrangements (70 owns choreography; 05 owns body gesture + sync).
+- **Dual crystal daggers = separate combat-only layer (D26); idle 0
+  floating crystals (D24).** One node/sprite per dagger, own origin,
+  never merged into the body sheet. Sword/Scythe + 12-shard assembly
+  paused/spec-ready (70; 123 production, 05 body gesture + sync).
 - **Black cloth gloves with gold trim, KEPT.** Gloves intact at full health;
   **damage tears/cracks gloves, revealing robotics, LOCKED** — the damaged state is a separate
   layer/variant showing robotic internals, swapped by damage state, not a
@@ -179,7 +179,7 @@ bill lives with 31/61; this file prices a unit: one 8-dir character =
 
 - [ ] Canvas 256×384, feet origin identical, 8 directions present
       (16 only if stretch approved), naming per contract.
-- [ ] 12 shards separate layer/sheet, countable in capture, own origins.
+- [ ] Dual daggers separate combat layer, countable in combat capture, 0 crystals in idle capture, own origins.
 - [ ] Black cloth gloves with gold trim + blue segmented spine core on the back (no chest core) visible; damage robotics layer present and swappable.
 - [ ] Reserved-colour audit clean (script counts attached).
 - [ ] Palette JSON + swatch kept with source layers (commit/push of art/source assets only with Neonyne asset approval); atlas padding

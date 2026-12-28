@@ -76,7 +76,7 @@ A row with empty `evidence`, `timing`, or `user_verdict` is an unfinished row, n
 - **Directions = `121` §2, pointer only:** guaranteed order `s se e ne n nw w sw`, 45° sectors, turn hysteresis +5°, cardinals approved before diagonals, `n` must still name the character. 16-dir is stretch only after a complete validated 8-dir set; partial 16 is forbidden. A take missing a direction is incomplete, not "front view from all angles".
 - **Registration = `121` §1:** shared 256×384 cell, feet origin (128, 368), sole line y=368 ±4 px, head height ±2 px across frames and directions. Walk takes are checked at contact frames first — bob, drift, or a floating sole there fails the whole cycle.
 - **Mirroring = `121` §2 mechanism:** body layer flipped about cell centre-x, logged asymmetries (scarf side, parting, weapon hand, DMG side) composited unmirrored or Neonyne's flip acceptance recorded. Byte-identical mirrored files are copies, not mirrors. The ledger lists which directions are mirrored and their overlays.
-- **Weapon/shard sync = `123`, pointer only:** weapon layer is a separate sprite set on the **same timeline** as the body take — anchor keys addressed `state/dir/frame`, hand anchors read from the body frame, contact frame / lock glint / hitstop sharing one timeline (`123` §5.3–§5.4). The take is reviewed composited (behind-body → body → front, `121` §5); a body-only attack take with the weapon "to be added later" cannot be verdict-passed as an attack reference. Idle shows no floating crystals on the LEDGER side (D24) and combat-only weapon layer (D26) until 123-Q1 rules; whichever side, weapons/shards are never baked into the body cell.
+- **Weapon/shard sync = `123`, pointer only:** weapon layer is a separate sprite set on the **same timeline** as the body take — anchor keys addressed `state/dir/frame`, hand anchors read from the body frame, contact frame / lock glint / hitstop sharing one timeline (`123` §5.3–§5.4). The take is reviewed composited (behind-body → body → front, `121` §5); a body-only attack take with the weapon "to be added later" cannot be verdict-passed as an attack reference. Idle shows 0 floating crystals (D24), Dual daggers combat-only (D26); weapons never baked into the body cell.
 - DMG0–DMG4 overlays (`121` §4) add no takes: a hurt/walk take is reviewed at DMG0, overlay registration defects are logged against the overlay, not fixed by redrawing the clip per stage.
 
 ## 6. Evidence and video-watch (130)
@@ -110,7 +110,7 @@ A `REJECT` take is superseded by a new take number addressing the defect list; a
 | Speed lie | clip shown faster/slower than recorded timing | re-export at ledger fps; verdict void for that showing |
 | Silent replacement | new motion under an old take ID / deleted row | new take number + `supersedes`; ledger is append-only |
 | Verdict creep | agent `RECOMMEND` quoted as approval | PB-D14 §7; only Neonyne PASS promotes to reference |
-| Identity smuggle | take quietly picks a side of D24/D25 vs PB-D2 | record `identity_side`; 123-Q1 decides, takes don't |
+| Identity smuggle | take shows idle crystals / chest core / ear units | FAIL vs D24–D26 locks; takes never redefine identity |
 
 ## 9. Checklist and gates
 

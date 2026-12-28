@@ -89,11 +89,9 @@ trim LOCKED), or a direction count below the
   mandatory; sent to Neonyne only on ask). Status is
   `blockout / candidate / production` only (58 §11A.1): `production`
   (maker conformance + technical validation) ≠ Neonyne-look-approved.
-  Elyra candidate/identity look verdict is **PASS 2026-12-28**
-  (BOUNDARIES approvals record) — that does not claim
-  transparent/shard defects are fixed, does not settle the 123-Q1
-  D24–D26 identity conflict above, and approves no other cast/final
-  art; every other sprite still needs its own Neonyne look verdict
+  Elyra direction approved 2026-12-28 (BOUNDARIES record) —
+  merged candidate validator PASS, look NOT RUN/not final
+  (CURRENT); approves no other cast/final art; every other sprite still needs its own Neonyne look verdict
   (PB-D14, no independent art-QC gate).
 
 ## 5. Workflow

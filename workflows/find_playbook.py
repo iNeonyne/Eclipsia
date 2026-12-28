@@ -79,7 +79,7 @@ ROUTES = [
   ["32-environment-storytelling.md"],
   ["59-lore-worldbuilding-canon-continuity.md", "13-game-writing-story-dialogue-lore-quests.md", "06-level-town-design.md", "30-art-direction-bible.md"],
   ["roles/03-level-town-design.md", "roles/13-docs-continuity.md"]),
- ("Combat: attacks, dash, shard forms, skills, encounters",
+ ("Combat: attacks, dash, Dual daggers, skills, encounters",
   "combat attack dash shard form skill ultimate encounter telegraph dodge hitbox damage fight",
   ["07-combat-design.md", "25-animation-combat-feel.md"],
   ["15-vfx.md", "17-enemy-ai.md", "48-game-balance.md", "34-difficulty-balancing.md"],
@@ -591,7 +591,7 @@ ROUTES = [
   ["69-modular-architecture-building-kit.md"],
   ["03-prop-modeling.md", "43-interiors-roof-occlusion-transitions.md", "41-asset-pipeline-import-validation.md", "06-level-town-design.md"],
   ["roles/06-prop-environment-art.md", "roles/03-level-town-design.md"]),
- ("Elyra shard forms / 12 shards assemble / dual blades sword scythe presentation",
+ ("Elyra weapon forms / Dual crystal daggers (Sword/Scythe + 12-shard paused)",
   "shard shards form forms assemble assembly orbit dual blades sword scythe ultimate presentation choreography count transformation transform formchange switch staging",
   ["70-elyra-shard-forms-production.md"],
   ["07-combat-design.md", "25-animation-combat-feel.md", "15-vfx.md", "48-game-balance.md"],
@@ -696,7 +696,7 @@ ROUTES = [
   ["122-portrait-dialogue-expression-production.md"],
   ["67-dialogue-portraits-expression-art.md","16-ui-ux.md","64-scene-writing-craft-dialogue.md"],
   ["roles/05-character-art.md","roles/09-ui-ux.md"]),
- ("Weapon shard layer production / crystal assembly layer z-order",
+ ("Weapon layer production / Dual crystal daggers layer z-order",
   "weapon shard shards crystal layer assembly dual sword scythe dawnbrand z-order anchor trail",
   ["123-weapon-shard-layer-production.md"],
   ["70-elyra-shard-forms-production.md","121-hd2d-sprite-cast-contract.md","15-vfx.md"],
@@ -892,7 +892,7 @@ def _warnings(query):
     out = []
     if (" navy " in q or " blue " in q) and _fix_intent(q):
         out.append("⚠️ WARNING — blue/navy is allowed (PB-D4, "
-                   "2026-12-28; Elyra's chest core glows blue), so "
+                   "2026-12-28; Elyra's blue spine core is back-only, no chest core), so "
                    "removal is a palette choice, not lock compliance. "
                    "Routing to colour law (30); dark UI token stays "
                    "purple-black #14101C family by choice.")
@@ -1265,7 +1265,7 @@ def render_router(existing=""):
      "monetization) and dead scope (desktop/WASD/keyboard/gamepad) are never",
      "routed — not even to Playbook Scout. Accessibility is IN SCOPE",
      "baseline (owner role 09). Pixel Snapper is BANNED (mention only as",
-     "banned; Unfaker allowed). Blue/navy allowed (PB-D4; Elyra's chest core glows blue); telegraphs are RED, never purple (PB-D5). Sprite conformance: `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra`.**\n",
+     "banned; Unfaker allowed). Blue/navy allowed (PB-D4; Elyra's blue spine core is back-only, no chest core); telegraphs are RED, never purple (PB-D5). Sprite conformance: `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra`.**\n",
      "No match? Playbook Scout",
      "(`roles/17-playbook-scout.md`) + `44-how-to-research-game-dev.md`.\n",
      "| If your task is… | Read first | Also | Role |",

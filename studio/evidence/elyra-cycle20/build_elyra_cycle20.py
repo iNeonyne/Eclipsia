@@ -12,12 +12,15 @@ import json, math, os
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
+from scipy.spatial import cKDTree
+TREE=None
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "..", "elyra-merge-cycle18")
 DIRS = ["s", "se", "e", "ne", "n", "nw", "w", "sw"]
 BACK = {"n", "ne", "nw"}
 FEET = 736
+YY, XX = np.mgrid[0:768, 0:512]
 
 # ---- normal palette: cycle18 128 with purple entries lifted out of deep violet
 pal_in = json.load(open(os.path.join(SRC, "palette_cycle18.json")))
@@ -37,12 +40,15 @@ json.dump({"count": 128, "colours": ["#%02x%02x%02x" % c for c in palette],
 PAL = np.array(palette, dtype=np.int32)
 
 def snap(a):
-    """Snap opaque RGB to palette (nearest, chunked over unique colours)."""
+    global TREE
+    if TREE is None: TREE = cKDTree(PAL.astype(float))
     out = a.copy(); op = a[..., 3] > 128
     if not op.any(): return out
-    uniq, inv = np.unique(a[op][:, :3], axis=0, return_inverse=True)
-    d = ((uniq[:, None, :].astype(np.int32) - PAL[None]) ** 2).sum(-1)
-    out[op, :3] = PAL[d.argmin(1)[inv]].astype(np.uint8)
+    packed = (a[..., 0].astype(np.int32) << 16) | (a[..., 1].astype(np.int32) << 8) | a[..., 2]
+    uniq, inv = np.unique(packed[op], return_inverse=True)
+    rgb = np.stack([(uniq >> 16) & 255, (uniq >> 8) & 255, uniq & 255], 1)
+    _, idx = TREE.query(rgb.astype(float))
+    out[op, :3] = PAL[idx[inv]].astype(np.uint8)
     out[~op] = 0
     return out
 
@@ -96,7 +102,7 @@ def shorten_scarf(a, d):
         ys, xs = np.where(lab == i)
         if len(ys) < 300 or ys.min() >= 300: continue
         m = lab == i
-        yy, xx = np.mgrid[0:768, 0:512]
+        yy, xx = YY, XX
         over = m & (yy > cut)
         # taper last 40px above cut
         for y in range(cut - 40, cut):
@@ -110,15 +116,14 @@ def shorten_scarf(a, d):
         remove |= over
     if not remove.any(): return a, 0
     kept = (a[..., 3] > 0) & ~remove
-    for y in range(768):
-        rx = np.where(remove[y])[0]
-        if len(rx) == 0: continue
-        kx = np.where(kept[y])[0]
-        for x in rx:
-            if len(kx) and kx.min() < x < kx.max():  # interior: inpaint
-                a[y, x] = a[y, kx[np.abs(kx - x).argmin()]]
-            else:
-                a[y, x] = 0
+    has = kept.any(1)
+    first = np.where(has, kept.argmax(1), 9999)[:, None]
+    last = np.where(has, 511 - kept[:, ::-1].argmax(1), -1)[:, None]
+    interior = remove & (XX > first) & (XX < last)
+    if interior.any():
+        _, idx = ndimage.distance_transform_edt(~kept, return_indices=True)
+        a[interior] = a[tuple(idx[:, interior])]
+    a[remove & ~interior] = 0
     return a, int(remove.sum())
 
 def grade(a, d):
@@ -244,13 +249,18 @@ def split_layers(comp, d, weapon):
             "core": layer(core_m), "weapon": weapon}
 
 def cell(a):
-    im = Image.fromarray(a).resize((256, 384), Image.LANCZOS)
-    c = np.array(im); c[c[..., 3] < 128] = 0; c[c[..., 3] >= 128, 3] = 255
+    f = a.astype(np.float32).reshape(384, 2, 256, 2, 4)
+    al = f[..., 3]
+    wsum = al.sum(axis=(1, 3))
+    rgb = (f[..., :3] * al[..., None]).sum(axis=(1, 3)) / np.maximum(wsum, 1)[..., None]
+    c = np.zeros((384, 256, 4), np.uint8)
+    c[..., :3] = np.clip(rgb, 0, 255).astype(np.uint8)
+    c[..., 3] = np.where(wsum / 4 >= 128, 255, 0).astype(np.uint8)
     return snap(c)
 
 def save(a, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    Image.fromarray(a).save(path, optimize=True)
+    Image.fromarray(a).save(path, compress_level=1)
 
 def src_idle(d, f):
     if d in ("s", "n", "w"):
@@ -281,8 +291,8 @@ def emit(state, d, f, comp, weapon):
         "layer_px": {k: int((v[..., 3] > 0).sum()) for k, v in layers.items()}}
 
 empty_weapon = np.zeros((768, 512, 4), np.uint8)
-for d in DIRS:
-    # per-dir dx from idle f0 for stable registration across states
+def build_dir(d):
+    stats["frames"] = {}; stats["scarf_px_removed"] = 0
     probe = clean_register(load(src_idle(d, 0)))
     for f in range(4):
         a, rm = shorten_scarf(clean_register(load(src_idle(d, f))), d)
@@ -302,13 +312,21 @@ for d in DIRS:
         emit("attack", d, f, comp, w)
     for f, lean in enumerate([-14, -22, -16, -6]):
         body = shear(base, lean * sgn)
-        if f in (1, 2):  # stagger crouch: upper body down 6px, feet planted
+        if f in (1, 2):
             body = body.copy(); body[180:FEET] = np.roll(body[180:FEET], 6, axis=0)
             body[180:186] = 0
             body = clean_register(body)
-        comp = hurt_overlay(body, d, f)
-        emit("hurt", d, f, comp, empty_weapon)
+        emit("hurt", d, f, hurt_overlay(body, d, f), empty_weapon)
     print(d, "done", flush=True)
+    return d, stats
 
-json.dump(stats, open(os.path.join(ROOT, "build_stats.json"), "w"), indent=1)
-print("frames", len(stats["frames"]), "scarf removed", stats["scarf_px_removed"])
+if __name__ == "__main__":
+    from multiprocessing import Pool
+    with Pool(4) as pool:
+        results = pool.map(build_dir, DIRS)
+    merged = {"frames": {}, "scarf_px_removed": 0}
+    for d, st in results:
+        merged["frames"].update(st["frames"])
+        merged["scarf_px_removed"] += st["scarf_px_removed"]
+    json.dump(merged, open(os.path.join(ROOT, "build_stats.json"), "w"), indent=1)
+    print("frames", len(merged["frames"]), "scarf removed", merged["scarf_px_removed"])

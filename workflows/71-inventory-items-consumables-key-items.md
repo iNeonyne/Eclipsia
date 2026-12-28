@@ -40,7 +40,7 @@
 
 ## 1. Canon frame — the constraints items must obey
 
-- `[Canon]` **No conventional gear.** No swords/armour drops, no rarity loot treadmill, no vendor-trash (19 §1). Shards visibly assemble into Dual Blades / Sword / Scythe (12 white shards on a separate 2D layer, BOUNDARIES PB-D2); never a solid standalone weapon item, never a hilt in the bag (no solid weapon mesh/hilt, 70 §16).
+- `[Canon]` **No conventional gear.** No swords/armour drops, no rarity loot treadmill, no vendor-trash (19 §1). Dual crystal daggers on a separate combat-only layer (BOUNDARIES PB-D2/D26), Sword/Scythe paused; never a weapon item/hilt in the bag.
 - `[Canon]` **Three forms, 3 skills + ultimate each; ultimate enhances the form, damages enemies, and damages Elyra, floor 1 HP.** Any healing item is therefore also an ultimate-cost refund mechanism and must be audited as one (48 §5.5).
 - `[Canon]` **Sanctuaries** are checkpoint, heal, save boundary and free sanctuary-to-sanctuary fast travel (42 §9.4, 19 §6.3). Items must not make sanctuaries pointless (infinite field healing) or mandatory after every fight (no field recovery at all on long routes) — 48 owns that dial, this file owns the item shapes that turn it.
 - `[Canon]` **Story beats items must serve, not flatten:** Elyra learns to enjoy food and rest; Alba's soup, table and recipe; Second Bowl as care/restoration with visible town change (13 §4.0); Maren the travelling healer, who in the epilogue — corrupted arm, healing magic gone — learns healing via plants.

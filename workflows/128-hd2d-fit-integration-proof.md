@@ -385,7 +385,7 @@ they exist rather than inventing parallel ones.
   phone size (04 PX2 bar), mirror asymmetry log signed (121 §2).
 - **HF7 Worst-view cost recorded.** C4/C7 profiler capture: draw
   calls vs BOUNDARIES tiers (pointer, not restated), cast overdraw
-  vs 121 §7 proposal, atlas residency (**adoption = GO**) vs 41
+  vs 121 §7 proposal, atlas residency (**adoption EXECUTED cycle 18**) vs 41
   budgets; 12 GB optimize target/no hard cap (124) is recorded, not
   a fit hard-fail. PASS =
   recorded and inside owner budgets, or FAIL routed to 52/41 —

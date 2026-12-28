@@ -283,7 +283,7 @@ reverse order to intact gloves at DMG0, no scars/remnants.
 
 ### 6.1 Atlas packing
 
-- **Residency adoption = GO:** one portrait atlas per **chapter cast
+- **Residency adoption EXECUTED cycle 18 (audit FAIL/G6 NOT PASS, CURRENT):** one portrait atlas per **chapter cast
   slice**, loaded with the chapter and unloaded after (streaming/
   residency: 20/41); returning majors' frames live in a small
   always-resident core atlas only if residency proof allows — default

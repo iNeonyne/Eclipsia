@@ -822,7 +822,7 @@ Packing rules:
   cloak hem, halo), not rim itself. Rim is computed from light
   direction (below), so it moves correctly at dusk/interior.
 - Crystals (2D, separate layer): no normal map. Painted facets +
-  emissive G + rim A + one shared material for all 12 shards; spec
+  emissive G + rim A + one shared material for the Dual daggers (paused 12-shard route: 70); spec
   sparkle from mask R only. Per-crystal lights/maps are banned
   (15/24); 12 separate `Sprite3D` sprites sharing one atlas/material (PB-D2/70 — never MultiMesh/merged).
 

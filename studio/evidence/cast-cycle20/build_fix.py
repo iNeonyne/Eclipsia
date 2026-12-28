@@ -12,9 +12,9 @@ FAIL 80/80 semi-transparent >5% (inherited master fringe 10.2/7.3%)
 Fix, same family as cast-fix-cycle18 enemy clean():
 - hard alpha: alpha >=129 -> 255, else 0 (RGB zeroed where
   transparent so filtering cannot bleed fringe colour);
-- delete baked contact-shadow colour (24,20,28) at y>=368 (master
-  feet end exactly at bbox bottom 368; below that is shadow only,
-  measured). Shadow above the feet line is kept (grounding).
+- trim y>=368 (master feet end exactly at bbox bottom 368; below
+  that is baked shadow/fringe only, measured all 160 frames).
+  Shadow above the feet line is kept (grounding).
 Body position/scale/pose unchanged. Rebuilds cast8dir atlas+tres
 (2048x3840, 16 anims, same layout/order as cycle18) and split
 dirhalf pages (same layout/paths as cycle19 integrator) under
@@ -46,9 +46,7 @@ SHADOW = (24, 20, 28)
 def clean(im):
     a = np.asarray(im.convert("RGBA")).copy()
     keep = a[..., 3] >= 129
-    shadow_below = np.zeros(keep.shape, bool)
-    shadow_below[GY:, :] = np.all(a[GY:, :, :3] == SHADOW, axis=2)
-    keep &= ~shadow_below
+    keep[GY:, :] = False  # below feet line: shadow/fringe only
     a[..., 3] = np.where(keep, 255, 0)
     a[~keep] = 0
     return Image.fromarray(a, "RGBA")
@@ -133,8 +131,12 @@ for set_id in ("millow_repairer", "ford_trader"):
         x, y = (i % cols) * W, (i // cols) * H
         atlas.paste(f, (x, y)); regions.append(("1_atlas", x, y))
     os.makedirs(os.path.join(EV, "candidate/atlases"), exist_ok=True)
-    atlas.quantize(colors=256, method=Image.FASTOCTREE).save(os.path.join(
-        EV, "candidate/atlases", f"{set_id}_cast8dir_atlas.png"))
+    # NOT palette-quantized: FASTOCTREE quantize rewrites opaque
+    # alpha 255->254 and seeds stray low alpha (measured cycle20
+    # on shipped enemy atlases); RGBA paste keeps frames exact.
+    atlas.save(os.path.join(
+        EV, "candidate/atlases", f"{set_id}_cast8dir_atlas.png"),
+        optimize=True)
     write_tres(os.path.join(
         EV, "candidate/atlases", f"{set_id}_cast8dir_spriteframes.tres"),
         [("1_atlas",
@@ -204,6 +206,14 @@ for set_id in ENEMIES:
                            "speed_fps": man["speed_fps"],
                            "durations": man["frame_durations"]},
         "split_death_anims": sorted(split_anims),
+        "atlas_state_semi_max": {
+            s: max((metrics(atlas.crop((regions[i][0], regions[i][1],
+                                         regions[i][0] + W,
+                                         regions[i][1] + H)))["semi_frac"]
+                    for name, a in anims.items()
+                    if name.startswith(s + "_") for i in a["regions"]),
+                   default=None)
+            for s in ("idle", "walk", "attack", "hurt", "death")},
         "contract_ok": (
             len(anims) == 40 and
             all(death[d]["frames"] == man["frames"] and
@@ -230,6 +240,9 @@ for npc_id, path in sorted(seen.items()):
         entry["tres_exists"] = os.path.exists(tres)
         if entry["tres_exists"]:
             _, anims = parse_tres(tres)
+            if not anims:  # detailed sets: multiline anim dicts
+                names = re.findall(r'"name": &"([^"]+)"', open(tres).read())
+                anims = {n: {} for n in names}
             entry["anims"] = sorted(anims)
             entry["walk_dirs"] = sorted(a[5:] for a in anims
                                         if a.startswith("walk_"))

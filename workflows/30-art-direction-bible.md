@@ -728,7 +728,7 @@ damage overlays (Elyra) are all pinned.
 ### 8B.2 Sheet contents by class
 - **Elyra:** 8-dir neutral + action poses, signature stack (31 §6),
   purple scarf, blue segmented spine core on the back (no chest core), black cloth gloves with gold trim, light armour (less arm
-  armour), 12 white shards (never purple) as separate layer, DMG0–DMG3
+  armour), Dual crystal daggers (white, never purple) as separate combat layer, 0 idle crystals, DMG0–DMG3
   damage overlays, 2D portrait + expression layer interface.
 - **Named NPC/enemy:** 8-dir neutral, signature action/telegraph
   pose (RED telegraph vocabulary, 31 §8.2), palette slot, motif.

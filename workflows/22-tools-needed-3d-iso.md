@@ -38,7 +38,7 @@ Pixel Snapper is BANNED outright — no commands, no spikes.
 
 1. Native engine first, one tool per job, install on ticket need only.
 2. Cast pipeline is 2D: 256×384 sprites, 8-dir guaranteed/16 stretch,
-   12 shards as separate sprites, 2D portraits. Blender serves the 3D
+   Dual daggers as separate combat-layer sprites (0 idle crystals), 2D portraits. Blender serves the 3D
    town/props; no rigging/skinning/retarget tooling for cast.
 3. Inspect before optimising (meshes/materials/textures/verts);
    merge static props by material; never quantize engine GLBs (41).
@@ -86,10 +86,8 @@ evidence. Evidence: command + version output in the ticket.
   writing commands — free, licence-checked, official source,
   headless smoke test, recorded in `../tools/APPS.md`
   (Rule 5) before any production use.
-- Identity art is not routed from this file while the
-  D24/D25-vs-PB-D conflict flag above is unresolved; that
-  reconciliation stays owed (123-Q1), DEFERRED to
-  integrator/Neonyne.
+- Identity art routes via 31/121/123 under D24–D26 locks
+  (reconciled in BOUNDARIES cycle 19), not from this file.
 
 ### Failure modes [Proposal]
 - Phantom tool: a command names a NOT-installed or banned

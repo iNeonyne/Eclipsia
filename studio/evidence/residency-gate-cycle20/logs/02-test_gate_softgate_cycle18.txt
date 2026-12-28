@@ -1,0 +1,38 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_gate_softgate_cycle18.gd
+Running Script: res://tests/gdscript/test_gate_softgate_cycle18.gd
+	- test_open_plain_no_border_bodies
+
+[1m=== Script: res://tests/gdscript/test_gate_softgate_cycle18.gd ===[0m
+  [1mtest_open_plain_no_border_bodies[0m
+SG18 BRIDGE_CHILDREN BridgeGround,BridgeGroundCollision
+SG18 WALK_AROUND veywatch.gate plain_beyond_east_m=597
+SG18 WALK_AROUND aldenmere.gate plain_beyond_east_m=581
+	- test_sealed_gates_are_soft_story_locks
+
+[1m=== Script: res://tests/gdscript/test_gate_softgate_cycle18.gd ===[0m
+  [1mtest_sealed_gates_are_soft_story_locks[0m
+SG18 LOCK veywatch.gate pre_flag status=blocked reason=sealed_by_story
+SG18 LOCK aldenmere.gate pre_flag status=blocked reason=sealed_by_story
+	- test_streaming_scope_proximity_only
+
+[1m=== Script: res://tests/gdscript/test_gate_softgate_cycle18.gd ===[0m
+  [1mtest_streaming_scope_proximity_only[0m
+SG18 STREAM_ELIGIBLE ch2,east,north,center,south,ch3,ch9,crossgame
+SG18 STREAM ch2_trigger_x=35 gate_x=64 preload=by_design
+	- test_early_arrival_refused_by_quest_not_geography
+
+[1m=== Script: res://tests/gdscript/test_gate_softgate_cycle18.gd ===[0m
+  [1mtest_early_arrival_refused_by_quest_not_geography[0m
+SG18 EARLY_CH2 ok=false reason=outside_play_window_ch2
+SG18 BAND_SCALE below=1.000 above=1.150
+SG18 SUMMARY borders=none soft_gating=open border_fail_legs=removed_D28 gate1a=0/2
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 4
+Passing Asserts: 45
+Failing Asserts: None!
+=================================
+

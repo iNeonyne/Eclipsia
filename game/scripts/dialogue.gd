@@ -784,7 +784,10 @@ func _show(line: Dictionary) -> void:
 			if _choice_box.get_child_count() == 1:
 				var first := btn
 				(func() -> void:
-					if first.is_inside_tree():
+					# Freed capture arrives as null if the box is
+					# freed before the deferred call (cycle20).
+					if is_instance_valid(first) \
+							and first.is_inside_tree():
 						first.grab_focus()).call_deferred()
 		_layout_panel() # panel grows so choices never overflow it
 		line_shown.emit(current_line_id(), "choice")

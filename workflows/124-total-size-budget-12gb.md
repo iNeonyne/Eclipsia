@@ -15,10 +15,12 @@ optimization, re-allocation and a Neonyne-visible growth review — it is
 not by itself an automatic hard stop, and it is never a quota to fill.
 Sourced Play delivery limits (§5.1) and stricter owner planning targets
 (68 §4.1) still apply as their own rules. Nothing here authorises
-publishing or sending an APK/AAB anywhere. **Residency adoption = GO**
-(load/evict by chapter/state slice; measured proof NOT RUN). Cast size
-inputs use the latest identity locks (no ear units/chest core, short
-blue spine core back only, purple scarf + inside lining (<15%), gloves kept, no
+publishing or sending an APK/AAB anywhere. **Not D27:** this 12 GB is
+installed/download size; LEDGER D27's 12 GB is RAM class (no hard RAM
+cap, ~512 MiB sprite guide) — never conflated. **Residency adoption
+EXECUTED cycle 18** (audit FAIL/G6 NOT PASS, CURRENT). Cast size
+inputs use the latest identity locks (no ear units/chest core, blue
+segmented spine core back only (8 orbs as drawn), purple scarf + inside lining (<15%), gloves kept, no
 floating crystals, short dual crystal daggers, normal palette,
 android-flat softened portraits, 512×768 master → 256×384 shipped cell,
 no borders; fix cast art authorized, Elyra direction approved — neither

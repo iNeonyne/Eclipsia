@@ -310,10 +310,8 @@ tree and met the stated criterion. **FAIL** = ran and did not. **NOT RUN**
   Ch8 Eclipse Requiem); telegraph
   floor 0.45 s; ≤6 enemies / ≤3 telegraphs; locked input buffer (PB-D8);
   sanctuary respawn; ordered main-quest chain with diegetic soft gating.
-  (Shard count/layer per PB-D2: 12 white shards, separate 2D layer —
-  but identity conflict D24/D25 vs PB-D2 is unresolved (123-Q1, flag in
-  02): pin combat assembly/count only as the ruling specifies; do not
-  pin an idle-crystal count from this file until integrator/Neonyne rules.)
+  (Weapon layer per PB-D2/D24/D26: idle 0 floating crystals,
+  Dual daggers separate combat-only layer, Sword/Scythe paused.)
 - **Known-issue regression targets (examples):** dialogue call-site
   coverage (15 sequences), meal-flag/west-open + legacy-save soft-lock,
   Dawnbrand locked before resonance, NPC prompt gating context,

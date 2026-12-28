@@ -19,7 +19,7 @@ EXPR = [("01","cold-android","H0 full"),("02","curious","H1 hairline"),
         ("05","determined","H3 segment missing"),("06","wonder","H3 fractured"),
         ("07","grief","H3/H4 half"),("08","human-smile","H4 broken/gone")]
 HALOS = ["h0_full","h1_hairline","h2_cracked","h3_fractured","h4_broken"]
-PW, PH, SCALE, CROP_H = 512, 640, 0.90, 711   # dialogue portrait canvas
+PW, PH, SCALE, CROP_H = 512, 720, 0.86, 800   # dialogue portrait canvas
 
 def font(sz):
     for p in ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -37,6 +37,12 @@ def extract_alpha(rgb):
     lab, _ = ndimage.label(bg_like)
     edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:,0], lab[:,-1]]))) - {0}
     bg = np.isin(lab, list(edge))
+    # enclosed background inside halo ring: large dark component wholly in top band
+    for i,sl in enumerate(ndimage.find_objects(lab),1):
+        if i in edge or sl is None: continue
+        comp = lab[sl]==i
+        if sl[0].stop < 235 and comp.sum() > 600 and mx[sl][comp].mean() < 48:
+            bg[sl] |= comp
     alpha = np.where(bg, 0, 255).astype(np.uint8)
     # strip 1px dark fringe adjacent to transparency
     near_bg = ndimage.binary_dilation(bg) & ~bg
@@ -73,7 +79,7 @@ def split_halo(img):
 def purple_share(img):
     a = np.asarray(img).astype(int); r,g,b,al = a[...,0],a[...,1],a[...,2],a[...,3]
     op = al>0
-    pur = op & (b>r) & (r>g+12) & (b>60)
+    pur = op & (b>r-12) & (r>g+15) & (b>55)
     return round(float(pur.sum()/max(op.sum(),1)),4), int(op.sum())
 
 portraits, metrics = {}, {"portraits":{}, "weapon":{}}
@@ -89,11 +95,11 @@ for num,name,stage in EXPR:
     framed = reframe(rgba)
     base, halo, halo_px, filled = split_halo(framed)
     stem = f"elyra_expr{num}_{name}"
-    base.save(ROOT/f"portraits/base/{stem}_base_512x640.png")
-    halo.save(ROOT/f"portraits/halo-layer/{stem}_halo_512x640.png")
+    base.save(ROOT/f"portraits/base/{stem}_base_512x720.png")
+    halo.save(ROOT/f"portraits/halo-layer/{stem}_halo_512x720.png")
     comp = base.copy(); comp.alpha_composite(halo)
-    comp.save(ROOT/f"portraits/composite/{stem}_512x640.png")
-    comp.resize((256,320), Image.LANCZOS).save(ROOT/f"portraits/runtime256/{stem}_256x320.png")
+    comp.save(ROOT/f"portraits/composite/{stem}_512x720.png")
+    comp.resize((256,360), Image.LANCZOS).save(ROOT/f"portraits/runtime256/{stem}_256x360.png")
     # reconstruction diff vs framed (hole-fill pixels only expected)
     diff = int((np.abs(np.asarray(comp).astype(int)-np.asarray(framed).astype(int)).max(2)>8).sum())
     ps, op = purple_share(comp)
@@ -109,7 +115,7 @@ for hname in HALOS:
     rgba = Image.fromarray(np.dstack([np.asarray(src), extract_alpha(np.asarray(src))]).astype(np.uint8))
     # neutral-strip head is smaller: scale up so halo width matches expression halo (~400px)
     _, halo, _, _ = split_halo(reframe(rgba.resize((512,922), Image.LANCZOS)))
-    halo.save(ROOT/f"portraits/halo-canonical/elyra_halo_{hname}_512x640.png")
+    halo.save(ROOT/f"portraits/halo-canonical/elyra_halo_{hname}_512x720.png")
     canon[hname] = halo
 
 def place_halo(base, halo_src):
@@ -117,7 +123,7 @@ def place_halo(base, halo_src):
     bb = halo_src.getchannel("A").getbbox()
     if not bb: return base.copy()
     crop = halo_src.crop(bb)
-    tw = 405; th = round(crop.height*tw/crop.width)
+    tw = 385; th = round(crop.height*tw/crop.width)
     crop = crop.resize((tw,th), Image.LANCZOS)
     out = base.copy(); out.alpha_composite(crop, ((PW-tw)//2, 14))
     return out
@@ -197,8 +203,7 @@ def shift(img, dx, dy):
 timeline = []   # (label, dagger_a, dagger_b, trail|None, glow_strength, duration_ms, kind)
 for i,key in enumerate(KEYS):
     grips = seq[key]["grips_master_xy"]
-    da, db = split_daggers(load_weapon(key), grips)[0]
-    ncomp = split_daggers(load_weapon(key), grips)[1]
+    (da, db), ncomp = split_daggers(load_weapon(key), grips)
     trail_p = W15/f"attack/trail-layer/elyra_dual_{key}_trail_512x768.png"
     trail = Image.open(trail_p).convert("RGBA") if trail_p.exists() else None
     timeline.append(dict(label=key, a=da, b=db, trail=trail, grips=grips,
@@ -274,30 +279,30 @@ def checker(img, size):
     bg.alpha_composite(small); return bg.convert("RGB")
 
 # portrait contact sheet
-W,H = 1600, 1560
+W,H = 1600, 1900
 sheet = Image.new("RGB",(W,H),(14,13,20)); d = ImageDraw.Draw(sheet)
-d.text((24,18),"ELYRA PORTRAITS cycle20 CANDIDATE — android-flat -> human, transparent base + separate halo layer",(240,225,190),font=font(27))
-d.text((24,56),"512x640 dialogue canvas, scarf mass cropped, hair margin restored. Look verdict NOT RUN.",(175,170,195),font=font(20))
+d.text((24,18),"ELYRA PORTRAITS cycle20 CANDIDATE — android-flat -> human, transparent base + separate halo layer",(240,225,190),font=font(24))
+d.text((24,56),"512x720 dialogue canvas, scarf mass cropped, hair margin restored. Look verdict NOT RUN.",(175,170,195),font=font(20))
 for i,(num,name,stage) in enumerate(EXPR):
-    x,y = 24+(i%4)*392, 100+(i//4)*560
-    sheet.paste(on_dark(portraits[num][2],(368,460)),(x,y))
-    d.text((x,y+466),f"{num} {name.upper()}",(245,240,230),font=font(21))
-    d.text((x,y+492),stage,(230,190,110),font=font(18))
-y = 100+2*560
+    x,y = 24+(i%4)*392, 100+(i//4)*610
+    sheet.paste(on_dark(portraits[num][2],(368,518)),(x,y))
+    d.text((x,y+524),f"{num} {name.upper()}",(245,240,230),font=font(21))
+    d.text((x,y+550),stage,(230,190,110),font=font(18))
+y = 100+2*610
 d.text((24,y+6),"HALO SWAP PROOF (same face, stage swapped — halo is a layer, not baked):",(240,225,190),font=font(21))
 for i,(im,label) in enumerate(swap_imgs):
     x = 24+i*312
-    sheet.paste(checker(im,(288,360)) if i==4 else on_dark(im,(288,360)),(x,y+40))
-    d.text((x,y+406),label,(200,195,215),font=font(17))
-sheet = sheet.crop((0,0,W,y+440)); sheet.save(ROOT/"contact_sheet_portraits_cycle20.png")
+    sheet.paste(checker(im,(288,405)) if i==4 else on_dark(im,(288,405)),(x,y+40))
+    d.text((x,y+451),label,(200,195,215),font=font(17))
+sheet = sheet.crop((0,0,W,y+485)); sheet.save(ROOT/"contact_sheet_portraits_cycle20.png")
 
 # weapon contact sheet: timeline over body silhouette + exploded layers
 sil = {}
 for key in KEYS:
     comp = Image.open(W15/f"attack/master512/elyra_dual_{key}_512x768.png").convert("RGBA")
     s = Image.new("RGBA",(512,768),(0,0,0,0))
-    s.putalpha(comp.getchannel("A").point(lambda v: 70 if v else 0))
-    sil[key] = Image.composite(Image.new("RGBA",(512,768),(90,88,110,255)), s, s.getchannel("A"))
+    s.putalpha(comp.getchannel("A").point(lambda v: 120 if v else 0))
+    sil[key] = Image.composite(Image.new("RGBA",(512,768),(125,120,150,255)), s, s.getchannel("A"))
 def frame_preview(fr):
     key = fr["label"][:3]
     base_key = next(k for k in KEYS if k.startswith(key))
@@ -309,7 +314,7 @@ def frame_preview(fr):
 
 cols, cw, chh = 6, 260, 430
 rows = math.ceil(len(timeline)/cols)
-sheet = Image.new("RGB",(cols*cw+24, rows*chh+210),(14,13,20)); d = ImageDraw.Draw(sheet)
+sheet = Image.new("RGB",(cols*cw+24, rows*chh+580),(14,13,20)); d = ImageDraw.Draw(sheet)
 d.text((24,18),"ELYRA DUAL CRYSTAL DAGGERS cycle20 CANDIDATE — per-dagger layers + grip-pivot in-betweens",(240,225,190),font=font(26))
 d.text((24,54),f"{len(timeline)} timeline frames (11 keys + {len(timeline)-11} in-betweens, same-pose only). Grey = body silhouette backdrop. Idle layer empty.",(175,170,195),font=font(19))
 for i,fr in enumerate(timeline):

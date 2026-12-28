@@ -1,0 +1,620 @@
+{
+ "portraits": {
+  "elyra_expr01_cold-android": {
+   "stage": "H0 full",
+   "halo_px": 15318,
+   "hole_filled_px": 3937,
+   "recomposite_diff_px": 8,
+   "opaque_px": 245453,
+   "purple_share_opaque": 0.0,
+   "alpha_bbox": [
+    25,
+    49,
+    483,
+    640
+   ]
+  },
+  "elyra_expr02_curious": {
+   "stage": "H1 hairline",
+   "halo_px": 15339,
+   "hole_filled_px": 3852,
+   "recomposite_diff_px": 16,
+   "opaque_px": 247041,
+   "purple_share_opaque": 0.0,
+   "alpha_bbox": [
+    25,
+    48,
+    486,
+    640
+   ]
+  },
+  "elyra_expr03_gentle": {
+   "stage": "H2 cracked",
+   "halo_px": 17558,
+   "hole_filled_px": 3949,
+   "recomposite_diff_px": 9,
+   "opaque_px": 245987,
+   "purple_share_opaque": 0.0,
+   "alpha_bbox": [
+    27,
+    48,
+    486,
+    640
+   ]
+  },
+  "elyra_expr04_hurt": {
+   "stage": "H2/H3 chip",
+   "halo_px": 13725,
+   "hole_filled_px": 925,
+   "recomposite_diff_px": 44,
+   "opaque_px": 216520,
+   "purple_share_opaque": 0.0,
+   "alpha_bbox": [
+    30,
+    48,
+    486,
+    640
+   ]
+  },
+  "elyra_expr05_determined": {
+   "stage": "H3 segment missing",
+   "halo_px": 12977,
+   "hole_filled_px": 1042,
+   "recomposite_diff_px": 55,
+   "opaque_px": 222893,
+   "purple_share_opaque": 0.0,
+   "alpha_bbox": [
+    25,
+    34,
+    483,
+    640
+   ]
+  },
+  "elyra_expr06_wonder": {
+   "stage": "H3 fractured",
+   "halo_px": 13899,
+   "hole_filled_px": 1049,
+   "recomposite_diff_px": 89,
+   "opaque_px": 227764,
+   "purple_share_opaque": 0.0,
+   "alpha_bbox": [
+    25,
+    29,
+    486,
+    640
+   ]
+  },
+  "elyra_expr07_grief": {
+   "stage": "H3/H4 half",
+   "halo_px": 5566,
+   "hole_filled_px": 592,
+   "recomposite_diff_px": 43,
+   "opaque_px": 212846,
+   "purple_share_opaque": 0.0,
+   "alpha_bbox": [
+    26,
+    32,
+    486,
+    640
+   ]
+  },
+  "elyra_expr08_human-smile": {
+   "stage": "H4 broken/gone",
+   "halo_px": 2816,
+   "hole_filled_px": 198,
+   "recomposite_diff_px": 43,
+   "opaque_px": 208645,
+   "purple_share_opaque": 0.0,
+   "alpha_bbox": [
+    25,
+    93,
+    486,
+    640
+   ]
+  }
+ },
+ "weapon": {
+  "f00_ready": {
+   "kind": "key",
+   "components": 2,
+   "opaque_px": 5080,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2293,
+   "grips": [
+    [
+     155.7,
+     468.3,
+     150.0
+    ],
+    [
+     348.9,
+     468.3,
+     48.0
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f01_hit1_anticipate": {
+   "kind": "key",
+   "components": 2,
+   "opaque_px": 5262,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2527,
+   "grips": [
+    [
+     360.3,
+     403.1,
+     35.0
+    ],
+    [
+     188.3,
+     375.5,
+     115.0
+    ]
+   ],
+   "duration_ms": 90
+  },
+  "f01_hit1_anticipate_ib1": {
+   "kind": "inbetween",
+   "components": 2,
+   "opaque_px": 5741,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2840,
+   "grips": [
+    [
+     364.3,
+     402.4,
+     43.7
+    ],
+    [
+     192.3,
+     374.8,
+     123.7
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f01_hit1_anticipate_ib2": {
+   "kind": "inbetween",
+   "components": 2,
+   "opaque_px": 5739,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2820,
+   "grips": [
+    [
+     368.3,
+     401.8,
+     52.3
+    ],
+    [
+     196.3,
+     374.2,
+     132.3
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f02_hit1_slash": {
+   "kind": "key",
+   "components": 2,
+   "opaque_px": 5048,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2263,
+   "grips": [
+    [
+     372.3,
+     401.1,
+     61.0
+    ],
+    [
+     200.3,
+     373.5,
+     141.0
+    ]
+   ],
+   "duration_ms": 60
+  },
+  "f02_hit1_slash_ib1": {
+   "kind": "inbetween",
+   "components": 2,
+   "opaque_px": 5527,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2515,
+   "grips": [
+    [
+     373.3,
+     401.8,
+     66.3
+    ],
+    [
+     201.3,
+     374.2,
+     146.3
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f02_hit1_slash_ib2": {
+   "kind": "inbetween",
+   "components": 2,
+   "opaque_px": 5540,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2525,
+   "grips": [
+    [
+     374.3,
+     402.4,
+     71.7
+    ],
+    [
+     202.3,
+     374.8,
+     151.7
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f03_hit1_follow": {
+   "kind": "key",
+   "components": 2,
+   "opaque_px": 4661,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2109,
+   "grips": [
+    [
+     375.3,
+     403.1,
+     77.0
+    ],
+    [
+     203.3,
+     375.5,
+     157.0
+    ]
+   ],
+   "duration_ms": 80
+  },
+  "f04_hit2_anticipate": {
+   "kind": "key",
+   "components": 2,
+   "opaque_px": 4687,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2093,
+   "grips": [
+    [
+     113.0,
+     359.0,
+     160.0
+    ],
+    [
+     322.7,
+     408.6,
+     68.0
+    ]
+   ],
+   "duration_ms": 90
+  },
+  "f04_hit2_anticipate_ib1": {
+   "kind": "inbetween",
+   "components": 2,
+   "opaque_px": 5112,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2389,
+   "grips": [
+    [
+     109.3,
+     358.3,
+     152.0
+    ],
+    [
+     319.0,
+     407.9,
+     60.0
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f04_hit2_anticipate_ib2": {
+   "kind": "inbetween",
+   "components": 2,
+   "opaque_px": 5113,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2360,
+   "grips": [
+    [
+     105.7,
+     357.7,
+     144.0
+    ],
+    [
+     315.4,
+     407.3,
+     52.0
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f05_hit2_backhand": {
+   "kind": "key",
+   "components": 2,
+   "opaque_px": 5294,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2352,
+   "grips": [
+    [
+     102.0,
+     357.0,
+     136.0
+    ],
+    [
+     311.7,
+     406.6,
+     44.0
+    ]
+   ],
+   "duration_ms": 60
+  },
+  "f05_hit2_backhand_ib1": {
+   "kind": "inbetween",
+   "components": 2,
+   "opaque_px": 5805,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2647,
+   "grips": [
+    [
+     101.0,
+     357.7,
+     130.7
+    ],
+    [
+     310.7,
+     407.3,
+     38.7
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f05_hit2_backhand_ib2": {
+   "kind": "inbetween",
+   "components": 2,
+   "opaque_px": 5783,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2640,
+   "grips": [
+    [
+     100.0,
+     358.3,
+     125.3
+    ],
+    [
+     309.7,
+     407.9,
+     33.3
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f06_hit2_follow": {
+   "kind": "key",
+   "components": 2,
+   "opaque_px": 5486,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2612,
+   "grips": [
+    [
+     99.0,
+     359.0,
+     120.0
+    ],
+    [
+     308.7,
+     408.6,
+     28.0
+    ]
+   ],
+   "duration_ms": 80
+  },
+  "f07_hit3_cross_windup": {
+   "kind": "key",
+   "components": 1,
+   "opaque_px": 5030,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2288,
+   "grips": [
+    [
+     275.3,
+     448.3,
+     -39.0
+    ],
+    [
+     385.7,
+     397.7,
+     161.0
+    ]
+   ],
+   "duration_ms": 110
+  },
+  "f07_hit3_cross_windup_ib1": {
+   "kind": "inbetween",
+   "components": 2,
+   "opaque_px": 5474,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2586,
+   "grips": [
+    [
+     276.6,
+     447.3,
+     -44.3
+    ],
+    [
+     387.0,
+     396.7,
+     155.7
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f07_hit3_cross_windup_ib2": {
+   "kind": "inbetween",
+   "components": 2,
+   "opaque_px": 5483,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2576,
+   "grips": [
+    [
+     278.0,
+     446.3,
+     -49.7
+    ],
+    [
+     388.4,
+     395.7,
+     150.3
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f08_hit3_cross": {
+   "kind": "key",
+   "components": 2,
+   "opaque_px": 5066,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2234,
+   "grips": [
+    [
+     279.3,
+     445.3,
+     -55.0
+    ],
+    [
+     389.7,
+     394.7,
+     145.0
+    ]
+   ],
+   "duration_ms": 60
+  },
+  "f08_hit3_cross_ib1": {
+   "kind": "inbetween",
+   "components": 2,
+   "opaque_px": 5537,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2493,
+   "grips": [
+    [
+     280.3,
+     444.6,
+     -61.0
+    ],
+    [
+     390.7,
+     394.0,
+     139.0
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f08_hit3_cross_ib2": {
+   "kind": "inbetween",
+   "components": 2,
+   "opaque_px": 5524,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2491,
+   "grips": [
+    [
+     281.3,
+     444.0,
+     -67.0
+    ],
+    [
+     391.7,
+     393.4,
+     133.0
+    ]
+   ],
+   "duration_ms": 0
+  },
+  "f09_hit4_finisher": {
+   "kind": "key",
+   "components": 2,
+   "opaque_px": 4784,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2152,
+   "grips": [
+    [
+     282.3,
+     443.3,
+     -73.0
+    ],
+    [
+     392.7,
+     392.7,
+     127.0
+    ]
+   ],
+   "duration_ms": 90
+  },
+  "f10_recover": {
+   "kind": "key",
+   "components": 2,
+   "opaque_px": 5080,
+   "purple_px": 0,
+   "gold_px": 0,
+   "bright_crack_px": 2293,
+   "grips": [
+    [
+     153.9,
+     468.3,
+     150.0
+    ],
+    [
+     350.8,
+     471.0,
+     48.0
+    ]
+   ],
+   "duration_ms": 200
+  }
+ },
+ "summary": {
+  "portrait_canvas": [
+   512,
+   640
+  ],
+  "expressions": 8,
+  "max_recomposite_diff_px": 89,
+  "purple_share_range": [
+   0.0,
+   0.0
+  ],
+  "weapon_timeline_frames": 23,
+  "weapon_keys": 11,
+  "weapon_inbetweens": 12,
+  "attack_chain_ms": 920,
+  "weapon_purple_px_total": 0,
+  "weapon_gold_px_total": 0,
+  "idle_weapon_opaque_px": 0
+ }
+}

@@ -26,7 +26,7 @@ func test_walk_frame3_aliases_frame1_texture() -> void:
 		if frames == null:
 			continue
 		for dir in WALK_DIRS:
-			var anim := "walk_" + dir
+			var anim: String = "walk_" + dir
 			assert_true(frames.has_animation(anim),
 					npc + " " + anim)
 			assert_eq(frames.get_frame_count(anim), 4,

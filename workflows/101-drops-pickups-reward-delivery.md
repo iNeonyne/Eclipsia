@@ -11,7 +11,7 @@ forever must never be the best income.
 
 ## 1. Rules
 - Closed drop classes: **crystal fragments** (progression drop
-  class — distinct from Elyra's 12 white crystal shards, which
+  class — distinct from Elyra's Dual crystal daggers (0 idle crystals), which
   are never drops, currency or count-variable, PB-D2/121 §5;
   wallet/essence accounting stays 19/71), consumable
   ingredients (71/78/93), authored key/story items (never random,

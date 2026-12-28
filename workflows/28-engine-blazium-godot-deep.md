@@ -396,7 +396,7 @@ motion — do not write tickets for them. Blender animation serves
   animation mirrors it** (state + direction + frame), never a second
   hidden logic layer. Locomotion is code velocity (locked
   4.5 m/s); dash/lunge displacement is code, collision always applies.
-- 12 shards are separate sprites driven by code/shader, never bones
+- Dual daggers are separate combat-layer sprites driven by code/shader, never bones (0 idle crystals)
   and never merged into the body sprite. Black cloth gloves with gold trim
   intact at full health; damage tears gloves, revealing robotics via
   overlay/part-swap sprites (31 §6A).
@@ -439,7 +439,7 @@ motion — do not write tickets for them. Blender animation serves
   rendered primitives are typically **2–3× scene vertex count**.
   Transparent objects sort/batch poorly — minimise, prefer alpha-scissor.
 
-`[Eclipsia]` MultiMesh for grass/rocks/trees/fences/debris (never Elyra's 12 shards — separate 2D sprites, PB-D2), **chunked by streamed cell and LOD level**, tight AABBs, visibility
+`[Eclipsia]` MultiMesh for grass/rocks/trees/fences/debris (never Elyra's Dual daggers — separate combat-layer 2D sprites, PB-D2), **chunked by streamed cell and LOD level**, tight AABBs, visibility
 ranges. Instances have no scripts/collision: add simplified StaticBody3D
 only where gameplay needs it. GridMap only where grid is diegetic
 (dungeon/ruin interiors, modular walls/floors, paving kits) — organic

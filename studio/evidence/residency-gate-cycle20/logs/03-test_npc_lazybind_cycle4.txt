@@ -1,0 +1,113 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_npc_lazybind_cycle4.gd
+Running Script: res://tests/gdscript/test_npc_lazybind_cycle4.gd
+	- test_residency_specs_and_radii
+
+[1m=== Script: res://tests/gdscript/test_npc_lazybind_cycle4.gd ===[0m
+  [1mtest_residency_specs_and_radii[0m
+	- test_bind_far_defers_detailed_named_resident
+
+[1m=== Script: res://tests/gdscript/test_npc_lazybind_cycle4.gd ===[0m
+  [1mtest_bind_far_defers_detailed_named_resident[0m
+ERROR: Unable to open file: res://.godot/imported/ford_trader_idle_dirhalf0.png-9a594c71871fb4cf23b39e8b2ee64812.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+		[FAIL] scene/resources/compressed_texture.cpp:45 Condition "f.is_null()" is true. Returning: ERR_CANT_OPEN Unable to open file: res://.godot/imported/ford_trader_idle_dirhalf0.png-9a594c71871fb4cf23b39e8b2ee64812.ctex.
+ERROR: Failed loading resource: res://.godot/imported/ford_trader_idle_dirhalf0.png-9a594c71871fb4cf23b39e8b2ee64812.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://.godot/imported/ford_trader_idle_dirhalf0.png-9a594c71871fb4cf23b39e8b2ee64812.ctex.
+ERROR: Failed loading resource: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+   at: _load (core/io/resource_loader.cpp:317)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+ERROR: res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres:7 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+   at: _parse_ext_resource (scene/resources/resource_format_text.cpp:155)
+		[FAIL] scene/resources/resource_format_text.cpp:155 res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres:7 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+ERROR: res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres:7 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+   at: load (scene/resources/resource_format_text.cpp:628)
+		[FAIL] scene/resources/resource_format_text.cpp:628 Condition "error" is true. Returning: error res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres:7 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+ERROR: Failed loading resource: res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres.
+   at: _load (core/io/resource_loader.cpp:317)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres.
+WARNING: NpcSpriteLayer: ford_trader stays kit body (residency_threaded_null).
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _fallback (res://scripts/world/npc_sprite_layer.gd:806)
+         [1] _bind_one (res://scripts/world/npc_sprite_layer.gd:649)
+         [2] bind (res://scripts/world/npc_sprite_layer.gd:457)
+         [3] test_bind_far_defers_detailed_named_resident (res://tests/gdscript/test_npc_lazybind_cycle4.gd:61)
+         [4] __run_tests__ (gdscript://-9223371989241034722.gd:69)
+		[FAIL] far residency = named atlases only (Expected: 6, Got: 8)
+		[FAIL] far residency MiB = named only (Expected 48.0 almost equal to 36.0)
+	- test_proximity_bind_hysteresis_unbind_page_delta
+
+[1m=== Script: res://tests/gdscript/test_npc_lazybind_cycle4.gd ===[0m
+  [1mtest_proximity_bind_hysteresis_unbind_page_delta[0m
+ERROR: Unable to open file: res://.godot/imported/ford_trader_idle_dirhalf0.png-9a594c71871fb4cf23b39e8b2ee64812.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+		[FAIL] scene/resources/compressed_texture.cpp:45 Condition "f.is_null()" is true. Returning: ERR_CANT_OPEN Unable to open file: res://.godot/imported/ford_trader_idle_dirhalf0.png-9a594c71871fb4cf23b39e8b2ee64812.ctex.
+ERROR: Failed loading resource: res://.godot/imported/ford_trader_idle_dirhalf0.png-9a594c71871fb4cf23b39e8b2ee64812.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://.godot/imported/ford_trader_idle_dirhalf0.png-9a594c71871fb4cf23b39e8b2ee64812.ctex.
+ERROR: Failed loading resource: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+   at: _load (core/io/resource_loader.cpp:317)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+ERROR: res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres:7 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+   at: _parse_ext_resource (scene/resources/resource_format_text.cpp:155)
+		[FAIL] scene/resources/resource_format_text.cpp:155 res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres:7 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+ERROR: res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres:7 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+   at: load (scene/resources/resource_format_text.cpp:628)
+		[FAIL] scene/resources/resource_format_text.cpp:628 Condition "error" is true. Returning: error res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres:7 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+ERROR: Failed loading resource: res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres.
+   at: _load (core/io/resource_loader.cpp:317)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres.
+WARNING: NpcSpriteLayer: ford_trader stays kit body (residency_threaded_null).
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _fallback (res://scripts/world/npc_sprite_layer.gd:806)
+         [1] _bind_one (res://scripts/world/npc_sprite_layer.gd:649)
+         [2] bind (res://scripts/world/npc_sprite_layer.gd:457)
+         [3] test_proximity_bind_hysteresis_unbind_page_delta (res://tests/gdscript/test_npc_lazybind_cycle4.gd:94)
+		[FAIL] plaza pages = named + all detailed (Expected: 180, Got: 182)
+		[FAIL] plaza MiB (Expected 115.5 almost equal to 103.5)
+LAZYBIND measured: far 48.000 MiB/8 pages -> plaza 115.500 MiB/182 pages (delta +67.500 MiB/+174 pages)
+		[FAIL] page delta fully released back to named-only (Expected: 6, Got: 8)
+		[FAIL] MiB delta fully released back to named-only (Expected 48.0 almost equal to 36.0)
+	- test_rebind_anims_resolve_after_release
+
+[1m=== Script: res://tests/gdscript/test_npc_lazybind_cycle4.gd ===[0m
+  [1mtest_rebind_anims_resolve_after_release[0m
+ERROR: Unable to open file: res://.godot/imported/ford_trader_idle_dirhalf0.png-9a594c71871fb4cf23b39e8b2ee64812.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+		[FAIL] scene/resources/compressed_texture.cpp:45 Condition "f.is_null()" is true. Returning: ERR_CANT_OPEN Unable to open file: res://.godot/imported/ford_trader_idle_dirhalf0.png-9a594c71871fb4cf23b39e8b2ee64812.ctex.
+ERROR: Failed loading resource: res://.godot/imported/ford_trader_idle_dirhalf0.png-9a594c71871fb4cf23b39e8b2ee64812.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://.godot/imported/ford_trader_idle_dirhalf0.png-9a594c71871fb4cf23b39e8b2ee64812.ctex.
+ERROR: Failed loading resource: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+   at: _load (core/io/resource_loader.cpp:317)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+ERROR: res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres:7 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+   at: _parse_ext_resource (scene/resources/resource_format_text.cpp:155)
+		[FAIL] scene/resources/resource_format_text.cpp:155 res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres:7 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+ERROR: res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres:7 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+   at: load (scene/resources/resource_format_text.cpp:628)
+		[FAIL] scene/resources/resource_format_text.cpp:628 Condition "error" is true. Returning: error res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres:7 - Parse Error: [ext_resource] referenced non-existent resource at: res://assets/characters/split/ford_trader_idle_dirhalf0.png.
+ERROR: Failed loading resource: res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres.
+   at: _load (core/io/resource_loader.cpp:317)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/characters/split/ford_trader_idle_dirhalf_spriteframes.tres.
+WARNING: NpcSpriteLayer: ford_trader stays kit body (residency_threaded_null).
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _fallback (res://scripts/world/npc_sprite_layer.gd:806)
+         [1] _bind_one (res://scripts/world/npc_sprite_layer.gd:649)
+         [2] bind (res://scripts/world/npc_sprite_layer.gd:457)
+         [3] test_rebind_anims_resolve_after_release (res://tests/gdscript/test_npc_lazybind_cycle4.gd:202)
+         [4] __run_tests__ (gdscript://-9223371989241034722.gd:69)
+         [5] test_proximity_bind_hysteresis_unbind_page_delta (res://tests/gdscript/test_npc_lazybind_cycle4.gd:194)
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 4
+Passing Asserts: 67
+Failing Asserts: 24
+=================================
+

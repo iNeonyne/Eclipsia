@@ -31,7 +31,7 @@ Ownership is single-sourced in `BOUNDARIES.md` (ownership table:
 120 = AI 2D sprite cleanup/consistency/rejection codes; 121 =
 cast contract cell/pivot/directions/states/atlas/validator spec,
 which wins on any spec conflict; 04 pixel craft, 30 colour law,
-31 identity, 41 pipeline/budgets, 67 portraits, 123 dual-dagger layer (PB shard forms = flagged conflict side)).
+31 identity, 41 pipeline/budgets, 67 portraits, 123 dual-dagger layer (PB shard forms = paused/spec-ready side)).
 This file does not restate that map; it only owns the cleanup
 route and conformance metrics below.
 
@@ -328,7 +328,7 @@ never purple; blue is Elyra's short spine core on the back only, not
 dagger tint); clean points (alpha contraction must not blunt tips —
 §5 step 1 warning); separate sprites/layer, never baked into the body.
 Glow/aura on a separate blended layer; dagger body alpha follows §8.
-The PB-D2 12-shard route is the flagged conflict side (123-Q1), not a
+The PB-D2 12-shard route is the paused/spec-ready side (D24/D26), not a
 cleanup target here.
 
 ## 7. Palette locking — hard vs soft (30 owns colour law)

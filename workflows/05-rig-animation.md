@@ -24,7 +24,7 @@ they differ in detail. This front section is the contract they implement.
 - **Cast:** detailed 2D sprites in 3D iso town; camera ortho ~9 m,
   pitch −35.264°/yaw 45°, 128 px/m; renderer `gl_compatibility`;
   mobile-only Android, touch only, no desktop/WASD.
-- **12 white shards = separate sprite layer, LOCKED.** Shards are never
+- **Dual crystal daggers = separate combat-only layer (D26); idle 0 crystals (D24).** Daggers are never
   rigged to the body, never merged into body frames, never weighted/baked
   into a solid weapon. This file owns the body gesture + sync marker;
   70 owns shard assembly/choreography; 15 owns trails/glow presentation.
@@ -208,7 +208,7 @@ Recommended Elyra mode = **hybrid**:
 - **Mesh-deformed** for cloak panels + lining, scarf wraps/tails, hair
   locks, dress skirt/tassets, detached sleeves — silhouette motion lives
   here, exactly where the 3D candidate read blocky.
-- **Code-driven separate layer** for the 12 white shards (70): never bake
+- **Code-driven separate layer** for the Dual crystal daggers (123; 70 paused forms): never bake
   shards into the body rig; orbit/assembly stays gameplay code.
 
 ### 16D.2 Three modes — pick lightest that survives the poses

@@ -13,7 +13,7 @@
 Two pipelines, never mixed (locks: header/BOUNDARIES):
 1. **Cast = 2D sprite-atlas (§17):** Elyra/NPC/enemy/boss/companion detailed 256×384, 8-dir guaranteed/16 stretch, residency atlases (spritepacker/Python+Pillow), `SpriteFrames`/`AtlasTexture` or one layered quad/actor; manifest + frame-economy + memory math (§17.2–17.9). No cast GLB/T-pose/skeleton/skinning/LOD mesh (dead scope); Elyra gloves/damage = sprite variants per 31 §6/6A, never 3D damage mesh; portraits 2D.
 2. **Town = 3D GLB (§2–§16):** buildings/kit/props/terrain dressing only: `.blend` → `.glb` → validated → imported scene + `.import` → wrapper if needed → manifest. GLB is deliverable, not source; never edit imported scenes (reimport overwrites).
-3. **12 shards = 12 separate LOCKED 2D sprites** (§17.6/§17.8): 12 `Sprite3D`/`AnimatedSprite3D`, worst case 12 draws, shared atlas+material cuts binds not draws (no 1-draw claim without evidenced MultiMesh/quad route, PB-D2/121); never solid/hilt mesh or baked into body; separateness never traded for draws; budget BOUNDARIES PB-D15 pointer only.
+3. **Dual daggers = separate combat-only 2D layer, idle 0 crystals** (§17.6/§17.8, D24/D26): 2 dagger draws + 1 trail, shared atlas+material; never baked into body. Paused 12-shard route (12 draws) is spec-ready only (70); budget BOUNDARIES PB-D15 pointer only.
 4. **Compression extensions banned** for engine GLBs (`KHR_draco_mesh_compression`, `EXT_meshopt_compression`, required `KHR_mesh_quantization` refused [Sourced §14]): gltfpack only `-noq`, no-`-c` (§7.2), after one-asset Blazium 0.9.149 import proof.
 5. **Validation:** source audit → file audit (GLB town/atlas cast) → headless import + scene walk → gameplay-camera capture (ortho yaw 45°, pitch −35.264°, ~9 m) → Android device proof; lower PASS never substitutes higher; PASS/FAIL/NOT RUN/BLOCKED with owner+evidence (§11).
 6. **QC:** independent code/technical QC (maker never self-QCs counts/import/budgets/device); no art-QC gate — user look verdict decides art, can reopen anything.
@@ -101,7 +101,7 @@ git/manifest): `<class>_<region-or-owner>_<name>[_<variant>][_<size>]` — e.g. 
   right-handed, Y-up, camera forward −Z `[Sourced]`.
 - Pivots: props/buildings ground-contact centre of footprint; kit wall/floor at the kit contract's
   grid snap point (one rule per kit, in kit README); doors/gates hinge; corner pieces inner corner
-  at ground; cast sprite feet centre in cell (§17.4); each of 12 shards own centre. **No pivot
+  at ground; cast sprite feet centre in cell (§17.4); Dual daggers own centres (combat layer). **No pivot
   contract = no import.**
 - Kit grid `[local 01/03, proposal]`: 2 m module, 1 m / 0.5 m sub-snaps, storey 3 m, door clear
   width ≥1.2 m. Change only by recorded decision (rescaling breaks collision/navmesh/lightmaps
@@ -201,7 +201,7 @@ the minimum spec `[canon/local 08]`.
 | House shell (kit-assembled total) | 1,500–4,000 | 1–2 | trim + atlas | Exterior only unless interior is gameplay |
 | Background filler / distant roof | 100–500 | 1 | atlas | Visibility range does the rest |
 | Vegetation (card-based) | ≤1,000 | 1 | atlas | Alpha-scissor; chunked MultiMesh |
-| 12 shards | 0 tris (2D sprites) | 1 shared atlas/material | shard layer pack | 12 separate `Sprite3D` nodes = 12 draws worst case (§17.8); shared atlas/material cuts binds, not draws; never merged/baked; no 1-draw claim |
+| Dual daggers | 0 tris (2D sprites) | 1 shared atlas/material | weapon layer pack (123) | 2 dagger draws + 1 trail; idle hidden/0 crystals; never merged/baked. Paused 12-shard route would be 12 draws (70, spec-ready only) |
 | NPC / enemy / boss / Elyra | 0 tris (256×384 sprites; small enemy 192×288, boss 384×512 / huge 512×640 per 121 §8) | 1 atlas pack per residency class | §17.3–17.5 | Frame economy §17.2; no GLB/rig |
 
 Sourced calibration: mobile guides put small props at 100–300 tris (mid-range) to 300–2,000
@@ -862,7 +862,7 @@ Behaviour ownership `60`; this is asset acceptance.
 
 **Cast sprite QC (replaces rig/skin QC):** no skeleton/weights/influences/bone budgets. §17.9
 CA1–CA8: frame economy, cell margin ≥8 px, mirror map, trim-margin restoration, direction tokens,
-gloved-hands + robotic damage sets, 12 shards separate `Sprite3D` (12 draws worst case, shared
+gloved-hands + robotic damage sets, Dual daggers separate combat layer (2 draws + trail, shared
 atlas/material, no 1-draw claim), portrait pack separate. Town animated props keep clip
 name/duration/loop checks. Shadow/memory: cast alpha-scissor casters pay shadow fragment cost
 (§17.8); town ASTC bytes = blocks×16 B ×4/3 mips; cast lossless RGBA8 = W×H×4, no mip factor
@@ -1013,7 +1013,7 @@ Visual/contextual/process (practitioner; calibration, not authority): https://me
 
 - `121`: cast contract — 256×384 cell (boss 384×512 / 512×640 exception), feet origin (128,368), 8
   directions guaranteed / 16 stretch **uniform per character** (partial-16 forbidden), state sets
-  and frame counts (§3), damage variants, 12-shard anchors, sorting, ≤2048×2048 pack, 4 px padding +
+  and frame counts (§3), damage variants, Dual-dagger anchors (paused 12-shard anchors: 70), sorting, ≤2048×2048 pack, 4 px padding +
   2 px alpha dilation, validator spec. Pointer only here.
 - `41` (here): applying 121 to import presets, residency packs, naming/manifest and validation
   wiring. Generic town texture traps stay §7.3/§16.5.
@@ -1135,7 +1135,7 @@ Residency classes `[Proposal]`; rings/threading stay `20`, warm-up/hitch stay `1
 - Fast travel/sanctuary: preload destination roster+context during transition; origin unloads after
   arrival proof (failed travel must not strand Elyra textureless).
 - **Draw allocation `[Proposal, inside BOUNDARIES PB-D15]`:** cast ≤42 draws worst view — body quad
-  1/actor + shadow 1/actor (alpha-scissor casters, `04`), **12 shards = 12 draws**, blob shadows
+  1/actor + shadow 1/actor (alpha-scissor casters, `04`), **Dual daggers = 2 draws + 1 trail (idle 0)**, blob shadows
   instanced/merged, portrait/UI in UI count. 12 actors = 24 body/shadow + 12 shard + ≤6 blob/misc ≈42, re-summed against
   PB-D15 (pointer only) in worst view; exceeding 42 needs a written re-sum, not silent growth. Atlas sharing cuts binds/state, **not** actor draws (`52`
   §4). Tight quad to frame bbox (UV sub-rect) cuts transparent overdraw (`52` §7).

@@ -185,9 +185,8 @@ economy inputs below: point income and essence gating.
 
 Ultimate economy is owned by **48-game-balance.md §5.5** (BOUNDARIES:
 48 beats 19 on ultimate cost). Locked mechanic only: ultimate enhances
-the form, damages Elyra, never below 1 HP; the 12 shards stay 12
-separate 2D sprites and visibly assemble — they never multiply, merge
-into a solid weapon, or gain a hilt. **Superseded here (do not price
+the form, damages Elyra, never below 1 HP; idle stays 0 floating
+crystals (D24), Dual daggers combat-only (D26), Sword/Scythe paused. **Superseded here (do not price
 from this file):** the old 0–100 charge table, ~26% max-HP cost, and
 kill-refund rule — removed because refund pricing reopens the 1 HP
 exploit. 48 governs instead: HP-actually-paid scaling / healing debt,

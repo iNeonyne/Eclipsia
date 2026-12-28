@@ -1,4 +1,4 @@
-# 123 — Weapon Layer Production (Short Dual Crystal Daggers; PB Shard Route Paused/Flagged)
+# 123 — Weapon Layer Production (Short Dual Crystal Daggers; 12-Shard Route Paused)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: weapon layer production — short dual crystal daggers (no floating crystals), anchors, depth bands, atlas, validator needs; PB 12-shard machinery below is paused/spec-ready conflict-side material. Cast contract = 121 §5, identity = 31, VFX construction = 15. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
@@ -12,46 +12,35 @@ How the separate weapon layer is actually *made* under the latest
 locks: **no floating crystals** (idle = 0 shown), **short dual crystal
 daggers** on a separate combat layer, **gloves kept, no ear units, no
 chest core, blue segmented spine core on the back only (upper-back→waist, 8 orbs as drawn), purple scarf + inside lining (<15%), normal palette (blue/navy allowed), 512×768 master →
-256×384 cell, no borders, residency adoption = GO, fix cast art
+256×384 cell, no borders, residency adoption EXECUTED cycle 18 (audit FAIL/G6 NOT PASS, CURRENT), fix cast art
 authorized, Elyra direction approved** (gates still NOT RUN). The
 extensive 12-shard anchor/assembly machinery retained below is the
-PB-D2 side: **paused/spec-ready, flagged in the D24/D25 vs PB-D2/PB-D4
-conflict (123-Q1), not Ch1 production and not settled** by recording
-the latest locks. `121` §5 owns count/cell/layering law; this file
+PB-D2 side: **paused/spec-ready (D24/D26), not Ch1 production**. `121` §5 owns count/cell/layering law; this file
 owns the production delta. Where a number below is new it is
 `[Proposal]` until a gate in §14 runs.
 
 ## 0. Status gate — read before producing anything
 
-The Playbooks this file builds on and the studio LEDGER currently
-disagree, and producing from either side alone would bake the
-wrong asset. Recorded here so no maker has to rediscover it:
+Reconciled cycle 19: LEDGER D24–D26 win and BOUNDARIES PB-D2/D4/D5
+now say so. The old 12-shard/orbit route (70) is paused/spec-ready
+only; producing it as Ch1 content would bake the wrong asset.
 
-- **Playbook side (70 / 121 §5 / 31 §6, PB-D2):** 12 white crystal
-  shards on a separate 2D layer, assembling into Dual Blades /
-  Sword / Scythe, orbiting in idle, hands guiding never gripping,
-  blue segmented spine core on the back (no chest core) (PB-D4).
-- **LEDGER side (studio/LEDGER.md D24–D26, cycle 14–15,
-  2026-12-28, Neonyne):** crystal companion ditched/paused —
-  **0 floating crystals in idle** (both sprite validators enforce
-  idle-0); blue core is a **blue segmented spine core on the back only (upper-back→waist, 8 orbs as drawn)**,
-  no chest core, no ear units (D25); purple scarf + inside lining (<15%), gloves kept; Dual weapon = short
-  pure-crystal daggers with glowing white cracks on a separate
-  combat-only layer, idle hidden (D26); **Sword/Scythe paused**,
-  weapon-form shard assembly otherwise OPEN. LEDGER itself notes
-  `workflows/` sync is owed to the Playbook loop.
+- **Live lock (D24–D26):** **0 floating crystals in idle** (validators
+  enforce idle-0); no chest/side core, no ear units, blue segmented
+  spine core back-only (8 orbs as drawn, D25); purple scarf + inside
+  lining (<15%), gloves kept; Dual = short pure-crystal daggers with
+  glowing white cracks, separate combat-only layer, idle hidden;
+  **Sword/Scythe paused** pending later decision.
+- **Paused/spec-ready:** 12-shard assembly/orbit machinery below —
+  retained for a possible future decision, never Ch1 production.
 
-Production rule until the integrator reconciles BOUNDARIES/70/121
-with D24–D26 (123-Q1, §16):
+Production rule:
 
 1. **Producible now, Ch1 (latest lock):** a separate combat-only
    weapon layer for **short dual crystal daggers + Dawnbrand (S1)
    only** (§9), idle = no floating crystals, no baked weapon in the
-   body sprite. The 12-assembled-shard (70/PB-D2) route is paused/
-   spec-ready conflict-side material; whether BOUNDARIES/70/121/31
-   documents are amended to match is the still-flagged 123-Q1
-   reconciliation — recording the latest user locks here does not
-   invent that document resolution. Anchor/depth/atlas/validator
+   body sprite. The 12-assembled-shard (70) route is paused/
+   spec-ready material (D24/D26). Anchor/depth/atlas/validator
    machinery in §3–§9 and §12 is reused for the dagger pair; §4's
    12-shard allocation tables are PB-route-specific and paused.
 2. **Paused, spec-ready:** Sword and Scythe assembly, ultimate
@@ -103,7 +92,7 @@ combat-layer sprites (2 dagger draws + 1 batched trail draw, §7),
 one shared atlas + one shared material, idle hidden / 0 floating
 crystals. The PB-D2 model retained in the diagram/tables below —
 12 separate shard nodes, worst case 12 draws — is **paused/spec-ready
-conflict-side machinery (123-Q1 flagged, not settled)**, not the Ch1
+paused/spec-ready machinery (D24/D26)**, not the Ch1
 production count. Budget pointer: BOUNDARIES PB-D15.
 
 ```text
@@ -132,20 +121,15 @@ Elyra (CharacterBody3D; 60 owns body/capsule)
   translucency over telegraphs is an occlusion and sorting
   failure. Blended material exists only on the separate
   glow/aura layer (§7).
-- Visibility accounting: on the 70 route every shard is in
-  exactly one named state and the 12 always sum (70 §4.2;
-  hidden/despawned/inside-hilt are banned states). D24/D26
-  idle-hidden contradicts that invariant for Ch1. Until 123-Q1
-  reconciles it, Ch1 production treats out-of-combat as
-  layer-hidden with all 12 (or both daggers) accounted in data
-  and restored visibly on assemble — and records that as a
-  D24/D26 deviation from 70 §4.2, never as silent compliance.
-  A future "stowed" state, if Neonyne wants one, is authored
-  into 70 first; makers do not invent it in anchor data.
+- Visibility accounting: Ch1 out-of-combat = dagger layer hidden
+  (idle 0 crystals, D24/D26), both daggers accounted in data and
+  restored visibly on assemble. The 70 route invariant (12 always
+  sum, hidden banned) is paused/spec-ready only. A future "stowed"
+  state, if Neonyne wants one, is authored into 70 first.
 
 ## 3. The dagger sheet — drawings, variants, identity (PB shard sheet paused)
 
-> **PB-side status:** 12-shard counts/tables in this section are paused/spec-ready conflict-side material (123-Q1 flagged, not settled). Ch1 production applies the same machinery to the **short dual crystal daggers** only, idle = **no floating crystals**.
+> **PB-side status:** 12-shard counts/tables in this section are paused/spec-ready material (D24/D26; 123-Q1 document reconciliation done cycle 19). Ch1 production applies the same machinery to the **short dual crystal daggers** only, idle = **no floating crystals**.
 
 ### 3.1 Cell, pivot, drawing count
 
@@ -217,7 +201,7 @@ validator caveat in the ticket instead.
 
 ## 4. Assembly production — Dual / Sword / Scythe
 
-> **PB-side status:** 12-shard counts/tables in this section are paused/spec-ready conflict-side material (123-Q1 flagged, not settled). Ch1 production applies the same machinery to the **short dual crystal daggers** only, idle = **no floating crystals**.
+> **PB-side status:** 12-shard counts/tables in this section are paused/spec-ready material (D24/D26; 123-Q1 document reconciliation done cycle 19). Ch1 production applies the same machinery to the **short dual crystal daggers** only, idle = **no floating crystals**.
 
 Allocations, silhouettes, beats and timings are 70 §4.3/§6–§10;
 this section is how a maker authors them as data. Summary
@@ -266,7 +250,7 @@ be reached inside those windows are authoring defects.
 
 ## 5. Anchors per direction and state
 
-> **PB-side status:** 12-shard counts/tables in this section are paused/spec-ready conflict-side material (123-Q1 flagged, not settled). Ch1 production applies the same machinery to the **short dual crystal daggers** only, idle = **no floating crystals**.
+> **PB-side status:** 12-shard counts/tables in this section are paused/spec-ready material (D24/D26; 123-Q1 document reconciliation done cycle 19). Ch1 production applies the same machinery to the **short dual crystal daggers** only, idle = **no floating crystals**.
 
 ### 5.1 Schema
 
@@ -443,7 +427,7 @@ combat text (106) → HUD
 
 ## 7. Trails, arcs, emissive — layer attachment
 
-> **PB-side status:** 12-shard counts/tables in this section are paused/spec-ready conflict-side material (123-Q1 flagged, not settled). Ch1 production applies the same machinery to the **short dual crystal daggers** only, idle = **no floating crystals**.
+> **PB-side status:** 12-shard counts/tables in this section are paused/spec-ready material (D24/D26; 123-Q1 document reconciliation done cycle 19). Ch1 production applies the same machinery to the **short dual crystal daggers** only, idle = **no floating crystals**.
 
 Construction and budgets are 15 §6/§11/§16; tiers are
 70 §11.3. What production must attach correctly:
@@ -488,8 +472,8 @@ The production separation this layer must enforce:
 
 - **Blue identity belongs to Elyra's short spine core (back only)
   and damage seams, never to dagger crystals; no chest core, no ear
-  units.** (PB-D4 chest-core wording is the flagged conflict side,
-  123-Q1 not settled.) Blue core pixels live on the **body layer**
+  units.** (PB-D4 chest-core wording is the paused/spec-ready side,
+  123-Q1 reconciled cycle 19.) Blue core pixels live on the **body layer**
   (back-view spine drawing + DMG seam overlays, 121 §4) and the
   dagger layer carries **zero blue-dominant pixels** — albedo,
   emissive mask, glow and trails included. A blue-tinted
@@ -567,15 +551,15 @@ not "in"; say so in the digest (70 §15).
   coverage must not collapse at 50%/25% screen size (120 §8).
   pngquant never on cast/dagger sprites; oxipng lossless only
   for repo copies (121 §7). Import settings/budgets: 41.
-- **Residency adoption = GO:** the dagger atlas is resident with Elyra
+- **Residency adoption EXECUTED cycle 18 (audit FAIL/G6 NOT PASS, CURRENT):** the dagger atlas is resident with Elyra
   under the adopted per-state-group residency model (measured proof
   still NOT RUN, WL7); PB shard-atlas wording below is paused-side.
   (combat can start anywhere); it is not streamed per state.
   This is the residency argument for the separate dagger-layer route over
   baked per-action sheets: one small page + anchor data vs a
   full 256×384 sheet per action. Actual bytes/VRAM recorded
-  in the manifest against 41/113 budgets (cast residency
-  ≤80 MiB budget / 64 target, 121 §7) — claimed from measurement,
+  in the manifest against 41/113 budgets (resident sprites
+  ~512 MiB guide D27, 121 §7) — claimed from measurement,
   not from this paragraph.
 - Overdraw (latest lock): 2 dagger scissor sprites + 1 trail + ≤2
   arcs + capped glow (121 §7 overdraw budget, 15 §11).
@@ -613,11 +597,11 @@ not "in"; say so in the digest (70 §15).
 7. **Handoff:** BOUNDARIES/ROUTER/index sync is the
    integrator's same-change duty (BOUNDARIES standing rule);
    this file landing alone is not "synced", and §0
-   reconciliation (123-Q1) rides that sync.
+   reconciliation done cycle 19 (BOUNDARIES PB-D2/D4/D5).
 
 ## 12. Validator needs — `tools/studio/sprite_validator.py`
 
-> **PB-side status:** 12-shard counts/tables in this section are paused/spec-ready conflict-side material (123-Q1 flagged, not settled). Ch1 production applies the same machinery to the **short dual crystal daggers** only, idle = **no floating crystals**.
+> **PB-side status:** 12-shard counts/tables in this section are paused/spec-ready material (D24/D26; 123-Q1 document reconciliation done cycle 19). Ch1 production applies the same machinery to the **short dual crystal daggers** only, idle = **no floating crystals**.
 
 Existing (121 §9): dagger tier cell 64×96 `[Proposal]`, white-family
 dominant check, idle-crystal FAIL (D24); legacy `--expect-shards 12`
@@ -662,7 +646,7 @@ never self-QCs (PB-D14), known-bad fixtures for every check:
 7. **Idle-0 stays:** idle dagger/crystal layer files and idle
    manifest keys FAIL while D24 stands (existing check);
    combat keys (`attack_dual`, Dawnbrand) are not idle and
-   must not false-FAIL. If 123-Q1 restores orbit, this check
+   must not false-FAIL. If a future Neonyne decision restores orbit, this check
    flips by decision record, not by maker edit.
 
 Until 1–6 land, handoff evidence is validator output for what
@@ -698,7 +682,7 @@ NOT RUN and tags only the future leg.
 | Gate | Criterion | Status |
 |---|---|---|
 | WL1 Sheet | ≤6 variants + masks + glow, 64×96, centre pivot, clean tips, §8 colour separation, validator §12 checks 5–6 green | NOT RUN |
-| WL2 Count/identity | Freeze-frames (Ready, mid-assemble, Dawnbrand strike, hurt, death): short dual crystal daggers countable in combat, 0 floating crystals in idle (PB 12-crystal count is paused/flagged, 123-Q1), manifest instance map matches capture | NOT RUN (123-Q1 document reconciliation flagged, not settled) |
+| WL2 Count/identity | Freeze-frames (Ready, mid-assemble, Dawnbrand strike, hurt, death): short dual crystal daggers countable in combat, 0 floating crystals in idle (PB 12-crystal count is paused, D24), manifest instance map matches capture | NOT RUN |
 | WL3 Anchors | 8-dir Dual/Dawnbrand keys complete, mirror derivation + hand-gap checks (§12.2–12.4) green, diagonal facings nameable greyscale at phone zoom, face/torso unoccluded | NOT RUN |
 | WL4 Sorting | Briarford capture: behind/body/front order, prop/building occlusion, roof-fade interior, enemy/NPC sort by feet key; no sorting_offset jumps | NOT RUN |
 | WL5 Telegraph coexistence | Worst Ch1 frame (Dawnbrand + enemies + ≤3 RED telegraphs): no edge/wind-up/body-centre covered; value order holds; glow-off read survives | NOT RUN |
@@ -734,8 +718,8 @@ NOT RUN and tags only the future leg.
 
 | # | Decision | Owner / needed by |
 |---|---|---|
-| 123-Q1 | Reconcile PB-D2/70/121/31 (12-shard assembly, idle orbit, chest core, guide-never-grip) with LEDGER D24–D26 (idle 0, spine core, Dual crystal daggers, Sword/Scythe paused): latest user locks are recorded in the header (dual daggers, no floating crystals, spine back only) — do BOUNDARIES/70/121/31 amend to match, or does the LEDGER entry supersede per-topic? Flagged, not settled; no resolution invented here. | Coordinator/integrator + Neonyne weapon decision; before WL2 and any sheet final |
-| 123-Q2 | Out-of-combat accounting if 12-shard route stands: hidden (D24) vs orbit (70) vs authored stowed state in 70 | Neonyne via 123-Q1 |
+| 123-Q1 | **DONE cycle 19:** BOUNDARIES PB-D2/D4/D5 + 70/121/31 reconciled to LEDGER D24–D26 (idle 0, spine core back-only, Dual daggers, Sword/Scythe paused). Remaining open: Sword/Scythe future decision only. | Closed (document side); Neonyne for Sword/Scythe |
+| 123-Q2 | Out-of-combat accounting: hidden (D24, live) vs orbit/stowed (70, paused — only on future unpause) | Neonyne (future decision; D24/D26 stand) |
 | 123-Q3 | Per-instance emissive route in Blazium 0.9.149 (`Sprite3D` instance data vs modulate fallback, §7) | roles/08 + capture; before emissive values authored |
 | 123-Q4 | Depth-band offsets (±0.05 m start) and per-shard shadow on/off (70-Q6) | 24/15 + WL4 capture |
 | 123-Q5 | Variant count (≤6 start) and class scale bands vs countability floor | Maker + Neonyne look verdict, WL1/WL3 |
@@ -743,8 +727,8 @@ NOT RUN and tags only the future leg.
 ## 17. Sources
 
 Internal only; no external research claimed. `70` PB shard forms
-(paused/flagged conflict side), `121` §5–§9 (dagger layering, sorting, atlas, validator),
-`31` §6/§6A (identity/damage, subject to flagged conflict), `15`
+(paused/paused/spec-ready side), `121` §5–§9 (dagger layering, sorting, atlas, validator),
+`31` §6/§6A (identity/damage, D24–D26 identity), `15`
 §2/§6/§8/§16 (telegraphs, trails/arcs, glow), `120` §6.4
 (dual-dagger cleanup), BOUNDARIES PB-D1–PB-D15 + header spec,
 studio LEDGER D12/D24/D25/D26 (status gate §0), on-disk

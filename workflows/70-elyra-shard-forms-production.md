@@ -1,12 +1,12 @@
-# 70 — Elyra Shard Forms Production (12-Shard Presentation System)
+# 70 — Elyra Weapon Forms (Dual Daggers Live; 12-Shard System Paused)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: Elyra shard-forms presentation: 12 white crystal shards as separate 2D sprites assembling into Dual Blades/Sword/Scythe. 07 rules, 48 numbers, 15 VFX construction. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Owner: Elyra weapon-form presentation: Dual short pure-crystal daggers (D26, 0 idle crystals D24); 12-shard assembly/Sword/Scythe paused/spec-ready below. 07 rules, 48 numbers, 15 VFX construction, 123 production. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = roles/04 + roles/08; unblock = body evidence.
 
 **Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
-**70 resolution:** 12 white shards (never purple) LOCKED separate 2D sprites, black cloth gloves with gold trim (gloved hands guide, never grip), damage robotics LOCKED. **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only). Plus 1 trail draw (§13.5). Telegraphs **RED**; purple never danger/self-damage.
+**70 resolution (D24–D26):** idle **0 floating crystals**; Dual = short pure-crystal daggers (white, never purple) on a separate combat-only layer (123 owns production, 121 layering); Sword/Scythe and the 12-shard assembly/orbit system below are **paused/spec-ready**, not Ch1 production and not a lock. Black cloth gloves with gold trim kept, damage robotics per D16. Telegraphs **RED**; purple never danger/self-damage.
 
 ## 0. Core verdict (read this first)
 

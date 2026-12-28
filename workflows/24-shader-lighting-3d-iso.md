@@ -26,7 +26,7 @@ NOT to design around; there is no renderer flip ticket.
 - Cast is HD-2D 2D sprites (256×384, 8/16-dir) in the 3D town:
   sprite lighting = shared-light tint/rim in the sprite shader or
   baked value + contact shadow; never a skinned-mesh toon shader.
-  12 shards are separate 2D sprites. Heraldry = #14101C field + small red cross (single spec);
+  Dual daggers are separate combat-layer 2D sprites (0 idle crystals). Heraldry = #14101C field + small red cross (single spec);
   white=sanctuary, purple=corruption+Elyra scarf, red=danger+RED
   telegraphs.
 

@@ -173,8 +173,7 @@ conformance to written specs; it contains no taste items by design.
 - [ ] Gloves: black cloth with gold trim, intact at full health /
       DMG0 (PB-D3); damage tears only per damage stage (`31` §6A,
       `121` §4).
-- [ ] Core/ears: **no ear units, no chest core**; **short blue spine
-      core on the back only** (back views only; front/side/portrait
+- [ ] Core/ears: **no ear units, no chest core**; **blue segmented spine core (back, 8 orbs as drawn) on the back only** (back views only; front/side/portrait
       bust shows no core).
 - [ ] Crystals/daggers: **no floating crystals** (idle/portrait = 0);
       **short dual crystal daggers**, white family, never purple,
@@ -283,7 +282,7 @@ once LOCK defects are cleared or explicitly escalated.
 
 Owners: `31` §6/§6A (design), `121` §4/§5 (production), `67`/`122`
 (portrait crop, android-flat softening, no borders), latest user locks
-in the header; PB-D2/PB-D4 identity wording is flagged conflict-side. This section is the
+in the header; PB-D2/PB-D4 identity wording is paused/spec-ready. This section is the
 reviewer's pointer list, not a second definition.
 
 ### 6.1 Gloves (PB-D3)
@@ -321,11 +320,11 @@ reviewer's pointer list, not a second definition.
 - **No floating crystals**: idle/portrait pictures show 0. Combat
   pictures show exactly the **short dual crystal daggers**, separate
   combat layer, never baked into body/cloak (`121` §5). Count them
-  in the picture. PB-D2 12-shard presentation is the flagged conflict
-  side (123-Q1, not settled), not a conforming candidate.
+  in the picture. 12-shard presentation is paused/spec-ready
+  (D24), not a conforming candidate.
 - **White family, never purple**, at every damage stage; brightness
-  change at low HP is never a hue change. Blue belongs to the short
-  spine core (back only), not as dagger tint (`121` §9 check 6).
+  change at low HP is never a hue change. Blue belongs to the
+  spine core (back only, 8 orbs as drawn), not as dagger tint (`121` §9 check 6).
 - No NPC/enemy uses Elyra's dual crystal daggers; crystal-like enemy
   spikes must not read as Elyra's reservation (`31` §2.2/§6).
 
@@ -346,8 +345,7 @@ White bob, red eyes/gems, thin gold halo, **no ear units, no chest
 core, blue segmented spine core (back, 8 orbs as drawn) back only, purple scarf + inside lining (<15%),
 gloves kept**, black cloak (hood off/down), outfit/boots per the
 current direction — `31` §6 owns the full list and protection rules
-(no other character combines them), subject to the flagged D24/D25 vs
-PB-D2/PB-D4 conflict (not settled). The reviewer checks the
+(no other character combines them; D24–D26 locks). The reviewer checks the
 combination, not only single items: a white-bobbed NPC borrowing the
 inside-lining purple/halo/spine-core combination still fails protection.
 
@@ -467,7 +465,7 @@ script. Technical PASS never upgrades look status, and a look
 verdict never waives a technical FAIL — both statements travel in
 the packet when both apply. Known validator false-FAILs (PB-D4
 blue) are labelled, never silently dropped from output. Residency
-adoption = GO and 12 GB optimize/no-hard-cap (124) are not art-review
+adoption EXECUTED cycle 18 and 12 GB optimize/no-hard-cap (124) are not art-review
 verdicts and a still-image review certifies neither residency nor size.
 
 ## 11. Gates — NOT RUN

@@ -11,8 +11,8 @@
 **Elyra user approval (DECIDED 2026-12-28):** "Elyra approve" — **Elyra direction approved**, user
 look verdict **PASS** for the Elyra candidate/identity direction as presented
 (PB-D14); **fix cast art** is authorized. This does **not** claim transparent/dagger/floating-crystal defects are fixed,
-does **not** settle the 123-Q1 D24–D26 conflict above (identity flag
-remains), and does not by itself pass gate SC1 (§10) — validator +
+does not make any candidate final/integrated (merged candidate
+look NOT RUN, CURRENT), and does not by itself pass gate SC1 (§10) — validator +
 anchors/sorting capture evidence is still owed.
 
 ## 0. Verdict
@@ -194,8 +194,8 @@ stage, never `PB-D<n>` (BOUNDARIES locks) and never bare `D<n>`
   capture shows exactly the short dual daggers. Validator target
   spec (§9 check 6) must enforce that; any legacy `--expect-shards 12`
   requirement is stale/PB-side and must not gate production.
-  PB-D2 12-shard assembly remains the flagged conflict side (123-Q1),
-  not settled by this section.
+  PB-D2 12-shard assembly remains the paused/spec-ready side (D24/D26),
+  paused by D24/D26, not production.
 
 ## 6. Sorting vs town, roofs, telegraphs
 - Cast sorting key = feet-origin world position projected on the
@@ -243,12 +243,14 @@ stage, never `PB-D<n>` (BOUNDARIES locks) and never bare `D<n>`
 
   A larger atlas only if 41/device proof allows (4096×2048 at
   264×392 pitch holds 15×5 = 75, still not Elyra idle+walk 80).
-  Atlas count is **not** residency: **residency adoption = GO** —
-  state groups load/evict per 41/113 budgets (cast residency ≤80 MiB budget / 64 target,
-  ledger evidence 2026-12-28; streamed texture VRAM ≤350 MB,
-  BOUNDARIES) — the full Elyra/boss sets above cannot all be
-  resident uncompressed, so per-state-group residency proof is
-  owed before production counts lock. Record actuals in manifest.
+  Atlas count is **not** residency: **residency adoption EXECUTED
+  cycle 18** (cast+Elyra-body, flag on; audit FAIL duplicate
+  12.54 MiB, static 731.23 WARN vs D27 ~512 MiB guide, S2 163.47
+  in guide, G6 NOT PASS — CURRENT) — state groups load/evict per
+  41/113 (resident sprites ~512 MiB guide D27, no hard RAM cap;
+  streamed-texture target ≤350 MB BOUNDARIES, separate number).
+  Full Elyra/boss sets cannot all be resident uncompressed;
+  frozen/device per-state proof owed. Record actuals in manifest.
 - Overdraw budget [Proposal]: ≤12 full cast sprites on screen in
   worst view (≤6 enemies Canon + Elyra + NPCs), each ≤1.3× its
   opaque area in blended pixels (glow capped); scissor bodies do

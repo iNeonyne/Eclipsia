@@ -41,7 +41,7 @@ Write these into the area ticket; every asset in the area obeys them.
 - [ ] **1 unit = 1 metre** in Blender and Godot `[Sourced: Blender→Godot guides]`. Characters modelled facing Blender **−Y** become Godot **+Z** (model-front convention); Godot is right-handed, Y-up, camera forward −Z `[Sourced]`.
 - [ ] **Module size `[Proposal — start]`:** Briarford kit on a **2 m** planning grid (walls/floors 2×2 m, houses in 2 m multiples, door clear width ≥ 1.2 m, storey height 3 m). Props may sit off-grid; building shells may not. Change this only by a recorded decision — rescaling a kit after placement breaks collision, navmesh and lightmaps together.
 - [ ] **Elyra reference `[Proposal — start]`:** capsule radius ~0.35 m, height ~1.7 m; every doorway, stair and bridge is tested with her capsule, not by eye.
-- [ ] **Pivot rule:** buildings/props pivot at ground-contact centre of footprint; 2D cast sprites at feet centre; each of the 12 shards at its own centre. No pivot = no import.
+- [ ] **Pivot rule:** buildings/props pivot at ground-contact centre of footprint; 2D cast sprites at feet centre; Dual daggers at their own centres (combat layer; 0 idle crystals). No pivot = no import.
 - [ ] **Naming:** `kit_briar_wall_2m`, `prop_briar_lamp`, `char_elyra` (2D sprite), `shard_01`…`shard_12` (separate layer), with collision suffixes where used (§4). Names are API — scripts, MeshLibrary items and tickets reference them.
 
 ### 2. Build the orthographic camera rig (one rig, reused everywhere)
@@ -142,7 +142,7 @@ Two independent levers — do not confuse them:
 ### 9. Elyra + crystal shards (current)
 
 - [ ] Elyra/NPC/enemy cast = detailed 2D sprites, 256×384, 8 directions guaranteed / 16 stretch, in the 3D iso town (§11–§12). No 3D cast.
-- [ ] 12 white shards = separate 2D sprite layer, one node per shard, never merged into the body sheet; forms are shard arrangements, not solid weapons.
+- [ ] Dual crystal daggers = separate combat-only 2D layer, idle hidden (0 floating crystals, D24/D26), never merged into the body sheet; Sword/Scythe paused.
 - [ ] Black cloth gloves with gold trim at full health; damage tears gloves, revealing robotics (LOCKED).
 - [ ] Hit feedback: hit-stop, shard flash, RED ground telegraph quad, damage numbers as UI-space labels.
 
@@ -164,7 +164,7 @@ Two independent levers — do not confuse them:
 
 **Verdict (2026-12-28 lock, supersedes the ranking that followed):**
 **HD-2D detailed 2D cast ranked first** — Elyra/NPC gameplay sprites
-256×384, 8 directions guaranteed / 16 stretch, 12 shards as separate 2D
+256×384, 8 directions guaranteed / 16 stretch, Dual daggers as separate combat-only 2D layer (0 idle crystals)
 sprites, in the isometric 3D town (ortho ~9 m, 128 px/m). Historical
 ranking kept for reference only: **(A) [superseded]** 3D Elyra/enemies +
 sprite townsfolk; **(B)** sprite Elyra body (now the locked form, full
@@ -209,7 +209,7 @@ animation workload × identity does.
   verdict. Sector hysteresis 5–8°, preserve frame progress on row switch,
   constant feet pivot, walk rate matched to stride or feet slide.
 - Elyra construction: body sprite; halo separate 2D sprite layer (never baked
-  per frame); scarf/cloak layered; **12 shards stay separate nodes**
+  per frame); scarf/cloak layered; **Dual daggers stay a separate combat layer; idle 0 crystals**
   (orbit/assemble/light; §12 supersedes "real 3D" — current working form
   is 12 separate white 2D crystal sprites); damage state = overlay/palette/emissive cracks, never
   second full set. Bloom thresholded on shards/halo/VFX only; gameplay

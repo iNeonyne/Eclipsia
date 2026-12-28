@@ -124,7 +124,7 @@ one line to make the count look small:
 | Sprite cast | Per character × state set (121 tiers): Elyra form/state additions, named NPC, background NPC, enemy, boss. Directions/frames are inside the unit; mirrored directions count only with their manifest/overlay record (121 §2). **Fix cast art** work is counted as explicit rework units per character/set — authorization is not Done. Elyra units use latest locks (no ear units/chest core, blue segmented spine core (back, 8 orbs as drawn) back only, purple scarf + inside lining (<15%), gloves kept, no floating crystals, short dual crystal daggers, normal palette/blue allowed, 512×768 master → 256×384 cell, no borders); **Elyra direction approved** removes direction-choice uncertainty only, not production/verdict/gate work | 121, 31, 61 |
 | Portraits / expressions | Per character expression set, **android-flat with softening**, normal palette, **no borders** (122) | 67, 122 |
 | Enemies / boss / trial | Per type: behaviour + encounter + balance anchors; boss/trial is its own large unit, never folded into "combat" | 61, 17, 18, 62 |
-| Systems / forms | Per new form, verb, or system: design + code + UI + tutorial beat + balance + save/flag wiring as sub-units. **Residency adoption = GO** is counted implementation + proof work, not assumed free; 12 GB optimization work (optimize target, **no hard cap**, 124) is counted when forecasts pressure it | 49, 70, 33, 124 |
+| Systems / forms | Per new form, verb, or system: design + code + UI + tutorial beat + balance + save/flag wiring as sub-units. **Residency adoption EXECUTED cycle 18 (audit FAIL/G6 NOT PASS, CURRENT)** is counted implementation + proof work, not assumed free; 12 GB optimization work (optimize target, **no hard cap**, 124) is counted when forecasts pressure it | 49, 70, 33, 124 |
 | Props / building kit / dressing | Per authored asset or kit piece that needs modelling/texture/import/QC; bulk scatter by area block, not per instance | 03, 69, 32 |
 | Audio | Per music track, ambience bed, SFX set (by event family, not per file) | 14 |
 | VFX / UI / icons | Per effect family, screen, icon set | 15, 16, 51 |
@@ -486,12 +486,10 @@ Language rules:
 - Assumption log rides with every forecast: capacity, scope freeze,
   dependency dates, verdict latency. An assumption that fails is a
   re-estimate trigger (§9), not a footnote.
-- **Identity-conflict risk (flagged, not settled):** D24/D25 vs
-  PB-D2/PB-D4 reconciliation (123-Q1) is still owed. Estimates price
-  the latest user locks (above) plus an explicit rework allowance for
-  document/asset sync if reconciliation changes owner files; they do
-  not invent a resolution or price the PB 12-shard/ear-unit/chest-core
-  route as current production. Gates remain NOT RUN until evidence.
+- **Identity basis:** D24–D26 reconciled in BOUNDARIES cycle 19.
+  Estimates price Dual daggers + 0 idle crystals; Sword/Scythe and
+  12-shard route are paused (price only on a future decision).
+  Gates remain NOT RUN until evidence.
 
 ## 13. Checklists
 
@@ -581,8 +579,8 @@ decided. None blocks counting units or starting the ledger now.
 4. Capacity assumption for calendar conversion: cycles/month
    actually available to chapter work, and how Neonyne-gate latency
    is represented.
-5. Identity-conflict reconciliation outcome (123-Q1, flagged not
-   settled) — estimate impact is re-priced on ruling, §12.
+5. Sword/Scythe future decision (paused, D26) — estimate impact
+   is re-priced only if Neonyne unpauses them, §12.
 6. Whether a simple Monte-Carlo over unit ranges replaces the
    three-point method once ≥2 chapters of actuals exist (§6.1) —
    only if it stays explainable in the §10 report.
