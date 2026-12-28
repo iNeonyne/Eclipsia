@@ -10,6 +10,7 @@
 - Direction (Neonyne): **3D isometric, pixel-style textures, mobile-only
   Android (no desktop)**, Blazium 0.9.149/GDScript, open world, Briarford
   Chapter 1 first. Canon/story: `gdd-canon.md`; roadmap: doc06 + mirror.
+- Creative direction consolidated 2026-12-28: `CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md` records Neonyne-approved visual choices, assistant-directed audio, and the narrative/worldbuilding mandate. It preserves text-only dialogue and existing camera/production gates; it does not mark art/audio/device gates as passed.
 - **Strictly-final art: 0.** All art candidate. **No art-QC gate**
   (Neonyne 2026-12-27): maker conformance checks + Neonyne look/identity
   verdict. Code makers never self-QC.
