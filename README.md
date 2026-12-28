@@ -8,7 +8,7 @@ crystal-shard weapon forms.
 - `docs/` — handoff docs 00-07 (roadmap = docs/docs/06)
 - `story/` — canon (gdd-canon.md), roadmap mirror, design
 - `workflows/` — Eclipsia Studio Playbooks + router
-- `studio/` — autonomous studio org, status, tickets
-- `tools/APPS.md` — apps pipeline
+- `studio/` — autonomous studio org, status, tickets, [workflow index](studio/WORKFLOW-INDEX.md), [architecture](studio/WORKFLOW-ARCHITECTURE.md)
+- `tools/APPS.md` — approved apps pipeline; `tools/studio/` — workflow validator and tests
 
 Local-first: this repo is an archive mirror. No APK/release here.
