@@ -183,3 +183,7 @@ not at the end.
 - Roadmap has no dates: velocity unknown until vertical slice (10/studio 03).
 - Renderer fallback scope: conditional flavour (29) vs equally-tested (52) — interim conditional, BOUNDARIES.md.
 - Fast-travel origin: canon sanctuary→sanctuary; anywhere-safe (46 proposal B) needs Neonyne sign-off.
+
+## Operating contract (2026-12-28)
+
+Before using this specialist library, read [studio/OPERATING-CONTRACT.md](../studio/OPERATING-CONTRACT.md). This contract governs studio lifecycle, authority, tickets, QA/evidence and approval gates; this library remains the detailed domain knowledge source. Route through [ROUTER.md](ROUTER.md), resolve ownership through [BOUNDARIES.md](BOUNDARIES.md), then run `python3 tools/studio/validate_studio.py`.

@@ -126,3 +126,7 @@ are candidates, no rig yet, device/FPS/touch/playtest **NOT RUN**.
 First work = P0 re-baseline → P1 prototype → P2 vertical slice gate.
 No mass production before the slice proves camera, rig, combat readability,
 and mobile performance.
+
+## Current workflow entrypoint (2026-12-28)
+
+**Read first:** [Operating Contract](OPERATING-CONTRACT.md) → [CURRENT](CURRENT.md) → [Roadmap](03-ROADMAP-P0-P1.md) → [Gate map](GATE-MAP.md). Use the [Eclipsia Studio skill](../.agents/skills/eclipsia-studio/SKILL.md), [workflow validator](../tools/studio/validate_studio.py) and [ticket scaffold](../tools/studio/new_ticket.py).
