@@ -6,6 +6,18 @@
 
 **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
 
+**User decisions recorded (2026-12-28):** Neonyne authorised cast-art fix
+work ("fix cast art") and gave Elyra's user look verdict as approved
+("Elyra approve"). Scope limits: Elyra's approval covers Elyra only, as
+shown for that verdict — it does not approve other cast, and changed
+pixels are a new candidate (§9.4). Every other cast member still needs
+their own Neonyne look verdict. There is no independent art-QC gate
+(PB-D14): maker conformance + agent visual review prepare the packet,
+Neonyne's verdict decides. Authorisation to fix is not completion —
+no cast-art fix is done until its evidence packet (§7) exists and
+Neonyne has given the look verdict on that version. This record also
+does not authorise pushing/publishing 2D/3D assets (§7.2).
+
 ## 1. Purpose — the one gap this file owns
 
 Eclipsia art is made by agents, reviewed by agents, and judged by

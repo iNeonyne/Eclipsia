@@ -39,6 +39,24 @@ the D<n> below are studio LEDGER entries, not the PB-D locks above.
 **DECIDED / approved by user 2026-12-28, no longer pending-user:**
 D1 flask · D12 S2/S3 · D13 residency · D14 heraldry
 (#14101C + red cross, chosen heraldry).
+
+**DECIDED 2026-12-28 (user directive, verbatim):** "Elyra approve,
+residency go, no borders, design Millow/Trader, fix cast art, push go."
+
+- **Elyra approved:** user look verdict **PASS** for the Elyra
+  candidate/identity as presented. This does **not** claim
+  transparent/shard defects are fixed, and does **not** settle the
+  123-Q1 D24–D26 conflict — the identity flag in 31/121 remains until
+  reconciliation is explicitly ruled.
+- **Residency go:** D13 residency implementation is authorised.
+- **"no borders":** recorded verbatim as decided; the directive does
+  not specify scope, so **scope clarification is owed** — do not invent
+  a system or apply it to a guessed surface until clarified.
+- **Design Millow/Trader:** authorised.
+- **Fix cast art:** authorised.
+- **Push go:** push is authorised — still **zero 2D/3D assets** without
+  separate asset approval, **no force-push**, **no APK** publish/send.
+
 **Explicitly NOT approved:** APK publish, asset deletion, history rewrite
 — each still needs its own explicit user go.
 

@@ -11,12 +11,12 @@ in a 3D isometric town (PB-D1), Blazium 0.9.149 + GDScript, Blender
 for town/props only, Android mobile-only (no desktop), Neonyne as
 director, execution by parallel AI agents.
 
-**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1. 2026-12-28 HD-2D lock (header) supersedes older pure-2D/fully-3D-cast text. Writers/continuity may revise story detail within authorised scope (Ch1 dialogue authorised; later chapters ask), recording changes in canon/docs and reporting in the digest; canon/identity/publish/spend changes stay Neonyne-gated (§2.3).
+**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). 2026-12-28 HD-2D lock (header) supersedes older pure-2D/fully-3D-cast text. Writers/continuity may revise story detail within authorised scope (Ch1 dialogue authorised; later chapters ask), recording changes in canon/docs and reporting in the digest; canon/identity/publish/spend changes stay Neonyne-gated (§2.3).
 
 Related files: `01-coordinator-producer.md` (delivery partner),
 `../09-game-design-studio-process.md` (GDD/preproduction depth),
 `../10-roadmap-studio-process.md` (milestone/estimation depth),
-`../eclipsia-roadmap-draft.md (HISTORICAL, superseded)` (P0–P6 draft), `../06-level-town-design.md`,
+`../eclipsia-roadmap-draft.md` (HISTORICAL, superseded; P0–P6 draft), `../06-level-town-design.md`,
 `../07-combat-design.md` (discipline depth).
 
 ---
@@ -86,8 +86,7 @@ at preproduction.
   cooldowns, telegraph windows, encounter caps, difficulty curve) with
   the observation that would prove them wrong.
 - **UX/onboarding design**: first-session teaching through play, HUD
-  information tiers, touch input scheme (mobile-only), accessibility options
-  (text size, telegraph assists, effect intensity), failure/retry friction.
+  information tiers, touch input scheme (mobile-only), accessibility requirements as testable criteria (baseline owner role 09 / topic 16, PB-D11), failure/retry friction.
 - **Playtest design & interpretation**: hypothesis, observation protocol,
   behaviour-over-opinion analysis, keep/adjust/cut decisions recorded.
 - **Design documentation**: living core GDD + one spec per feature/system
@@ -143,7 +142,7 @@ at preproduction.
 | Roadmap (design side) | Phase questions, gate criteria, MoSCoW, cut order, dependency order | Coordinator, Neonyne at gates |
 | Prototype brief | One question, throwaway-or-keep, timebox, keep/kill signals (§9) | Maker agent, reviewer |
 | Playtest plan + report | Hypothesis, protocol, observations, decision keep/adjust/cut | Coordinator, leads, digest |
-| Balance tables | Numbers with rationale + falsifying observation; data-driven where possible | Engineering, QA, tuning |
+| Balance targets | Testable targets + falsifying observation (canonical numbers/tables owned by topic 48 / role 18 — pointer, never a second table) | Engineering, QA, tuning |
 | Decision log entries | Decision, decider, why, rejected alternative, supersedes | Future agents (shared memory) |
 
 Tiered documentation, not one frozen bible: one-pager first, ten-pager
@@ -323,6 +322,8 @@ Design rules that apply to every spec:
 
 ## 8. QC gates — PASS/FAIL criteria (design-owned)
 
+**Gates: NOT RUN 2026-12-28; owner = role 02; unblock = named evidence below (independent review of design claims; Neonyne identity/look verdict separate).**
+
 | Gate | PASS requires | FAIL looks like |
 |---|---|---|
 | Concept | One-pager + pillars with exclusions + concept question + non-goals; Neonyne direction recorded | Feature list as vision; pillars that exclude nothing |
@@ -441,7 +442,7 @@ Owner:             Dependencies in/out:
 - **Cut order (pre-agreed shape)**: Coulds → Shoulds with workarounds →
   content quantity at same quality (fewer sub-areas/variants/NPCs) →
   feature variants (skill flourishes, boss phases) → slice subsetting
-  (Sword/Scythe full sets P2→P3) → only by Neonyne decision: quality bar,
+  (Sword/Scythe full sets follow Ch2/Ch4 unlock staging, 49/70) → only by Neonyne decision: quality bar,
   a whole form, a whole Ch1 area, boss, platform. Never cut telegraph
   readability, playtest/QC, device proof, save integrity.
 
@@ -486,13 +487,13 @@ recorded — re-verify before quoting.
   https://datafield.dev/video-game-design/part-09/chapter-37/key-takeaways.html
 - Internal canon/process (govern on conflict): studio contract, canon,
   sibling workflow files 06/07/09/10
-  and `eclipsia-roadmap-draft.md (HISTORICAL, superseded)` in `../`.
+  and `../eclipsia-roadmap-draft.md` (HISTORICAL, superseded).
 
 ## Writer / Narrative ownership (role 02 — no separate writer role)
 
 Role 02 is the accountable owner for writing/narrative delivery; role 13
-owns canon/continuity records, role 09 owns dialogue UI presentation,
-role 05 owns 2D portraits. Topic files own craft rules (13 writing
+owns canon/continuity records, role 09 owns dialogue UI presentation;
+portrait rules/production are topics 67/122 (role 05 cast art). Topic files own craft rules (13 writing
 system, 59 lore, 62–66 structure/arcs/scene/branching/state, 64 line
 craft, 67 portraits); this section owns RACI/handoffs only.
 
@@ -505,10 +506,10 @@ craft, 67 portraits); this section owns RACI/handoffs only.
   requirements handed to gameplay (04) and UI (09). Canon/identity
   changes stay Neonyne-gated; writers may revise story detail within
   authorised scope, recorded in canon/docs + digest.
-- **Handoffs:** → 13 continuity check before text locks; → 09 text
+- **Handoffs:** → role 13 continuity check before text locks; → role 09 text
   surfaces (2D portraits, text-only dialogue, no voice acting);
-  → 04/16 narrative-state flags and reachability proof (topic 66);
-  → 10 audio cues for dialogue/stingers. Canon inputs (cite
+  → role 04 implementation of narrative-state flags/reachability (topic 66 owns the rules);
+  → role 10 audio cues for dialogue/stingers. Canon inputs (cite
   `../../story/gdd-canon.md` sections, §11) are not writer inventions.
 - **Gate:** text is done when continuity (13) passes, flags are
   reachable in-engine, and strings fit the 09 UI at accessibility text

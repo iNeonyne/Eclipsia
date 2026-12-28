@@ -16,9 +16,7 @@ and parallelism, and gives Neonyne one status digest, not per-agent spam.
 Team leads spawn their own specialist subagents on disjoint scopes.
 Chapter 1 first, fully made before later chapters (Chapter 2 only in
 parallel if waiting). Capacity default ~16 agents, escalating toward 64
-only when Neonyne asks for more. Canon (`gdd-canon.md`) and the master
-directive (`../../studio/OPERATING-CONTRACT.md`)
-win on any conflict with this file. This is a workflow reference, not canon.
+only when Neonyne asks for more. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Canon is `../../story/gdd-canon.md`. This is a workflow reference, not canon.
 
 ---
 
@@ -80,7 +78,7 @@ Rules:
   note for later. The coordinator's first job each cycle is a coverage check.
 - One agent may hold two functions only if the conflict is named
   (e.g. maker + own QC is a forbidden combination for code/proof claims;
-  see §8). Art has **no independent art-QC gate** (PB-D14); status
+  see §11). Art has **no independent art-QC gate** (PB-D14); status
   vocabulary is `../58-qc-quality-control.md` §11A.1
   (`blockout / candidate / production`). `production` — the only
   term for production-usable/placeable — is declared by the lead
@@ -302,7 +300,7 @@ Q = Independent QC/reviewer, W = Writer lead.
 | Vision, pillars, identity (Elyra/cast look) | **A** | R | C | I | I | C |
 | Canon/story change (within dark-fantasy vision) | I* | C | C | I | I | **A/R** |
 | Canon/identity gate change | **A** | R | C | I | I | C |
-| Roadmap & chapter scope (doc 06) | I | **A/R** | C | I | I | C |
+| Roadmap & chapter scope (topic 10 + `../../studio/03-ROADMAP-P0-P1.md`) | I | **A/R** | C | I | I | C |
 | Cycle tickets, agent count/roles/parallelism | I | **A/R** | C | I | I | I |
 | Feature/system spec | I | C | **A** | R | C | C |
 | Implementation (code/content in scope) | I | I | **A** | R | I | I |
@@ -619,7 +617,7 @@ rate is a scope problem — cut scope, don't add agents.
 - [ ] Digest: playable difference first, PASS/FAIL/NOT RUN honest
 - [ ] Retro: 1–3 owned experiments; role cards/RACI updated if reality moved
 
-Gates: RACI gate (one A, named R, Cs ≤5), scaling gate (acceptance/
+Gates (NOT RUN 2026-12-28; owner = role 14; unblock = §11 evidence): RACI gate (one A, named R, Cs ≤5), scaling gate (acceptance/
 rework stable as count rises), honesty gate (bad news travels fast).
 Anti-patterns: status theatre, RACI theatre, feedback as taste
 without evidence, punishing FAIL reports, delegating unproven work,

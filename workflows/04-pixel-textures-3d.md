@@ -10,7 +10,7 @@
 
 ## Purpose
 
-A repeatable workflow for making **pixel-style textures for 3D props/environment** in **Eclipsia** — 3D isometric dark-fantasy action RPG, Briarford village, Godot/Blazium GLB, mobile. It covers palette/ramps, texel density, procedural generation (Blender nodes + Python/Pillow), hand-painting (Blender texture paint); Material Maker/Krita NOT INSTALLED locally, licence-checked CC0 recolouring, and the sampling settings that keep texels crisp (**Closest** in Blender, **Nearest** in engine) without shimmering.
+A repeatable workflow for making **pixel-style textures for 3D props/environment** in **Eclipsia** — HD-2D dark-fantasy action RPG (detailed 2D cast in a 3D isometric town, PB-D1), Briarford village, Godot/Blazium GLB, mobile. It covers palette/ramps, texel density, procedural generation (Blender nodes + Python/Pillow), hand-painting (Blender texture paint); Material Maker/Krita NOT INSTALLED locally, licence-checked CC0 recolouring, and the sampling settings that keep texels crisp (**Closest** in Blender, **Nearest** in engine) without shimmering.
 
 Companion file: `03-prop-modeling.md` (prop/environment modeling, modular kit, budgets). Texture resolution is meaningless without the model's UVs and texel density — the two files share one locked standard.
 
@@ -159,12 +159,12 @@ Godot's BaseMaterial3D documentation describes the options plainly:
 - **Nearest with mipmaps** (`TEXTURE_FILTER_NEAREST_WITH_MIPMAPS`): nearest pixel + blends between nearest mipmaps — **pixelated up close, smooth from a distance**.
 - Linear variants blend neighbouring texels — soft/blurry; not for this look.
 
-**Eclipsia proposal:** start with **Nearest-with-mipmaps + mipmaps generated on import**, because isometric scenes still contain a range of distances (near foreground vs far street end) and plain Nearest shimmers/grain on ground/walls when the camera moves. Compare against plain Nearest in the test strip (still + moving camera, phone resolution). Whichever wins becomes the single standard for all pixel materials — mixing filters per prop breaks texel consistency. Record the decision; verify the equivalent setting name/behaviour in Blazium.
+**Eclipsia lock (working locks above): Nearest-with-mipmaps + mipmaps generated on import** for all pixel materials, because isometric scenes contain a range of distances (near foreground vs far street end) and plain Nearest shimmers/grain on ground/walls when the camera moves. Plain Nearest is a historical comparison control in the test strip only, never a per-prop choice — mixing filters per prop breaks texel consistency. Reopening the lock is a BOUNDARIES/coordinator change; verify the equivalent setting name/behaviour in Blazium.
 
 Related import decisions:
 
 - **Mipmaps:** generate for 3D textures (distance shimmer control). Atlas margins/dilation (above) are what make mipmaps safe for pixel atlases.
-- **Compression:** VRAM compression (ASTC/ETC2 on mobile) saves memory but block artifacts can shift palette colours and dirty flat texel areas. At 256 px, textures are already tiny — proposal: test **lossless** first for palette/atlas textures, compressed for large tiling ground/wall if memory demands; compare side-by-side for colour shift. Lock per texture class, not per whim.
+- **Compression (per class, locked above):** lossless for atlases/hero/character/UI/alpha; ASTC only for large tiling via engine import (astcenc NOT installed). VRAM block artifacts can shift palette colours and dirty flat texel areas, so no per-asset compression choice — a class change is recorded with side-by-side colour-shift evidence.
 - **Repeat wrapping:** tiling materials repeat; atlas/unique textures clamp. Wrong wrap = whole-atlas repeat bug or smeared edges. Set deliberately per texture.
 - **Alpha:** cutout (alpha scissor/test) for foliage/signs with hard pixel edges; avoid alpha-blended pixel textures (sorting + soft edges + instancing limits).
 
@@ -285,7 +285,7 @@ different style (smooth VFX, glossy PBR, soft shadows, DOF) breaks the whole.
 6. **Post restraint:** grade/vignette/very light bloom only. No DOF, chromatic
    aberration, grain, or screen pixelation. MSAA for geometry edges only if
    device cost allows [Verify]; FXAA/TAA off (they smear the grid).
-7. **Animation/VFX coherence** (05/15 own craft): smooth skeletal motion,
+7. **Animation/VFX coherence** (05/15 own craft): smooth 2D rig/frame motion for the cast (05 §16D/§16E),
    strong poses, no low-fps posterisation; VFX = hard-alpha pixel clusters,
    chunky shard trails, flat telegraphs at texture scale. Smooth gradients/
    soft smoke/realistic particles read as a different game.
@@ -347,7 +347,7 @@ chase perfect texel alignment per plane.
   Smooth fog creates off-palette gradients — quantise/dither or keep density low.
   Sparse hard-edged emissive/glow; half-res glow can flicker as camera steps.
 - **Outlines:** inverted hull (`next_pass`, grow) robust under `gl_compatibility` but
-  doubles outlined draw/vertex cost, width varies — heroes/characters only.
+  doubles outlined draw/vertex cost, width varies — 3D hero props only, never the 2D cast (cast outline = selout, EF5).
   Depth-edge post = uniform 1 px, no geometry, but renderer/depth handling +
   foliage noise [Verify]. Texture-painted edge lines are the default.
 
@@ -370,7 +370,7 @@ chase perfect texel alignment per plane.
   purple corruption emissive seams; telegraph floor readable in shadow/night —
   hiding state is wrong, not the telegraph (24).
 
-### Failure modes
+### Failure modes (pixel-3D style)
 
 Mixed texel density; stretched UVs; 1-texel detail moiré; mip-bleed seams;
 actors matching ground value; muddy brown/grey palette; plastic specular;
@@ -385,7 +385,7 @@ retro wobble/blur mistaken for pixel art; double pixelation; posterize crawl.
 - **PX2** Shimmer walk: diagonal pan + street traversal, ground/roof/fence
   texel stability, mip-bias/anisotropy verdict recorded. PASS: 0 crawling edges in 10 s pan at phone size; settings recorded.
 - **PX3** Line-up: Elyra/NPC/enemy/house/tree/well at true scale, greyscale +
-  colour + phone thumbnail — one texel size, value separation. PASS: town 128 px/m ±10%; actor-vs-ground value Δ ≥0.15 (0–1) greyscale.
+  colour + phone thumbnail — town texel size uniform, cast finer by the EF1 ratio, value separation. PASS: town authored 128 px/m (capture measurement variance ±10%); cast:env ratio 1.25–1.75:1; actor-vs-ground value Δ ≥0.15 (0–1) greyscale.
 - **PX4** Lighting bands: toon vs custom quantised light(), shadow-band +
   night plaza capture, telegraph readability floor. PASS: RED telegraph edge contrast ≥3:1 vs ground in all captures; ≥0.45 s floor intact.
 - **PX5** Alpha/foliage distance: scissor erosion at gameplay + far zoom,
@@ -479,7 +479,7 @@ the oversampled image as the sprite.
   (blue/navy allowed, PB-D4).
 - **Outline:** one rule for the whole cast — [Proposal] **selout**
   (coloured outline, darkest ramp step of the neighbouring material,
-  1 px, 2 px only on hero silhouette anchors like cloak hem/hair mass);
+  2–3 authored px per EF5, material-darkened);
   full black outline flattens dark-fantasy values and fights the 3D
   town; lineless risks merging with ground value. Pick in the A/B,
   then never mix rules per character [Sourced: one outline rule].
@@ -604,8 +604,7 @@ town texel is ≈0.94 screen px at 1080p/ortho 9, so town edges must
 stay low-frequency or they compete with her selout. Exact 1:1
 equality is wrong (cast stays highest detail); the target band:
 
-- **EF1 density:** ordinary town architecture/ground **128 px/m
-  ±12.5%**; large/distant surfaces ≥96 px/m in the same frame; hero
+- **EF1 density:** ordinary town architecture/ground authored at the locked **128 px/m** (±12.5% is capture-measurement tolerance only, never an authoring band); large/distant surfaces ≥96 px/m in the same frame as a documented exception; hero
   doors/shrine/interactables stay at locked 128 px/m (stronger
   silhouette/value, not denser texels — §Numbers). Cast:env authored-density
   ratio **1.25–1.75:1, hard cap 2:1**. No adjacent gameplay surfaces
@@ -693,8 +692,8 @@ not simply "darker background".
   made permanent; grounding survives soft/long sun and telegraphs.
 - **EF8 shared light:** painted key direction matches town sun
   within ≈15° screen terms; she receives zone tint/ambient (never
-  full daylight in shade/night) with readability floor ≈0.12–0.25
-  emission-equivalent per zone; normal/mask light response in 3–5
+  full daylight in shade/night) with readability floor per the per-area preset table below
+  (shader `light_floor` 0.18–0.45 by zone); normal/mask light response in 3–5
   bands, posterize the *light*, never her painted albedo. Rim from
   actual key/sky direction, weaker than crystal/eye accents.
   Implementation stack (01/24 own mechanics): QuadMesh + custom
@@ -702,7 +701,7 @@ not simply "darker background".
   SubViewport Skeleton2D hero/named only; shaded-flat alone = uniform
   tint, rejected as final; full billboard rejected for grounded
   characters (head depth/sorting), lean-back 10–15° A/B only;
-  alpha-scissor casts, alpha-blend cannot; crystals one MultiMesh,
+  alpha-scissor casts, alpha-blend cannot; crystals are 12 separate `Sprite3D` sprites (PB-D2/70, never MultiMesh/merged),
   no per-crystal light; DOF/glow post off by default on mobile.
 - **Per-map preset** (named, versioned): exposure, ambient colour,
   fog colour/density, glow threshold, shadow opacity, Elyra
@@ -825,7 +824,7 @@ Packing rules:
 - Crystals (2D, separate layer): no normal map. Painted facets +
   emissive G + rim A + one shared material for all 12 shards; spec
   sparkle from mask R only. Per-crystal lights/maps are banned
-  (15/24); one MultiMesh/quad batch (EF8).
+  (15/24); 12 separate `Sprite3D` sprites sharing one atlas/material (PB-D2/70 — never MultiMesh/merged).
 
 Tiering by cast importance (memory is the constraint, below):
 
@@ -984,7 +983,7 @@ void light() {
     float ndl = dot(NORMAL, LIGHT);
     float wrapped = clamp((ndl + wrap) / (1.0 + wrap), 0.0, 1.0);
     float band = floor(wrapped * 4.0) / 4.0;
-    vec3 col = mix(shadow_tint, vec3(1.0), band);
+    vec3 col = mix(shadow_tint, vec3(light_ceiling), band); // ceiling must actually clamp — an unused uniform is a defect
     DIFFUSE_LIGHT += col * LIGHT_COLOR * ATTENUATION / PI;
 
 
@@ -1006,7 +1005,7 @@ Notes that decide correctness:
 - **Shadow response:** cast shadows arrive through `ATTENUATION`
   in `light()`; floor term keeps her readable inside building
   shadow (never full daylight in shade, never silhouette-black —
-  EF8 floor ≈0.12–0.25 emission-equivalent). Contact blob + cast
+  EF8 preset floor, table below). Contact blob + cast
   shadow both stay (EF7); maps do not replace grounding.
 - Specular uses half-vector glint scaled by mask R; on detailed
   paint keep spec *tight and rare* (gold/gem/crystal/ceramic) —
@@ -1038,7 +1037,7 @@ blob shadow carry her (Live A Live indoor solution [Sourced]);
 normal depth rises slightly because lamp direction is the only
 modelling cue.
 
-### Failure modes
+### Failure modes (lighting maps)
 
 Double-shading mud (painted × engine shadow); brightness-derived
 normal spikes on highlights/selout cliff; smooth CG normals over

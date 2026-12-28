@@ -4,6 +4,14 @@
 > Owner: residency + shader-compile hitch contract ONLY. Pooling/allocation discipline = 118 (pointer). Neighbours: 08/52 perf, 20 streaming, 41 import budgets. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: MS1/MS3 NOT RUN, MS2 FAIL on 2026-12-28 evidence; owner = 113 maker; unblock = body evidence (§4).
 
+**User decision 2026-12-28 — "residency go":** D13 residency
+implementation is authorised by the user (studio LEDGER D13
+namespace, not PB-D13; §1). This is an implementation go only,
+not a gate verdict: MS1/MS3 remain NOT RUN and MS2 remains FAIL
+on the 2026-12-28 evidence until the decided shipping set is
+applied and re-measured as §4 requires. No PASS is claimed by
+this authorisation.
+
 **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
 
 ## 0. Verdict

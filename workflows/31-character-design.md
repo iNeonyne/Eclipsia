@@ -6,6 +6,13 @@
 
 **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
 
+**Elyra user approval (DECIDED 2026-12-28):** "Elyra approve" — user
+look verdict **PASS** for the Elyra candidate/identity as presented
+(PB-D14: user's look verdict decides art; no independent art-QC gate).
+This approval does **not** claim transparent/shard defects are fixed
+and does **not** settle the 123-Q1 D24–D26 conflict above — the
+identity flag remains until reconciliation is explicitly ruled.
+
 > Summary: 1. Purpose; 2. Principles; 3. Step workflow (per character); 4. Proportions and construction; 5. Readability at iso mobile zoom — the test battery; 6. Elyra — locked identity and protection rules; 6A. Elyra damage-state visual system — detailed 2D gameplay + portrait; 7. Cast family consistency; 8. Enemies and bosses; 9. Production sheet (template); 10. Checklists and QC gates; 11. Anti-patterns; 12. Open decisions; 13. Sources.
 
 ## 1. Purpose
@@ -309,8 +316,10 @@ Design consequences:
 
 Scout topic 5, approved 2026-12-28. This section owns *what Elyra's
 damage looks like and how it reads* in the detailed 2D presentation
-(§7.12). It does not re-own neighbours: `02` owns 3D topology/shader-mask
-damage, `05` §16E owns posture animation,
+(§7.12). It does not re-own neighbours: `02` owns the sprite-cast
+production route for the 2D damage layer/variant (layer stack,
+per-direction drawing, cleanup/atlas; no 3D cast, so no
+topology/shader-mask damage), `05` §16E owns posture animation,
 limp/arm-clutch/head-tilt additives and the 2D rig/part-swap technique,
 `30` §8A.5 owns the production-sheet requirement to show both states,
 `67` owns portrait expression sets/crop (coordinator crosslinks 67; this

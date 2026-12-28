@@ -6,7 +6,7 @@
 
 **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
 
-**Scope:** isometric 3D town (Blender) + texture/material + VFX/tech-art. Elyra/NPCs are detailed 2D sprites (PB-D1, roles 05/08) — never modelled as 3D cast. Precedence: `../../studio/OPERATING-CONTRACT.md` §1.
+**Scope:** isometric 3D town (Blender) + texture/material + VFX/tech-art. Elyra/NPCs are detailed 2D sprites (PB-D1, roles 05/08) — never modelled as 3D cast. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order).
 Topic workflows: `../03-prop-modeling.md` (modelling/modular kit detail),
 `../04-pixel-textures-3d.md` (palette/texel density),
 `../06-level-town-design.md` (Briarford layout/greybox),
@@ -82,9 +82,7 @@ its frame budget with Elyra + a full combat encounter on screen.
   pretty building.
 - **Character art** — see `05-character-art.md`; environment supplies the
   value/palette backdrop characters must separate from.
-- **Lighting design / shaders** — day/night rig, fog, occlusion-fade system,
-  water/corruption shaders are tech-art/lighting; environment supplies
-  clean albedo/emissive/masks and fade-ready shell splits.
+- **Lighting look** — day/night rig placement/meaning and glow on/off are topic 24's; this role owns VFX/tech-art construction (below) and supplies clean albedo/emissive/masks and fade-ready shell splits. It does not re-decide 24's look.
 - **Canon/world facts** — region cultures, heraldry, sanctuary/corruption
   placement rules come from canon/writers; environment art asks writers when
   asset details are needed rather than inventing lore in geometry.
@@ -104,7 +102,7 @@ mask convention, lighting method.**
 | Greybox layout | Workflow 06 | Footprints, streets/alleys/plaza, elevation, door/stair/bridge metrics, encounter space — layout approved before final art (late layout change after final art costs ~10× [S2]) |
 | Player metrics | Gameplay / character art | Elyra drawn height/capsule, door height/width, stair step, dash clearance (no jump verb in Ch1, 60/85), camera pitch/zoom |
 | Texel density & palette | Workflow 04 | Locked 128 px/m town (PB-D7/BOUNDARIES; 64 px/m superseded), material ramps, trim/atlas layout, Closest/Nearest chain |
-| Budgets | Workflow 08 + BOUNDARIES (draw calls PB-D15, pointer only) | Per-class tris, materials, texture memory, draw-call/scene totals, LOD/visibility policy |
+| Budgets | BOUNDARIES provisional table (owners 41 per-asset / 52 frame cost / 29 tiers / 08 device proof; draw calls PB-D15, pointer only) | Per-class tris, materials, texture memory, draw-call/scene totals, LOD/visibility policy |
 | Lighting/occlusion spec | Tech art | Day/night rig, emissive rules, roof/wall fade behaviour, shadow approach |
 | Canon place rules | `../../story/gdd-canon.md` / writers | Heraldry, crystal/corruption placement, sanctuary read, regional architecture notes |
 | Licence check | Any CC0/external base | Source + licence recorded; free-only, recoloured/reworked to palette; never assume "free" = CC0 |
@@ -237,11 +235,11 @@ snap, pivot, scale, collision, and material all correct on import
 piece is pretty alone.
 
 ## 8. QC gates
+**Gates: NOT RUN 2026-12-28; owner = role 06; unblock = named evidence below (maker conformance + technical validation; Neonyne look verdict separate, PB-D14).**
 Cite qualified outside this file (`role 06 G0`–`role 06 G5`; bare G-numbers collide across topics, BOUNDARIES tie-break rule 8).
 
 > Standing art-QC ruling (master reconciliation #5): no separate independent
-> art-QC verdict is required for art; candidate art passing maker quality/
-> consistency checks is production-usable, Neonyne's identity/look verdict
+> art-QC verdict is required for art; `production` status is declared by the lead only after maker conformance + technical validation (58 §11A.1), Neonyne's identity/look verdict
 > can reject/reopen anything. Gates below are **maker gates + in-engine
 > proof**; regional identity and canon-place decisions stay gated as noted.
 > Code/proof claims still follow makers-never-self-QC.
@@ -404,7 +402,7 @@ production for the 3D town (locked texel density/pitch, PB-D7).
   (islands, margins/dilation, seams hidden from the iso camera);
   Blender Principled BSDF inputs that glTF actually exports (procedural
   nodes do not export — bake them) and matching Blazium
-  `StandardMaterial3D` settings (Nearest filtering, roughness ≈1 /
+  `StandardMaterial3D` settings (Nearest-with-mipmaps filtering per 04 lock, roughness ≈1 /
   metallic 0 unless truly metal/crystal, alpha scissor vs blend,
   backface culling, lit vs unshaded per surface — deliberate, never
   drift); texture budgets/atlas packing/mipmaps/compression per
@@ -443,7 +441,7 @@ production for the 3D town (locked texel density/pitch, PB-D7).
   level never stretches a mesh to fit a texture (request a variant);
   lighting owns exposure, this role owns surfaces surviving day+night;
   performance/QA get texture memory, atlas count, compression format.
-  Maker checks are the art gate (no art-QC gate); Neonyne look verdict
+  Maker conformance checks only (no art-QC gate, PB-D14); Neonyne look verdict
   wins. Sources carried from role 07: Godot importing-3D-scenes docs;
   pixel-texture→GLB pitfalls (nearest/density/padding/roughness);
   mobile atlas/compression guides — full list in git history of
@@ -459,7 +457,7 @@ No separate VFX role file.
 - **Owns:** particle/shader VFX for shard trails/assembly glow,
   corruption tells, sanctuary/healing (sanctuary+draughts), cooking
   Ch1 (steam/fire/food), weather/sky couplings, impact/hit feedback
-  surfaces with 04/106; telegraph marker material family execution
+  surfaces with role 04 / topic 106; telegraph marker material family execution
   (RED shape+fill+colour, never purple fill or colour alone — PB-D5;
   accessibility sign-off role 09); sprite lighting-map consumption
   and clamped response with topic 04 (no banned/deleted normal
@@ -473,7 +471,7 @@ No separate VFX role file.
   role 09; performance claims need device proof (NOT RUN until run);
   shader/pipeline code gets independent code QC (11), look verdict is
   Neonyne's (no art-QC gate).
-- **Handoffs:** ← 04 timing/telegraph shapes, ← 08 clip markers,
+- **Handoffs:** ← role 04 timing/telegraph shapes, ← role 08 clip markers,
   ← 05 shard/corruption sprite surfaces; → 10 audio cue sync,
   → 12 draw/overdraw budgets, → 09 accessibility variants.
 

@@ -8,6 +8,19 @@
 
 **67 resolution:** **2D portraits LOCKED** — detailed 2D dialogue portraits matching the 2D cast; **no 3D-render portraits**, no decision-blocked options. Elyra: black cloth gloves with gold trim, damage robotics LOCKED, white crystals never purple; blue/navy allowed and Elyra's small glowing blue chest core shows where crop includes it (PB-D4). Production with installed tools only (Python+Pillow/ImageMagick/Unfaker/Blazium import); Krita/Inkscape NOT installed, never prescribed.
 
+**User decisions recorded (2026-12-28):** Elyra's portrait is
+Neonyne-approved ("Elyra approve") — Elyra only, as shown for that
+verdict; changed pixels are a new candidate needing a new verdict
+(`126` §9.4), and no other cast portrait is approved by this record.
+Trader/Millow portrait design work is authorised **if relevant** —
+i.e. if their speaking role/class (§1, §5, §11) actually calls for a
+portrait rather than nameplate/functional treatment. That conditional
+authorisation invents no design (no look is specified or approved
+here), does not by itself add a production set or expression count,
+and any resulting candidate still needs evidence (parade/in-context
+capture, §7.2/§13) plus Neonyne's look verdict before it counts as
+done or approved. No independent art-QC gate (PB-D14).
+
 ## 0. Decision — RESOLVED: 2D portraits LOCKED
 
 Detailed **2D dialogue portraits** matching the 2D cast (256×384 sprite family) for named speakers; nameplate + in-world staging (`55`) remain the fallback for crowd/system text and any missing frame. **No 3D-render portraits, no painted-bust second family, no hero-only set.** Chapter 1 proof set first: Elyra + Nia + Maren + Alba (the four named Ch.1 speakers), 4 expressions each, at real phone dialogue size, then Neonyne look verdict (no art-QC gate), then section 5 counted sets.
@@ -17,8 +30,8 @@ Detailed **2D dialogue portraits** matching the 2D cast (256×384 sprite family)
 - **Portrait overlay UI code exists and was kept** through the 2D deletion reuse [Canon per brief]: `scripts/ui/portrait_dialogue_overlay.gd` and a portrait slot in `scripts/dialogue.gd`, shown only if a portrait resolves — no placeholder box; staging/dialogue must work portrait-less, and currently does (`55` §1, §11).
 - **Dialogue layout already reserves the question** [Sourced from `16` §6]: bottom dark panel, max ~28% screen height, gold name plate, "portrait frame left (portrait art optional per scene; layout must work with no portrait)", 45–70 chars/line, max 3 lines, typewriter with tap-to-complete.
 - **Face detail budget is currently near zero by design** (`31` §4.2): at iso gameplay zoom faces are Read 3 only; eyes are colour/value accents; budget goes to hair, shoulders, cloak, gloved hands (black cloth, gold trim)/mechanical boots.
-- **Chapter 1 speakers are canon-counted** `[Canon §31.2]`: Elyra, Nia, Maren and Sister Alba, plus two unnamed role figures (Millow Repairer, ford Trader) who fill the newly-speaking ledger 2/2 — quest-scene only, no repeat-bark arc, no separate art batch. Tomas Reed and Captain Vey do not speak in Ch.1. Verify line counts from data before a production ticket, but do not budget seven named Ch.1 portrait sets.
-- **No portrait art is Neonyne-look-approved.** Portrait art status is `blockout / candidate / production` only (58 §11A.1; `production` = maker conformance + technical validation, not look approval); Elyra readiness and cast sheets are governed by `31`/`30` and Neonyne's look verdict (PB-D14, no independent art-QC gate); nothing in this file promotes any existing file.
+- **Chapter 1 speakers are canon-counted** `[Canon §31.2]`: Elyra, Nia, Maren and Sister Alba, plus two unnamed role figures (Millow Repairer, ford Trader) who fill the newly-speaking ledger 2/2 — quest-scene only, no repeat-bark arc, no separate art batch by default. Trader/Millow portrait *design* work is authorised if relevant (user decision 2026-12-28, header) — conditional on role/class need, with no design invented here and no production set implied. Tomas Reed and Captain Vey do not speak in Ch.1. Verify line counts from data before a production ticket, but do not budget seven named Ch.1 portrait sets.
+- **Elyra's portrait is Neonyne-look-approved (2026-12-28, header); no other portrait is approved by that verdict.** Other portrait art status remains `blockout / candidate / production` only (58 §11A.1; `production` = maker conformance + technical validation, not look approval); cast sheets are governed by `31`/`30` and Neonyne's look verdict per character (PB-D14, no independent art-QC gate); nothing in this file promotes any other existing file, and changed Elyra pixels need a new verdict.
 
 ## 2. What portraits actually buy (and what they don't)
 
@@ -70,7 +83,7 @@ Adapted from Stardew's fixed-order grammar (§3.3), renamed for Eclipsia's regis
 
 ## 6. Consistency system across the cast [Proposal]
 
-The hard rule is one style family [Canon]. Portraits pass or fail as a *set* (`30` §9.1 family rule: invariant / variable / exceptional / prohibited stated before production). No portrait is approved alone.
+The hard rule is one style family [Canon]. Portraits pass or fail as a *set* (`30` §9.1 family rule: invariant / variable / exceptional / prohibited stated before production). Elyra's individual approval (2026-12-28) does not approve the set; every other portrait still needs its own Neonyne verdict in parade context.
 
 ### 6.1 Invariants (every bust, every expression)
 
@@ -157,7 +170,7 @@ Chapter 1 must not wait for portraits. Minimal scope, in order:
 2. **Count the actual speakers** from dialogue data `[Verify, §1]` and record lines/speaker. If a named speaker has <3 lines in Chapter 1, they are nameplate-only in Chapter 1 whatever is adopted — faces follow line weight.
 3. **Proof set (the only portrait art authorised by this file's recommendation):** Elyra, Nia, Maren, Alba × neutral/warm/hurt-or-determined/unique = 16 frames as 2D busts. No 3D-render comparison set — that route is banned (§4).
 4. **Verdict ask (one digest, §14 options):** proof scope/timing and expression counts only; portrait existence and the 2D route are resolved. Show proof in real dialogue context (Second Bowl warmth, naming scene, first meal) — internal real-renderer captures; sent to Neonyne because this is an explicit look/identity verdict ask, per master-directive screenshot rules.
-5. **Production set:** Chapter 1 named cast only — Elyra 8 + Nia/Maren/Alba 7 each = 29 frames, T2+ first, T1 named second; the unnamed Repairer/Trader are nameplate/functional class, no separate set `[Canon §31.2]`. Schedule it *after* Chapter 1 gameplay/world critical path, or explicitly trade scope for it in the roadmap (`10`).
+5. **Production set:** Chapter 1 named cast only — Elyra 8 + Nia/Maren/Alba 7 each = 29 frames, T2+ first, T1 named second; the unnamed Repairer/Trader are nameplate/functional class, no separate set by default `[Canon §31.2]` — Trader/Millow portrait design is authorised only if relevant (2026-12-28, header), and any candidate still needs evidence + Neonyne verdict before joining a production set. Schedule it *after* Chapter 1 gameplay/world critical path, or explicitly trade scope for it in the roadmap (`10`).
 6. **Never in Chapter 1:** painted busts, outfit/seasonal variants, animated mouths/blinks (unless proof demands), crowd portraits, hero-only portraits, D-live SubViewport, portrait-dependent story beats (a reveal that only works if a face is shown).
 
 ## 12. Identity gate note [Canon]
@@ -184,7 +197,7 @@ PASS requires evidence (capture/parade/device result) attached to the ticket; ma
 
 ## 14. Open decisions — exact asks for Neonyne
 
-1. **Portraits exist: RESOLVED** (PB-D10 detailed 2D, never 3D-render; §0/§4). Open only: Ch1 proof-set scope/timing (§11) vs nameplate+staging fallback for crowd/missing frames — proof + Neonyne look verdict decide scope, not existence.
+1. **Portraits exist: RESOLVED** (PB-D10 detailed 2D, never 3D-render; §0/§4). **Elyra portrait: Neonyne-approved 2026-12-28** (header; Elyra only, changed pixels = new verdict). **Trader/Millow portrait design: authorised if relevant 2026-12-28** (header; no design specified/approved, evidence + verdict still owed for any candidate). Open only: Ch1 proof-set scope/timing (§11) vs nameplate+staging fallback for crowd/missing frames — proof + Neonyne look verdict decide scope, not existence.
 2. Route: RESOLVED 2D portraits (section 4); no open route decision.
 3. **Tier scope:** named T2+ only, or named T1+T2+? Recommendation: T2+ first, extend to T1 only if G5 shows confusion there.
 4. **Expression counts:** §5 sets (8/7/5/2/0) or smaller (6/5/4/0/0)? Recommendation: §5 for hero/major, smaller is acceptable if proof timings blow §10.

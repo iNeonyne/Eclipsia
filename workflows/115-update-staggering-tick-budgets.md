@@ -22,7 +22,9 @@ spread across frames so no single frame pays for everything.
   spatial-index upkeep ≤0.5 ms (steady upkeep only — cell activation bursts are 20's ≤1/1.5/2 ms by tier and shed staggered work that frame); audio logic ≤1.0 ms (109).
   Per-system figures are ceilings, not simultaneous entitlements:
   total staggered (non-combat) work ≤2.5 ms in any frame is the
-  binding aggregate (ceilings sum above it; shed order below
+  binding aggregate — staggered work = alerted/dormant + ambient +
+  wildlife + VFX logic + streaming/spatial upkeep + audio logic
+  (their ceilings sum to 3.4 ms, above the aggregate; shed order below
   enforces the aggregate, TB1 measures aggregate + ceilings);
   over-budget shed order: wildlife → ambient → dormant →
   alerted rate, never combat/telegraph/Elyra. Move speed

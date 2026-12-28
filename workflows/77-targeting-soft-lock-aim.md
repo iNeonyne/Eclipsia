@@ -43,10 +43,10 @@ weights, tuned by playtest, order of importance:
 3. Facing-cone centrality (angle from Elyra facing / stick direction).
 4. Distance (nearer wins; reach per form: Dual short, Sword lane,
    Scythe ring — 70 allocations, 07 ranges).
-5. Lowest HP% only as tiebreak [Sourced pattern], never primary —
-   finishing fodder while a caster lives feels like a bug.
-6. Last-attacked stickiness: small bonus so combos don't hop targets
+5. Last-attacked stickiness: small bonus so combos don't hop targets
    between hits unless a higher rule fires.
+6. Lowest HP% only as final tiebreak [Sourced pattern], never primary —
+   finishing fodder while a caster lives feels like a bug.
 
 Exclusions: dead/dying, untargetable phases (18), behind full cover
 for ranged skills (line-of-sight check 60), NPCs/companions (47),
@@ -101,6 +101,8 @@ Aim assist strength (Off / Standard / Strong — scales cone +
 magnetism, never damage), lock toggle vs hold, auto-face on/off.
 Defaults = Standard; changing assist never changes balance numbers
 (48) or telegraph fairness. No setting required to finish Chapter 1.
+Accessibility baseline owner is role 09 / topic 16 (PB-D11); this file
+supplies the targeting options those surfaces expose.
 
 ## 7. Implementation shape
 
@@ -143,7 +145,7 @@ Eclipsia numbers are [Proposal] until TG gates run on device.
 ## 11. Worked Chapter 1 slice [Proposal]
 
 Vertical-slice arena: 3 regulars + 1 caster. Tap attack soft-targets
-nearest in cone; caster begins interruptible cast → priority rule 2
+the best §2 candidate in cone (not simply the nearest); caster begins interruptible cast → priority rule 2
 makes next tap face caster; player drags Sword skill lane manually
 to hit both; tap boss portrait in boss fight hard-locks; dash away
 keeps lock dimmed 1.5 s. Score log (84) reviewed after playtest for

@@ -6,6 +6,13 @@
 
 **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
 
+**Elyra user approval (DECIDED 2026-12-28):** "Elyra approve" — user
+look verdict **PASS** for the Elyra candidate/identity as presented
+(PB-D14). This does **not** claim transparent/shard defects are fixed,
+does **not** settle the 123-Q1 D24–D26 conflict above (identity flag
+remains), and does not by itself pass gate SC1 (§10) — validator +
+anchors/sorting capture evidence is still owed.
+
 ## 0. Verdict
 One contract every cast sprite is produced and validated against,
 so Elyra, NPCs, enemies and bosses share scale, anchoring,

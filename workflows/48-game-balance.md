@@ -14,7 +14,7 @@ Numbers owned elsewhere are pointers here, never second tables:
 combat rules/telegraphs `07`, feel/buffer 200 ms `25`, difficulty
 `34`, economy `19`, skills/tree `49`, cooking `78` (**Ch.1 cooking at Second Bowl + sanctuary hearths only, PB-D9**), healing `96` (**sanctuary + draughts** —
 flask wording below = draught charges, refilled at sanctuary/
-table/vendor or by alchemy (96/82/93 — same charges, no stockpile);
+table/vendor, or by alchemy later (96/82/93 — Ch1 leg is sanctuary/table/vendor only, alchemy refill DEFERRED 93 CR6; same charges, no stockpile);
 no free/cooldown healing, no enemy-drop healing economy),
 budgets BOUNDARIES.md. This file owns coherence/dominance math.
 
@@ -322,8 +322,7 @@ the primary energy generator; Skill 1 short cooldown **4–6 s** (reliable
 form expression); Skill 2 **8–12 s** (utility/break/mobility/AoE);
 Skill 3 **14–20 s** (form-defining); dash **2 charges**, sequential
 refill; ultimate = shared energy + self-damage + minimum internal
-cooldown; healing = draught charges refilled per 96 (sanctuary/table/
-vendor/alchemy), not a cooldown skill. Passive cooldown reduction capped at **20–25%** total; active
+cooldown; healing = draught charges refilled per 96 (Ch1: sanctuary/table/vendor only; alchemy refill DEFERRED, 93 CR6), not a cooldown skill. Passive cooldown reduction capped at **20–25%** total; active
 refunds capped per second and never refunding their own generator
 indefinitely **[S pattern, Dead Cells]**.
 
@@ -510,7 +509,7 @@ Starting cadence targets **[P, playtest to falsify]**:
 |---|---|---|
 | Micro | XP/coin/crystal feedback most encounters | No empty fights; every fight pays something legible |
 | Meso | Meaningful choice/unlock every ~15–30 min session | Skill, crystal node, sanctuary, shortcut, lore beat with mechanical consequence |
-| Macro | Form/ultimate/story power beat per chapter segment | Access, not +5% |
+| Macro | Story/access power beat per chapter segment (form/ultimate beats only at their unlock chapters: Sword Ch2, Scythe Ch4, ultimate Ch8, 49/70) | Access, not +5% |
 | Level-up | Frequent early, stretching later, never >1 session without payoff | Solve XP from desired minutes/level at measured XP/min per persona |
 
 Currency roles must stay distinct (`19` owns values): **XP** = time/
@@ -532,7 +531,7 @@ unable to buy out future chapters.
    progression loop by a wide margin and must decay (diminishing XP
    below band, crystal never from respawns, coin bounded by sink
    relevance).
-2. **Ultimate at 1 HP:** value per HP actually paid at 100/50/10% HP
+2. **Ultimate at 1 HP:** value per HP actually paid at 100/50/25/1 HP
    (§5.5); deliberate self-damage and low-HP camping audited by greedy
    bot + expert playtest.
 3. **Form dominance:** one form best DPS + safety + AoE + boss damage →
@@ -1012,7 +1011,7 @@ Balance Designer proposes, Lead E verifies (§8, role 18 §7).
 
 | Gate | PASS requires | FAIL examples |
 |---|---|---|
-| B1 Option viability | Every form/skill/ultimate has job/best/worst/counter; none wins DPS + safety + cost + reward/min across archetypes; greedy/cheese bot + expert playtest cannot clear anchors with one line without material HP/time penalty | Dominant form; chaff skill; cost-curve outlier with no written reason |
+| B1 Option viability (Ch1 leg NOT RUN; Sword/Scythe/ultimate legs DEFERRED to Ch2/Ch4/Ch8 unlocks, 49) | Every form/skill/ultimate has job/best/worst/counter; none wins DPS + safety + cost + reward/min across archetypes; greedy/cheese bot + expert playtest cannot clear anchors with one line without material HP/time penalty | Dominant form; chaff skill; cost-curve outlier with no written reason |
 | B2 Encounter coherence | Anchor TTK/HTK, HP cost, death%, clear time median/p90 in band for novice/median/expert at band entry/mid/exit; locked contracts verified in build; top death causes are readable single decisions | Overlap/auto-aim/input deaths; phase skipped by one combo at on-band level |
 | B3 Progression/economy coherence | Rusher/explorer/farmer/main-only sims arrive at each gate in band; no route dominates all currencies/min; over-level detour and under-level rush both playable/readable; loops braked, no deadlock | Mandatory grind; sanctuary farm best in region; converter arbitrage |
 | B4 Ultimate risk/reward (DEFERRED — ultimate unlocks Ch8, 49; no Ch1 leg) | Value per HP paid reported at 100/50/25/1 HP; low-HP line tested by greedy bot + expert; staying at low HP is intended+priced+readable or not optimal | Free full-power ultimate at 1 HP; nobody presses ultimate / every fight requires it |

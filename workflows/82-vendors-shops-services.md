@@ -4,6 +4,14 @@
 > Owner: this file owns vendors/shops/service presentation+stock (95 sanctuary services, 93 repair rules, 19 prices, 71 items). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = 82 maker; unblock = body evidence.
 
+**User decision 2026-12-28 — "design Trader":** Trader
+(travelling trader, §1/§9) design work is authorised by the
+user. This is a design-work go only: the Trader is not designed
+yet by this record, and no Trader canon (identity, stock, route,
+or story detail beyond what this file already states as
+proposal) is invented or decided here. Design output still
+needs its own evidence; gates VD1–VD6 remain NOT RUN (§8).
+
 ## 0. Verdict
 
 Shops in Eclipsia are **people with a stall**, not vending menus:
