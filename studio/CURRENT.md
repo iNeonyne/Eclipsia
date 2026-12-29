@@ -1,5 +1,8 @@
 # Eclipsia Studio — CURRENT (1 page, overwritten each cycle)
 
+
+> **MAP PLANNING 2026-12-30 (user "Sure use them"):** free Azgaar (region rivers/routes/borders) + Watabou (Briarford street grain) approved **reference only** — plan/data/SVG in `studio/evidence/map-planning-azgaar-watabou-2026-12-30/`, live exports NOT RUN, no paid tools, no production art/canon change, redraw in Cainos/Blazium. Spine crater→Briarford, branches rejoin, soft borders only. Gate 1A 0/18.
+
 <!-- eclipsia-2026-12-30-video-lessons -->
 > **VIDEO-LESSONS CONSOLIDATION 2026-12-30 (wins on conflict; full text WORKFLOW §6A + HANDOFF §17):** Ch.1 slice only + hook first 5 min + device-proof gate; 9-element style quantify measured vs Cainos (any FAIL/unmeasured = not sendable, user verdict final); perspective = high top-down front-face ratio, depth = Y-sort/foreground fade/parallax/value bands/contact shadow; picturesque vignettes on walked routes; landmarks at every route decision, loops/shortcuts/soft gates; story gameplay-first with visible carried consequences, core spine vs peripheral optional (peripheral never gates core), authored quests only (no filler); hit formula anticipation→contact→tiered impact bundle→recovery; TileMapLayer stack 32px anti-repeat; eased tweens (UI ignores time scale, rest values, killed on exit); shape language Elyra diamond/soft, Briarford rounded/warm, corruption sharp/fractured, RED telegraphs only; weapons later data-driven (Ch.1 one blade A-114); yt-dlp venv `~/workspace/tools/yt-dlp-venv` verified 2026.12.12 for user-video research. Chapter 1 NOT READY, Gate 1A 0/18, device/playtest NOT RUN.
 

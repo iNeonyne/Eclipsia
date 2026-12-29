@@ -410,3 +410,16 @@ drain); UI tweens ignore time scale so hitstop never crawls menus;
 every tween ends at its rest value, is killed on scene exit, and
 never moves collision/gameplay state.
 
+
+## 18. Map planning — Azgaar/Watabou (free, reference only, 2026-12-30)
+User approved free Azgaar/Watabou ("Sure use them"). Region plan:
+`studio/evidence/map-planning-azgaar-watabou-2026-12-30/` (README +
+own-drawn `region-reference.svg` + `region-data.json`; live generator
+exports NOT RUN, recipe in README). Spine crater→sanctuary→gate→
+Remnant→west road→Briarford ford/green/hearth; branches Banner/graves,
+corruption, Millow, Veywatch all rejoin; river NW→ford→orchard→SE
+(working label, not canon); borders soft only (corruption band W,
+Aldenmere soft gate E, hedges/river with gaps). Azgaar = region
+rivers/routes/burgs/zones, Watabou = Briarford street grain; exports
+are reference only, redraw in Cainos/Blazium, never ship generator art.
+No paid map makers, no production art/canon change, no gate delta.

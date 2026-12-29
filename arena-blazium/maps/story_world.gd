@@ -69,7 +69,7 @@ const TRIGGERS: Array = [
 				"clears": ["flag_graves_tended"]}]},
 	{"id": "corruption_pocket_interact",
 		"sequence": "ch1_corruption_pocket",
-		"pos": Vector2(760, 1408), "radius": 175.0,
+		"pos": Vector2(420, 1650), "radius": 175.0,
 		"prompt": "Face the corruption pocket",
 		"requires": ["flag_dawnbrand_resonance_done"],
 		"forbids": ["flag_corruption_pocket_cleansed"],
@@ -159,6 +159,19 @@ var _status_label: Label = null
 var _hp_label: Label = null
 var _boss_active := false
 var _pocket_active := false
+# Cycle 4 juice: tween feedback + visible consequences. juice_events
+# is the testable log (headless asserts cannot see a tween mid-flight).
+var juice_events: Array[String] = []
+var consequence_text := ""
+var damage_numbers_spawned := 0
+var _toast_label: Label = null
+var _toast_tween: Tween = null
+var _markers: Dictionary = {} # consequence name -> world Label
+var _marker_state: Dictionary = {}
+var _pennant: Node2D = null
+var _last_objective := ""
+var _last_prompt := ""
+var _hitstop_active := false
 
 
 func _init() -> void:
@@ -307,6 +320,7 @@ func fire(trigger_id: String, choice_index: int = -1) -> Dictionary:
 	last_event = {"trigger": trigger_id, "ok": true, "reason": "",
 		"sequence": sequence}
 	_set_status("%s — %s" % [sequence, objective_text()])
+	show_consequence(_consequence_for(trigger_id, sequence))
 	return last_event
 
 
@@ -449,12 +463,16 @@ func _build_combat() -> void:
 	_player.add_child(hurtbox)
 	Areas.tag_hurtbox(hurtbox, &"player", player_health)
 	player_health.died.connect(_on_player_died)
+	player_health.health_changed.connect(_on_player_health_changed)
 	blade = BladeScript.new()
 	blade.name = "ElyraBlade"
 	_player.add_child(blade)
+	# Integrator juice hook the blade candidate asks for: hitstop +
+	# shake + damage number are applied here, never in the blade.
+	blade.hit_landed.connect(_on_blade_hit_landed)
 	boss_dummy = _make_dummy("RemnantDummy", Vector2(3680, 1088),
 		&"remnant_boss")
-	pocket_dummy = _make_dummy("PocketDummy", Vector2(760, 1408),
+	pocket_dummy = _make_dummy("PocketDummy", Vector2(420, 1650),
 		&"corruption_pocket")
 	touch = TouchScript.new()
 	touch.name = "TouchControls"
@@ -512,6 +530,8 @@ func _on_dummy_died(dummy: Node2D) -> void:
 		seen["ch1_boss_outro"] = true
 		_set_status("Remnant down (ch1_boss_outro). "
 				+ "Go to Alba's table.")
+		show_consequence("Remnant defeated — Alba's table waits")
+		_pop_node(dummy)
 	_refresh_swaps()
 	_refresh_hud()
 
@@ -525,10 +545,12 @@ func resolve_corruption_pocket(cleansed: bool) -> Dictionary:
 		set_flag("flag_corruption_pocket_marked", false)
 		_deactivate_pocket()
 		_set_status("Pocket cleansed.")
+		show_consequence("Corruption pocket cleansed")
 	else:
 		set_flag("flag_corruption_pocket_engaged", false)
 		_deactivate_pocket()
 		_set_status("Pocket remains. Retry in place or mark it.")
+		show_consequence("Pocket remains — retry when ready")
 	_refresh_swaps()
 	_refresh_hud()
 	return {"ok": true, "cleansed": cleansed,
@@ -564,6 +586,12 @@ func start_dash() -> void:
 	dash_dir = v.normalized() if v != Vector2.ZERO \
 		else Vector2.from_angle(blade.facing_angle)
 	dash_left = DASH_SECONDS
+	juice_events.append("dash_squash")
+	if _player != null and is_inside_tree():
+		var tw := create_tween()
+		tw.tween_property(_player, "scale", Vector2(1.12, 0.88), 0.07)
+		tw.tween_property(_player, "scale", Vector2.ONE, 0.16) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func interact() -> Dictionary:
@@ -664,7 +692,7 @@ func _build_staging() -> void:
 	# Corruption pocket crystals (candidate visual, no red).
 	var pocket := Node2D.new()
 	pocket.name = "CorruptionPocket"
-	pocket.position = Vector2(760, 1408)
+	pocket.position = Vector2(420, 1650)
 	_ysort.add_child(pocket)
 	for i in 5:
 		var crystal := Polygon2D.new()
@@ -698,6 +726,59 @@ func _build_staging() -> void:
 	top.polygon = PackedVector2Array([Vector2(-90, -34),
 		Vector2(90, -34), Vector2(90, -18), Vector2(-90, -18)])
 	_table.add_child(top)
+
+
+	# Raised-banner pennant (gold) — only when the choice landed.
+	_pennant = Node2D.new()
+	_pennant.name = "BannerRaisedPennant"
+	_pennant.position = Vector2(420, 740)
+	_pennant.visible = false
+	_ysort.add_child(_pennant)
+	var pennant_poly := Polygon2D.new()
+	pennant_poly.color = Color(0.92, 0.76, 0.30, 0.96)
+	pennant_poly.polygon = PackedVector2Array([Vector2(5, -176),
+		Vector2(64, -162), Vector2(5, -148)])
+	_pennant.add_child(pennant_poly)
+	# Persistent world consequence markers: the choice stays readable
+	# in the town after the toast fades (candidate labels, not art).
+	_make_marker("banner", Vector2(420, 548))
+	_make_marker("graves", Vector2(420, 1332))
+	_make_marker("pocket", Vector2(420, 1538))
+	_make_marker("gate", Vector2(3420, 952))
+	_make_marker("table", Vector2(1280, 1576))
+
+
+func _make_marker(marker_name: String, pos: Vector2) -> void:
+	var label := Label.new()
+	label.name = "Consequence_" + marker_name
+	label.position = pos + Vector2(-110, 0)
+	label.size = Vector2(220, 30)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.visible = false
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("font_size", 20)
+	label.add_theme_color_override("font_color",
+		Color(1.0, 0.94, 0.72))
+	label.add_theme_color_override("font_shadow_color",
+		Color(0, 0, 0, 0.9))
+	label.add_theme_constant_override("shadow_offset_x", 2)
+	label.add_theme_constant_override("shadow_offset_y", 2)
+	_ysort.add_child(label)
+	_markers[marker_name] = label
+
+
+func _set_marker(marker_name: String, text: String) -> void:
+	if String(_marker_state.get(marker_name, "")) == text:
+		return
+	_marker_state[marker_name] = text
+	var label: Label = _markers.get(marker_name)
+	if label == null:
+		return
+	label.text = text
+	label.visible = text != ""
+	if label.visible:
+		juice_events.append("swap_pop:" + marker_name)
+		_pop_node(label)
 
 
 func _update_actor_markers() -> void:
@@ -766,6 +847,28 @@ func _refresh_swaps() -> void:
 			pocket_colour = Color(0.55, 0.36, 0.85, 0.98)
 	for crystal in _pocket_crystals:
 		(crystal as Polygon2D).color = pocket_colour
+	if _pennant != null:
+		var raised := has_flag("flag_banner_raised")
+		if raised and not _pennant.visible:
+			_pennant.visible = true
+			_pop_node(_pennant)
+		elif not raised:
+			_pennant.visible = false
+	_set_marker("banner", "Banner raised" if has_flag(
+			"flag_banner_raised") else "Left resting" if has_flag(
+			"flag_banner_left_resting") else "")
+	_set_marker("graves", "Markers tended" if has_flag(
+			"flag_graves_tended") else "Witnessed" if has_flag(
+			"flag_graves_witnessed") else "")
+	_set_marker("pocket", {"cleansed": "Pocket cleansed",
+			"marked": "Pocket marked", "engaged": "Pocket engaged",
+			"dormant": ""}[corruption_pocket_state()])
+	_set_marker("gate", "Gate open — alerted" if has_flag(
+			"flag_gate_opened_by_resonance") else
+			"Gate open — quiet" if has_flag(
+			"flag_gate_opened_by_crank") else "")
+	_set_marker("table", "Shared table set" if has_flag(
+			"flag_shared_table_set") else "")
 
 
 func _build_hud() -> void:
@@ -781,6 +884,11 @@ func _build_hud() -> void:
 		Color(0.88, 0.90, 0.96))
 	_prompt_label = _hud_label(hud, Vector2(330, 648), 24,
 		Color(1.0, 0.97, 0.85))
+	_toast_label = _hud_label(hud, Vector2(290, 176), 30,
+		Color(1.0, 0.94, 0.72))
+	_toast_label.size = Vector2(700, 44)
+	_toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast_label.modulate.a = 0.0
 	_refresh_hud()
 
 
@@ -807,12 +915,177 @@ func _set_status(text: String) -> void:
 func _refresh_hud() -> void:
 	if _objective_label == null:
 		return
-	_objective_label.text = "Objective: " + objective_text()
+	var objective := objective_text()
+	if objective != _last_objective:
+		if _last_objective != "":
+			juice_events.append("objective_pulse")
+			_pulse(_objective_label)
+		_last_objective = objective
+	_objective_label.text = "Objective: " + objective
 	_status_label.text = status_text
-	_prompt_label.text = prompt_text()
+	var prompt := prompt_text()
+	if prompt != _last_prompt:
+		if prompt != "":
+			juice_events.append("prompt_pop")
+			_pulse(_prompt_label)
+		_last_prompt = prompt
+	_prompt_label.text = prompt
 	var boss_hp := int(boss_dummy.health.health) \
 		if boss_dummy != null and boss_dummy.visible else -1
 	_hp_label.text = "Elyra HP %d/100%s" % [
 		int(player_health.health) if player_health != null else 100,
 		"   Remnant HP %d/100 (%s)" % [boss_hp, boss_variant]
 			if boss_hp >= 0 else ""]
+
+
+# --- cycle 4 tween juice (integrator-owned game feel) ---
+
+func _consequence_for(trigger_id: String, sequence: String) -> String:
+	match trigger_id:
+		"banner_shrine_examine":
+			return "Banner raised" if has_flag("flag_banner_raised") \
+				else "Banner left resting"
+		"graves_examine":
+			return "Markers tended" if has_flag("flag_graves_tended") \
+				else "Witnessed — and remembered"
+		"corruption_pocket_interact":
+			return "Pocket engaged" if has_flag(
+					"flag_corruption_pocket_engaged") \
+				else "Pocket marked for later"
+		"resonance_gate_interact":
+			return "Gate opened by resonance — it heard you" \
+				if has_flag("flag_gate_opened_by_resonance") \
+				else "Gate opened by crank — quiet"
+		"remnant_boss_arena_enter":
+			return "The Remnant is alerted" if boss_variant == "alerted" \
+				else "The Remnant has not noticed you"
+		"alba_kitchen_interact":
+			match sequence:
+				"ch1_briarford":
+					return "First meal shared — west road open"
+				"sq_second_bowl_offer":
+					return "Second Bowl: Alba needs a hand"
+				"sq_second_bowl_complete":
+					return "Shared table set"
+		"alba_house_rest_interact":
+			return "Rest — Chapter 1 close (candidate)"
+		"enter_briarford_zone":
+			return "Briarford"
+	return ""
+
+
+## Consequence toast: slide+fade in, hold, fade out (tween). The
+## world marker (see _set_marker) keeps the consequence visible
+## after this fades; the toast is the moment-of-choice read.
+func show_consequence(text: String) -> void:
+	if text == "":
+		return
+	consequence_text = text
+	juice_events.append("toast:" + text)
+	if _toast_label == null or not is_inside_tree():
+		return
+	if _toast_tween != null and _toast_tween.is_valid():
+		_toast_tween.kill()
+	_toast_label.text = text
+	_toast_label.position = Vector2(290, 156)
+	_toast_label.modulate.a = 0.0
+	_toast_tween = create_tween()
+	_toast_tween.set_parallel(true)
+	_toast_tween.tween_property(_toast_label, "position:y", 176.0, 0.28) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_toast_tween.tween_property(_toast_label, "modulate:a", 1.0, 0.18)
+	_toast_tween.set_parallel(false)
+	_toast_tween.tween_interval(2.2)
+	_toast_tween.tween_property(_toast_label, "modulate:a", 0.0, 0.45)
+
+
+func _pulse(label: Label) -> void:
+	if label == null or not is_inside_tree():
+		return
+	label.pivot_offset = Vector2(0, 14)
+	label.scale = Vector2.ONE
+	var tw := create_tween()
+	tw.tween_property(label, "scale", Vector2(1.14, 1.14), 0.09)
+	tw.tween_property(label, "scale", Vector2.ONE, 0.20) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _pop_node(node: CanvasItem) -> void:
+	if node == null or not is_inside_tree():
+		return
+	node.set("scale", Vector2(0.6, 0.6))
+	var tw := create_tween()
+	tw.tween_property(node, "scale", Vector2(1.08, 1.08), 0.14) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(node, "scale", Vector2.ONE, 0.10)
+
+
+func _shake_camera(amount: float) -> void:
+	juice_events.append("shake")
+	if _town == null or not is_inside_tree():
+		return
+	var camera: Camera2D = _town.camera
+	if camera == null:
+		return
+	var tw := create_tween()
+	for offset in [Vector2(amount, -amount * 0.6),
+			Vector2(-amount * 0.7, amount * 0.5), Vector2.ZERO]:
+		tw.tween_property(camera, "offset", offset, 0.045)
+
+
+func _on_blade_hit_landed(_target_id: StringName, amount: float,
+		hitstop: float) -> void:
+	juice_events.append("hitstop")
+	_shake_camera(5.0)
+	var target: Node2D = boss_dummy if _boss_active else pocket_dummy
+	if target != null and target.visible:
+		_pop_node(target)
+		_spawn_damage_number(target.position + Vector2(0, -120), amount)
+	if _hitstop_active or not is_inside_tree():
+		return
+	_hitstop_active = true
+	Engine.time_scale = 0.10
+	var tw := create_tween()
+	tw.set_ignore_time_scale(true)
+	tw.tween_interval(clampf(hitstop, 0.02, 0.06))
+	tw.tween_callback(func() -> void:
+		Engine.time_scale = 1.0
+		_hitstop_active = false)
+
+
+func _on_player_health_changed(current: float, maximum: float) -> void:
+	if current >= maximum:
+		return
+	juice_events.append("player_hurt")
+	_shake_camera(7.0)
+	if _hp_label != null:
+		_pulse(_hp_label)
+	if _player != null and is_inside_tree():
+		_player.modulate = Color(1.5, 0.55, 0.55)
+		var tw := create_tween()
+		tw.tween_property(_player, "modulate", Color.WHITE, 0.28)
+
+
+func _spawn_damage_number(pos: Vector2, amount: float) -> void:
+	damage_numbers_spawned += 1
+	juice_events.append("damage_number")
+	if _ysort == null or not is_inside_tree():
+		return
+	var label := Label.new()
+	label.text = str(int(amount))
+	label.position = pos + Vector2(-20, 0)
+	label.z_index = 60
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("font_size", 30)
+	label.add_theme_color_override("font_color",
+		Color(1.0, 0.88, 0.45))
+	label.add_theme_color_override("font_shadow_color",
+		Color(0, 0, 0, 0.9))
+	_ysort.add_child(label)
+	var tw := create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(label, "position:y", pos.y - 64.0, 0.55) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(label, "modulate:a", 0.0, 0.55)
+	tw.set_parallel(false)
+	tw.tween_callback(label.queue_free)

@@ -71,6 +71,7 @@ var _tex_cache: Dictionary = {}
 var _shot_mode := ""
 var _shot_out := ""
 var _shot_frames := -1
+var _shot_phys := 0 # physics-frame clock for combat capture timing
 var _selftest := false
 var _joy_id := -1
 var _joy_base := Vector2.ZERO
@@ -95,7 +96,7 @@ func _ready() -> void:
 	_build_town()
 	_build_player()
 	_build_hud()
-	if _shot_mode in ["", "story"]:
+	if _shot_mode in ["", "story", "banner", "west", "combat", "table"]:
 		story = StoryWorld.new()
 		story.name = "StoryWorld"
 		add_child(story)
@@ -110,11 +111,51 @@ func _ready() -> void:
 		# Cycle3 proof frame: gate opened by crank, Remnant arena
 		# live east, objective/prompt/touch HUD on. Screenshot
 		# contains local store art: keep out of public repo.
-		player.position = Vector2(3500, 1088)
+		player.position = Vector2(3440, 1088)
 		facing = 2
 		_play("idle_east")
 		story.fire("resonance_gate_interact", 1)
 		story.fire("remnant_boss_arena_enter")
+		camera.reset_smoothing()
+	elif _shot_mode == "banner":
+		# Cycle4 packet: banner consequence (pennant+marker+toast).
+		player.position = Vector2(480, 790)
+		facing = 4
+		_play("idle_north")
+		story.fire("banner_shrine_examine", 0)
+		camera.reset_smoothing()
+	elif _shot_mode == "west":
+		# Cycle4 packet: graves tended + pocket marked consequences.
+		player.position = Vector2(500, 1408)
+		facing = 2
+		_play("idle_east")
+		story.fire("graves_examine", 0)
+		story.fire("corruption_pocket_interact", 1)
+		camera.reset_smoothing()
+	elif _shot_mode == "combat":
+		# Cycle4 packet: combat in town at the pocket (blade swing
+		# fired mid-capture in _process; RED telegraph live).
+		player.position = Vector2(420, 1550)
+		facing = 0
+		_play("idle_south")
+		story.fire("corruption_pocket_interact", 0)
+		camera.reset_smoothing()
+	elif _shot_mode == "table":
+		# Cycle4 packet: meal readers -> Second Bowl -> shared table.
+		# Boss-outro flag seeded for the proof frame only (candidate).
+		player.position = Vector2(1280, 1560)
+		facing = 0
+		_play("idle_south")
+		story.fire("banner_shrine_examine", 0)
+		story.fire("graves_examine", 0)
+		story.fire("resonance_gate_interact", 1)
+		story.set_flag("flag_remnant_boss_defeated")
+		story.set_flag("flag_remnant_boss_outro_done")
+		story.fire("alba_kitchen_interact")
+		story.fire("alba_kitchen_interact")
+		story.set_flag("flag_second_bowl_cart_home")
+		story.set_flag("flag_second_bowl_staged")
+		story.fire("alba_kitchen_interact")
 		camera.reset_smoothing()
 	elif _shot_mode == "overview":
 		player.position = Vector2(1920, 1088)
@@ -788,6 +829,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _shot_mode == "combat":
+		# Render fps under xvfb != physics rate; time the swing on
+		# the physics clock so telegraph+blade are mid-flight.
+		_shot_phys += 1
+		if _shot_phys == 28 and story != null:
+			story.blade.facing_angle = PI * 0.5
+			story.blade.try_attack()
 	var v := _input_vec()
 	if story != null and story.dash_left > 0.0:
 		player.velocity = story.dash_dir * story.DASH_SPEED
@@ -820,12 +868,13 @@ func _process(_delta: float) -> void:
 			camera.position = Vector2(1856, 980) - player.position
 			camera.reset_smoothing()
 		_shot_frames += 1
-		if _shot_frames == 40:
+		if (_shot_mode == "combat" and _shot_phys >= 40) \
+				or (_shot_mode != "combat" and _shot_frames == 40):
 			var img := get_viewport().get_texture().get_image()
 			var out := _shot_out if _shot_out != "" \
 				else OS.get_user_data_dir() + "/briarford_cycle2.png"
 			var err := img.save_png(out)
-			print("SHOT_SAVED ", out, " ", img.get_size(), " err=", err)
+			print("SHOT_SAVED ", out, " ", img.get_size(), " err=", err, " pocket=", story.pocket_dummy.state_name() if story != null else "-", " blade=", story.blade.state_name() if story != null else "-")
 			get_tree().quit(0 if err == OK else 1)
 
 
@@ -869,7 +918,7 @@ func _build_hud() -> void:
 	_label(hud, title, Vector2(24, 14), 28, Color(0.98, 0.93, 0.75))
 	_label(hud, "Golden 1→2→3 • loops A/B/C • user verdict owed • device NOT RUN",
 		Vector2(24, 50), 19, Color(0.92, 0.95, 0.9))
-	if _shot_mode in ["", "story"]:
+	if _shot_mode in ["", "story", "banner", "west", "combat", "table"]:
 		return
 	var marks := Node2D.new()
 	marks.z_index = 4000

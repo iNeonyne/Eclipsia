@@ -86,7 +86,7 @@ func _run() -> void:
 		"tended + flower swap visible")
 
 	# Corruption pocket: mark -> engage -> loss retry -> cleanse.
-	player.position = Vector2(760, 1408)
+	player.position = Vector2(420, 1650)
 	story.fire("corruption_pocket_interact", 1)
 	_check("pocket_marked", story.corruption_pocket_state() == "marked"
 		and not story.pocket_dummy.visible, "marked, no fight yet")
@@ -101,7 +101,7 @@ func _run() -> void:
 	story.fire("corruption_pocket_interact", 0)
 	story.pocket_dummy.health.setup(1.0, 0.0)
 	town.facing = 0 # south, toward pocket dummy below player
-	player.position = Vector2(760, 1318)
+	player.position = Vector2(420, 1560)
 	await physics_frame
 	story.blade.facing_angle = PI * 0.5
 	_check("blade_attack_starts", story.blade.try_attack(),

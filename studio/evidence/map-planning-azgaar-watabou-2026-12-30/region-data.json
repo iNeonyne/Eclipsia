@@ -1,0 +1,214 @@
+{
+  "status": "candidate reference only; not canon, not production art, user verdict owed",
+  "tools": {
+    "azgaar": "free/open-source region layers: heightmap, rivers, routes, burgs, zones/borders; export SVG/PNG/GeoJSON/JSON/.map",
+    "watabou": "free browser village/city generator for Briarford street/district reference; export image/vector; redraw in Cainos/Blazium"
+  },
+  "coordinate_system": "normalized 1000x640 planning canvas, west left, east right, north up; not game tiles",
+  "river": {
+    "working_label": "Briarwater (working label, not canon)",
+    "course": "NW uplands -> west of Briarford -> ford at West Entry -> south orchard edge -> SE fields",
+    "rule": "river explains ford, mill/herb trade, orchard, washing stones; crossings: ford (core), orchard stepping stones (loop), east broken bridge (soft gate vista)"
+  },
+  "borders_soft_only": [
+    "corruption front NW/W (danger band, no wall)",
+    "Aldenmere road E (guarded/broken bridge story lock, vista visible)",
+    "briar hedges/fields N, river/orchard S (gaps at roads/ford/lane)"
+  ],
+  "nodes": [
+    {
+      "id": "crater",
+      "label": "Crater (wake/first fight)",
+      "x": 90,
+      "y": 300,
+      "kind": "core"
+    },
+    {
+      "id": "sanctuary",
+      "label": "Sanctuary / Dawnbrand",
+      "x": 250,
+      "y": 250,
+      "kind": "core"
+    },
+    {
+      "id": "gate",
+      "label": "Resonance gate / causeway",
+      "x": 400,
+      "y": 285,
+      "kind": "core"
+    },
+    {
+      "id": "remnant",
+      "label": "Remnant field",
+      "x": 520,
+      "y": 320,
+      "kind": "core"
+    },
+    {
+      "id": "banner",
+      "label": "Banner Shrine (west road)",
+      "x": 455,
+      "y": 185,
+      "kind": "branch"
+    },
+    {
+      "id": "graves",
+      "label": "Roadside graves",
+      "x": 560,
+      "y": 205,
+      "kind": "branch"
+    },
+    {
+      "id": "corruption",
+      "label": "Corruption pocket",
+      "x": 350,
+      "y": 430,
+      "kind": "branch"
+    },
+    {
+      "id": "millow",
+      "label": "Millow (branch)",
+      "x": 300,
+      "y": 520,
+      "kind": "branch"
+    },
+    {
+      "id": "veywatch",
+      "label": "Veywatch Post (vista)",
+      "x": 430,
+      "y": 95,
+      "kind": "branch"
+    },
+    {
+      "id": "briarford",
+      "label": "Briarford \u2014 Ford Gate \u2192 Market Green \u2192 Alba's Hearth",
+      "x": 720,
+      "y": 340,
+      "kind": "core"
+    },
+    {
+      "id": "orchard",
+      "label": "Orchard & Ford",
+      "x": 700,
+      "y": 470,
+      "kind": "branch"
+    },
+    {
+      "id": "shrine",
+      "label": "Shrine & Graves Rise",
+      "x": 845,
+      "y": 270,
+      "kind": "branch"
+    },
+    {
+      "id": "east",
+      "label": "East Road / Aldenmere vista (soft gate)",
+      "x": 930,
+      "y": 350,
+      "kind": "core"
+    }
+  ],
+  "edges": [
+    {
+      "from": "crater",
+      "to": "sanctuary",
+      "kind": "spine"
+    },
+    {
+      "from": "sanctuary",
+      "to": "gate",
+      "kind": "spine"
+    },
+    {
+      "from": "gate",
+      "to": "remnant",
+      "kind": "spine"
+    },
+    {
+      "from": "remnant",
+      "to": "briarford",
+      "kind": "spine west road"
+    },
+    {
+      "from": "gate",
+      "to": "banner",
+      "kind": "branch rejoin"
+    },
+    {
+      "from": "banner",
+      "to": "graves",
+      "kind": "branch"
+    },
+    {
+      "from": "graves",
+      "to": "briarford",
+      "kind": "rejoin"
+    },
+    {
+      "from": "sanctuary",
+      "to": "corruption",
+      "kind": "optional loop"
+    },
+    {
+      "from": "corruption",
+      "to": "remnant",
+      "kind": "rejoin"
+    },
+    {
+      "from": "remnant",
+      "to": "millow",
+      "kind": "branch"
+    },
+    {
+      "from": "millow",
+      "to": "orchard",
+      "kind": "rejoin ford path"
+    },
+    {
+      "from": "sanctuary",
+      "to": "veywatch",
+      "kind": "vista branch"
+    },
+    {
+      "from": "veywatch",
+      "to": "banner",
+      "kind": "rejoin"
+    },
+    {
+      "from": "briarford",
+      "to": "orchard",
+      "kind": "town loop B"
+    },
+    {
+      "from": "briarford",
+      "to": "shrine",
+      "kind": "town loops A/C"
+    },
+    {
+      "from": "shrine",
+      "to": "east",
+      "kind": "vista"
+    },
+    {
+      "from": "briarford",
+      "to": "east",
+      "kind": "soft gate"
+    }
+  ],
+  "briarford_districts": [
+    "1 West Entry/Ford Gate",
+    "2 Market Green",
+    "3 Hearth Quarter (Alba, inn merged candidate)",
+    "4 Craft Row SE",
+    "5 North Homes Lane",
+    "6 Orchard & Ford S",
+    "7 Shrine & Graves Rise E",
+    "8 East Road/Aldenmere Vista"
+  ],
+  "checks": {
+    "spine_connected": true,
+    "branches_rejoin": true,
+    "hard_borders": 0,
+    "landmark_at_each_decision": "crater rim, sanctuary light, gate arch, banner pole, ford/watch post, well/banner, chimney smoke, briar tree, shrine light, marble vista"
+  }
+}
