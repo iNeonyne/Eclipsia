@@ -1,0 +1,4909 @@
+{
+ "attack": {
+  "elyra_attack_s_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      193.5,
+      267.8
+     ],
+     "elbow": [
+      156.7,
+      338.2
+     ],
+     "fist": [
+      172.0,
+      366.7
+     ],
+     "fist_disp_px": 51.9,
+     "elbow_disp_px": 17.7,
+     "blade_dir": [
+      -0.421,
+      0.907
+     ],
+     "tip": [
+      130.3,
+      456.5
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      318.5,
+      272.7
+     ],
+     "elbow": [
+      355.1,
+      341.9
+     ],
+     "fist": [
+      339.4,
+      368.5
+     ],
+     "fist_disp_px": 49.6,
+     "elbow_disp_px": 17.1,
+     "blade_dir": [
+      0.421,
+      0.907
+     ],
+     "tip": [
+      381.1,
+      458.3
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    985,
+    957
+   ],
+   "arm_torso_overlap_px": [
+    1321,
+    1529
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 48.2,
+   "shoulder_dy_twist_px": 4.9,
+   "head_dx": -0.0,
+   "hip_dx": -2.1,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6285,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.34,
+   "halo_px": 1479,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_s_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      210.5,
+      290.5
+     ],
+     "elbow": [
+      179.7,
+      327.4
+     ],
+     "fist": [
+      187.0,
+      282.6
+     ],
+     "fist_disp_px": 135.6,
+     "elbow_disp_px": 15.7,
+     "blade_dir": [
+      -0.285,
+      -0.959
+     ],
+     "tip": [
+      158.9,
+      187.7
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      301.5,
+      262.3
+     ],
+     "elbow": [
+      332.4,
+      289.5
+     ],
+     "fist": [
+      325.0,
+      236.0
+     ],
+     "fist_disp_px": 182.3,
+     "elbow_disp_px": 52.8,
+     "blade_dir": [
+      0.285,
+      -0.959
+     ],
+     "tip": [
+      353.1,
+      141.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    990,
+    960
+   ],
+   "arm_torso_overlap_px": [
+    909,
+    1190
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 48.1,
+   "shoulder_dy_twist_px": -28.2,
+   "head_dx": 0.0,
+   "hip_dx": 12.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 5592,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.43,
+   "halo_px": 1412,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_s_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      181.5,
+      278.1
+     ],
+     "elbow": [
+      132.4,
+      335.2
+     ],
+     "fist": [
+      160.5,
+      369.5
+     ],
+     "fist_disp_px": 52.3,
+     "elbow_disp_px": 42.2,
+     "blade_dir": [
+      -0.902,
+      -0.432
+     ],
+     "tip": [
+      71.2,
+      326.7
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      330.5,
+      306.3
+     ],
+     "elbow": [
+      334.2,
+      379.9
+     ],
+     "fist": [
+      275.9,
+      363.0
+     ],
+     "fist_disp_px": 81.5,
+     "elbow_disp_px": 38.1,
+     "blade_dir": [
+      -0.997,
+      -0.08
+     ],
+     "tip": [
+      177.2,
+      355.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    989,
+    995
+   ],
+   "arm_torso_overlap_px": [
+    2071,
+    3110
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 538,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 65.8,
+   "shoulder_dy_twist_px": 28.2,
+   "head_dx": -0.0,
+   "hip_dx": -12.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6879,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.34,
+   "halo_px": 1544,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_s_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      210.5,
+      306.3
+     ],
+     "elbow": [
+      211.9,
+      379.9
+     ],
+     "fist": [
+      245.2,
+      363.0
+     ],
+     "fist_disp_px": 85.3,
+     "elbow_disp_px": 53.6,
+     "blade_dir": [
+      0.997,
+      -0.08
+     ],
+     "tip": [
+      343.9,
+      355.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      301.5,
+      278.1
+     ],
+     "elbow": [
+      324.6,
+      335.2
+     ],
+     "fist": [
+      311.1,
+      369.5
+     ],
+     "fist_disp_px": 54.5,
+     "elbow_disp_px": 15.1,
+     "blade_dir": [
+      0.902,
+      -0.432
+     ],
+     "tip": [
+      400.4,
+      326.7
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    983,
+    954
+   ],
+   "arm_torso_overlap_px": [
+    2552,
+    1646
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 518,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 66.0,
+   "shoulder_dy_twist_px": -28.2,
+   "head_dx": 0.0,
+   "hip_dx": 12.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 5191,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.19,
+   "halo_px": 1412,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_s_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      196.0,
+      257.8
+     ],
+     "elbow": [
+      156.0,
+      360.2
+     ],
+     "fist": [
+      202.0,
+      291.4
+     ],
+     "fist_disp_px": 128.5,
+     "elbow_disp_px": 25.6,
+     "blade_dir": [
+      0.949,
+      -0.316
+     ],
+     "tip": [
+      295.9,
+      260.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      316.0,
+      257.8
+     ],
+     "elbow": [
+      356.0,
+      360.2
+     ],
+     "fist": [
+      310.0,
+      291.4
+     ],
+     "fist_disp_px": 129.3,
+     "elbow_disp_px": 25.6,
+     "blade_dir": [
+      -0.949,
+      -0.316
+     ],
+     "tip": [
+      216.1,
+      260.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    978,
+    990
+   ],
+   "arm_torso_overlap_px": [
+    1898,
+    2102
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": [
+    256.0,
+    273.4
+   ],
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 59.6,
+   "shoulder_dy_twist_px": 0.0,
+   "head_dx": 0.0,
+   "hip_dx": 0.0,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6284,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.37,
+   "halo_px": 1479,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_s_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      201.1,
+      272.7
+     ],
+     "elbow": [
+      173.4,
+      344.9
+     ],
+     "fist": [
+      191.3,
+      371.4
+     ],
+     "fist_disp_px": 47.9,
+     "elbow_disp_px": 3.0,
+     "blade_dir": [
+      -0.444,
+      0.896
+     ],
+     "tip": [
+      147.3,
+      460.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      310.9,
+      262.9
+     ],
+     "elbow": [
+      339.0,
+      338.0
+     ],
+     "fist": [
+      322.1,
+      368.5
+     ],
+     "fist_disp_px": 51.5,
+     "elbow_disp_px": 4.2,
+     "blade_dir": [
+      0.444,
+      0.896
+     ],
+     "tip": [
+      366.1,
+      457.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    983,
+    952
+   ],
+   "arm_torso_overlap_px": [
+    1549,
+    1771
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 48.2,
+   "shoulder_dy_twist_px": -9.8,
+   "head_dx": 0.0,
+   "hip_dx": 4.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6069,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.56,
+   "halo_px": 1453,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_se_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      212.3,
+      267.4
+     ],
+     "elbow": [
+      188.9,
+      357.4
+     ],
+     "fist": [
+      222.1,
+      364.6
+     ],
+     "fist_disp_px": 56.4,
+     "elbow_disp_px": 17.0,
+     "blade_dir": [
+      -0.064,
+      0.998
+     ],
+     "tip": [
+      215.8,
+      463.4
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      326.9,
+      271.9
+     ],
+     "elbow": [
+      343.4,
+      327.1
+     ],
+     "fist": [
+      340.6,
+      366.0
+     ],
+     "fist_disp_px": 52.4,
+     "elbow_disp_px": 16.6,
+     "blade_dir": [
+      0.371,
+      0.929
+     ],
+     "tip": [
+      377.3,
+      457.9
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    973,
+    945
+   ],
+   "arm_torso_overlap_px": [
+    1407,
+    1848
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 82,
+   "feet_bottom": 736,
+   "foot_sep_px": 73.3,
+   "shoulder_dy_twist_px": 4.5,
+   "head_dx": 7.1,
+   "hip_dx": -0.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6139,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.18,
+   "halo_px": 1486,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_se_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      209.6,
+      288.9
+     ],
+     "elbow": [
+      182.5,
+      346.6
+     ],
+     "fist": [
+      189.6,
+      277.3
+     ],
+     "fist_disp_px": 141.5,
+     "elbow_disp_px": 14.2,
+     "blade_dir": [
+      -0.398,
+      -0.917
+     ],
+     "tip": [
+      150.2,
+      186.4
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      292.9,
+      263.1
+     ],
+     "elbow": [
+      297.8,
+      276.8
+     ],
+     "fist": [
+      287.6,
+      243.8
+     ],
+     "fist_disp_px": 180.3,
+     "elbow_disp_px": 75.6,
+     "blade_dir": [
+      -0.097,
+      -0.995
+     ],
+     "tip": [
+      278.0,
+      145.3
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    997,
+    972
+   ],
+   "arm_torso_overlap_px": [
+    454,
+    1131
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 74.8,
+   "shoulder_dy_twist_px": -25.9,
+   "head_dx": -11.3,
+   "hip_dx": 9.4,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 5163,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 5.77,
+   "halo_px": 1408,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_se_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      222.8,
+      277.6
+     ],
+     "elbow": [
+      153.5,
+      357.6
+     ],
+     "fist": [
+      173.3,
+      365.4
+     ],
+     "fist_disp_px": 60.8,
+     "elbow_disp_px": 45.3,
+     "blade_dir": [
+      -0.981,
+      0.194
+     ],
+     "tip": [
+      76.2,
+      384.7
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      359.4,
+      303.4
+     ],
+     "elbow": [
+      356.2,
+      367.1
+     ],
+     "fist": [
+      337.8,
+      362.8
+     ],
+     "fist_disp_px": 55.3,
+     "elbow_disp_px": 32.2,
+     "blade_dir": [
+      -0.436,
+      0.9
+     ],
+     "tip": [
+      294.6,
+      451.9
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    1004,
+    969
+   ],
+   "arm_torso_overlap_px": [
+    310,
+    2126
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 526,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 6,
+   "feet_bottom": 736,
+   "foot_sep_px": 116.3,
+   "shoulder_dy_twist_px": 25.9,
+   "head_dx": 29.7,
+   "hip_dx": -4.6,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6554,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 5.94,
+   "halo_px": 1543,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_se_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      246.0,
+      300.1
+     ],
+     "elbow": [
+      245.5,
+      392.6
+     ],
+     "fist": [
+      294.2,
+      354.5
+     ],
+     "fist_disp_px": 110.3,
+     "elbow_disp_px": 70.8,
+     "blade_dir": [
+      0.759,
+      -0.651
+     ],
+     "tip": [
+      369.3,
+      290.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      329.4,
+      274.3
+     ],
+     "elbow": [
+      317.4,
+      321.3
+     ],
+     "fist": [
+      293.7,
+      369.3
+     ],
+     "fist_disp_px": 63.2,
+     "elbow_disp_px": 27.8,
+     "blade_dir": [
+      -0.445,
+      -0.895
+     ],
+     "tip": [
+      249.6,
+      280.6
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    1007,
+    1102
+   ],
+   "arm_torso_overlap_px": [
+    3412,
+    2232
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 521,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 726,
+   "foot_sep_px": 113.8,
+   "shoulder_dy_twist_px": -25.9,
+   "head_dx": 29.7,
+   "hip_dx": 20.1,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 5571,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.39,
+   "halo_px": 1423,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_se_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      220.6,
+      256.2
+     ],
+     "elbow": [
+      163.1,
+      359.6
+     ],
+     "fist": [
+      253.0,
+      287.7
+     ],
+     "fist_disp_px": 139.2,
+     "elbow_disp_px": 37.4,
+     "blade_dir": [
+      0.808,
+      -0.59
+     ],
+     "tip": [
+      333.0,
+      229.4
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      330.6,
+      256.2
+     ],
+     "elbow": [
+      363.1,
+      359.6
+     ],
+     "fist": [
+      329.4,
+      287.7
+     ],
+     "fist_disp_px": 130.4,
+     "elbow_disp_px": 32.3,
+     "blade_dir": [
+      -0.96,
+      -0.28
+     ],
+     "tip": [
+      234.3,
+      260.0
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    982,
+    1008
+   ],
+   "arm_torso_overlap_px": [
+    1278,
+    2603
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": [
+    274.8,
+    271.8
+   ],
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 94.2,
+   "shoulder_dy_twist_px": 0.0,
+   "head_dx": 14.1,
+   "hip_dx": 3.7,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6188,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.04,
+   "halo_px": 1476,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_se_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      217.1,
+      271.0
+     ],
+     "elbow": [
+      195.3,
+      363.1
+     ],
+     "fist": [
+      223.9,
+      368.3
+     ],
+     "fist_disp_px": 53.5,
+     "elbow_disp_px": 21.1,
+     "blade_dir": [
+      -0.099,
+      0.995
+     ],
+     "tip": [
+      214.1,
+      466.8
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      317.8,
+      262.1
+     ],
+     "elbow": [
+      330.1,
+      322.1
+     ],
+     "fist": [
+      316.2,
+      366.1
+     ],
+     "fist_disp_px": 54.9,
+     "elbow_disp_px": 20.7,
+     "blade_dir": [
+      0.354,
+      0.935
+     ],
+     "tip": [
+      351.3,
+      458.7
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    987,
+    940
+   ],
+   "arm_torso_overlap_px": [
+    1402,
+    2164
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 119,
+   "feet_bottom": 736,
+   "foot_sep_px": 73.5,
+   "shoulder_dy_twist_px": -9.0,
+   "head_dx": 5.7,
+   "hip_dx": 5.8,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 5944,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.31,
+   "halo_px": 1452,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_e_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      248.1,
+      270.7
+     ],
+     "elbow": [
+      231.2,
+      347.6
+     ],
+     "fist": [
+      292.3,
+      359.2
+     ],
+     "fist_disp_px": 67.7,
+     "elbow_disp_px": 15.8,
+     "blade_dir": [
+      0.158,
+      0.987
+     ],
+     "tip": [
+      307.9,
+      456.9
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      267.0,
+      265.6
+     ],
+     "elbow": [
+      240.8,
+      344.8
+     ],
+     "fist": [
+      292.3,
+      359.2
+     ],
+     "fist_disp_px": 61.4,
+     "elbow_disp_px": 31.2,
+     "blade_dir": [
+      0.244,
+      0.97
+     ],
+     "tip": [
+      316.4,
+      455.2
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    1059,
+    1051
+   ],
+   "arm_torso_overlap_px": [
+    2727,
+    2614
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1077,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": -5.1,
+   "head_dx": 10.0,
+   "hip_dx": 0.5,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6529,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 8.52,
+   "halo_px": 1496,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_e_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      229.9,
+      288.1
+     ],
+     "elbow": [
+      206.3,
+      332.9
+     ],
+     "fist": [
+      231.1,
+      259.1
+     ],
+     "fist_disp_px": 157.5,
+     "elbow_disp_px": 40.7,
+     "blade_dir": [
+      -0.482,
+      -0.876
+     ],
+     "tip": [
+      183.4,
+      172.4
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      243.2,
+      278.4
+     ],
+     "elbow": [
+      212.5,
+      328.9
+     ],
+     "fist": [
+      231.1,
+      259.1
+     ],
+     "fist_disp_px": 169.4,
+     "elbow_disp_px": 61.9,
+     "blade_dir": [
+      -0.361,
+      -0.932
+     ],
+     "tip": [
+      195.3,
+      166.8
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    1091,
+    1090
+   ],
+   "arm_torso_overlap_px": [
+    1451,
+    789
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1089,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": -9.7,
+   "head_dx": -16.0,
+   "hip_dx": 8.1,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 4786,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 7.17,
+   "halo_px": 1444,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_e_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      272.9,
+      280.8
+     ],
+     "elbow": [
+      200.0,
+      344.6
+     ],
+     "fist": [
+      235.0,
+      359.6
+     ],
+     "fist_disp_px": 58.6,
+     "elbow_disp_px": 46.1,
+     "blade_dir": [
+      -0.736,
+      0.677
+     ],
+     "tip": [
+      162.2,
+      426.6
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      296.1,
+      279.4
+     ],
+     "elbow": [
+      266.0,
+      376.1
+     ],
+     "fist": [
+      352.6,
+      354.1
+     ],
+     "fist_disp_px": 95.1,
+     "elbow_disp_px": 30.7,
+     "blade_dir": [
+      0.965,
+      -0.263
+     ],
+     "tip": [
+      448.1,
+      328.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    994,
+    961
+   ],
+   "arm_torso_overlap_px": [
+    980,
+    3616
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1081,
+   "arc_px": 505,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": -1.5,
+   "head_dx": 42.0,
+   "hip_dx": -1.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 7682,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 8.16,
+   "halo_px": 1557,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_e_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      280.8,
+      288.1
+     ],
+     "elbow": [
+      266.5,
+      380.4
+     ],
+     "fist": [
+      321.9,
+      341.4
+     ],
+     "fist_disp_px": 100.2,
+     "elbow_disp_px": 43.5,
+     "blade_dir": [
+      0.431,
+      -0.902
+     ],
+     "tip": [
+      364.7,
+      252.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      295.1,
+      278.4
+     ],
+     "elbow": [
+      243.9,
+      354.9
+     ],
+     "fist": [
+      255.9,
+      365.7
+     ],
+     "fist_disp_px": 61.1,
+     "elbow_disp_px": 29.4,
+     "blade_dir": [
+      -0.993,
+      0.115
+     ],
+     "tip": [
+      157.6,
+      377.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    998,
+    979
+   ],
+   "arm_torso_overlap_px": [
+    3564,
+    1865
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 541,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 729,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": -9.7,
+   "head_dx": 42.0,
+   "hip_dx": 23.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 5453,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 7.22,
+   "halo_px": 1431,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_e_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      257.5,
+      256.4
+     ],
+     "elbow": [
+      259.1,
+      340.8
+     ],
+     "fist": [
+      352.0,
+      331.7
+     ],
+     "fist_disp_px": 128.7,
+     "elbow_disp_px": 13.2,
+     "blade_dir": [
+      -0.633,
+      -0.774
+     ],
+     "tip": [
+      289.3,
+      255.0
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      275.9,
+      250.3
+     ],
+     "elbow": [
+      244.0,
+      341.8
+     ],
+     "fist": [
+      303.4,
+      339.8
+     ],
+     "fist_disp_px": 82.5,
+     "elbow_disp_px": 28.3,
+     "blade_dir": [
+      0.736,
+      -0.677
+     ],
+     "tip": [
+      376.2,
+      272.7
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    996,
+    963
+   ],
+   "arm_torso_overlap_px": [
+    3344,
+    2853
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 741,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": [
+    334.9,
+    310.8
+   ],
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": -6.1,
+   "head_dx": 20.0,
+   "hip_dx": 5.2,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6402,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 7.86,
+   "halo_px": 1486,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_e_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      248.4,
+      270.8
+     ],
+     "elbow": [
+      228.0,
+      351.7
+     ],
+     "fist": [
+      275.6,
+      360.9
+     ],
+     "fist_disp_px": 58.3,
+     "elbow_disp_px": 20.4,
+     "blade_dir": [
+      0.113,
+      0.994
+     ],
+     "tip": [
+      286.8,
+      459.3
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      265.0,
+      263.5
+     ],
+     "elbow": [
+      236.2,
+      348.6
+     ],
+     "fist": [
+      275.6,
+      360.9
+     ],
+     "fist_disp_px": 59.7,
+     "elbow_disp_px": 35.9,
+     "blade_dir": [
+      0.177,
+      0.984
+     ],
+     "tip": [
+      293.1,
+      458.3
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    1063,
+    1059
+   ],
+   "arm_torso_overlap_px": [
+    2507,
+    2408
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1097,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": -7.3,
+   "head_dx": 8.0,
+   "hip_dx": 6.4,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 5918,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 8.17,
+   "halo_px": 1478,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_ne_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      212.3,
+      263.6
+     ],
+     "elbow": [
+      340.8,
+      368.5
+     ],
+     "fist": [
+      341.1,
+      353.5
+     ],
+     "fist_disp_px": 160.6,
+     "elbow_disp_px": 151.2,
+     "blade_dir": [
+      0.318,
+      0.948
+     ],
+     "tip": [
+      372.6,
+      447.4
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      333.1,
+      268.3
+     ],
+     "elbow": [
+      250.5,
+      333.4
+     ],
+     "fist": [
+      222.5,
+      351.8
+     ],
+     "fist_disp_px": 146.4,
+     "elbow_disp_px": 100.3,
+     "blade_dir": [
+      -0.137,
+      0.991
+     ],
+     "tip": [
+      208.9,
+      449.8
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    981,
+    957
+   ],
+   "arm_torso_overlap_px": [
+    3670,
+    2448
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 72.9,
+   "shoulder_dy_twist_px": 4.7,
+   "head_dx": 7.1,
+   "hip_dx": -0.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6563,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.85,
+   "halo_px": 1504,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_ne_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      209.6,
+      295.1
+     ],
+     "elbow": [
+      259.9,
+      351.1
+     ],
+     "fist": [
+      288.3,
+      238.0
+     ],
+     "fist_disp_px": 203.2,
+     "elbow_disp_px": 68.5,
+     "blade_dir": [
+      -0.278,
+      -0.961
+     ],
+     "tip": [
+      260.8,
+      142.9
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      297.5,
+      267.8
+     ],
+     "elbow": [
+      190.6,
+      326.2
+     ],
+     "fist": [
+      188.1,
+      273.7
+     ],
+     "fist_disp_px": 219.7,
+     "elbow_disp_px": 160.6,
+     "blade_dir": [
+      -0.503,
+      -0.864
+     ],
+     "tip": [
+      138.3,
+      188.2
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    992,
+    995
+   ],
+   "arm_torso_overlap_px": [
+    2837,
+    1653
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1144,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 718,
+   "foot_sep_px": 68.7,
+   "shoulder_dy_twist_px": -27.3,
+   "head_dx": -11.3,
+   "hip_dx": 9.4,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 5364,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.35,
+   "halo_px": 1456,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_ne_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      222.8,
+      261.4
+     ],
+     "elbow": [
+      270.2,
+      371.9
+     ],
+     "fist": [
+      308.8,
+      355.9
+     ],
+     "fist_disp_px": 130.5,
+     "elbow_disp_px": 83.7,
+     "blade_dir": [
+      -0.179,
+      0.984
+     ],
+     "tip": [
+      291.1,
+      453.3
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      366.9,
+      288.6
+     ],
+     "elbow": [
+      299.2,
+      364.7
+     ],
+     "fist": [
+      310.4,
+      340.9
+     ],
+     "fist_disp_px": 89.4,
+     "elbow_disp_px": 54.2,
+     "blade_dir": [
+      0.861,
+      -0.508
+     ],
+     "tip": [
+      395.7,
+      290.6
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    1064,
+    1095
+   ],
+   "arm_torso_overlap_px": [
+    3044,
+    2102
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1097,
+   "arc_px": 521,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 115.4,
+   "shoulder_dy_twist_px": 27.3,
+   "head_dx": 29.7,
+   "hip_dx": -4.6,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 7511,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.86,
+   "halo_px": 1551,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_ne_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      246.0,
+      283.9
+     ],
+     "elbow": [
+      280.0,
+      396.5
+     ],
+     "fist": [
+      311.3,
+      331.2
+     ],
+     "fist_disp_px": 146.0,
+     "elbow_disp_px": 103.5,
+     "blade_dir": [
+      -0.077,
+      -0.997
+     ],
+     "tip": [
+      303.7,
+      232.5
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      333.9,
+      256.7
+     ],
+     "elbow": [
+      220.6,
+      342.4
+     ],
+     "fist": [
+      219.2,
+      360.7
+     ],
+     "fist_disp_px": 145.4,
+     "elbow_disp_px": 129.5,
+     "blade_dir": [
+      -0.807,
+      0.59
+     ],
+     "tip": [
+      139.3,
+      419.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    996,
+    963
+   ],
+   "arm_torso_overlap_px": [
+    3886,
+    2348
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1115,
+   "arc_px": 549,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 725,
+   "foot_sep_px": 100.5,
+   "shoulder_dy_twist_px": -27.3,
+   "head_dx": 29.7,
+   "hip_dx": 20.1,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 5332,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 5.77,
+   "halo_px": 1449,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_ne_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      220.6,
+      248.5
+     ],
+     "elbow": [
+      163.1,
+      356.6
+     ],
+     "fist": [
+      329.9,
+      269.6
+     ],
+     "fist_disp_px": 201.3,
+     "elbow_disp_px": 32.4,
+     "blade_dir": [
+      -0.969,
+      -0.248
+     ],
+     "tip": [
+      234.0,
+      245.0
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      336.6,
+      248.5
+     ],
+     "elbow": [
+      363.1,
+      356.6
+     ],
+     "fist": [
+      253.6,
+      269.6
+     ],
+     "fist_disp_px": 179.8,
+     "elbow_disp_px": 16.8,
+     "blade_dir": [
+      0.842,
+      -0.54
+     ],
+     "tip": [
+      336.9,
+      216.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    986,
+    956
+   ],
+   "arm_torso_overlap_px": [
+    2259,
+    3499
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1081,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": [
+    275.4,
+    255.6
+   ],
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 90.3,
+   "shoulder_dy_twist_px": 0.0,
+   "head_dx": 14.1,
+   "hip_dx": 3.7,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6546,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.32,
+   "halo_px": 1496,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_ne_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      217.1,
+      268.0
+     ],
+     "elbow": [
+      330.4,
+      370.4
+     ],
+     "fist": [
+      316.0,
+      353.3
+     ],
+     "fist_disp_px": 138.1,
+     "elbow_disp_px": 141.3,
+     "blade_dir": [
+      0.279,
+      0.96
+     ],
+     "tip": [
+      343.6,
+      448.4
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      323.3,
+      258.5
+     ],
+     "elbow": [
+      248.1,
+      336.3
+     ],
+     "fist": [
+      224.0,
+      356.2
+     ],
+     "fist_disp_px": 143.0,
+     "elbow_disp_px": 102.4,
+     "blade_dir": [
+      -0.192,
+      0.981
+     ],
+     "tip": [
+      204.9,
+      453.3
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    971,
+    959
+   ],
+   "arm_torso_overlap_px": [
+    3521,
+    2551
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1092,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 72.6,
+   "shoulder_dy_twist_px": -9.5,
+   "head_dx": 5.7,
+   "hip_dx": 5.8,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6069,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 6.74,
+   "halo_px": 1469,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_n_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      197.6,
+      262.5
+     ],
+     "elbow": [
+      337.6,
+      353.7
+     ],
+     "fist": [
+      339.7,
+      350.9
+     ],
+     "fist_disp_px": 165.9,
+     "elbow_disp_px": 156.0,
+     "blade_dir": [
+      0.568,
+      0.823
+     ],
+     "tip": [
+      396.0,
+      432.4
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      318.5,
+      267.2
+     ],
+     "elbow": [
+      174.1,
+      351.3
+     ],
+     "fist": [
+      172.0,
+      348.3
+     ],
+     "fist_disp_px": 178.2,
+     "elbow_disp_px": 164.2,
+     "blade_dir": [
+      -0.568,
+      0.823
+     ],
+     "tip": [
+      115.7,
+      429.8
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    967,
+    958
+   ],
+   "arm_torso_overlap_px": [
+    3946,
+    3894
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 735,
+   "foot_sep_px": 48.7,
+   "shoulder_dy_twist_px": 4.7,
+   "head_dx": -0.0,
+   "hip_dx": -2.1,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 9090,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 9.29,
+   "halo_px": 1515,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_n_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      213.6,
+      298.3
+     ],
+     "elbow": [
+      311.8,
+      325.2
+     ],
+     "fist": [
+      327.2,
+      226.8
+     ],
+     "fist_disp_px": 236.5,
+     "elbow_disp_px": 130.9,
+     "blade_dir": [
+      0.621,
+      -0.784
+     ],
+     "tip": [
+      388.7,
+      149.2
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      301.5,
+      271.0
+     ],
+     "elbow": [
+      200.6,
+      347.3
+     ],
+     "fist": [
+      184.8,
+      278.1
+     ],
+     "fist_disp_px": 206.0,
+     "elbow_disp_px": 137.5,
+     "blade_dir": [
+      -0.621,
+      -0.784
+     ],
+     "tip": [
+      123.3,
+      200.4
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    990,
+    990
+   ],
+   "arm_torso_overlap_px": [
+    2723,
+    3139
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 735,
+   "foot_sep_px": 48.6,
+   "shoulder_dy_twist_px": -27.3,
+   "head_dx": 0.0,
+   "hip_dx": 12.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 7376,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 8.61,
+   "halo_px": 1432,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_n_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      186.4,
+      256.1
+     ],
+     "elbow": [
+      355.2,
+      360.5
+     ],
+     "fist": [
+      350.3,
+      356.6
+     ],
+     "fist_disp_px": 173.5,
+     "elbow_disp_px": 174.2,
+     "blade_dir": [
+      0.552,
+      0.834
+     ],
+     "tip": [
+      405.0,
+      439.2
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      330.5,
+      283.4
+     ],
+     "elbow": [
+      250.4,
+      380.8
+     ],
+     "fist": [
+      235.1,
+      330.9
+     ],
+     "fist_disp_px": 133.3,
+     "elbow_disp_px": 95.8,
+     "blade_dir": [
+      0.721,
+      -0.693
+     ],
+     "tip": [
+      306.5,
+      262.4
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    968,
+    962
+   ],
+   "arm_torso_overlap_px": [
+    4775,
+    3707
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 532,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 59.9,
+   "shoulder_dy_twist_px": 27.3,
+   "head_dx": -0.0,
+   "hip_dx": -12.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 11579,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 9.89,
+   "halo_px": 1573,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_n_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      213.6,
+      282.5
+     ],
+     "elbow": [
+      261.8,
+      380.7
+     ],
+     "fist": [
+      267.7,
+      330.9
+     ],
+     "fist_disp_px": 118.0,
+     "elbow_disp_px": 88.7,
+     "blade_dir": [
+      -0.721,
+      -0.693
+     ],
+     "tip": [
+      196.3,
+      262.4
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      301.5,
+      255.2
+     ],
+     "elbow": [
+      200.7,
+      360.5
+     ],
+     "fist": [
+      203.6,
+      356.6
+     ],
+     "fist_disp_px": 145.9,
+     "elbow_disp_px": 138.5,
+     "blade_dir": [
+      -0.552,
+      0.834
+     ],
+     "tip": [
+      148.9,
+      439.2
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    988,
+    957
+   ],
+   "arm_torso_overlap_px": [
+    3163,
+    3556
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1141,
+   "arc_px": 541,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": -27.3,
+   "head_dx": 0.0,
+   "hip_dx": 12.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 7336,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 8.38,
+   "halo_px": 1432,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_n_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      200.0,
+      246.9
+     ],
+     "elbow": [
+      156.0,
+      356.0
+     ],
+     "fist": [
+      310.0,
+      265.7
+     ],
+     "fist_disp_px": 195.2,
+     "elbow_disp_px": 29.5,
+     "blade_dir": [
+      -0.964,
+      -0.268
+     ],
+     "tip": [
+      214.6,
+      239.2
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      316.0,
+      246.9
+     ],
+     "elbow": [
+      356.0,
+      356.0
+     ],
+     "fist": [
+      202.0,
+      265.7
+     ],
+     "fist_disp_px": 202.9,
+     "elbow_disp_px": 22.8,
+     "blade_dir": [
+      0.964,
+      -0.268
+     ],
+     "tip": [
+      297.4,
+      239.2
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    982,
+    954
+   ],
+   "arm_torso_overlap_px": [
+    4719,
+    4595
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1073,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": [
+    256.0,
+    250.7
+   ],
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 58.5,
+   "shoulder_dy_twist_px": 0.0,
+   "head_dx": 0.0,
+   "hip_dx": 0.0,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 8975,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 8.83,
+   "halo_px": 1502,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_n_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      204.7,
+      268.0
+     ],
+     "elbow": [
+      327.0,
+      353.9
+     ],
+     "fist": [
+      321.4,
+      350.3
+     ],
+     "fist_disp_px": 149.6,
+     "elbow_disp_px": 145.4,
+     "blade_dir": [
+      0.549,
+      0.836
+     ],
+     "tip": [
+      375.7,
+      433.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      310.9,
+      258.5
+     ],
+     "elbow": [
+      185.9,
+      358.2
+     ],
+     "fist": [
+      191.3,
+      354.6
+     ],
+     "fist_disp_px": 158.0,
+     "elbow_disp_px": 153.0,
+     "blade_dir": [
+      -0.549,
+      0.836
+     ],
+     "tip": [
+      137.0,
+      437.4
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    966,
+    956
+   ],
+   "arm_torso_overlap_px": [
+    3532,
+    3803
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 735,
+   "foot_sep_px": 48.7,
+   "shoulder_dy_twist_px": -9.5,
+   "head_dx": 0.0,
+   "hip_dx": 4.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 8493,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 9.28,
+   "halo_px": 1469,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_nw_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      189.3,
+      263.2
+     ],
+     "elbow": [
+      266.7,
+      333.9
+     ],
+     "fist": [
+      289.2,
+      352.9
+     ],
+     "fist_disp_px": 123.7,
+     "elbow_disp_px": 87.0,
+     "blade_dir": [
+      0.137,
+      0.991
+     ],
+     "tip": [
+      302.7,
+      450.9
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      306.0,
+      267.8
+     ],
+     "elbow": [
+      170.5,
+      366.8
+     ],
+     "fist": [
+      170.6,
+      351.1
+     ],
+     "fist_disp_px": 160.1,
+     "elbow_disp_px": 149.5,
+     "blade_dir": [
+      -0.318,
+      0.948
+     ],
+     "tip": [
+      139.1,
+      445.0
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    977,
+    961
+   ],
+   "arm_torso_overlap_px": [
+    3904,
+    2766
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": 4.6,
+   "head_dx": -7.1,
+   "hip_dx": -4.0,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 12178,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 11.36,
+   "halo_px": 1510,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_nw_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      222.1,
+      297.5
+     ],
+     "elbow": [
+      321.5,
+      297.5
+     ],
+     "fist": [
+      323.9,
+      233.0
+     ],
+     "fist_disp_px": 231.9,
+     "elbow_disp_px": 148.3,
+     "blade_dir": [
+      0.503,
+      -0.864
+     ],
+     "tip": [
+      373.7,
+      147.5
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      307.0,
+      271.1
+     ],
+     "elbow": [
+      255.3,
+      354.0
+     ],
+     "fist": [
+      223.7,
+      268.8
+     ],
+     "fist_disp_px": 175.4,
+     "elbow_disp_px": 63.8,
+     "blade_dir": [
+      0.278,
+      -0.961
+     ],
+     "tip": [
+      251.2,
+      173.7
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    1004,
+    958
+   ],
+   "arm_torso_overlap_px": [
+    3599,
+    1423
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1119,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": -26.3,
+   "head_dx": 11.3,
+   "hip_dx": 15.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 8767,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 9.45,
+   "halo_px": 1462,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_nw_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      157.5,
+      259.0
+     ],
+     "elbow": [
+      336.3,
+      342.4
+     ],
+     "fist": [
+      335.9,
+      360.7
+     ],
+     "fist_disp_px": 162.4,
+     "elbow_disp_px": 156.3,
+     "blade_dir": [
+      0.807,
+      0.59
+     ],
+     "tip": [
+      415.9,
+      419.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      296.7,
+      285.3
+     ],
+     "elbow": [
+      231.0,
+      396.6
+     ],
+     "fist": [
+      171.8,
+      331.2
+     ],
+     "fist_disp_px": 168.3,
+     "elbow_disp_px": 102.7,
+     "blade_dir": [
+      0.077,
+      -0.997
+     ],
+     "tip": [
+      179.5,
+      232.5
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    957,
+    972
+   ],
+   "arm_torso_overlap_px": [
+    4494,
+    3593
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 537,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 733,
+   "foot_sep_px": 51.0,
+   "shoulder_dy_twist_px": 26.3,
+   "head_dx": -29.7,
+   "hip_dx": -20.1,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 15598,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 12.52,
+   "halo_px": 1545,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_nw_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      185.7,
+      286.3
+     ],
+     "elbow": [
+      228.6,
+      364.3
+     ],
+     "fist": [
+      217.4,
+      340.9
+     ],
+     "fist_disp_px": 84.0,
+     "elbow_disp_px": 53.5,
+     "blade_dir": [
+      -0.861,
+      -0.508
+     ],
+     "tip": [
+      132.2,
+      290.6
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      270.5,
+      260.0
+     ],
+     "elbow": [
+      244.3,
+      371.7
+     ],
+     "fist": [
+      219.2,
+      355.9
+     ],
+     "fist_disp_px": 115.0,
+     "elbow_disp_px": 79.4,
+     "blade_dir": [
+      0.179,
+      0.984
+     ],
+     "tip": [
+      236.9,
+      453.3
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    1110,
+    1054
+   ],
+   "arm_torso_overlap_px": [
+    3290,
+    2272
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1100,
+   "arc_px": 529,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 50.5,
+   "shoulder_dy_twist_px": -26.3,
+   "head_dx": -29.7,
+   "hip_dx": 4.6,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 8467,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 9.83,
+   "halo_px": 1458,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_nw_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      185.4,
+      248.5
+     ],
+     "elbow": [
+      148.9,
+      356.6
+     ],
+     "fist": [
+      258.4,
+      269.6
+     ],
+     "fist_disp_px": 166.1,
+     "elbow_disp_px": 34.3,
+     "blade_dir": [
+      -0.842,
+      -0.54
+     ],
+     "tip": [
+      175.1,
+      216.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      297.4,
+      248.5
+     ],
+     "elbow": [
+      348.9,
+      356.6
+     ],
+     "fist": [
+      182.1,
+      269.6
+     ],
+     "fist_disp_px": 199.9,
+     "elbow_disp_px": 34.2,
+     "blade_dir": [
+      0.969,
+      -0.248
+     ],
+     "tip": [
+      278.0,
+      245.0
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    986,
+    958
+   ],
+   "arm_torso_overlap_px": [
+    3836,
+    4949
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1050,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": [
+    236.6,
+    255.6
+   ],
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": 0.0,
+   "head_dx": -14.1,
+   "hip_dx": -3.7,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 11680,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 10.79,
+   "halo_px": 1502,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_nw_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      197.9,
+      268.8
+     ],
+     "elbow": [
+      268.7,
+      335.0
+     ],
+     "fist": [
+      288.8,
+      354.0
+     ],
+     "fist_disp_px": 122.8,
+     "elbow_disp_px": 89.0,
+     "blade_dir": [
+      0.192,
+      0.981
+     ],
+     "tip": [
+      307.8,
+      451.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      300.4,
+      259.6
+     ],
+     "elbow": [
+      183.1,
+      373.4
+     ],
+     "fist": [
+      196.8,
+      356.9
+     ],
+     "fist_disp_px": 134.0,
+     "elbow_disp_px": 138.5,
+     "blade_dir": [
+      -0.279,
+      0.96
+     ],
+     "tip": [
+      169.2,
+      451.9
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    977,
+    953
+   ],
+   "arm_torso_overlap_px": [
+    3858,
+    2518
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1094,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": -9.2,
+   "head_dx": -5.7,
+   "hip_dx": 2.8,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 10695,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 10.75,
+   "halo_px": 1474,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_w_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      247.1,
+      265.5
+     ],
+     "elbow": [
+      272.0,
+      345.5
+     ],
+     "fist": [
+      219.3,
+      358.3
+     ],
+     "fist_disp_px": 62.3,
+     "elbow_disp_px": 32.0,
+     "blade_dir": [
+      -0.244,
+      0.97
+     ],
+     "tip": [
+      195.2,
+      454.4
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      263.9,
+      272.0
+     ],
+     "elbow": [
+      280.5,
+      348.6
+     ],
+     "fist": [
+      219.3,
+      358.3
+     ],
+     "fist_disp_px": 68.6,
+     "elbow_disp_px": 16.0,
+     "blade_dir": [
+      -0.158,
+      0.987
+     ],
+     "tip": [
+      203.7,
+      456.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    1068,
+    1061
+   ],
+   "arm_torso_overlap_px": [
+    2777,
+    2612
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1102,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": 6.5,
+   "head_dx": -10.0,
+   "hip_dx": -4.7,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6436,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 8.39,
+   "halo_px": 1495,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_w_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      270.3,
+      278.9
+     ],
+     "elbow": [
+      300.4,
+      314.3
+     ],
+     "fist": [
+      280.9,
+      252.4
+     ],
+     "fist_disp_px": 175.8,
+     "elbow_disp_px": 68.2,
+     "blade_dir": [
+      0.361,
+      -0.932
+     ],
+     "tip": [
+      316.7,
+      160.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      282.1,
+      280.8
+     ],
+     "elbow": [
+      305.9,
+      316.1
+     ],
+     "fist": [
+      280.9,
+      252.4
+     ],
+     "fist_disp_px": 164.2,
+     "elbow_disp_px": 47.6,
+     "blade_dir": [
+      0.482,
+      -0.876
+     ],
+     "tip": [
+      328.6,
+      165.6
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    1083,
+    1075
+   ],
+   "arm_torso_overlap_px": [
+    1299,
+    621
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1081,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": 1.9,
+   "head_dx": 16.0,
+   "hip_dx": 16.5,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 5398,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 7.86,
+   "halo_px": 1443,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_w_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      218.4,
+      278.9
+     ],
+     "elbow": [
+      300.2,
+      355.0
+     ],
+     "fist": [
+      275.1,
+      365.7
+     ],
+     "fist_disp_px": 71.9,
+     "elbow_disp_px": 60.9,
+     "blade_dir": [
+      0.993,
+      0.115
+     ],
+     "tip": [
+      373.5,
+      377.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      239.1,
+      288.1
+     ],
+     "elbow": [
+      254.1,
+      380.4
+     ],
+     "fist": [
+      158.6,
+      341.4
+     ],
+     "fist_disp_px": 123.7,
+     "elbow_disp_px": 40.2,
+     "blade_dir": [
+      -0.431,
+      -0.902
+     ],
+     "tip": [
+      115.9,
+      252.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    960,
+    1002
+   ],
+   "arm_torso_overlap_px": [
+    3892,
+    722
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 544,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 734,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": 9.2,
+   "head_dx": -42.0,
+   "hip_dx": -23.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 7229,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 8.3,
+   "halo_px": 1552,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_w_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      218.4,
+      278.9
+     ],
+     "elbow": [
+      242.8,
+      376.1
+     ],
+     "fist": [
+      190.9,
+      354.1
+     ],
+     "fist_disp_px": 75.6,
+     "elbow_disp_px": 30.2,
+     "blade_dir": [
+      -0.965,
+      -0.263
+     ],
+     "tip": [
+      95.4,
+      328.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      231.2,
+      280.8
+     ],
+     "elbow": [
+      276.0,
+      344.6
+     ],
+     "fist": [
+      258.0,
+      359.6
+     ],
+     "fist_disp_px": 55.4,
+     "elbow_disp_px": 10.4,
+     "blade_dir": [
+      0.736,
+      0.677
+     ],
+     "tip": [
+      330.8,
+      426.6
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    994,
+    967
+   ],
+   "arm_torso_overlap_px": [
+    1808,
+    3268
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1099,
+   "arc_px": 515,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": 1.9,
+   "head_dx": -42.0,
+   "hip_dx": 1.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 5138,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 7.86,
+   "halo_px": 1432,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_w_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      238.1,
+      250.3
+     ],
+     "elbow": [
+      269.0,
+      341.8
+     ],
+     "fist": [
+      208.6,
+      339.8
+     ],
+     "fist_disp_px": 82.5,
+     "elbow_disp_px": 29.3,
+     "blade_dir": [
+      -0.736,
+      -0.677
+     ],
+     "tip": [
+      135.8,
+      272.7
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      254.5,
+      256.4
+     ],
+     "elbow": [
+      252.9,
+      340.8
+     ],
+     "fist": [
+      160.0,
+      331.7
+     ],
+     "fist_disp_px": 128.7,
+     "elbow_disp_px": 13.2,
+     "blade_dir": [
+      0.633,
+      -0.774
+     ],
+     "tip": [
+      222.7,
+      255.0
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    995,
+    961
+   ],
+   "arm_torso_overlap_px": [
+    3365,
+    2816
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 629,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": [
+    177.1,
+    310.8
+   ],
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": 6.1,
+   "head_dx": -20.0,
+   "hip_dx": -5.2,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6375,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 8.28,
+   "halo_px": 1485,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_w_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      248.8,
+      263.6
+     ],
+     "elbow": [
+      277.2,
+      346.7
+     ],
+     "fist": [
+      237.4,
+      361.7
+     ],
+     "fist_disp_px": 59.0,
+     "elbow_disp_px": 37.2,
+     "blade_dir": [
+      -0.177,
+      0.984
+     ],
+     "tip": [
+      219.9,
+      459.2
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      263.6,
+      268.2
+     ],
+     "elbow": [
+      284.6,
+      349.4
+     ],
+     "fist": [
+      237.4,
+      361.7
+     ],
+     "fist_disp_px": 57.1,
+     "elbow_disp_px": 20.0,
+     "blade_dir": [
+      -0.113,
+      0.994
+     ],
+     "tip": [
+      226.2,
+      460.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    1068,
+    1064
+   ],
+   "arm_torso_overlap_px": [
+    2582,
+    2370
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 1099,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 0.0,
+   "shoulder_dy_twist_px": 4.6,
+   "head_dx": -8.0,
+   "hip_dx": 2.2,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 6047,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 8.34,
+   "halo_px": 1477,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_sw_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      189.3,
+      267.0
+     ],
+     "elbow": [
+      169.3,
+      323.3
+     ],
+     "fist": [
+      170.9,
+      364.1
+     ],
+     "fist_disp_px": 55.0,
+     "elbow_disp_px": 21.6,
+     "blade_dir": [
+      -0.371,
+      0.929
+     ],
+     "tip": [
+      134.2,
+      456.0
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      303.9,
+      271.5
+     ],
+     "elbow": [
+      324.8,
+      359.4
+     ],
+     "fist": [
+      289.3,
+      365.5
+     ],
+     "fist_disp_px": 60.8,
+     "elbow_disp_px": 17.6,
+     "blade_dir": [
+      0.064,
+      0.998
+     ],
+     "tip": [
+      295.7,
+      464.3
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    985,
+    961
+   ],
+   "arm_torso_overlap_px": [
+    2225,
+    3106
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 90,
+   "feet_bottom": 736,
+   "foot_sep_px": 84.9,
+   "shoulder_dy_twist_px": 4.5,
+   "head_dx": -7.1,
+   "hip_dx": -4.0,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 3596,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 3.5,
+   "halo_px": 1508,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_sw_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      222.1,
+      291.3
+     ],
+     "elbow": [
+      215.7,
+      305.6
+     ],
+     "fist": [
+      224.4,
+      272.7
+     ],
+     "fist_disp_px": 151.4,
+     "elbow_disp_px": 51.0,
+     "blade_dir": [
+      0.097,
+      -0.995
+     ],
+     "tip": [
+      234.0,
+      174.1
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      305.5,
+      265.4
+     ],
+     "elbow": [
+      331.3,
+      321.0
+     ],
+     "fist": [
+      322.4,
+      239.2
+     ],
+     "fist_disp_px": 178.8,
+     "elbow_disp_px": 23.0,
+     "blade_dir": [
+      0.398,
+      -0.917
+     ],
+     "tip": [
+      361.8,
+      148.4
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    995,
+    967
+   ],
+   "arm_torso_overlap_px": [
+    1209,
+    1126
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 85.9,
+   "shoulder_dy_twist_px": -25.9,
+   "head_dx": 11.3,
+   "hip_dx": 15.3,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 3007,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 3.35,
+   "halo_px": 1456,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_sw_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      157.5,
+      275.2
+     ],
+     "elbow": [
+      165.5,
+      321.7
+     ],
+     "fist": [
+      202.8,
+      369.3
+     ],
+     "fist_disp_px": 53.0,
+     "elbow_disp_px": 25.0,
+     "blade_dir": [
+      0.445,
+      -0.895
+     ],
+     "tip": [
+      246.9,
+      280.6
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      294.2,
+      301.1
+     ],
+     "elbow": [
+      287.2,
+      392.7
+     ],
+     "fist": [
+      202.1,
+      354.5
+     ],
+     "fist_disp_px": 133.9,
+     "elbow_disp_px": 61.5,
+     "blade_dir": [
+      -0.759,
+      -0.651
+     ],
+     "tip": [
+      127.0,
+      290.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    1111,
+    1015
+   ],
+   "arm_torso_overlap_px": [
+    2523,
+    3996
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 530,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 728,
+   "foot_sep_px": 72.6,
+   "shoulder_dy_twist_px": 25.9,
+   "head_dx": -29.7,
+   "hip_dx": -20.1,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 4002,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 3.46,
+   "halo_px": 1553,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_sw_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      185.7,
+      302.5
+     ],
+     "elbow": [
+      194.0,
+      366.9
+     ],
+     "fist": [
+      202.8,
+      362.8
+     ],
+     "fist_disp_px": 59.0,
+     "elbow_disp_px": 28.5,
+     "blade_dir": [
+      0.436,
+      0.9
+     ],
+     "tip": [
+      245.9,
+      451.9
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      269.0,
+      276.6
+     ],
+     "elbow": [
+      308.2,
+      357.4
+     ],
+     "fist": [
+      296.6,
+      365.4
+     ],
+     "fist_disp_px": 57.5,
+     "elbow_disp_px": 20.6,
+     "blade_dir": [
+      0.981,
+      0.194
+     ],
+     "tip": [
+      393.7,
+      384.7
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    975,
+    977
+   ],
+   "arm_torso_overlap_px": [
+    1813,
+    2327
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 529,
+   "arc_to_blade_dist_px": 0.0,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 9,
+   "feet_bottom": 736,
+   "foot_sep_px": 73.6,
+   "shoulder_dy_twist_px": -25.9,
+   "head_dx": -29.7,
+   "hip_dx": 4.6,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 2850,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 3.4,
+   "halo_px": 1460,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_sw_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      185.4,
+      256.2
+     ],
+     "elbow": [
+      148.9,
+      359.6
+     ],
+     "fist": [
+      182.6,
+      287.7
+     ],
+     "fist_disp_px": 130.3,
+     "elbow_disp_px": 35.7,
+     "blade_dir": [
+      0.96,
+      -0.28
+     ],
+     "tip": [
+      277.7,
+      260.0
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      295.4,
+      256.2
+     ],
+     "elbow": [
+      348.9,
+      359.6
+     ],
+     "fist": [
+      259.0,
+      287.7
+     ],
+     "fist_disp_px": 143.8,
+     "elbow_disp_px": 32.2,
+     "blade_dir": [
+      -0.808,
+      -0.59
+     ],
+     "tip": [
+      179.0,
+      229.4
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    994,
+    985
+   ],
+   "arm_torso_overlap_px": [
+    2948,
+    3067
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 1,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": [
+    237.2,
+    271.8
+   ],
+   "crotch_box_weapon_px_front": 0,
+   "feet_bottom": 736,
+   "foot_sep_px": 75.6,
+   "shoulder_dy_twist_px": 0.0,
+   "head_dx": -14.1,
+   "hip_dx": -3.7,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 3568,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 3.48,
+   "halo_px": 1500,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_sw_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "shoulder": [
+      197.9,
+      271.9
+     ],
+     "elbow": [
+      182.1,
+      329.4
+     ],
+     "fist": [
+      197.0,
+      368.8
+     ],
+     "fist_disp_px": 51.4,
+     "elbow_disp_px": 12.7,
+     "blade_dir": [
+      -0.354,
+      0.935
+     ],
+     "tip": [
+      162.0,
+      461.4
+     ]
+    },
+    {
+     "side": 1,
+     "shoulder": [
+      298.6,
+      262.9
+     ],
+     "elbow": [
+      319.5,
+      359.4
+     ],
+     "fist": [
+      289.4,
+      366.6
+     ],
+     "fist_disp_px": 59.8,
+     "elbow_disp_px": 17.5,
+     "blade_dir": [
+      0.099,
+      0.995
+     ],
+     "tip": [
+      299.2,
+      465.1
+     ]
+    }
+   ],
+   "base": "idle f0",
+   "finger_over_grip_px": [
+    992,
+    967
+   ],
+   "arm_torso_overlap_px": [
+    2339,
+    3013
+   ],
+   "arm_torso_gap_px": [
+    0.0,
+    0.0
+   ],
+   "weapon_components": 2,
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "arc_px": 0,
+   "arc_to_blade_dist_px": null,
+   "cross_point": null,
+   "crotch_box_weapon_px_front": 72,
+   "feet_bottom": 736,
+   "foot_sep_px": 85.0,
+   "shoulder_dy_twist_px": -9.0,
+   "head_dx": -5.7,
+   "hip_dx": 2.8,
+   "recon_exact_master": true,
+   "recon_exact_cell": true,
+   "off_palette_px": 0,
+   "purple_px": 3414,
+   "purple_outside_scarf_px": 0,
+   "purple_pct": 3.59,
+   "halo_px": 1467,
+   "halo_colours": [
+    "#92662c",
+    "#b26d1c",
+    "#c4903e",
+    "#e39539",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "semi_alpha_px": 0
+  }
+ },
+ "portraits": {
+  "elyra_expr01_cold-android": {
+   "stage": "H0 full",
+   "halo_px": 5359,
+   "halo_colours": [
+    "#92662c",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "halo_interior_opaque_px": 0,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "scarf_colours_present": [
+    "#5e3b7b",
+    "#3a2252",
+    "#2b1843"
+   ],
+   "skin_colours_present": [
+    "#fadbc0",
+    "#fde2ca",
+    "#d7a685"
+   ],
+   "eye_colours_present": [
+    "#cd1e2c",
+    "#7a0a16"
+   ],
+   "iris_solid_px": 516,
+   "iris_dark_crescent_px": 186,
+   "hairline_dark_blob_px": 0,
+   "mouth_dark_px": 0,
+   "off_palette_px": 0,
+   "recon_exact_master": true,
+   "recon_exact_runtime": true
+  },
+  "elyra_expr02_curious": {
+   "stage": "H1 hairline",
+   "halo_px": 5040,
+   "halo_colours": [
+    "#92662c",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "halo_interior_opaque_px": 0,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "scarf_colours_present": [
+    "#5e3b7b",
+    "#3a2252",
+    "#2b1843"
+   ],
+   "skin_colours_present": [
+    "#fadbc0",
+    "#fde2ca",
+    "#d7a685"
+   ],
+   "eye_colours_present": [
+    "#cd1e2c",
+    "#7a0a16"
+   ],
+   "iris_solid_px": 516,
+   "iris_dark_crescent_px": 324,
+   "hairline_dark_blob_px": 0,
+   "mouth_dark_px": 0,
+   "off_palette_px": 0,
+   "recon_exact_master": true,
+   "recon_exact_runtime": true
+  },
+  "elyra_expr03_gentle": {
+   "stage": "H2 cracked",
+   "halo_px": 4777,
+   "halo_colours": [
+    "#92662c",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "halo_interior_opaque_px": 0,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "scarf_colours_present": [
+    "#5e3b7b",
+    "#3a2252",
+    "#2b1843"
+   ],
+   "skin_colours_present": [
+    "#fadbc0",
+    "#fde2ca",
+    "#d7a685"
+   ],
+   "eye_colours_present": [
+    "#cd1e2c",
+    "#7a0a16"
+   ],
+   "iris_solid_px": 492,
+   "iris_dark_crescent_px": 66,
+   "hairline_dark_blob_px": 0,
+   "mouth_dark_px": 0,
+   "off_palette_px": 0,
+   "recon_exact_master": true,
+   "recon_exact_runtime": true
+  },
+  "elyra_expr04_hurt": {
+   "stage": "H2/H3 chip",
+   "halo_px": 4451,
+   "halo_colours": [
+    "#92662c",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "halo_interior_opaque_px": 0,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "scarf_colours_present": [
+    "#5e3b7b",
+    "#3a2252",
+    "#2b1843"
+   ],
+   "skin_colours_present": [
+    "#fadbc0",
+    "#fde2ca",
+    "#d7a685"
+   ],
+   "eye_colours_present": [
+    "#cd1e2c",
+    "#7a0a16"
+   ],
+   "iris_solid_px": 508,
+   "iris_dark_crescent_px": 104,
+   "hairline_dark_blob_px": 0,
+   "mouth_dark_px": 0,
+   "off_palette_px": 0,
+   "recon_exact_master": true,
+   "recon_exact_runtime": true
+  },
+  "elyra_expr05_determined": {
+   "stage": "H3 segment missing",
+   "halo_px": 3849,
+   "halo_colours": [
+    "#92662c",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "halo_interior_opaque_px": 79,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "scarf_colours_present": [
+    "#5e3b7b",
+    "#3a2252",
+    "#2b1843"
+   ],
+   "skin_colours_present": [
+    "#fadbc0",
+    "#fde2ca",
+    "#d7a685"
+   ],
+   "eye_colours_present": [
+    "#cd1e2c",
+    "#7a0a16"
+   ],
+   "iris_solid_px": 516,
+   "iris_dark_crescent_px": 210,
+   "hairline_dark_blob_px": 0,
+   "mouth_dark_px": 0,
+   "off_palette_px": 0,
+   "recon_exact_master": true,
+   "recon_exact_runtime": true
+  },
+  "elyra_expr06_wonder": {
+   "stage": "H3 fractured",
+   "halo_px": 3857,
+   "halo_colours": [
+    "#92662c",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "halo_interior_opaque_px": 0,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "scarf_colours_present": [
+    "#5e3b7b",
+    "#3a2252",
+    "#2b1843"
+   ],
+   "skin_colours_present": [
+    "#fadbc0",
+    "#fde2ca",
+    "#d7a685"
+   ],
+   "eye_colours_present": [
+    "#cd1e2c",
+    "#7a0a16"
+   ],
+   "iris_solid_px": 516,
+   "iris_dark_crescent_px": 332,
+   "hairline_dark_blob_px": 0,
+   "mouth_dark_px": 0,
+   "off_palette_px": 0,
+   "recon_exact_master": true,
+   "recon_exact_runtime": true
+  },
+  "elyra_expr07_grief": {
+   "stage": "H3/H4 half",
+   "halo_px": 2765,
+   "halo_colours": [
+    "#92662c",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "halo_interior_opaque_px": 0,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "scarf_colours_present": [
+    "#5e3b7b",
+    "#3a2252",
+    "#2b1843"
+   ],
+   "skin_colours_present": [
+    "#fadbc0",
+    "#fde2ca",
+    "#d7a685"
+   ],
+   "eye_colours_present": [
+    "#cd1e2c",
+    "#7a0a16"
+   ],
+   "iris_solid_px": 514,
+   "iris_dark_crescent_px": 116,
+   "hairline_dark_blob_px": 0,
+   "mouth_dark_px": 0,
+   "off_palette_px": 0,
+   "recon_exact_master": true,
+   "recon_exact_runtime": true
+  },
+  "elyra_expr08_human-smile": {
+   "stage": "H4 broken/gone",
+   "halo_px": 708,
+   "halo_colours": [
+    "#92662c",
+    "#f6ab1b",
+    "#ffcc28"
+   ],
+   "halo_interior_opaque_px": 0,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "scarf_colours_present": [
+    "#5e3b7b",
+    "#3a2252",
+    "#2b1843"
+   ],
+   "skin_colours_present": [
+    "#fadbc0",
+    "#fde2ca",
+    "#d7a685"
+   ],
+   "eye_colours_present": [
+    "#cd1e2c",
+    "#7a0a16"
+   ],
+   "iris_solid_px": 516,
+   "iris_dark_crescent_px": 304,
+   "hairline_dark_blob_px": 0,
+   "mouth_dark_px": 0,
+   "off_palette_px": 0,
+   "recon_exact_master": true,
+   "recon_exact_runtime": true
+  },
+  "canonical_h0_full": {
+   "halo_px": 5359
+  },
+  "canonical_h1_hairline": {
+   "halo_px": 5040
+  },
+  "canonical_h2_cracked": {
+   "halo_px": 4777
+  },
+  "canonical_h3_fractured": {
+   "halo_px": 3857
+  },
+  "canonical_h4_broken": {
+   "halo_px": 708
+  }
+ },
+ "failures": [],
+ "summary": {
+  "attack_frames": 48,
+  "portraits": 8,
+  "palette": "elyra-cycle22-a canonical (exact copy, re-snapped)",
+  "blade_len_px": 80,
+  "blade_len_cycle22_px": 132,
+  "min_finger_over_grip_px": 940,
+  "max_arm_torso_gap_px": 0.0,
+  "detached_weapon_px_total": 0,
+  "arc_frames": 16,
+  "arc_to_blade_dist_max_px": 0.0,
+  "cross_point_y_range_all_dirs": [
+   250.7,
+   310.8
+  ],
+  "cross_point_y_max_all_dirs": 310.8,
+  "crotch_box_weapon_px_f4_front_total": 0,
+  "twist_shoulder_dy_abs_max_px": 28.2,
+  "lunge_head_minus_hip_dx_e_f2": 43.3,
+  "feet_bottom_range": [
+   718,
+   736
+  ],
+  "recon_exact_master": 48,
+  "recon_exact_cell": 48,
+  "off_palette_px_total": 0,
+  "purple_outside_scarf_px_total": 0,
+  "purple_pct_max": 12.52,
+  "halo_colours_attack": [
+   "#92662c",
+   "#b26d1c",
+   "#c4903e",
+   "#e39539",
+   "#f6ab1b",
+   "#ffcc28"
+  ],
+  "portrait_halo_interior_opaque_max": 79,
+  "failures": []
+ }
+}
