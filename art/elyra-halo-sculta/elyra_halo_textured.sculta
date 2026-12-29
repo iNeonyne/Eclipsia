@@ -1,0 +1,21 @@
+# Elyra halo, TEXTURED candidate (Sculta only) — same geometry/proportions as elyra_halo_grey.sculta
+# Gold material with emissive glow via mat(...,metallic=,roughness=,emissive=) — supported in Sculta 0.6.0 spec.
+# Thin flattened elliptical ring, forward tilt, 4-point star ornaments at cardinal points.
+# Outer width 0.244 m, band ~0.014 wide x 0.009 thick.
+halo_ring = torus(0.116,0.0055) | scale(1.0,0.94,0.72) | rot(14,0,0) | mat("halo_ring",color=(0.92,0.64,0.18),metallic=0.9,roughness=0.28,emissive=(0.38,0.20,0.03))
+# front star (front = -Y, lowest point of tilted ring)
+star_f_up = cone(0.011,0.0008,0.022) | scale(0.62,0.38,1.0) | move(0,-0.104,-0.016) | mat("star_f_up",color=(1.0,0.76,0.30),metallic=0.85,roughness=0.22,emissive=(0.55,0.32,0.06))
+star_f_dn = cone(0.0008,0.011,0.020) | scale(0.62,0.38,1.0) | move(0,-0.104,-0.036) | mat("star_f_dn",color=(1.0,0.76,0.30),metallic=0.85,roughness=0.22,emissive=(0.55,0.32,0.06))
+star_f_c = ellipsoid(0.008,0.005,0.010) | move(0,-0.104,-0.026) | mat("star_f_c",color=(1.0,0.76,0.30),metallic=0.85,roughness=0.22,emissive=(0.55,0.32,0.06))
+# back star
+star_b_up = cone(0.011,0.0008,0.022) | scale(0.62,0.38,1.0) | move(0,0.104,0.036) | mat("star_b_up",color=(1.0,0.76,0.30),metallic=0.85,roughness=0.22,emissive=(0.55,0.32,0.06))
+star_b_dn = cone(0.0008,0.011,0.020) | scale(0.62,0.38,1.0) | move(0,0.104,0.016) | mat("star_b_dn",color=(1.0,0.76,0.30),metallic=0.85,roughness=0.22,emissive=(0.55,0.32,0.06))
+star_b_c = ellipsoid(0.008,0.005,0.010) | move(0,0.104,0.026) | mat("star_b_c",color=(1.0,0.76,0.30),metallic=0.85,roughness=0.22,emissive=(0.55,0.32,0.06))
+# left star
+star_l_up = cone(0.010,0.0008,0.022) | scale(0.38,0.62,1.0) | move(-0.116,0,0.009) | mat("star_l_up",color=(1.0,0.76,0.30),metallic=0.85,roughness=0.22,emissive=(0.55,0.32,0.06))
+star_l_dn = cone(0.0008,0.010,0.020) | scale(0.38,0.62,1.0) | move(-0.116,0,-0.009) | mat("star_l_dn",color=(1.0,0.76,0.30),metallic=0.85,roughness=0.22,emissive=(0.55,0.32,0.06))
+star_l_c = ellipsoid(0.005,0.008,0.009) | move(-0.116,0,0) | mat("star_l_c",color=(1.0,0.76,0.30),metallic=0.85,roughness=0.22,emissive=(0.55,0.32,0.06))
+# right star
+star_r_up = cone(0.010,0.0008,0.022) | scale(0.38,0.62,1.0) | move(0.116,0,0.009) | mat("star_r_up",color=(1.0,0.76,0.30),metallic=0.85,roughness=0.22,emissive=(0.55,0.32,0.06))
+star_r_dn = cone(0.0008,0.010,0.020) | scale(0.38,0.62,1.0) | move(0.116,0,-0.009) | mat("star_r_dn",color=(1.0,0.76,0.30),metallic=0.85,roughness=0.22,emissive=(0.55,0.32,0.06))
+star_r_c = ellipsoid(0.005,0.008,0.009) | move(0.116,0,0) | mat("star_r_c",color=(1.0,0.76,0.30),metallic=0.85,roughness=0.22,emissive=(0.55,0.32,0.06))

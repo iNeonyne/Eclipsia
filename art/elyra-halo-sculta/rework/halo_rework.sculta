@@ -1,0 +1,17 @@
+# Elyra halo REWORK candidate (Sculta only, app #2) — vs turnaround ref 1000536621_11_a16i.jpg
+# Fixes vs previous: ONE small upright 4-point star ON ring at back/top point (was 4 oversized
+# double-ended stars above+below), 3 tiny thorn spikes at front/left/right cardinal points,
+# nothing protrudes below ring, tilt 14->20 deg, smooth ring (96 segs, no top faceting),
+# all unioned into ONE part / one material (was 13 parts, 5856 tris).
+# Ring outer diameter 0.240 m (R=0.116 + tube r=0.004), tube diameter 0.008 m.
+# Tilt rot(20,0,0): back edge (+Y) high, front (-Y) low, shallow ellipse from front.
+# Back cardinal point on tilted ring: (0, 0.1090, 0.0397). Front: (0,-0.1090,-0.0397). Sides: (+/-0.116,0,0).
+_ring = torus(0.116,0.004,segs=96,rings=12) | rot(20,0,0)
+# Star: flat 4-point sparkle extruded in XZ plane (upright, faces front/back), 0.028 tall x 0.014 wide,
+# 0.0035 thick. Centre 0.011 above back ring point so lower point embeds in tube, tip above ring.
+_star = extrude2d([(0,0.014),(0.0028,0.0028),(0.007,0),(0.0028,-0.0028),(0,-0.014),(-0.0028,-0.0028),(-0.007,0),(-0.0028,0.0028)],-0.00175,0.00175,plane="xz") | move(0,0.1090,0.0507)
+# Tiny thorns: upright cones h=0.011, base embedded in tube, tip ~0.009 above ring centreline.
+_thorn_f = cone(0.0028,0.0003,0.011,segs=10) | move(0,-0.1090,-0.0362)
+_thorn_l = cone(0.0028,0.0003,0.011,segs=10) | move(-0.116,0,0.0035)
+_thorn_r = cone(0.0028,0.0003,0.011,segs=10) | move(0.116,0,0.0035)
+halo = _ring | add(_star) | add(_thorn_f) | add(_thorn_l) | add(_thorn_r) | smooth(35) | mat("halo_gold",color=(0.80,0.58,0.24),metallic=0.9,roughness=0.28,emissive=(0.22,0.12,0.02))

@@ -1,0 +1,10 @@
+# Elyra halo THICK tube candidate (Sculta) — user: halo too thin.
+# Tube diameter 0.008 -> 0.013 m (+62%), major radius adjusted so outer
+# diameter stays 0.240 m. Tilt 20 deg, 1 star + 3 thorns scaled to match.
+# Improved antique-gold material kept. Material-only, no maps.
+_ring = torus(0.1135,0.0065,segs=96,rings=16) | rot(20,0,0)
+_star = extrude2d([(0,0.016),(0.0032,0.0032),(0.008,0),(0.0032,-0.0032),(0,-0.016),(-0.0032,-0.0032),(-0.008,0),(-0.0032,0.0032)],-0.0025,0.0025,plane="xz") | move(0,0.1067,0.0496)
+_thorn_f = cone(0.004,0.0004,0.013,segs=10) | move(0,-0.1067,-0.0354)
+_thorn_l = cone(0.004,0.0004,0.013,segs=10) | move(-0.1135,0,0.0034)
+_thorn_r = cone(0.004,0.0004,0.013,segs=10) | move(0.1135,0,0.0034)
+halo = _ring | add(_star) | add(_thorn_f) | add(_thorn_l) | add(_thorn_r) | smooth(35) | mat("halo_gold",color=(0.72,0.55,0.29),metallic=0.9,roughness=0.35,emissive=(0.18,0.10,0.02))

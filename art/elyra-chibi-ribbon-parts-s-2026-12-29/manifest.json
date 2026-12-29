@@ -1,0 +1,341 @@
+{
+  "character": "Elyra chibi chained-ribbon cape, S direction",
+  "status": "candidate only, not final/rig-ready",
+  "master_canvas": [
+    512,
+    768
+  ],
+  "ground_pivot": [
+    256,
+    744
+  ],
+  "direction": "S (front); mirror for SW/W/NW from SE/E/NE when authored",
+  "source": "chained-ribbon directions concept front figure; pack34 atlas was bell-cape source only",
+  "parts": [
+    {
+      "index": 1,
+      "name": "cape_ribbon_left",
+      "file": "parts/01_cape_ribbon_left.png",
+      "bone": "cape_l",
+      "draw_order": 1,
+      "rect_master": [
+        117,
+        376,
+        209,
+        714
+      ],
+      "pivot_master": [
+        182,
+        402
+      ],
+      "pivot_in_part": [
+        65,
+        26
+      ],
+      "size": [
+        92,
+        338
+      ]
+    },
+    {
+      "index": 2,
+      "name": "cape_ribbon_right",
+      "file": "parts/02_cape_ribbon_right.png",
+      "bone": "cape_r",
+      "draw_order": 2,
+      "rect_master": [
+        310,
+        386,
+        405,
+        711
+      ],
+      "pivot_master": [
+        338,
+        412
+      ],
+      "pivot_in_part": [
+        28,
+        26
+      ],
+      "size": [
+        95,
+        325
+      ]
+    },
+    {
+      "index": 3,
+      "name": "leg_left",
+      "file": "parts/03_leg_left.png",
+      "bone": "upleg_l",
+      "draw_order": 3,
+      "rect_master": [
+        168,
+        492,
+        260,
+        726
+      ],
+      "pivot_master": [
+        214,
+        532
+      ],
+      "pivot_in_part": [
+        46,
+        40
+      ],
+      "size": [
+        92,
+        234
+      ]
+    },
+    {
+      "index": 4,
+      "name": "leg_right",
+      "file": "parts/04_leg_right.png",
+      "bone": "upleg_r",
+      "draw_order": 4,
+      "rect_master": [
+        257,
+        492,
+        349,
+        727
+      ],
+      "pivot_master": [
+        301,
+        532
+      ],
+      "pivot_in_part": [
+        44,
+        40
+      ],
+      "size": [
+        92,
+        235
+      ]
+    },
+    {
+      "index": 5,
+      "name": "torso",
+      "file": "parts/05_torso.png",
+      "bone": "spine",
+      "draw_order": 5,
+      "rect_master": [
+        180,
+        378,
+        339,
+        659
+      ],
+      "pivot_master": [
+        256,
+        502
+      ],
+      "pivot_in_part": [
+        76,
+        124
+      ],
+      "size": [
+        159,
+        281
+      ]
+    },
+    {
+      "index": 6,
+      "name": "upper_arm_left",
+      "file": "parts/06_upper_arm_left.png",
+      "bone": "arm_l",
+      "draw_order": 6,
+      "rect_master": [
+        146,
+        393,
+        211,
+        503
+      ],
+      "pivot_master": [
+        186,
+        428
+      ],
+      "pivot_in_part": [
+        40,
+        35
+      ],
+      "size": [
+        65,
+        110
+      ]
+    },
+    {
+      "index": 7,
+      "name": "upper_arm_right",
+      "file": "parts/07_upper_arm_right.png",
+      "bone": "arm_r",
+      "draw_order": 7,
+      "rect_master": [
+        312,
+        420,
+        373,
+        503
+      ],
+      "pivot_master": [
+        342,
+        452
+      ],
+      "pivot_in_part": [
+        30,
+        32
+      ],
+      "size": [
+        61,
+        83
+      ]
+    },
+    {
+      "index": 8,
+      "name": "glove_left",
+      "file": "parts/08_glove_left.png",
+      "bone": "forearm_l",
+      "draw_order": 8,
+      "rect_master": [
+        124,
+        446,
+        209,
+        585
+      ],
+      "pivot_master": [
+        176,
+        480
+      ],
+      "pivot_in_part": [
+        52,
+        34
+      ],
+      "size": [
+        85,
+        139
+      ]
+    },
+    {
+      "index": 9,
+      "name": "glove_right",
+      "file": "parts/09_glove_right.png",
+      "bone": "forearm_r",
+      "draw_order": 9,
+      "rect_master": [
+        318,
+        446,
+        392,
+        585
+      ],
+      "pivot_master": [
+        350,
+        480
+      ],
+      "pivot_in_part": [
+        32,
+        34
+      ],
+      "size": [
+        74,
+        139
+      ]
+    },
+    {
+      "index": 10,
+      "name": "scarf_tail",
+      "file": "parts/10_scarf_tail.png",
+      "bone": "scarf_tail",
+      "draw_order": 10,
+      "rect_master": [
+        292,
+        378,
+        371,
+        495
+      ],
+      "pivot_master": [
+        322,
+        406
+      ],
+      "pivot_in_part": [
+        30,
+        28
+      ],
+      "size": [
+        79,
+        117
+      ]
+    },
+    {
+      "index": 11,
+      "name": "scarf_wrap",
+      "file": "parts/11_scarf_wrap.png",
+      "bone": "neck",
+      "draw_order": 11,
+      "rect_master": [
+        165,
+        348,
+        350,
+        439
+      ],
+      "pivot_master": [
+        256,
+        362
+      ],
+      "pivot_in_part": [
+        91,
+        14
+      ],
+      "size": [
+        185,
+        91
+      ]
+    },
+    {
+      "index": 12,
+      "name": "head",
+      "file": "parts/12_head.png",
+      "bone": "head",
+      "draw_order": 12,
+      "rect_master": [
+        106,
+        112,
+        407,
+        369
+      ],
+      "pivot_master": [
+        256,
+        338
+      ],
+      "pivot_in_part": [
+        150,
+        226
+      ],
+      "size": [
+        301,
+        257
+      ]
+    },
+    {
+      "index": 13,
+      "name": "halo",
+      "file": "parts/13_halo.png",
+      "bone": "halo",
+      "draw_order": 13,
+      "rect_master": [
+        157,
+        50,
+        348,
+        138
+      ],
+      "pivot_master": [
+        256,
+        112
+      ],
+      "pivot_in_part": [
+        99,
+        62
+      ],
+      "size": [
+        191,
+        88
+      ]
+    }
+  ]
+}

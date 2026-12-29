@@ -1,0 +1,10 @@
+# Elyra halo THICK Marmor FIXED to match Sculta look. Candidate only.
+# Fixes: torus segs=96 rings=24 (was default low), unioned 1 part + smooth(35)
+# (was 5 flat-shaded parts, striations), brighter gold + lower metallic
+# (Marmor sRGB/render darkens same values vs Sculta), render 1024 (was 512).
+_ring = torus(0.1135,0.0065,segs=96,rings=24) | rot(20,0,0)
+_star = extrude2d([(0,0.016),(0.0032,0.0032),(0.008,0),(0.0032,-0.0032),(0,-0.016),(-0.0032,-0.0032),(-0.008,0),(-0.0032,0.0032)],-0.0025,0.0025) | rot(90,0,0) | move(0,0.1067,0.0496)
+_thorn_f = cone(0.004,0.0004,0.013,segs=10) | move(0,-0.1067,-0.0354)
+_thorn_l = cone(0.004,0.0004,0.013,segs=10) | move(-0.1135,0,0.0034)
+_thorn_r = cone(0.004,0.0004,0.013,segs=10) | move(0.1135,0,0.0034)
+halo = _ring | add(_star) | add(_thorn_f) | add(_thorn_l) | add(_thorn_r) | smooth(35) | mat("halo_gold",color=(0.85,0.66,0.34),metallic=0.65,roughness=0.30,emissive=(0.25,0.15,0.03))

@@ -1,0 +1,3 @@
+ring = torus(0.110,0.006) | scale(1,0.92,1) | rot(18,0,0) | smart_mat("gold", age=0, wear=0, dirt=0, scratches=0) | paint("#D98A1F", emissive="#B35C00", amount=0.18)
+finial = cone(0.010,0.001,0.030,segs=4) | rot(18,0,45) | move(0,-0.096,0.036) | smart_mat("gold", age=0, wear=0, dirt=0, scratches=0) | paint("#D98A1F", emissive="#B35C00", amount=0.18)
+bake(resolution=1024)

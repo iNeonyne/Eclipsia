@@ -1,0 +1,246 @@
+{
+  "cell": [
+    512,
+    768
+  ],
+  "pivot_in_cell": [
+    256,
+    744
+  ],
+  "baseline_y": 744,
+  "target_height_px": 700,
+  "directions": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "authored": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N"
+  ],
+  "mirrored": {
+    "NW": "NE",
+    "W": "E",
+    "SW": "SE"
+  },
+  "source": "user-supplied 5-view pixel chibi sheet workspace/user/files/1000536793_35_sc5o.png, dark background keyed",
+  "status": "candidate only, not final/rig-ready, Gate 1A 0/18, no animation frames",
+  "cells": [
+    {
+      "index": 1,
+      "direction": "S",
+      "mirror_of": null,
+      "file": "cells/1_S_512x768.png",
+      "rect_in_sheet": [
+        0,
+        0,
+        512,
+        768
+      ],
+      "pivot_in_sheet": [
+        256,
+        744
+      ],
+      "pivot_in_cell": [
+        256,
+        744
+      ],
+      "figure_bbox_in_cell": [
+        113,
+        44,
+        287,
+        700
+      ]
+    },
+    {
+      "index": 2,
+      "direction": "SE",
+      "mirror_of": null,
+      "file": "cells/2_SE_512x768.png",
+      "rect_in_sheet": [
+        512,
+        0,
+        512,
+        768
+      ],
+      "pivot_in_sheet": [
+        768,
+        744
+      ],
+      "pivot_in_cell": [
+        256,
+        744
+      ],
+      "figure_bbox_in_cell": [
+        122,
+        44,
+        262,
+        700
+      ]
+    },
+    {
+      "index": 3,
+      "direction": "E",
+      "mirror_of": null,
+      "file": "cells/3_E_512x768.png",
+      "rect_in_sheet": [
+        1024,
+        0,
+        512,
+        768
+      ],
+      "pivot_in_sheet": [
+        1280,
+        744
+      ],
+      "pivot_in_cell": [
+        256,
+        744
+      ],
+      "figure_bbox_in_cell": [
+        146,
+        44,
+        220,
+        700
+      ]
+    },
+    {
+      "index": 4,
+      "direction": "NE",
+      "mirror_of": null,
+      "file": "cells/4_NE_512x768.png",
+      "rect_in_sheet": [
+        1536,
+        0,
+        512,
+        768
+      ],
+      "pivot_in_sheet": [
+        1792,
+        744
+      ],
+      "pivot_in_cell": [
+        256,
+        744
+      ],
+      "figure_bbox_in_cell": [
+        118,
+        44,
+        264,
+        700
+      ]
+    },
+    {
+      "index": 5,
+      "direction": "N",
+      "mirror_of": null,
+      "file": "cells/5_N_512x768.png",
+      "rect_in_sheet": [
+        2048,
+        0,
+        512,
+        768
+      ],
+      "pivot_in_sheet": [
+        2304,
+        744
+      ],
+      "pivot_in_cell": [
+        256,
+        744
+      ],
+      "figure_bbox_in_cell": [
+        124,
+        44,
+        265,
+        700
+      ]
+    },
+    {
+      "index": 6,
+      "direction": "NW",
+      "mirror_of": "NE",
+      "file": "cells/6_NW_512x768.png",
+      "rect_in_sheet": [
+        2560,
+        0,
+        512,
+        768
+      ],
+      "pivot_in_sheet": [
+        2816,
+        744
+      ],
+      "pivot_in_cell": [
+        256,
+        744
+      ],
+      "figure_bbox_in_cell": [
+        131,
+        44,
+        264,
+        700
+      ]
+    },
+    {
+      "index": 7,
+      "direction": "W",
+      "mirror_of": "E",
+      "file": "cells/7_W_512x768.png",
+      "rect_in_sheet": [
+        3072,
+        0,
+        512,
+        768
+      ],
+      "pivot_in_sheet": [
+        3328,
+        744
+      ],
+      "pivot_in_cell": [
+        256,
+        744
+      ],
+      "figure_bbox_in_cell": [
+        147,
+        44,
+        220,
+        700
+      ]
+    },
+    {
+      "index": 8,
+      "direction": "SW",
+      "mirror_of": "SE",
+      "file": "cells/8_SW_512x768.png",
+      "rect_in_sheet": [
+        3584,
+        0,
+        512,
+        768
+      ],
+      "pivot_in_sheet": [
+        3840,
+        744
+      ],
+      "pivot_in_cell": [
+        256,
+        744
+      ],
+      "figure_bbox_in_cell": [
+        129,
+        44,
+        262,
+        700
+      ]
+    }
+  ]
+}

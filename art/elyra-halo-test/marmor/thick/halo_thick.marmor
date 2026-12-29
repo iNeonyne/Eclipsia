@@ -1,0 +1,8 @@
+# Elyra halo THICK moved Sculta -> Marmor, same spec/material. Candidate only.
+# Outer dia 0.240 m, tube dia 0.013 m, tilt 20 deg, 1 star + 3 thorns.
+# Material identical to Sculta thick: color (0.72,0.55,0.29) metallic 0.9 roughness 0.35 emissive (0.18,0.10,0.02)
+ring = torus(0.1135,0.0065) | rot(20,0,0) | mat("halo_gold",color=(0.72,0.55,0.29),metallic=0.9,roughness=0.35,emissive=(0.18,0.10,0.02))
+star = extrude2d([(0,0.016),(0.0032,0.0032),(0.008,0),(0.0032,-0.0032),(0,-0.016),(-0.0032,-0.0032),(-0.008,0),(-0.0032,0.0032)],-0.0025,0.0025) | rot(90,0,0) | move(0,0.1067,0.0496) | mat("halo_gold",color=(0.72,0.55,0.29),metallic=0.9,roughness=0.35,emissive=(0.18,0.10,0.02))
+thorn_f = cone(0.004,0.0004,0.013,segs=10) | move(0,-0.1067,-0.0354) | mat("halo_gold",color=(0.72,0.55,0.29),metallic=0.9,roughness=0.35,emissive=(0.18,0.10,0.02))
+thorn_l = cone(0.004,0.0004,0.013,segs=10) | move(-0.1135,0,0.0034) | mat("halo_gold",color=(0.72,0.55,0.29),metallic=0.9,roughness=0.35,emissive=(0.18,0.10,0.02))
+thorn_r = cone(0.004,0.0004,0.013,segs=10) | move(0.1135,0,0.0034) | mat("halo_gold",color=(0.72,0.55,0.29),metallic=0.9,roughness=0.35,emissive=(0.18,0.10,0.02))

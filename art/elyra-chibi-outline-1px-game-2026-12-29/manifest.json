@@ -1,0 +1,78 @@
+{
+  "cell": [
+    108,
+    162
+  ],
+  "pivot_in_cell": [
+    54,
+    157
+  ],
+  "baseline_y": 157,
+  "figure_height_px_incl_outline": 149,
+  "directions": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "outline": {
+    "color_rgba": [
+      26,
+      10,
+      48,
+      255
+    ],
+    "width_px_at_game_size": 1,
+    "note": "exactly 1px external band (3x3 dilation minus mask) at native game size; replaces 6px master outline"
+  },
+  "layers_order": [
+    "0_shadow",
+    "1_dash_afterimage_S",
+    "2_body_outline1px_8dir",
+    "3_weapon_daggers_separate",
+    "4_vfx_slash_arc_separate"
+  ],
+  "layers_note": "weapon/VFX/shadow separate, never baked into body; weapon not in idle",
+  "animation": {
+    "walk": {
+      "frames": 6,
+      "ms_per_frame": 120,
+      "rows": [
+        "S",
+        "SE",
+        "E",
+        "NE",
+        "N",
+        "NW",
+        "W",
+        "SW"
+      ],
+      "sheet": "anim/elyra_chibi_walk_8dir_6frames_108x162.png",
+      "S_row": "anim/S_walk_6frames_108x162.png",
+      "S_preview_gif": "anim/S_walk_preview.gif"
+    },
+    "run": {
+      "frames": 8,
+      "ms_per_frame": 80,
+      "rows": [
+        "S",
+        "SE",
+        "E",
+        "NE",
+        "N",
+        "NW",
+        "W",
+        "SW"
+      ],
+      "sheet": "anim/elyra_chibi_run_8dir_8frames_108x162.png",
+      "S_row": "anim/S_run_8frames_108x162.png",
+      "S_preview_gif": "anim/S_run_preview.gif"
+    }
+  },
+  "method": "procedural whole-sprite bob/sway/rotation/squash + lower-body shift; NOT true limb redraw",
+  "status": "candidate only, not final, Gate 1A 0/18"
+}

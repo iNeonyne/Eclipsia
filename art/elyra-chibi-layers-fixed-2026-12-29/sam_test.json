@@ -1,0 +1,18 @@
+{
+  "model": "MobileSAM vit_t",
+  "weights_mb": 39,
+  "load_s": 16.49,
+  "cape": {
+    "score": 0.968,
+    "mask_px": 3944,
+    "ref_px": 1954,
+    "iou": 0.484
+  },
+  "scarf": {
+    "score": 0.938,
+    "mask_px": 1188,
+    "ref_px": 603,
+    "iou": 0.472
+  },
+  "note": "smoke only; SAM masks not used to overwrite layers (OpenCV fixes applied)"
+}
