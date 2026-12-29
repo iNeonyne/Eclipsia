@@ -85,6 +85,14 @@ class AssetManifestTest(unittest.TestCase):
                               "--repo-root", str(self.repo))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_verify_empty_manifest_says_no_assets_verified(self):
+        self.manifest.parent.mkdir(parents=True, exist_ok=True)
+        self.manifest.write_text("")
+        result = self.run_cli("verify", "--repo-root", str(self.repo))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("0 manifest row(s)", result.stdout)
+        self.assertIn("no assets verified", result.stdout)
+
     def test_verify_detects_tampered_bytes(self):
         path = self.write_asset("art/a.png", b"original")
         self.add("art/a.png")

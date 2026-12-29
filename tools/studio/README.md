@@ -19,6 +19,9 @@ The validator checks that the operating contract is present and linked from the 
 python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra
 python3 tools/studio/sprite_validator.py <master.png> --tier elyra \
   --elyra-final --palette studio/evidence/elyra-final-cycle15/validator/elyra-shared-128.json
+# MC-ready group: composite + all six layer files in one invocation
+python3 tools/studio/sprite_validator.py --tier elyra --mc-ready \
+  --palette <shared-128.json> <composite.png> <layers-dir>/*.png
 python3 -m unittest tools/studio/tests/test_sprite_validator.py
 ```
 
@@ -29,7 +32,21 @@ membership (`--palette`/`--max-colours`). `--elyra-final` is the
 cycle-15 Elyra lock: 512×768 master, exactly-128 shared palette,
 purple scarf/lining, blue spine core back-only, no idle crystals,
 no ear layers (pixel-level ear/scarf placement and look remain
-Neonyne's verdict). Contract: `workflows/121-hd2d-sprite-cast-contract.md`;
+Neonyne's verdict). `--layers` checks true separate layers
+(body/scarf-skirt/halo/core/weapon/effects, layer-token filenames
+on the composite canvas; core/weapon/effects may be transparent
+where hidden) as layers — not as bodies — requires all six per
+group, and verifies exact recomposite against a supplied
+composite (no composite = recomposite NOT RUN). `--mc-ready`
+(121 cycle-21) implies `--elyra-final --layers` and adds:
+transparent frame/no stray alpha/semi only at the silhouette
+edge, halo thin ring with transparent interior (a detached halo
+ring is not a floating crystal; a filled gold disc FAILs),
+idle/standing feet anchor at the design target, purple <15%,
+and palette membership including semi edge RGB. A validator PASS
+is one done-leg only; artist review, integration and Neonyne's
+look verdict are separate. Pixel Snapper is banned (PB-D13);
+Unfaker is allowed. Contract: `workflows/121-hd2d-sprite-cast-contract.md`;
 production route: `workflows/02-blender-character.md`.
 
 ## Create a ticket

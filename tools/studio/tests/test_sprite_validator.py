@@ -401,5 +401,158 @@ class ElyraFinalCycle15Test(unittest.TestCase):
         self.assertIn("512x768", out.stdout)
 
 
+class McReadyLayersTest(unittest.TestCase):
+    """121 cycle-21 MC-ready: transparent frame, halo interior,
+    true separate layers + exact recomposite, feet anchor,
+    palette incl. semi edge. Maker tests, not QC."""
+
+    GOLD = (240, 180, 60)
+    COLOURS = [(240, 240, 240), (90, 50, 170), (200, 30, 30),
+               (30, 80, 200), GOLD]
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        colours = self.COLOURS + [(i, i, i) for i in range(123)]
+        assert len(set(colours)) == 128
+        self.palette_path = os.path.join(self.dir.name, "pal.json")
+        with open(self.palette_path, "w") as fh:
+            json.dump(["#%02x%02x%02x" % c for c in colours], fh)
+        self.palette = sv.load_palette(self.palette_path)
+
+    def layer_images(self, halo_filled=False, feet_bottom=735):
+        body = Image.new("RGBA", (512, 768), (0, 0, 0, 0))
+        d = ImageDraw.Draw(body)
+        d.rectangle((200, 120, 311, feet_bottom), fill=(240, 240, 240, 255))
+        d.rectangle((230, 130, 245, 140), fill=(200, 30, 30, 255))
+        d.rectangle((200, 400, 311, feet_bottom), fill=(60, 60, 60, 255))
+        scarf = Image.new("RGBA", (512, 768), (0, 0, 0, 0))
+        ImageDraw.Draw(scarf).rectangle(
+            (220, 180, 291, 260), fill=(90, 50, 170, 255))
+        halo = Image.new("RGBA", (512, 768), (0, 0, 0, 0))
+        hd = ImageDraw.Draw(halo)
+        if halo_filled:
+            hd.ellipse((196, 20, 315, 109), fill=self.GOLD + (255,))
+        else:
+            hd.ellipse((196, 20, 315, 109), outline=self.GOLD + (255,),
+                       width=6)
+        empty = Image.new("RGBA", (512, 768), (0, 0, 0, 0))
+        return {"body": body, "scarf": scarf, "halo": halo,
+                "core": empty.copy(), "weapon": empty.copy(),
+                "effects": empty.copy()}
+
+    def write_group(self, stem="elyra_idle_s_f0", **kw):
+        layers = self.layer_images(**kw)
+        paths = {}
+        for name, im in layers.items():
+            p = os.path.join(self.dir.name, f"{stem}_{name}_512x768.png")
+            im.save(p)
+            paths[name] = p
+        canvas = Image.new("RGBA", (512, 768), (0, 0, 0, 0))
+        for name in ("body", "core", "scarf", "halo", "weapon",
+                     "effects"):
+            canvas.alpha_composite(layers[name])
+        comp = os.path.join(self.dir.name, f"{stem}_512x768.png")
+        canvas.save(comp)
+        return comp, paths
+
+    def run_mc(self, *paths):
+        return subprocess.run(
+            [sys.executable, VALIDATOR, "--tier", "elyra",
+             "--mc-ready", "--no-directions",
+             "--palette", self.palette_path, *paths],
+            capture_output=True, text=True)
+
+    def test_mc_ready_group_passes_and_recomposites(self):
+        comp, paths = self.write_group()
+        out = self.run_mc(comp, *paths.values())
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertIn("mc-ready", out.stdout)
+
+    def test_missing_effects_layer_and_recomposite_diff_fail(self):
+        comp, paths = self.write_group()
+        out = self.run_mc(comp, *[p for n, p in paths.items()
+                                  if n != "effects"])
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertIn("missing layers ['effects']", out.stdout)
+        # Baked extra patch on the composite: layers no longer
+        # recomposite to it (MC4 hole/ghost).
+        with Image.open(comp) as im:
+            im = im.convert("RGBA")
+        ImageDraw.Draw(im).rectangle((210, 300, 230, 330),
+                                     fill=(200, 30, 30, 255))
+        im.save(comp)
+        out = self.run_mc(comp, *paths.values())
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertIn("recomposite differs", out.stdout)
+
+    def test_filled_halo_disc_fails_interior(self):
+        comp, paths = self.write_group(halo_filled=True)
+        r = sv.check_file(paths["halo"], "elyra", (512, 768),
+                          master=True, palette=self.palette,
+                          max_colours=128, mc_ready=True)
+        self.assertTrue(any("halo interior not transparent" in f
+                            for f in r["fails"]), r)
+        self.assertGreater(r["metrics"]["halo_interior_alpha_frac"], 0.2)
+
+    def test_layer_files_not_failed_as_bodies(self):
+        # Halo ring + empty front core/weapon/effects are correct
+        # layers, not failed opaque-fraction/feet/body checks.
+        _, paths = self.write_group()
+        for name in ("halo", "core", "weapon", "effects"):
+            r = sv.check_file(paths[name], "elyra", (512, 768),
+                              master=True, palette=self.palette,
+                              max_colours=128, mc_ready=True)
+            self.assertEqual(r["fails"], [], (name, r))
+            self.assertEqual(r["metrics"]["layer"],
+                             "scarf-skirt" if name == "scarf" else name)
+
+    def test_feet_anchor_design_target_gates_mc_idle(self):
+        # Sole 20 master px above pivot: general band only WARNs
+        # (FAIL >24), MC-ready idle anchor FAILs (dy <= 8).
+        comp, _ = self.write_group(feet_bottom=715)
+        r = sv.check_file(comp, "elyra", (512, 768), master=True,
+                          palette=self.palette, max_colours=128,
+                          elyra_final=True)
+        self.assertFalse(any("feet anchor" in f for f in r["fails"]), r)
+        r = sv.check_file(comp, "elyra", (512, 768), master=True,
+                          palette=self.palette, max_colours=128,
+                          mc_ready=True)
+        self.assertTrue(any("feet anchor" in f for f in r["fails"]), r)
+        self.assertEqual(r["metrics"]["anchor_dy"], -20)
+
+    def test_transparent_stray_and_semi_palette_gate_mc(self):
+        comp, _ = self.write_group()
+        with Image.open(comp) as im:
+            im = im.convert("RGBA")
+        d = ImageDraw.Draw(im)
+        d.rectangle((150, 300, 160, 310), fill=(240, 240, 240, 8))
+        d.rectangle((199, 300, 199, 310), fill=(1, 2, 3, 64))
+        im.save(comp)
+        r = sv.check_file(comp, "elyra", (512, 768), master=True,
+                          palette=self.palette, max_colours=128,
+                          mc_ready=True)
+        self.assertTrue(any("stray alpha" in f for f in r["fails"]), r)
+        self.assertTrue(any("off-palette" in f for f in r["fails"]), r)
+        self.assertGreater(r["metrics"]["transparent_frac"], 0.5)
+
+    def test_detached_halo_ring_is_not_a_crystal(self):
+        # Ring detached above the body: halo, not floating crystal.
+        # A filled gold disc in the same place: halo-interior FAIL.
+        for filled, expect in ((False, None), (True, "halo interior")):
+            comp, _ = self.write_group(
+                stem=f"elyra_idle_s_f{int(filled)}", halo_filled=filled)
+            r = sv.check_file(comp, "elyra", (512, 768), master=True,
+                              palette=self.palette, max_colours=128,
+                              elyra_final=True)
+            if expect is None:
+                self.assertEqual(r["fails"], [], r)
+                self.assertGreater(r["metrics"]["detached_max_px"], 200)
+                self.assertEqual(
+                    r["metrics"]["detached_nonhalo_max_px"], 0)
+            else:
+                self.assertTrue(any(expect in f for f in r["fails"]), r)
+
+
 if __name__ == "__main__":
     unittest.main()

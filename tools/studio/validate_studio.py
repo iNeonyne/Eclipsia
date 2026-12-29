@@ -2,12 +2,13 @@
 """Validate Eclipsia studio workflow integrity (text/code only).
 
 Checks: operating-contract links, MIRROR.md, inventory counts vs stated
-counts (119 topics / 16 roles / 27 tool files), finder targets +
-ROUTER.md regen diff (appendix preserved), superseded wording (studio
+counts (146 topics / 16 roles / 28 tool files / 160 finder routes),
+finder targets + ROUTER.md regen diff (appendix preserved), superseded
+wording (studio
 evidence excluded: historical record, not current claims), navy/blue
-word + hex in owned scope (BOUNDARIES/README/ROUTER/roles/tools/AGENTS;
-prohibitions allowed), header spec + precedence pointer + PB-D
-namespace + 121 coverage + duplicate routes/notes in owned scope,
+allowed (PB-D4: stale bans + blue/navy telegraph fill flagged, blue
+spine core/hex allowed), header spec + precedence pointer + PB-D
+namespace + 137 enumeration/coverage + duplicate routes/notes in owned scope,
 ticket schema (mandatory
 labels for new/Ready tickets; legacy prep tickets are historical/not
 Ready), markdown link integrity, tool install-status banners vs truth,
@@ -25,7 +26,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 W = ROOT / "workflows"
-EXPECTED = {"topics": 119, "roles": 16, "tools": 27}  # end state 2026-12-28: topics 11+36 cut, 121 added; roles 07->06/15->14 stubs deleted; 10 tool files deleted, 5 added
+EXPECTED = {"topics": 146, "roles": 16, "tools": 28, "routes": 160}  # 2026-12-29: topics 01-148 excl. cut 11/36 (122-128 gap audit, 129-136 adoption, 137 two-Muse studio, 138 image-to-3D mesh, 139 Marmor workflow, 140 parallel 3D modelling, 141 texture making, 142 anime hair mesh, 143 anime face mesh, 144 character rigs & bones, 145 3D animation, 146 Unity/Unity 7, 147 concept art, 148 world planning); roles 16; tools 28 incl. pixelorama; finder routes 160
 errors = []      # (check, message)
 warnings = []
 
@@ -72,7 +73,7 @@ disk = {"topics": len(topics), "roles": len(roles), "tools": len(tools)}
 print(f"inventory: {disk['topics']} topics, {disk['roles']} roles, "
       f"{disk['tools']} tool files")
 for kind, want in EXPECTED.items():
-    if disk[kind] != want:
+    if kind in disk and disk[kind] != want:
         err("counts", f"disk {kind}={disk[kind]}, expected {want}")
 for rel in ("workflows/README.md", "workflows/BOUNDARIES.md",
             "workflows/roles/README.md", "workflows/tools/README.md",
@@ -81,7 +82,8 @@ for rel in ("workflows/README.md", "workflows/BOUNDARIES.md",
             "studio/02-OPERATING-LOOP.md",
             "workflows/22-tools-needed-3d-iso.md"):
     body = read(rel, "counts")
-    for kind, pat in (("topics", r"(\d+)\s+(?:topic|Playbook topics)"),
+    # Plural only: "cycle-21 topic headers" is not a topic count.
+    for kind, pat in (("topics", r"(\d+)\s+(?:topics|Playbook topics)\b"),
                       ("roles", r"(\d+)\s+roles?\b"),
                       ("tools", r"(\d+)\s+tool files")):
         for m in re.finditer(pat, body):
@@ -102,6 +104,9 @@ if finder:
     for t in missing:
         err("finder", f"finder target missing: workflows/{t}")
     print(f"finder routes: {len(finder.ROUTES)}; missing targets: {len(missing)}")
+    if len(finder.ROUTES) != EXPECTED["routes"]:
+        err("counts", f"finder routes={len(finder.ROUTES)}, "
+                      f"expected {EXPECTED['routes']}")
     for rel in ("studio/CURRENT.md", "studio/README.md", "studio/STATUS.md",
                 "studio/00-CHARTER.md", "studio/01-ORG-AND-LEADS.md",
                 "studio/02-OPERATING-LOOP.md", "studio/03-ROADMAP-P0-P1.md",
@@ -138,14 +143,14 @@ if finder:
         return any(p.startswith(prefix) for p in primary_list)
     golden = [
         ("fix save corruption", ["104-", "20-"]),
-        ("Elyra sprite", ["121-", "120-", "121-"]),
+        ("Elyra sprite", ["121-", "120-", "144-"]),
         ("git lfs", ["tools/git-lfs.md"]),
         ("accessibility", ["16-"]),
         ("weather", ["72-"]), ("corruption", ["73-"]),
         ("sanctuary", ["95-"]), ("bosses", ["18-"]),
         ("unfaker", ["120-"]),
         ("telegraph timing", ["07-"]),
-        ("animation walk cycle", ["05-"]),
+        ("animation walk cycle", ["144-"]),
         ("oxipng compress png", ["tools/oxipng-pngquant.md"]),
         ("gdlint gdformat", ["tools/gdtoolkit.md"]),
         ("tiled map", ["tools/tiled.md"]),
@@ -180,15 +185,21 @@ if finder:
         fence = finder._fence(query)
         if not fence or fence[0] != "excluded" or "Scout" not in fence[1]:
             err("negative", f"{query!r} does not print excluded fence")
-    for query in ("navy UI palette", "blue outfit", "purple telegraph"):
-        fence = finder._fence(query)
-        if not fence or fence[0] != "violation":
-            err("negative", f"{query!r} does not print colour-violation fence")
+    for query in ("navy UI palette", "blue outfit"):
+        # Blue/navy allowed (PB-D4, 2026-12-28): must NOT fence.
+        if finder._fence(query) is not None:
+            err("negative", f"{query!r} fenced but blue/navy is allowed (PB-D4)")
+    fence = finder._fence("purple telegraph")
+    if not fence or fence[0] != "violation":
+        err("negative", "'purple telegraph' does not print colour-violation fence")
+    fence = finder._fence("blue telegraph")
+    if fence and fence[0] == "violation":
+        err("negative", "'blue telegraph' must warn (RED locked), not fence as navy ban")
     if finder._fence("remove navy from UI") is not None or \
             not finder._warnings("remove navy from UI"):
         err("negative", "navy-removal query must warn, not fence")
-    if not any("3D Elyra" in w for w in finder._warnings("3D Elyra model")):
-        err("negative", "3D Elyra query lacks dead-scope warning")
+    if not any("3D Elyra is current" in w for w in finder._warnings("3D Elyra model")):
+        err("negative", "3D Elyra query lacks current-direction note")
     if finder._fence("character controller physics") is not None:
         err("negative", "character controller must not be fenced")
     fence = finder._fence("pixel snapper cleanup")
@@ -225,11 +236,11 @@ INSTALLED = {"android-toolchain.md", "blazium.md", "blender.md",
              "gitleaks.md", "gltf-transform.md", "gltfpack.md",
              "imagemagick.md", "oxipng-pngquant.md", "pil-fonttools.md",
              "ripgrep-node-python.md", "gdtoolkit.md", "spritepacker.md",
-             "ktx-rfxgen-ci-linters.md", "tiled.md", "unfaker.md"}
+             "ktx-rfxgen-ci-linters.md", "tiled.md", "unfaker.md", "pixelorama.md"}
 NOT_INSTALLED = {"astcenc.md", "inklecate.md", "inkscape.md", "jsfxr.md",
                  "krita.md", "libresprite.md", "pixfix.md", "uv.md"}
 PARTIAL = {"scrcpy-adb.md"}  # adb installed, scrcpy not
-STATUS = re.compile(r"Status \(verified [^)]*\): ([A-Z][A-Z ]*)\.")
+STATUS = re.compile(r"Status \(verified [^)]*\): ([A-Z][A-Z ]*?)(?:\.|\s+\d)")
 for p in sorted((W / "tools").glob("*.md")):
     body = p.read_text(encoding="utf-8", errors="ignore")
     if p.name == "README.md":
@@ -274,9 +285,9 @@ SCAN_FILES = sorted(W.rglob("*.md")) + sorted(
     if "evidence" not in p.relative_to(ROOT / "studio").parts) \
     + [ROOT / "AGENTS.md", ROOT / "MIRROR.md"]
 SUPERSEDED = [
-    ("3d-elyra-lock", re.compile(
-        r"locked 3D|3D Elyra (lock|model|character)|Elyra.{0,25}3D model lock"
-        r"|pure[- ]2D (world|isometric) (lock|art)|not 2D sprites", re.I)),
+    ("stale-hd2d-lock", re.compile(
+        r"3D Elyra is dead scope|never model/rig her in 3D"
+        r"|pure[- ]2D (world|isometric) (lock|art)", re.I)),
     ("art-qc-final", re.compile(
         r"independent art[- ]?QC.{0,50}(final|gate|verdict|promotion)"
         r"|final.{0,30}independent art[- ]?QC", re.I)),
@@ -286,9 +297,9 @@ SUPERSEDED = [
     ("dead-path", re.compile(
         r"~/workspace/(workflows|Eclipsia-Godot|ruinlight|android-toolchain"
         r"|assets_src|builds|tools/APPS)"
-        r"|~/workspace/tools/(?!blazium|blender|git-lfs|bin|ENV|jdk-17|android-sdk|imagemagick|gitleaks|unfaker|tiled|ktx-software|oxipng|pngquant|gltfpack|gltf-transform|rfxgen|actionlint|shellcheck|python-tools|downloads|tmp-export)")),
+        r"|~/workspace/tools/(?!blazium|blender|git-lfs|bin|ENV|jdk-17|android-sdk|imagemagick|gitleaks|unfaker|tiled|ktx-software|oxipng|pngquant|gltfpack|gltf-transform|rfxgen|actionlint|shellcheck|python-tools|downloads|tmp-export|pixelorama|godot-addons)")),
 ]
-ALLOW = re.compile(r"~~|superseded|historical|banned|no independent art|"
+ALLOW = re.compile(r"~~|superseded|historical|banned|no independent art|not an independent art|"
                    r"not installed|wiped|machine-local|do not|never|removed|"
                    r"not a current|not approved|without|re-impos|no separate|must not|not required|no qc gate", re.I)
 for p in SCAN_FILES:
@@ -342,7 +353,7 @@ for n in range(1, 16):
     if f"| PB-D{n} |" not in boundaries:
         err("pb-d", f"BOUNDARIES missing PB-D{n} lock row")
 for needle in ("Ledger D = studio queue", "PB-D = playbook locks",
-               "Enumeration complete to 121", "build-tools **36.1.0**",
+               "Enumeration complete to 148", "build-tools **36.1.0**",
                "android-36", "debug APK export PASS",
                "device install", "Aseprite"):
     if needle not in boundaries:
@@ -382,42 +393,47 @@ for p in sorted((W / "roles").glob("*.md")) + sorted((W / "tools").glob("*.md"))
                       "must be plain text; card only if >800 lines)")
     if any(h.rstrip().endswith(("(incl.", "esp.", "….")) for h in header):
         err("header", f"{rel}: truncated header line")
-# 121 accountable coverage: roles 05/08 headers + matrix, scout 61-121
+# 144 enumeration coverage: 121 cast contract still accountable
+# (roles 05/08 headers + matrix), scout range extended to 61-144.
 for rel in ("workflows/roles/05-character-art.md",
-            "workflows/roles/08-rig-animation.md",
-            "workflows/roles/17-playbook-scout.md"):
+            "workflows/roles/08-rig-animation.md"):
     head = "\n".join(read(rel).splitlines()[:5])
     if "121" not in head:
-        err("coverage-121", f"{rel}: header lacks 121 coverage")
+        err("coverage-140", f"{rel}: header lacks 121 cast-contract coverage")
+scout_head = "\n".join(read("workflows/roles/17-playbook-scout.md").splitlines()[:5])
+if "144" not in scout_head:
+    err("coverage-144", "workflows/roles/17-playbook-scout.md: header lacks 144 enumeration coverage")
 roles_readme = read("workflows/roles/README.md")
 for row in ("05-character-art", "08-rig-animation"):
     m = re.search(rf"^\| \[\d+\]\({row}[^\n]*$", roles_readme, re.M)
     if not m or "121" not in m.group(0):
-        err("coverage-121", f"roles README matrix {row} lacks 121")
-if "61–121" not in roles_readme:
-    err("coverage-121", "roles README scout range is not 61–121")
-# navy/blue word + hex in owned scope (prohibitions allowed)
+        err("coverage-140", f"roles README matrix {row} lacks 121")
+if "61–144" not in roles_readme:
+    err("coverage-144", "roles README scout range is not 61–144")
+# navy/blue: ALLOWED (PB-D4, 2026-12-28; Elyra blue spine core back-only).
+# Flag only stale bans/prohibitions stated as current law and blue/navy
+# telegraph fill (telegraphs are RED, PB-D5). Blue/navy words and hex
+# elsewhere pass. Historical/superseded/removal-audit context passes.
+NAVY_BAN = re.compile(
+    r"\b(no navy|navy-free|no blue(?!\s+(?:core|spine|pixels? in)|,\s*(?:purple|red))|"
+    r"(?:navy/blue|blue/navy|navy|blue) (?:is )?(?:banned|prohibited|a violation|forbidden))\b",
+    re.I)
+NAVY_TELEGRAPH = re.compile(r"\b(?:blue|navy)(?:/navy|/blue)? telegraph", re.I)
 COLOUR_ALLOW = re.compile(
-    r"no navy|never|violation|navy/blue|navy-free|without|reject|banned|"
-    r"removed|superseded|historical|~~|fail|creep|no blue|not navy|"
-    r"purple-black|0 blue|blue noise|prohibited|wrong|drift|zero", re.I)
+    r"allowed|historical|superseded|~~|never cited|not a violation|"
+    r"removal|audit|violation|never|not blue|not navy|red telegraph|"
+    r"must not read as telegraph|no chest core", re.I)
 for p in OWNED:
     rel = p.relative_to(ROOT)
     lines = p.read_text(encoding="utf-8", errors="ignore").splitlines()
     for i, line in enumerate(lines, 1):
         context = (lines[i - 2] + " " if i > 1 else "") + line
-        if re.search(r"\b(navy|blue)\b", line, re.I) \
-                and not COLOUR_ALLOW.search(context):
-            err("navy-blue", f"{rel}:{i}: navy/blue as colour: "
+        if NAVY_BAN.search(line) and not COLOUR_ALLOW.search(context):
+            err("navy-blue", f"{rel}:{i}: stale navy/blue ban (allowed PB-D4): "
                              f"{line.strip()[:120]}")
-        for hx in re.finditer(r"#([0-9A-Fa-f]{6})\b", line):
-            r_, g_, b_ = (int(hx.group(1)[k:k + 2], 16) for k in (0, 2, 4))
-            navy_hex = b_ >= 50 and b_ > r_ + 25 and b_ > g_ + 15 \
-                and r_ < 100 and g_ < 120
-            blue_hex = b_ > 100 and b_ > r_ + 40 and b_ > g_ + 25
-            if (navy_hex or blue_hex) and not COLOUR_ALLOW.search(context):
-                err("navy-blue", f"{rel}:{i}: navy/blue hex "
-                                 f"#{hx.group(1)} (PB-D4)")
+        if NAVY_TELEGRAPH.search(line) and not COLOUR_ALLOW.search(context):
+            err("navy-blue", f"{rel}:{i}: blue/navy telegraph fill "
+                             f"(telegraphs RED, PB-D5): {line.strip()[:120]}")
 # duplicate notes: repeated long lines in BOUNDARIES/READMEs
 for rel in ("workflows/BOUNDARIES.md", "workflows/README.md",
             "workflows/roles/README.md", "workflows/tools/README.md"):

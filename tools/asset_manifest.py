@@ -232,8 +232,9 @@ def cmd_verify(args):
     manifest_arg = args.manifest_opt or args.manifest
     repo_root = find_repo_root(args.repo_root, manifest_arg)
     manifest = resolve_manifest(manifest_arg, repo_root)
-    failures = 0
+    failures = rows = 0
     for lineno, row, error in read_rows(manifest):
+        rows += 1
         if error is not None:
             print(f"FAIL line {lineno}: {error}")
             failures += 1
@@ -244,7 +245,11 @@ def cmd_verify(args):
             failures += 1
         else:
             print(f"PASS {row['path']}")
-    # An empty manifest is a valid zero-asset registry: no rows, PASS.
+    # An empty manifest is a valid zero-asset registry, but say so:
+    # a silent exit 0 must never read as assets verified.
+    print(f"{'FAIL' if failures else 'PASS'}: {rows} manifest row(s), "
+          f"{failures} failure(s)"
+          + (" (empty registry: no assets verified)" if rows == 0 else ""))
     return 1 if failures else 0
 
 
