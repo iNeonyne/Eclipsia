@@ -1,0 +1,61 @@
+PASS studio/evidence/elyra-cycle26-b/attack/e/elyra_attack_e_f0_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/e/elyra_attack_e_f1_256x384.png
+WARN studio/evidence/elyra-cycle26-b/attack/e/elyra_attack_e_f2_256x384.png
+     WARN padding 2-3px (design >=4px, 121 §1) bbox=(58, 20, 253, 368)
+     WARN feet centre x 145 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle26-b/attack/e/elyra_attack_e_f3_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/e/elyra_attack_e_f4_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/e/elyra_attack_e_f5_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/n/elyra_attack_n_f0_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/n/elyra_attack_n_f1_256x384.png
+WARN studio/evidence/elyra-cycle26-b/attack/n/elyra_attack_n_f2_256x384.png
+     WARN feet centre x 146 vs 128 (>16px design target)
+WARN studio/evidence/elyra-cycle26-b/attack/n/elyra_attack_n_f3_256x384.png
+     WARN feet centre x 105 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle26-b/attack/n/elyra_attack_n_f4_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/n/elyra_attack_n_f5_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/ne/elyra_attack_ne_f0_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/ne/elyra_attack_ne_f1_256x384.png
+WARN studio/evidence/elyra-cycle26-b/attack/ne/elyra_attack_ne_f2_256x384.png
+     WARN feet centre x 148 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle26-b/attack/ne/elyra_attack_ne_f3_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/ne/elyra_attack_ne_f4_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/ne/elyra_attack_ne_f5_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/nw/elyra_attack_nw_f0_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/nw/elyra_attack_nw_f1_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/nw/elyra_attack_nw_f2_256x384.png
+WARN studio/evidence/elyra-cycle26-b/attack/nw/elyra_attack_nw_f3_256x384.png
+     WARN feet centre x 107 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle26-b/attack/nw/elyra_attack_nw_f4_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/nw/elyra_attack_nw_f5_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/s/elyra_attack_s_f0_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/s/elyra_attack_s_f1_256x384.png
+WARN studio/evidence/elyra-cycle26-b/attack/s/elyra_attack_s_f2_256x384.png
+     WARN feet centre x 146 vs 128 (>16px design target)
+WARN studio/evidence/elyra-cycle26-b/attack/s/elyra_attack_s_f3_256x384.png
+     WARN feet centre x 105 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle26-b/attack/s/elyra_attack_s_f4_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/s/elyra_attack_s_f5_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/se/elyra_attack_se_f0_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/se/elyra_attack_se_f1_256x384.png
+WARN studio/evidence/elyra-cycle26-b/attack/se/elyra_attack_se_f2_256x384.png
+     WARN feet centre x 148 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle26-b/attack/se/elyra_attack_se_f3_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/se/elyra_attack_se_f4_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/se/elyra_attack_se_f5_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/sw/elyra_attack_sw_f0_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/sw/elyra_attack_sw_f1_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/sw/elyra_attack_sw_f2_256x384.png
+WARN studio/evidence/elyra-cycle26-b/attack/sw/elyra_attack_sw_f3_256x384.png
+     WARN feet centre x 107 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle26-b/attack/sw/elyra_attack_sw_f4_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/sw/elyra_attack_sw_f5_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/w/elyra_attack_w_f0_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/w/elyra_attack_w_f1_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/w/elyra_attack_w_f2_256x384.png
+WARN studio/evidence/elyra-cycle26-b/attack/w/elyra_attack_w_f3_256x384.png
+     WARN padding 2-3px (design >=4px, 121 §1) bbox=(3, 20, 198, 368)
+     WARN feet centre x 109 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle26-b/attack/w/elyra_attack_w_f4_256x384.png
+PASS studio/evidence/elyra-cycle26-b/attack/w/elyra_attack_w_f5_256x384.png
+VERDICT PASS (48 files, tier=elyra, cell=256x384)
