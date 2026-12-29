@@ -188,6 +188,10 @@ const SERVICE_PROMPT_IDS: Array[String] = [
 ]
 
 var staged_ids: Array[String] = []
+var placeholder_ids: Array[String] = [] ## detailed ids given simple
+## 3D placeholder kit bodies (CastVisualConfig, 2026-12-29);
+## empty when sprites are restored. Not in staged_ids: that list
+## stays the 8 authored kit bodies contracts grade against.
 var missing: Array[String] = [] ## ids with no body spec (honest)
 var _base_pos: Dictionary = {}
 var _home_yaw: Dictionary = {}
@@ -219,43 +223,82 @@ func build() -> void:
 		if spec.is_empty():
 			missing.append(id) # reported, never a substitute body
 			continue
-		var body := MeshInstance3D.new()
-		body.name = "NPC_" + id
-		body.mesh = _build_body_mesh(spec)
-		body.material_override = _material
-		body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		RegionModels._apply_range(body, 0.0, CULL_END)
-		body.position = STAGED[id]
-		add_child(body)
-		_disc_index[id] = _shadow_xfs.size()
-		_shadow_xfs.append(Transform3D(Basis.IDENTITY,
-				(STAGED[id] as Vector3) + Vector3(0, 0.02, 0)))
-		if NAMES.has(id):
-			var plate := Label3D.new()
-			plate.name = "Nameplate_" + id
-			plate.text = String(NAMES[id])
-			plate.font_size = 42
-			plate.pixel_size = 0.004
-			# No billboard: Label3D billboard text renders mirrored
-			# under the iso camera; fixed yaw faces the locked rig.
-			plate.rotation_degrees.y = 45.0
-			plate.no_depth_test = false
-			plate.modulate = Color(0.98, 0.94, 0.84)
-			plate.outline_size = 8
-			plate.outline_modulate = Color(0.10, 0.10, 0.16, 0.85)
-			plate.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			RegionModels._apply_range(plate, 0.0, CULL_END)
-			plate.position = (STAGED[id] as Vector3) + Vector3(0,
-					float(spec["height"]) + 0.28, 0)
-			add_child(plate)
+		_add_body(id, STAGED[id], spec,
+				String(NAMES.get(id, "")))
 		staged_ids.append(id)
-		_base_pos[id] = STAGED[id]
-		# Home facing: toward plaza centre (model front is +Z).
-		var to_plaza := Vector3(0, 0, 2) - (STAGED[id] as Vector3)
-		_home_yaw[id] = atan2(to_plaza.x, to_plaza.z)
-		_yaw[id] = _home_yaw[id]
+	# Only-3D placeholders (CastVisualConfig): the 6 detailed
+	# ambient NPCs have no kit body (sprites were their body), so
+	# give each a simple bright kit-shape body + role label at
+	# its post; routes/talk-freeze/sidestep drive it via
+	# tick_animation exactly like a villager kit body.
+	if CastVisualConfig.USE_3D_PLACEHOLDERS:
+		for id: String in DETAILED_STAGED:
+			_add_body(id, DETAILED_STAGED[id],
+					_placeholder_spec(id), id)
+			placeholder_ids.append(id)
 	_build_shadow_discs()
 	tick_animation(0.0)
+
+
+## One merged kit-shape body + contact disc + optional plate.
+func _add_body(id: String, pos: Vector3, spec: Dictionary,
+		plate_text: String) -> void:
+	var body := MeshInstance3D.new()
+	body.name = "NPC_" + id
+	body.mesh = _build_body_mesh(spec)
+	body.material_override = _material
+	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	RegionModels._apply_range(body, 0.0, CULL_END)
+	body.position = pos
+	add_child(body)
+	_disc_index[id] = _shadow_xfs.size()
+	_shadow_xfs.append(Transform3D(Basis.IDENTITY,
+			pos + Vector3(0, 0.02, 0)))
+	if plate_text != "":
+		var plate := Label3D.new()
+		plate.name = "Nameplate_" + id
+		plate.text = plate_text
+		plate.font_size = 42
+		plate.pixel_size = 0.004
+		# No billboard: Label3D billboard text renders mirrored
+		# under the iso camera; fixed yaw faces the locked rig.
+		plate.rotation_degrees.y = 45.0
+		plate.no_depth_test = false
+		plate.modulate = Color(0.98, 0.94, 0.84)
+		plate.outline_size = 8
+		plate.outline_modulate = Color(0.10, 0.10, 0.16, 0.85)
+		plate.cast_shadow = \
+				GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		RegionModels._apply_range(plate, 0.0, CULL_END)
+		plate.position = pos + Vector3(0,
+				float(spec["height"]) + 0.28, 0)
+		add_child(plate)
+	_base_pos[id] = pos
+	# Home facing: toward plaza centre (model front is +Z).
+	var to_plaza := Vector3(0, 0, 2) - pos
+	_home_yaw[id] = atan2(to_plaza.x, to_plaza.z)
+	_yaw[id] = _home_yaw[id]
+
+
+## Bright generic spec for a detailed-NPC placeholder body:
+## one saturated cloak colour per role so placeholders read as
+## placeholders (and apart from each other) at game size.
+static func _placeholder_spec(id: String) -> Dictionary:
+	const CLOAKS := {
+		"shrine_keeper": Color(0.95, 0.75, 0.15),
+		"guard_captain": Color(0.15, 0.45, 0.95),
+		"innkeeper": Color(0.90, 0.35, 0.15),
+		"scout_cartographer": Color(0.15, 0.75, 0.40),
+		"smith": Color(0.85, 0.20, 0.55),
+		"messenger_boy": Color(0.10, 0.80, 0.85),
+	}
+	var cloak: Color = CLOAKS.get(id, Color(0.9, 0.9, 0.9))
+	return {"height": 1.45 if id == "messenger_boy" else 1.7,
+			"cloak": cloak, "torso": cloak.darkened(0.25),
+			"skin": Color(0.95, 0.80, 0.65),
+			"hair": Color(0.25, 0.18, 0.12),
+			"accent": Color(0.12, 0.12, 0.16),
+			"flare": 0.34, "hat": "cap", "extras": []}
 
 
 ## Kit parts merged to one vertex-colour mesh. Local origin at feet,
@@ -528,7 +571,11 @@ func set_talk_freeze(id: String, frozen: bool) -> void:
 	if frozen and (staged_ids.has(id)
 			or DETAILED_STAGED.has(id)):
 		_talk_frozen[id] = true
-		_frozen_pos[id] = npc_world_pos(id)
+		# Capture the route pose, not the body node: placeholder
+		# detailed bodies follow ambient_pose with bob/sidestep
+		# and may not have ticked at this clock yet.
+		_frozen_pos[id] = ambient_pose(id)["pos"] \
+				if ROUTES.has(id) else npc_world_pos(id)
 	else:
 		_talk_frozen.erase(id)
 		_frozen_pos.erase(id)
@@ -705,7 +752,7 @@ static func orphan_prompt_audit(prompt_positions: Dictionary) -> Array:
 ## focus null = no player known (tests/capture), home facing.
 func tick_animation(t: float, focus: Variant = null) -> void:
 	_time = t
-	for id: String in staged_ids:
+	for id: String in staged_ids + placeholder_ids:
 		var body := get_node_or_null("NPC_" + id) as MeshInstance3D
 		if body == null:
 			continue

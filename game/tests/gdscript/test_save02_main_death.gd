@@ -25,7 +25,9 @@ func _make_main() -> Main3D:
 
 func _free_main() -> void:
 	if is_instance_valid(_main):
-		_main.queue_free()
+		# free() not queue_free(): off-tree test roots never flush the
+		# deletion queue before Autowork counts orphans (whole subtree).
+		_main.free()
 	_main = null
 
 

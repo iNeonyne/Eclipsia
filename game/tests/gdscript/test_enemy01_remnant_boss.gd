@@ -64,7 +64,9 @@ func test_aggro_chase_attack_recovery_death() -> void:
 	for k in 60: # 0.8 s recovery expires back to chase
 		arena.tick(STEP)
 	assert_true(d.state in [St.CHASE, St.WINDUP])
-	arena.queue_free()
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	arena.free()
 	# Death mid-windup cancels marker/token, died once, corpse inert.
 	arena = Combat3DArena.new()
 	add_child(arena)
@@ -87,7 +89,7 @@ func test_aggro_chase_attack_recovery_death() -> void:
 		arena.tick(STEP)
 	assert_eq(deaths[0], 1)
 	assert_almost_eq(d.position.distance_to(corpse), 0.0, 0.001)
-	arena.queue_free()
+	arena.free()
 
 func test_leash_return_reset_and_damage_reaggro() -> void:
 	var d := _dummy("frontline", Vector3.ZERO)
@@ -124,7 +126,7 @@ func test_leash_return_reset_and_damage_reaggro() -> void:
 	assert_eq(d.state, St.RETURN)
 	d.take_hit(1.0)
 	assert_eq(d.state, St.CHASE, "damage re-aggros from return")
-	d.queue_free()
+	d.free()
 	var e := _dummy("frontline", Vector3.ZERO)
 	e.take_hit(1.0)
 	assert_eq(e.state, St.CHASE, "damage aggros from idle")
@@ -132,14 +134,14 @@ func test_leash_return_reset_and_damage_reaggro() -> void:
 	# on its own (main owns authored leash movement).
 	e.tick(STEP)
 	assert_eq(e.state, St.IDLE)
-	e.queue_free()
+	e.free()
 	# Home leash: dragged far from home, player adjacent -> return.
 	var f := _dummy("frontline", Vector3.ZERO)
 	f.position = Vector3(20, 0, 0)
 	f.tick(STEP, Vector3(22, 0, 0), true) # aggro
 	f.tick(STEP, Vector3(22, 0, 0), true)
 	assert_eq(f.state, St.RETURN, "home leash exceeded")
-	f.queue_free()
+	f.free()
 
 func test_poise_decay_break_immunity_hyperarmor() -> void:
 	var d := _dummy("frontline", Vector3.ZERO)
@@ -164,7 +166,7 @@ func test_poise_decay_break_immunity_hyperarmor() -> void:
 		d.tick(STEP)
 	out = d.take_hit(1.0, 999.0)
 	assert_true(bool(out["staggered"]), "breakable again after immunity")
-	d.queue_free()
+	d.free()
 	# Hyperarmor: bruiser windup ignores poise entirely; outside
 	# windup the gauge still accumulates.
 	var b := _dummy("bruiser", Vector3.ZERO)
@@ -181,7 +183,7 @@ func test_poise_decay_break_immunity_hyperarmor() -> void:
 		b.tick(STEP)
 	out = b.take_hit(5.0, 60.0)
 	assert_almost_eq(b.poise_left, 60.0, 0.001, "poise builds unarmored")
-	b.queue_free()
+	b.free()
 
 func test_boss_phases_exact_double_cross_death() -> void:
 	var boss := _dummy("boss", Vector3.ZERO)
@@ -208,7 +210,7 @@ func test_boss_phases_exact_double_cross_death() -> void:
 		var params := boss.attack_params()
 		assert_true(float(params["telegraph"]) >= 0.45)
 		assert_eq(int(params["token_cost"]), 2)
-	boss.queue_free()
+	boss.free()
 	# One burst crossing both thresholds emits both, lands phase 3.
 	boss = _dummy("boss", Vector3.ZERO)
 	phases.clear()
@@ -216,7 +218,7 @@ func test_boss_phases_exact_double_cross_death() -> void:
 	boss.take_hit(402.0)
 	assert_eq(boss.phase, 3)
 	assert_eq(phases, [2, 3])
-	boss.queue_free()
+	boss.free()
 	# Killing blow from phase 1: death, no phase signals.
 	boss = _dummy("boss", Vector3.ZERO)
 	phases.clear()
@@ -225,7 +227,7 @@ func test_boss_phases_exact_double_cross_death() -> void:
 	assert_false(boss.alive)
 	assert_eq(boss.phase, 1)
 	assert_eq(phases.size(), 0)
-	boss.queue_free()
+	boss.free()
 
 func test_boss_phase_hit_during_hyperarmor_windup() -> void:
 	var arena := Combat3DArena.new()
@@ -250,7 +252,7 @@ func test_boss_phase_hit_during_hyperarmor_windup() -> void:
 	arena.tick(STEP)
 	assert_false(arena._telegraphs[3].active)
 	assert_eq(arena.tokens_used(), 0, "token freed on transition")
-	arena.queue_free()
+	arena.free()
 
 func test_caps_under_load_mixed_roster() -> void:
 	var arena := Combat3DArena.new()
@@ -296,7 +298,7 @@ func test_caps_under_load_mixed_roster() -> void:
 	for i in range(1, starts.size()):
 		assert_true(starts[i] - starts[i - 1] >= 0.3 - STEP,
 				"grant spacing %.3f" % (starts[i] - starts[i - 1]))
-	arena.queue_free()
+	arena.free()
 
 func test_spawn_cap_counts_pending_respawn_and_reset() -> void:
 	var arena := Combat3DArena.new()
@@ -341,7 +343,7 @@ func test_spawn_cap_counts_pending_respawn_and_reset() -> void:
 			fired = true
 			break
 	assert_true(fired, "attacks after spawn grace")
-	arena.queue_free()
+	arena.free()
 
 func test_status_slow_icons_dot_phase_and_death() -> void:
 	# Slow cuts chase speed to 55%.
@@ -366,7 +368,7 @@ func test_status_slow_icons_dot_phase_and_death() -> void:
 	assert_eq(icons.size(), 3)
 	assert_eq(icons[0], Combat3DStatus.Kind.SLOW)
 	assert_eq(icons[1], Combat3DStatus.Kind.EXPOSED)
-	d.queue_free()
+	d.free()
 	# DoT crosses a boss phase threshold and cancels the windup.
 	var boss := _dummy("boss", Vector3.ZERO)
 	boss.hp = 400.0
@@ -376,7 +378,7 @@ func test_status_slow_icons_dot_phase_and_death() -> void:
 		boss.tick(STEP)
 	assert_eq(boss.phase, 2, "DoT phase crossing")
 	assert_eq(boss.state, St.RECOVERY)
-	boss.queue_free()
+	boss.free()
 	# DoT death in arena frees marker/token.
 	var arena := Combat3DArena.new()
 	add_child(arena)
@@ -396,7 +398,7 @@ func test_status_slow_icons_dot_phase_and_death() -> void:
 	arena.tick(STEP)
 	assert_false(arena._telegraphs[0].active)
 	assert_eq(arena.tokens_used(), 0)
-	arena.queue_free()
+	arena.free()
 
 func test_nonfinite_inputs_do_not_poison() -> void:
 	var d := _dummy("frontline", Vector3(1, 0, 1))
@@ -415,7 +417,7 @@ func test_nonfinite_inputs_do_not_poison() -> void:
 	assert_true(is_finite(d.hp))
 	assert_false(d.status.apply(Combat3DStatus.Kind.BURN, NAN))
 	assert_almost_eq(d.status.tick(NAN), 0.0, 0.001)
-	d.queue_free()
+	d.free()
 
 func test_corrupted_remnant_2d_phase_token_death() -> void:
 	var coord := FakeCoordinator.new()
@@ -449,6 +451,6 @@ func test_corrupted_remnant_2d_phase_token_death() -> void:
 	boss.revive(Vector2(500, 500))
 	assert_eq(boss.phase, 1)
 	assert_almost_eq(boss.hp, CorruptedRemnant.BOSS_MAX_HP, 0.001)
-	boss.queue_free()
-	target.queue_free()
-	coord.queue_free()
+	boss.free()
+	target.free()
+	coord.free()

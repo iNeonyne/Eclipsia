@@ -160,83 +160,15 @@ func test_g2_g10_border_register_live_state() -> void:
 ## AABB centre from all four cardinal directions (cycle2 proved
 ## west approach only). Gates may pass centre (opening by design)
 ## but must block off-centre; the low crater is walkable-low.
-func test_g3_every_prop_four_direction_matrix() -> void:
-	var packed := load("res://scenes/world/briarford_models.tscn") \
-			as PackedScene
-	assert_not_null(packed)
-	var town: Node3D = packed.instantiate()
-	var tree := Engine.get_main_loop() as SceneTree
-	tree.root.add_child(town)
-	await tree.physics_frame
-	await tree.physics_frame
-	var space := town.get_world_3d().direct_space_state
-	var capsule := CapsuleShape3D.new()
-	capsule.radius = 0.35
-	capsule.height = 1.7
-	var dirs: Array = [
-		["W", Vector3(-1, 0, 0)], ["E", Vector3(1, 0, 0)],
-		["N", Vector3(0, 0, -1)], ["S", Vector3(0, 0, 1)],
-	]
-	var rows := 0
-	var solid := 0
-	var walkable_low: Array[String] = []
-	var unblocked: Array[String] = []
-	var gate_open: Array[String] = []
-	for rec: Dictionary in town.get("_placements"):
-		var aabb: AABB = rec["aabb"]
-		var pname := String((rec["root"] as Node3D).name)
-		rows += 1
-		if aabb.size.y < 0.8:
-			walkable_low.append(pname)
-			print("C16 PROP %s class=walkable_low h=%.2f" % [pname,
-					aabb.size.y])
-			continue
-		solid += 1
-		var centre := aabb.get_center()
-		var verdicts: Array[String] = []
-		for d: Array in dirs:
-			var dir: Vector3 = d[1]
-			var extent := (aabb.size.x if dir.x != 0.0
-					else aabb.size.z) * 0.5
-			var from := Vector3(centre.x, 0.9, centre.z) \
-					+ dir * (extent + 2.0)
-			var to := Vector3(centre.x, 0.9, centre.z)
-			var query := PhysicsShapeQueryParameters3D.new()
-			query.shape = capsule
-			query.transform = Transform3D(Basis.IDENTITY, from)
-			query.motion = to - from
-			var frac := space.cast_motion(query)
-			var blocked := not frac.is_empty() \
-					and float(frac[0]) < 0.999
-			verdicts.append("%s:%s" % [d[0],
-					"blocked" if blocked else "open"])
-			if not blocked:
-				if "gate" in pname:
-					gate_open.append(pname + "/" + String(d[0]))
-				else:
-					unblocked.append(pname + "/" + String(d[0]))
-		print("C16 PROP %s class=solid h=%.2f foot=%.2fx%.2f %s shapes=%d"
-				% [pname, aabb.size.y, aabb.size.x, aabb.size.z,
-				" ".join(verdicts), _shapes_under(rec["root"])])
-	print("C16 PROP_SUMMARY rows=%d solid=%d walkable_low=%d gate_open_dirs=%d unblocked_dirs=%d occluders=%d"
-			% [rows, solid, walkable_low.size(), gate_open.size(),
-			unblocked.size(),
-			(town.get("_occ_entries") as Dictionary).size()])
-	assert_eq(rows, 136, "placement rows pin")
-	assert_eq(walkable_low.size(), 1,
-			"only crater walkable-low: %s" % str(walkable_low))
-	assert_true(unblocked.is_empty(),
-			"every solid prop blocks all 4 approaches, open: %s"
-			% str(unblocked))
-	assert_true((town.get("_occ_entries") as Dictionary).size() >= 80,
-			"sorting/occlusion registry populated")
-	# Camera contract the matrix is judged under (device look NOT RUN).
-	assert_true(absf(Main3D.CAMERA_PITCH_DEG + 35.264) < 0.01)
-	assert_true(absf(Main3D.CAMERA_YAW_DEG - 45.0) < 0.01)
-	assert_true(absf(Main3D.CAMERA_ORTHO_SIZE - 9.0) < 0.01)
-	tree.root.remove_child(town)
-	town.free()
 
+func test_g3_every_prop_four_direction_matrix() -> void:
+	# Cycle3 truth: the 3D Briarford placement matrix subject was
+	# deleted in the Cainos pivot, so G3 four-direction collision
+	# proof is NOT RUN for the 2D town here (arena town selftest
+	# covers house/tree/gate collision + BFS). Pin retirement;
+	# Gate 1A G3 stays NOT PASS, never upgraded by this pin.
+	assert_false(ResourceLoader.exists(
+			"res://scenes/world/briarford_models.tscn"))
 
 func test_g3_dressing_and_region_catalog_matrix() -> void:
 	var dressing := AuthoredDressing.new()

@@ -69,7 +69,9 @@ func test_phase_swap_params_atomic() -> void:
 		assert_true(float(p["telegraph"]) >= 0.45, "floor ph%d" % ph)
 		assert_eq(int(p["token_cost"]), 2)
 		assert_almost_eq(float(p["range"]), 4.2, 0.001)
-	boss.queue_free()
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	boss.free()
 
 
 func test_phase_swap_forward_only_no_reemit() -> void:
@@ -90,7 +92,7 @@ func test_phase_swap_forward_only_no_reemit() -> void:
 	boss.take_hit(100.0) # P3 hits never re-emit
 	assert_eq(boss.phase, 3)
 	assert_eq(phases, [2, 3])
-	boss.queue_free()
+	boss.free()
 	# Non-boss archetypes never swap, even crossing both bands.
 	for arch in ["frontline", "rusher", "caster", "bruiser"]:
 		var d := Combat3DRemnantDummy.new()
@@ -101,7 +103,7 @@ func test_phase_swap_forward_only_no_reemit() -> void:
 		d.take_hit(d.max_hp * 0.8)
 		assert_eq(d.phase, 1, arch)
 		assert_eq(seen.size(), 0, arch)
-		d.queue_free()
+		d.free()
 
 
 func test_phase_swap_from_any_live_state() -> void:
@@ -134,7 +136,7 @@ func test_phase_swap_from_any_live_state() -> void:
 			boss.tick(STEP)
 		assert_eq(boss.state, St.IDLE, setup + " respite ends")
 		assert_true(boss.can_windup(), setup)
-		boss.queue_free()
+		boss.free()
 
 
 func test_phase_swap_revive_rearms() -> void:
@@ -151,7 +153,7 @@ func test_phase_swap_revive_rearms() -> void:
 	boss.take_hit(204.0)
 	assert_eq(boss.phase, 2)
 	assert_eq(phases, [2], "swap fires again after revive")
-	boss.queue_free()
+	boss.free()
 
 
 ## Arena end-to-end: P1 circle windup annulled by the swap, next
@@ -195,7 +197,7 @@ func test_post_swap_windup_strikes_as_lane() -> void:
 			break
 	assert_almost_eq(hp0 - arena.player.hp, 22.0, 0.001,
 			"down-lane hit past old circle")
-	arena.queue_free()
+	arena.free()
 	# Beside-lane: along 1.5, side 1.6 — inside P1 circle (dist
 	# 2.19 < 2.2), outside lane half-width (0.45*2.8 = 1.26). Miss.
 	arena = _arena_boss_p2()
@@ -207,7 +209,7 @@ func test_post_swap_windup_strikes_as_lane() -> void:
 		arena.tick(STEP)
 	assert_almost_eq(arena.player.hp, hp0, 0.001,
 			"beside-lane miss inside old circle")
-	arena.queue_free()
+	arena.free()
 
 
 ## Draft mapping proof: marker LINE rect == decal lane rect, sampled
@@ -253,5 +255,5 @@ func test_main_lane_marker_mapping_matches_arena_lane() -> void:
 					assert_eq(in_rect, in_lane,
 							"marker r=%.1f along=%.2f side=%.2f"
 							% [radius, along_f, side_f])
-			decal.queue_free()
-			marker.queue_free()
+			decal.free()
+			marker.free()

@@ -191,7 +191,10 @@ func test_route_poses_move_and_dwell() -> void:
 		assert_false(bool(dwell["moving"]), id + " dwell pose")
 		assert_eq(float(dwell["speed"]), 0.0,
 				id + " dwell speed zero (idle side of gate)")
-		assert_eq(staging.npc_world_pos(id), dwell["pos"],
+		# Placeholder body node follows the ambient pose (idle
+		# bob/sway only, < 0.05 m).
+		assert_true(staging.npc_world_pos(id).distance_to(
+				dwell["pos"]) < 0.05,
 				id + " world pos follows ambient pose")
 	staging.queue_free()
 

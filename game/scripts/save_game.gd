@@ -2,9 +2,12 @@ class_name SaveGame
 extends Node
 ## Versioned JSON save: sanctuary, HP, crystal form, quest flags/state.
 ##
-## Integrity rules (ui-systems-specs): atomic write via temp file, last
-## good save kept as .bak, load tries primary -> backup -> fresh default
-## and reports which source won; a newer-schema save is refused, never
+## Integrity rules (ui-systems-specs + doc05 payload checksum): atomic
+## write via temp file, SHA-256 payload checksum verified on load (a
+## checksum mismatch is corruption and falls back; pre-checksum legacy
+## saves without the key still load), last good save kept as .bak, load
+## tries primary -> backup -> fresh default and reports which source
+## won; a newer-schema save is refused, never
 ## half-loaded; older saves migrate one version at a time; everything is
 ## validated/sanitised before it can touch live state. Plain data only:
 ## stable string IDs, numbers, bools. No node paths, no live objects.
@@ -20,6 +23,10 @@ signal loaded(source: String, recovered: bool)
 
 const SCHEMA_VERSION := 1
 const SAVE_PATH := "user://eclipsia_save.json"
+## doc05 G5: every written save carries a SHA-256 checksum over the
+## canonical payload (this key excluded). Not part of live state:
+## validate() drops it, save_state() re-stamps it on every write.
+const CHECKSUM_KEY := "payload_checksum"
 const FORMS: Array[String] = ["dual_blades", "sword", "scythe"]
 const QUEST_ID_SECOND_BOWL := "sq_west_second_bowl"
 const QUEST_STATES: Array[String] = ["not_offered", "offered", "active", "abandoned", "complete"]
@@ -131,9 +138,60 @@ static func default_state() -> Dictionary:
 
 # ------------------------------------------------------------ validation
 
+## Canonical plain-data encoding for the payload checksum: dict keys
+## sorted, integral floats collapsed to ints (JSON round-trip turns
+## 100 into 100.0), strings JSON-escaped. Deterministic across a
+## write -> parse cycle, which is the only equality that matters.
+static func _canonical_payload(value: Variant, depth: int = 0) -> String:
+	if depth > 32:
+		return "<too-deep>"
+	match typeof(value):
+		TYPE_NIL:
+			return "null"
+		TYPE_BOOL:
+			return "true" if bool(value) else "false"
+		TYPE_INT:
+			return str(int(value))
+		TYPE_FLOAT:
+			var f := float(value)
+			if not is_finite(f):
+				return "<non-finite>"
+			if f == floorf(f) and absf(f) <= 9007199254740991.0:
+				return str(int(f))
+			return String.num(f, 17)
+		TYPE_STRING:
+			return JSON.stringify(String(value))
+		TYPE_ARRAY:
+			var parts: Array[String] = []
+			for item: Variant in value:
+				parts.append(_canonical_payload(item, depth + 1))
+			return "[" + ",".join(parts) + "]"
+		TYPE_DICTIONARY:
+			var keys: Array[String] = []
+			for key: Variant in value:
+				keys.append(String(key))
+			keys.sort()
+			var parts: Array[String] = []
+			for key: String in keys:
+				parts.append(JSON.stringify(key) + ":" \
+					+ _canonical_payload(value[key], depth + 1))
+			return "{" + ",".join(parts) + "}"
+	return "<unsupported>"
+
+
+## SHA-256 over the canonical payload with CHECKSUM_KEY excluded.
+static func payload_checksum(payload: Dictionary) -> String:
+	var body := payload.duplicate(true)
+	body.erase(CHECKSUM_KEY)
+	return _canonical_payload(body).sha256_text()
+
+
 ## Returns {ok, errors, state}: state is a sanitised copy (unknown keys
 ## dropped, numbers clamped, wrong types replaced by defaults). ok=false
-## only for unrecoverable shape problems (not a dict, bad/newer version).
+## for unrecoverable shape problems (not a dict, bad/newer version) or
+## a present-but-mismatching payload checksum (corruption: the loader
+## falls back to .bak instead of sanitising tampered values into live
+## state). A missing checksum is a pre-checksum legacy save and loads.
 static func validate(raw: Variant) -> Dictionary:
 	if typeof(raw) != TYPE_DICTIONARY:
 		return {"ok": false, "errors": ["save is not a JSON object"], "state": default_state()}
@@ -148,6 +206,10 @@ static func validate(raw: Variant) -> Dictionary:
 		return {"ok": false, "errors": ["missing schema_version"], "state": default_state()}
 	if version > SCHEMA_VERSION:
 		return {"ok": false, "errors": ["save schema v%d is newer than this build v%d; refused" % [version, SCHEMA_VERSION]], "state": default_state()}
+	if src.has(CHECKSUM_KEY):
+		var stamped := _as_string(src[CHECKSUM_KEY]).to_lower()
+		if stamped.length() != 64 or stamped != payload_checksum(src):
+			return {"ok": false, "errors": ["payload checksum mismatch; save treated as corrupt"], "state": default_state()}
 	var migrated := _migrate(src.duplicate(true), version)
 	var out := default_state()
 	var errors: Array[String] = []
@@ -623,6 +685,7 @@ static func save_state(raw_state: Dictionary, path: String = SAVE_PATH) -> Dicti
 			"error": "existing save schema is newer than this build; refused"}
 	var to_write: Dictionary = checked["state"]
 	to_write["saved_at_unix"] = int(Time.get_unix_time_from_system())
+	to_write[CHECKSUM_KEY] = payload_checksum(to_write)
 	var tmp_path := path + ".tmp"
 	var bak_path := path + ".bak"
 	var file := FileAccess.open(tmp_path, FileAccess.WRITE)
@@ -728,8 +791,9 @@ static func load_slot(slot: int) -> Dictionary:
 ## manual slot has a disjoint autosave file; autosave writes land
 ## ONLY there, manual/explicit save points write ONLY the slot
 ## file. Load picks the newer valid of the two (tie = autosave).
-## Throttle + never-mid-combat gating are NOT implemented yet
-## (gate1a-cycle12 evidence) — separation is.
+## Never-mid-combat gating lives in Main3D._persist (defer +
+## flush on combat exit, 2026-12-29); throttle interval is a
+## ruling owed, not implemented.
 static func autosave_path(slot: int) -> String:
 	if slot < 0 or slot >= MAX_SLOTS:
 		return ""

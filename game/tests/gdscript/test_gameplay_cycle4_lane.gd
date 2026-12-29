@@ -65,7 +65,9 @@ func test_crystal_field_12_countable_sprites_every_form() -> void:
 		for i in 12:
 			assert_true(pos[i].distance_to(field._form_target(i)) < 2.0,
 					"form %d shard %d at slot" % [form, i])
-		field.queue_free()
+		# free() not queue_free(): off-tree test roots never flush the
+		# deletion queue before Autowork counts orphans (whole subtree).
+		field.free()
 
 
 func test_crystal_field_canon_allocations() -> void:
@@ -77,7 +79,7 @@ func test_crystal_field_canon_allocations() -> void:
 		assert_true(pos[i + 6].x > 0.0, "dual right shard %d" % i)
 	assert_true(pos[5].y < pos[0].y and pos[11].y < pos[6].y,
 			"dual tips rise above cluster bases")
-	field.queue_free()
+	field.free()
 	# Sword 10+2: 10 on one blade line, 2 counterweight off the line
 	# at the off-shoulder (70 §4.3), never a 12-shard fan.
 	field = _settled_field(Hd2dCrystalField2D.Form.SWORD)
@@ -95,7 +97,7 @@ func test_crystal_field_canon_allocations() -> void:
 		assert_true(absf((pos[i] - pos[0]).dot(perp)) > 80.0,
 				"sword counterweight %d visibly off blade line" % i)
 		assert_true(pos[i].x < 0.0, "counterweight at off-shoulder")
-	field.queue_free()
+	field.free()
 	# Scythe 9+3: 9 crescent on one arc (empty centre), 3 inner
 	# counter-arc well inside the crescent radius, no shaft line.
 	field = _settled_field(Hd2dCrystalField2D.Form.SCYTHE)
@@ -111,7 +113,7 @@ func test_crystal_field_canon_allocations() -> void:
 				"scythe inner shard %d inside crescent" % i)
 		assert_true(pos[i].distance_to(Vector2.ZERO) < 150.0,
 				"inner counter-arc near guiding hand, no shaft")
-	field.queue_free()
+	field.free()
 
 
 func test_crystal_field_same_12_fly_between_forms_and_orbit() -> void:
@@ -160,7 +162,7 @@ func test_crystal_field_same_12_fly_between_forms_and_orbit() -> void:
 	var pos := _sprite_positions(field)
 	assert_true(pos[0].x > 0.0 and pos[6].x < 0.0,
 			"dual clusters mirror when facing west")
-	field.queue_free()
+	field.free()
 
 
 # --- visual assembly: 3D shard rig MultiMesh (rendered instances) ---
@@ -226,7 +228,7 @@ func test_shard_rig_multimesh_transforms_match_form() -> void:
 	for i in 12:
 		assert_almost_eq(wide[i].x, plain[i].x * 1.2, 0.001)
 		assert_almost_eq(wide[i].z, plain[i].z * 1.2, 0.001)
-	rig.queue_free()
+	rig.free()
 
 
 func test_shard_transform_vfx_lands_exactly_on_slots() -> void:
@@ -254,8 +256,8 @@ func test_shard_transform_vfx_lands_exactly_on_slots() -> void:
 				"transform shard %d lands on form slot" % i)
 	assert_false(vfx.play(from.slice(0, 11), to),
 			"bad slot set refused, no partial staging")
-	vfx.queue_free()
-	rig.queue_free()
+	vfx.free()
+	rig.free()
 
 
 # --- telegraph drawn == strike: arena-applied damage ---
@@ -309,7 +311,7 @@ func _arena_strike(arch: String, phase: int, frac: Vector2) -> Dictionary:
 					"fill progress monotonic")
 			last_progress = marker.progress
 	out["hp_loss"] = hp0 - arena.player.hp
-	arena.queue_free()
+	arena.free()
 	return out
 
 
@@ -412,4 +414,4 @@ func test_telegraph_marker_mesh_extent_equals_strike() -> void:
 			var r := Vector2(v.x, v.z).length()
 			assert_true(r >= 2.0 * 0.55 - 0.001 and r <= 2.001,
 					"ring drawn only in strike annulus")
-	marker.queue_free()
+	marker.free()

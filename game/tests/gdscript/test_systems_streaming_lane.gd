@@ -169,7 +169,7 @@ func test_streaming_claim_failure_does_not_leak_pin() -> void:
 	coord.free()
 
 
-func test_streaming_claim_cache_hit_requests_activation() -> void:
+func test_streaming_claim_cache_hit_defers_activation_until_deltas() -> void:
 	var coord := StreamingCoordinator.new()
 	# chunk_ch2_route: queue -> load -> complete -> unload -> cached.
 	coord.chunks.request_load("chunk_ch2_route")
@@ -182,12 +182,25 @@ func test_streaming_claim_cache_hit_requests_activation() -> void:
 	var activated: Array[String] = []
 	coord.chunk_activate_requested.connect(
 			func(id: String) -> void: activated.append(id))
+	var deltas: Array[String] = []
+	coord.chunk_deltas_requested.connect(
+			func(id: String) -> void: deltas.append(id))
 	var result := coord.claim_chunk("chunk_ch2_route")
 	assert_true(bool(result["ok"]))
 	assert_eq(String(result["reason"]), "cache_hit")
-	assert_eq(activated, ["chunk_ch2_route"] as Array[String],
-			"fast travel to a cached chunk must request activation")
+	# Delta guard: fresh cache-hit instance has no deltas applied,
+	# so fast travel must request deltas, not activation.
+	assert_eq(String(result["activation"]), "deltas_not_applied")
+	assert_eq(activated, [] as Array[String],
+			"no activation before deltas on a cache hit")
+	assert_eq(deltas, ["chunk_ch2_route"] as Array[String])
 	assert_true(coord.chunks.is_pinned("chunk_ch2_route"))
+	# Integrator applies + marks deltas, claims again: now it fires.
+	assert_true(coord.chunks.mark_deltas_applied("chunk_ch2_route"))
+	var again := coord.claim_chunk("chunk_ch2_route")
+	assert_eq(String(again["activation"]), "requested")
+	assert_eq(activated, ["chunk_ch2_route"] as Array[String],
+			"activation requested once deltas are applied")
 	coord.free()
 
 

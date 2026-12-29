@@ -1,14 +1,15 @@
 # Eclipsia Studio — Charter
 
+> **HISTORY / SUPERSEDED (stale-info-audit banner 2026-12-30):** This document is from the Unity / 3D / HD-2D era and is **history/variant only — do not follow where it conflicts** with current truth: final game **2D high top-down, Cainos style anchor, Blazium + GDScript, Unity stopped** (Unity APK stopped by user 2026-12-29), whole-sprite chibi no parts/layers, A-114 one crystal blade, Chapter 1 NOT READY / Gate 1A 0/18. Current authority: `studio/HANDOFF-NEW-MUSE.md` → `studio/WORKFLOW-2026-12-29.md` → `studio/CURRENT.md` truth block. Nothing deleted; kept as variant/history.
+
+
 > **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
 > Status: local studio operating document, written 2026-12-27.
-> Playbooks at committed HEAD `123a049`: `workflows/` (119 topics,
-> 01–120) + `roles/` (16 roles, 01–18) + `tools/` (27 tool files);
-> finder `find_playbook.py` (132 routes), `ROUTER.md`, conflict rules
-> in `BOUNDARIES.md`. A parallel `workflows/` fix wave is mid-sync
-> uncommitted (excluded from the cycle-2 commit); its counts are not
-> cited as committed — re-sync when it lands.
+> Playbooks on disk (synced 2026-12-29): `workflows/` (146 topics,
+> 01–143 excl. cut 11/36) + `roles/` (16 roles, 01–18) + `tools/`
+> (28 tool files); finder `find_playbook.py` (160 routes),
+> `ROUTER.md`, conflict rules in `BOUNDARIES.md`.
 > Canon/story truth and Neonyne's latest explicit direction win on any conflict
 > with this file. If this charter and a playbook disagree, stop, record the
 > conflict, and escalate it in the digest — never silently pick a side.
@@ -180,9 +181,9 @@ big story/identity calls, always with a "you decide" route.
   capacity and spawn rules.
 - `02-OPERATING-LOOP.md` — the cycle, tickets, benchmarks, QC, integration,
   digest, and stop/ready conditions.
-- `workflows/` — 119 topic playbooks (01–121 excl. 11/36); `roles/` — 16 role
-  playbooks; `tools/` — 27 tool files, 132 finder routes. Find the right one first via
-  `ROUTER.md` / `find_playbook.py "<task>"` (132 routes at HEAD), read it before
+- `workflows/` — 141 topic playbooks (01–143 excl. cut 11/36); `roles/` — 16 role
+  playbooks; `tools/` — 28 tool files, 160 finder routes. Find the right one first via
+  `ROUTER.md` / `find_playbook.py "<task>"` (160 routes on disk), read it before
   starting a task, name it in the ticket, and check `BOUNDARIES.md` on any
   overlap/conflict (one owner per subject/number).
 

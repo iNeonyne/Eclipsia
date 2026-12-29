@@ -91,7 +91,8 @@ static func advance(state: Dictionary, flag: String) -> Dictionary:
 	if int(state.get("chapter", 1)) != CHAPTER:
 		return {"ok": false, "reason": "not_chapter_3"}
 	if next_flag(state) != flag:
-		return {"ok": false, "reason": "out_of_order_expected_" + next_flag(state)}
+		return {"ok": false, "reason": "out_of_order",
+			"expected": next_flag(state), "flag": flag}
 	_flags(state)[flag] = true
 	if flag == F_CLEANSED:
 		if typeof(state.get("world_deltas")) != TYPE_DICTIONARY:

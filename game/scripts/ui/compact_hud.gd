@@ -166,7 +166,7 @@ func _ready() -> void:
 	add_child(_message_timer)
 	_setup_batch()
 
-	if is_inside_tree():
+	if is_inside_tree() and not get_viewport().size_changed.is_connected(_layout):
 		get_viewport().size_changed.connect(_layout)
 	_layout()
 

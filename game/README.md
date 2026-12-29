@@ -137,6 +137,13 @@ story flow.
 <blazium> --headless --path . --aw-dir=res://tests/gdscript
 ```
 
+> **Import before autotest is enforced (2026-12-29):** prefer
+> `tools/run_blazium.sh autotest` / `tools/proof_ladder.sh` — both
+> run `--import` first and fail closed / block downstream rungs if
+> it fails. Direct `--aw-*` invocations like the one above must be
+> preceded by a successful `--import` on the same tree; skipping it
+> turns missing `.ctex` files into thousands of fake test failures.
+
 > The `godot` commands and `tools/run_headless.sh` wiring from the
 > Godot era are history until the toolchain ticket repoints them at
 > the Blazium binary + matching Blazium export templates and

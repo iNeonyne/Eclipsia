@@ -348,8 +348,6 @@ static func _count_culled(node: Node, gi: GeometryInstance3D,
 		aabb = here * (node as MultiMeshInstance3D).custom_aabb
 	elif gi.get_aabb().size != Vector3.ZERO:
 		aabb = here * gi.get_aabb()
-	var centre := aabb.get_center()
-	var radius := aabb.size.length() * 0.5
 	var surfaces := 1
 	var tris := 2
 	var instances := 1

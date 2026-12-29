@@ -34,7 +34,9 @@ func test_spawn_state_dual_basic_only() -> void:
 	assert_eq(p.skill_cooldown_left(0), 0.0)
 	assert_false(p.try_ultimate())
 	assert_almost_eq(p.hp, Combat3DPlayerProto.MAX_HP, 0.001)
-	p.queue_free()
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	p.free()
 
 
 func test_unlock_order_resonance_ch2_ch4_ch8() -> void:
@@ -65,7 +67,7 @@ func test_unlock_order_resonance_ch2_ch4_ch8() -> void:
 	p.unlock_ultimate()
 	assert_true(p.try_ultimate())
 	assert_true(p.hp >= 1.0) # self-damage floor 1
-	p.queue_free()
+	p.free()
 
 
 func test_apply_story_unlocks_sync_and_fallback() -> void:
@@ -90,7 +92,7 @@ func test_apply_story_unlocks_sync_and_fallback() -> void:
 	assert_true(p.set_form(SCYTHE))
 	assert_false(p.is_skill_unlocked(SCYTHE, 1)) # S2 still locked
 	assert_false(p.is_ultimate_unlocked())
-	p.queue_free()
+	p.free()
 
 
 func test_buffered_locked_ult_drained_not_late() -> void:
@@ -101,7 +103,7 @@ func test_buffered_locked_ult_drained_not_late() -> void:
 	p.unlock_ultimate()
 	p.consume_buffered(1100, Vector3.ZERO)
 	assert_false(p.ult_active()) # never fires late after unlock
-	p.queue_free()
+	p.free()
 
 
 func test_arena_is_qa_unlocked() -> void:
@@ -110,7 +112,7 @@ func test_arena_is_qa_unlocked() -> void:
 	arena.build()
 	assert_true(arena.player.debug_unlock_all)
 	assert_true(arena.player.set_form(SCYTHE))
-	arena.queue_free()
+	arena.free()
 
 
 func test_canon_skill_id_inventory() -> void:
@@ -165,7 +167,7 @@ func test_windup_failsafe_self_recovers() -> void:
 	for i in 90:
 		d.tick(0.016, Vector3(0, 0, 2), true)
 	assert_eq(d.state, Combat3DRemnantDummy.State.RECOVERY)
-	d.queue_free()
+	d.free()
 
 
 func test_hyperarmor_refuses_displacement() -> void:
@@ -184,5 +186,5 @@ func test_hyperarmor_refuses_displacement() -> void:
 	d.position = Vector3.ZERO
 	assert_true(d.apply_displacement(Vector3(1, 0, 0), 1.0))
 	assert_almost_eq(d.position.x, 1.0, 0.001)
-	boss.queue_free()
-	d.queue_free()
+	boss.free()
+	d.free()

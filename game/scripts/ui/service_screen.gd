@@ -68,7 +68,7 @@ static func reason_text(reason: String) -> String:
 
 func _ready() -> void:
 	_build()
-	if is_inside_tree():
+	if is_inside_tree() and not get_viewport().size_changed.is_connected(_layout):
 		get_viewport().size_changed.connect(_layout)
 	_layout()
 
@@ -262,7 +262,11 @@ func handle_back() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _open and event.is_action_pressed("ui_cancel"):
+	# KEY_BACK parity with front-end/map/pause screens: Android
+	# Back is not guaranteed to arrive as ui_cancel.
+	var back_key: bool = event is InputEventKey and event.pressed \
+		and (event as InputEventKey).keycode == KEY_BACK
+	if _open and (back_key or event.is_action_pressed("ui_cancel")):
 		if handle_back() and is_inside_tree():
 			get_viewport().set_input_as_handled()
 

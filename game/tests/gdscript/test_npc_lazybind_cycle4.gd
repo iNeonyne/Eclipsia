@@ -3,10 +3,15 @@ extends AutoworkTest
 ## S5a3). Detailed/background ids bind within
 ## LAZY_BIND_RADIUS_M, release SpriteFrames/page refs beyond
 ## LAZY_UNBIND_RADIUS_M (hysteresis between); named Alba/Nia/
-## Maren are always resident. Measured page delta via
+## Maren/Millow/Ford are always resident (Millow/Ford added
+## cycle19; pins updated 2026-12-29 after the cycle20 FAIL:
+## far report measured 8 pages / 48.0 MiB with Ford unloaded
+## on a missing .godot/imported .ctex, vs stale 6 / 36.0 pin).
+## Measured page delta via
 ## residency_report() (unique pages, RGBA w*h*4 audit model):
-## named-only 6 pages / 36.0 MiB (cycle18 idle split halves;
-## was 3 cast8dir atlases / 90.0 MiB before adoption),
+## named-only 10 pages / 60.0 MiB (5 named x cycle18/19 idle
+## split halves; was 6 / 36.0 for 3 named, 3 cast8dir atlases
+## / 90.0 MiB before adoption),
 ## all 6 detailed bound +174 pages / +67.5 MiB (cycle20:
 ## walk frame3 aliased to byte-identical frame1, was
 ## +204 pages / +78.75 MiB). Release is
@@ -15,13 +20,14 @@ extends AutoworkTest
 ## plus weakref-free whenever this test is sole holder.
 ## Headless logic only: look/pop-in/device VRAM NOT RUN.
 
-const NAMED := ["alba", "nia", "maren"]
+const NAMED := ["alba", "nia", "maren",
+		"millow_repairer", "ford_trader"] ## +cycle19
 const DETAILED := ["shrine_keeper", "guard_captain", "innkeeper",
 		"scout_cartographer", "smith", "messenger_boy"]
 const PLAZA := Vector3(0, 0, 2)
 const FAR := Vector3(100, 0, 100)
-const NAMED_PAGES := 6 ## 3 named x 2 idle dirhalves
-const NAMED_MIB := 36.0 ## 3 x cast:<id>:idle 12 MiB
+const NAMED_PAGES := 10 ## 5 named x 2 idle dirhalves
+const NAMED_MIB := 60.0 ## 5 x cast:<id>:idle 12 MiB
 const DETAILED_PAGES := 174 ## 6 ids x 29 unique frame pages (cycle20 alias)
 const DETAILED_MIB := 67.5 ## 6 x 11.25 (cycle20 alias)
 
@@ -129,6 +135,14 @@ func test_proximity_bind_hysteresis_unbind_page_delta() -> void:
 	var weak_frames: WeakRef = weakref(frames)
 	var weak_page: WeakRef = weakref(page)
 	var frames_refs_bound := frames.get_reference_count()
+	# Shared adapter: its strong ref drops only when ITS
+	# refcount reaches zero, so in the full suite (another
+	# holder still acquired) unbind drops 1 frames ref, not
+	# 2. Capture both counts; assert exact deltas below.
+	var adapter = load("res://scripts/world/"
+			+ "cast_residency_adapter.gd").shared()
+	var smith_gid := NpcSpriteLayer.residency_group_for("smith")
+	var adapter_refs_bound: int = adapter.refcount(smith_gid)
 	smith = null
 
 	# Hysteresis band: 18 m south of smith. Smith (18.0) and
@@ -160,12 +174,19 @@ func test_proximity_bind_hysteresis_unbind_page_delta() -> void:
 			"page delta fully released back to named-only")
 	assert_almost_eq(float(after["rgba_mib"]), NAMED_MIB, 0.001,
 			"MiB delta fully released back to named-only")
-	# (a) Delta: unbind dropped exactly the sprite's ref.
-	# Local `frames` still holds one, so this is exact
-	# regardless of any other holder in the suite.
-	# Cycle18: sprite ref + adapter held ref both drop.
-	assert_eq(frames.get_reference_count(), frames_refs_bound - 2,
-			"unbind dropped sprite + adapter SpriteFrames refs")
+	# (a) Delta: adapter acquire ref drops by exactly one
+	# (this layer's), and the frames refcount drops by the
+	# sprite's ref plus the adapter's strong ref iff that
+	# was the last acquire. Local `frames` still holds one,
+	# so both are exact regardless of other suite holders.
+	assert_eq(adapter.refcount(smith_gid),
+			adapter_refs_bound - 1,
+			"unbind released exactly one adapter acquire")
+	var adapter_strong_dropped := 1 \
+			if adapter.refcount(smith_gid) == 0 else 0
+	assert_eq(frames.get_reference_count(),
+			frames_refs_bound - 1 - adapter_strong_dropped,
+			"unbind dropped sprite (+adapter if last) refs")
 	var page_refs_held := page.get_reference_count()
 	frames = null
 	# Flush any queue_free'd holders from earlier tests, then

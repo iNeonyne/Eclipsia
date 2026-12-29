@@ -22,7 +22,9 @@ func _make_main() -> Main3D:
 
 func _free_main() -> void:
 	if is_instance_valid(_main):
-		_main.queue_free()
+		# free() not queue_free(): off-tree test roots never flush the
+		# deletion queue before Autowork counts orphans (whole subtree).
+		_main.free()
 	_main = null
 
 
@@ -39,7 +41,7 @@ func test_shard_graded_sizes_one_draw_call() -> void:
 	assert_not_null(mmi)
 	assert_eq(mmi.multimesh.instance_count, 12)
 	assert_true(mmi.multimesh.mesh is ArrayMesh) # crystal, not box
-	rig.queue_free()
+	rig.free()
 
 
 func test_merge_visuals_folds_instances() -> void:
@@ -60,7 +62,7 @@ func test_merge_visuals_folds_instances() -> void:
 	assert_eq(made, 1) # 7 placements -> 1 draw-call group
 	var mmi := parent.get_child(0) as MultiMeshInstance3D
 	assert_eq(mmi.multimesh.instance_count, 7)
-	parent.queue_free()
+	parent.free()
 	sample.free()
 
 
@@ -81,7 +83,7 @@ func test_region_ground_tiles_merged() -> void:
 		if String(child.name).begins_with("ChunkStatic"):
 			chunk_nodes += 1
 	assert_true(chunk_nodes > 0, "chunk static nodes %d" % chunk_nodes)
-	region.queue_free()
+	region.free()
 
 
 func test_main_aggro_leash_reset() -> void:

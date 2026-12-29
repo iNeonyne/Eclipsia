@@ -37,22 +37,23 @@ func _make_main() -> Main3D:
 
 func _free_main() -> void:
 	if is_instance_valid(_main):
-		_main.queue_free()
+		# Off-tree test root: queue_free() never flushes before
+		# Autowork counts orphans, so the whole ~3k-node main
+		# subtree was reported orphaned per test. Free now.
+		_main.free()
 	_main = null
 
 
 func test_main_composes_models_player_hud() -> void:
 	_main = _make_main()
-	assert_true(_main.greybox_loaded)
-	assert_true(_main.models_loaded)
-	var models := _main.get_node_or_null("BriarfordModels")
-	assert_not_null(models)
-	# Models scene's own Sun/Camera dropped: main owns light + camera.
-	assert_null(models.get_node_or_null("Sun"))
-	assert_null(models.get_node_or_null("Camera3D"))
-	assert_true(models.get_child_count() > 40) # placed GLB roots + ground
-	# Greybox duplicates hidden where models replace them.
-	assert_true(_main.hidden_duplicates > 20)
+	# Cycle3 truth: 3D Briarford greybox/models deleted in the
+	# Cainos pivot; main composes on the proto-ground fallback and
+	# reports both layers not loaded (never fakes the town).
+	assert_false(_main.greybox_loaded)
+	assert_false(_main.models_loaded)
+	assert_null(_main.get_node_or_null("BriarfordModels"))
+	assert_null(_main.get_node_or_null("GreyboxBriarford"))
+	assert_eq(_main.hidden_duplicates, 0)
 	# Capsule player with exactly 12 shards, arena clamp disabled.
 	assert_not_null(_main.player)
 	assert_false(_main.player.is_physics_processing())

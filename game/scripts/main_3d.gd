@@ -2,10 +2,11 @@ class_name Main3D
 extends Node3D
 ## Composition root for the 3D isometric build (integrator ticket).
 ## Wires the parallel work into one playable main scene:
-## - Briarford candidate models (scenes/world/briarford_models.tscn)
-##   over the greybox layout/markers; greybox duplicate volumes that
-##   the models replace are hidden + de-collided at runtime, the
-##   greybox streets/plaza/ford/markers stay (models scene has none).
+## - Cycle3 truth: Briarford 3D models/greybox/west-route scenes
+##   were deleted in the Cainos pivot (d451b2ce). The layer loaders
+##   below skip missing scenes and report *_loaded=false on the
+##   proto-ground fallback; the 2D town candidate lives in
+##   arena-blazium/maps/ with story/combat wiring (cycle3).
 ## - Elyra capsule proto (scripts/combat3d/player_proto.gd, attached
 ##   in main.tscn) with its 12-shard rig; dash/attack run through
 ##   the player's 200 ms buffer, fed by keyboard AND MobileHud touch
@@ -52,6 +53,7 @@ extends Node3D
 
 const GREYBOX_PATH := "res://scenes/greybox_briarford.tscn"
 const MODELS_PATH := "res://scenes/world/briarford_models.tscn"
+const WEST_ROUTE_PATH := "res://scenes/world/west_route_3d.tscn"
 const MOBILE_HUD_PATH := "res://scenes/ui/mobile_hud.tscn"
 const DIALOGUE_PATH := "res://scripts/dialogue.gd"
 const SAVE_PATH_SCRIPT := "res://scripts/save_game.gd"
@@ -176,6 +178,8 @@ var save: Node = null ## SaveGame, guarded.
 var quest: RefCounted = null ## SecondBowlQuest (static API), guarded.
 var greybox_loaded := false
 var models_loaded := false
+var west_route_loaded := false
+var west_route: Node3D = null
 var hidden_duplicates := 0
 var last_dialogue_result: Dictionary = {}
 var last_choice_result: Dictionary = {}
@@ -226,7 +230,10 @@ var service_screen: ServiceScreen = null
 var region_enemies: Array[Dictionary] = [] ## {node,id,quest_event,...}
 var last_service_result: Dictionary = {}
 var last_sanctuary_service_result: Dictionary = {} ## S-12 repair/skill_reset verdict, recorded never silent
-var last_persist_kind := "" ## S-10: "manual" | "autosave" | "" (no write landed)
+var last_persist_kind := "" ## S-10: kind of the LAST persist attempt iff it landed; "" = last attempt wrote nothing (never stale from an earlier success)
+var last_persist_ok := false ## central verdict of the last _persist attempt
+var last_persist_reason := "" ## ok|save_missing|state_not_validatable|persist_disabled|write_failed|no_slot|autosave_deferred_combat
+var autosave_pending_combat := false ## G5 S-10: autosave deferred mid-combat, flushed on combat exit
 var last_flask_result: Dictionary = {} ## last try_use_flask verdict
 var _prev_player_hp := -1.0 ## damage-interrupt edge detect (flask)
 var last_zone_result: Dictionary = {}
@@ -268,7 +275,7 @@ var elyra_hd2d: Node3D = null ## ElyraHd2dController, guarded.
 var _hd2d_streamed_latched := false
 var _hd2d_release_pending := false
 var _npc_sprites: NpcSpriteLayer = null ## detailed NPC sprites, guarded.
-var hd2d_status := "not_run" ## bound|missing|load_failed|no_bind_player|bad_crystal_count|no_player
+var hd2d_status := "not_run" ## bound|placeholder_mc|missing|load_failed|no_bind_player|bad_crystal_count|no_player
 var player: Combat3DPlayerProto = null
 var _rig: Node3D = null
 var _camera: Camera3D = null
@@ -317,6 +324,12 @@ func _ready() -> void:
 ## (hidden, not unloaded) so has_visual tests stay green this run;
 ## unloading it is a gameplay/QC-lane follow-up.
 func _hook_elyra_hd2d() -> void:
+	# Placeholder MC (McVisualConfig, user 2026-12-29): simple 3D
+	# shapes on the player, NO Elyra art -- never load/bind the
+	# HD-2D sprite controller. Flip USE_PLACEHOLDER off to restore.
+	if McVisualConfig.USE_PLACEHOLDER:
+		hd2d_status = "placeholder_mc"
+		return
 	if elyra_hd2d != null and is_instance_valid(elyra_hd2d):
 		return # once-only; never bind a second controller
 	elyra_hd2d = null
@@ -433,6 +446,8 @@ func _tick_hd2d_residency() -> void:
 ## locomotion/attack states for aggroed sets. Flag-off:
 ## adapter request is a no-op.
 func _request_cast_encounter() -> void:
+	if CastVisualConfig.USE_3D_PLACEHOLDERS:
+		return # no enemy sprite pages resident for capsules
 	var groups := {}
 	var paths := {}
 	var pinned: Array = []
@@ -524,6 +539,23 @@ func _load_world() -> void:
 		# name); camera is read from the viewport per tick.
 		if player != null and models.has_method("set_occlusion_target"):
 			models.call("set_occlusion_target", player)
+	# West route 3D connected (2026-12-29): crater -> sanctuary ->
+	# gate -> Remnant -> resonance gate -> Briarford plaza, grey
+	# no textures, plaza aligned to the real town. Its duplicate
+	# grey town/placeholders are skipped in connected mode; main
+	# owns Sun/Camera, so drop the route scene's copies.
+	if ResourceLoader.exists(WEST_ROUTE_PATH):
+		var west := (load(WEST_ROUTE_PATH) as PackedScene).instantiate()
+		west.name = "WestRoute3D"
+		west.set("connected_to_town", true)
+		for dup_name in ["Sun", "Camera3D", "WorldEnvironment"]:
+			var dup := west.get_node_or_null(dup_name)
+			if dup != null:
+				west.remove_child(dup)
+				dup.queue_free()
+		add_child(west)
+		west_route = west as Node3D
+		west_route_loaded = true
 	if greybox == null and models == null:
 		_proto_ground()
 	# All-chapters region models stream in around Briarford by distance
@@ -536,13 +568,19 @@ func _load_world() -> void:
 	add_child(npcs)
 	npcs.build()
 	npc_staging = npcs # cycle9: talk-freeze + npc_world_pos seam
-	# Detailed NPC sprites over kit bodies (NpcSpriteLayer):
-	# per-id atomic fallback to kit/ambient-absent, never a hole.
-	# Layer at origin, sibling of NpcStaging (STAGED world coords).
-	_npc_sprites = NpcSpriteLayer.new()
-	_npc_sprites.name = "NpcSpriteLayer"
-	add_child(_npc_sprites)
-	print("NpcSpriteLayer: ", _npc_sprites.bind(npcs, NPC_CELL_M))
+	# NPC visuals (CastVisualConfig): only-3D placeholders show
+	# the NpcStaging kit/placeholder bodies and bind no sprite
+	# layer; flipping the config restores detailed NPC sprites
+	# over kit bodies (per-id atomic fallback, never a hole).
+	if CastVisualConfig.USE_3D_PLACEHOLDERS:
+		print("NpcVisuals: placeholder_3d (kit bodies, ",
+				npcs.placeholder_ids.size(), " detailed)")
+	else:
+		_npc_sprites = NpcSpriteLayer.new()
+		_npc_sprites.name = "NpcSpriteLayer"
+		add_child(_npc_sprites)
+		print("NpcSpriteLayer: ",
+				_npc_sprites.bind(npcs, NPC_CELL_M))
 	# Cycle8 authored dressing: existing-prop clusters Briarford/Ch2.
 	var dressing := AuthoredDressing.new()
 	dressing.name = "AuthoredDressing"
@@ -626,6 +664,7 @@ func _spawn_combat_dummy() -> void:
 				int((save.get("state") as Dictionary).get("chapter", 1))))
 	for spawn: Dictionary in spawns:
 		_spawn_enemy(spawn)
+	_sync_boss_load_state() # save was wired before spawn (A-118)
 
 
 func _spawn_enemy(spawn: Dictionary) -> void:
@@ -640,8 +679,9 @@ func _spawn_enemy(spawn: Dictionary) -> void:
 	enemy.sprite_id = String(spawn.get("sprite_id", ""))
 	enemy.configure(String(spawn["archetype"]))
 	# Cycle18: spawn prefetch (non-pinned; planner caps it).
-	EnemySpriteLayer.prefetch_residency(
-			String(spawn["archetype"]), enemy.sprite_id)
+	if not CastVisualConfig.USE_3D_PLACEHOLDERS:
+		EnemySpriteLayer.prefetch_residency(
+				String(spawn["archetype"]), enemy.sprite_id)
 	enemy.arena_clamp = false # authored world pos, not arena box
 	var entry := {"node": enemy, "id": String(spawn["id"]),
 			"quest_event": String(spawn["quest_event"]),
@@ -660,6 +700,161 @@ func _spawn_enemy(spawn: Dictionary) -> void:
 	enemy.phase_changed.connect(_on_enemy_phase_changed.bind(entry))
 	if String(spawn["id"]) == "ch1_ford_frontline":
 		_dummy = enemy
+	elif enemy.is_boss and _boss_retired(entry):
+		# A-118: an authored boss whose ordered beat is done in
+		# this save does not respawn on load/chapter re-entry. A
+		# first defeat alone (out-of-order kill, beat refused)
+		# must NOT retire it: the Ch2 Gate Widow has no zone
+		# fallback, so retiring her there softlocked the chapter.
+		_retire_boss(enemy, entry)
+
+
+## A-118 boss persistence: first defeat is recorded in quest_flags
+## at death (persisted by the died handler), never only in-session.
+## The Ch1 ford boss reuses its story flag (outro sets it again,
+## idempotent); other bosses get a per-id flag so recording a
+## first defeat can never forge an ordered chapter beat.
+static func _boss_first_defeat_flag(enemy_id: String) -> String:
+	return "flag_remnant_boss_defeated" \
+			if enemy_id == "ch1_ford_frontline" \
+			else "flag_first_defeat_" + enemy_id
+
+
+func _retire_boss(enemy: Combat3DRemnantDummy,
+		entry: Dictionary) -> void:
+	enemy.alive = false
+	enemy.hp = 0.0
+	enemy.visible = false
+	entry["aggroed"] = false
+	entry["returning"] = false
+	entry["boss_rise_done"] = false
+
+
+## Ordered story beat this boss's death completes, "" = none:
+## Ch3-12 spawns carry quest_flag, the Ch2 Gate Widow carries
+## quest_event (mapped through the Ch2 flag machine).
+func _boss_beat_flag(entry: Dictionary) -> String:
+	var quest_flag := String(entry.get("quest_flag", ""))
+	if quest_flag != "":
+		return quest_flag
+	var quest_event := String(entry.get("quest_event", ""))
+	if quest_event != "":
+		return String(Ch2CinderHaloQuest.EVENTS.get(quest_event, ""))
+	return ""
+
+
+## A beat boss retires only once its beat is recorded; killed
+## out of order it respawns so the in-order kill can still land
+## (the first-defeat gate blocks repeat reward, like the ford
+## outro recovery). A boss with no beat retires on first defeat.
+func _boss_retired(entry: Dictionary) -> bool:
+	var beat := _boss_beat_flag(entry)
+	if beat != "":
+		return _flag(beat)
+	return _flag(_boss_first_defeat_flag(String(entry.get("id", ""))))
+
+
+## True when this boss's beat is the save's next ordered beat.
+func _boss_beat_is_next(entry: Dictionary) -> bool:
+	var beat := _boss_beat_flag(entry)
+	if beat == "" or save == null:
+		return false
+	var state: Dictionary = save.get("state")
+	if String(entry.get("quest_flag", "")) != "":
+		return ChapterAuthoring.next_flag(state) == beat
+	return int(state.get("chapter", 1)) == 2 \
+			and Ch2CinderHaloQuest.next_flag(state) == beat
+
+
+## A-118 authored-boss load state: every non-ford boss body is
+## derived from the CURRENT save flags, so a slot switch / new
+## game never leaves the previous slot's boss stale (defeated
+## boss missing in a fresh slot, or live boss in a cleared
+## slot). The Ch3-12 enemy set is likewise swapped when the
+## loaded chapter differs from the spawned one. Idempotent: a
+## correctly staged live boss is untouched (no mid-fight heal).
+## only_next_beat (Ch2 beat progression) revives a beat boss
+## killed out of order once its beat comes up, in-session,
+## without instantly respawning it after the early kill.
+func _sync_authored_bosses(only_next_beat: bool = false) -> void:
+	if save == null:
+		return
+	if not only_next_beat:
+		var chapter := int((save.get("state") as Dictionary).get(
+				"chapter", 1))
+		var want := {}
+		for spawn: Dictionary in \
+				ChapterAuthoring.spawns_for_chapter(chapter):
+			want[String(spawn["id"])] = true
+		var have := {}
+		for e: Dictionary in region_enemies:
+			if int(e.get("chapter", 0)) >= 3:
+				have[String(e.get("id", ""))] = true
+		if have.size() != want.size() \
+				or not want.keys().all(func(id: String) -> bool:
+					return have.has(id)):
+			_respawn_chapter_enemies()
+	for entry: Dictionary in region_enemies:
+		if String(entry.get("id", "")) == "ch1_ford_frontline":
+			continue # _dummy staging, _sync_boss_load_state owns it
+		var enemy: Combat3DRemnantDummy = entry.get("node")
+		if enemy == null or not enemy.is_boss:
+			continue
+		if _boss_retired(entry):
+			if enemy.alive or enemy.visible:
+				_cancel_telegraph(entry)
+				_retire_boss(enemy, entry)
+		elif not enemy.alive or not enemy.visible:
+			if only_next_beat and not _boss_beat_is_next(entry):
+				continue
+			_cancel_telegraph(entry)
+			enemy.position = entry.get("home", enemy.position)
+			enemy.configure(enemy.archetype) # revive at full HP
+			enemy.visible = true
+			entry["aggroed"] = false
+			entry["returning"] = false
+			entry["boss_rise_done"] = false
+			entry["cooldown"] = 0.0
+
+
+## A-118 load state for the Ch1 ford remnant, whose boss identity
+## was session-only (configure("boss") ran only in the naming
+## dialogue callback): a save past naming must reload it AS the
+## boss, a save past the outro must not respawn it, and a fresh
+## save must get the first-fight frontline back. Defeated but
+## outro unfinished respawns as boss so the outro can still fire
+## on the next kill; the first-defeat gate blocks repeat reward.
+## Idempotent: an already-correct live staging is left untouched
+## (no mid-fight heal from a redundant apply).
+func _sync_boss_load_state() -> void:
+	if save == null:
+		return
+	_sync_authored_bosses() # slot switch/new game: no stale boss
+	if _dummy == null:
+		return
+	var entry: Dictionary = {}
+	for e: Dictionary in region_enemies:
+		if String(e.get("id", "")) == "ch1_ford_frontline":
+			entry = e
+			break
+	if _flag("flag_remnant_boss_outro_done"):
+		if _dummy.archetype != "boss":
+			_dummy.position = COMBAT_POCKET_FALLBACK
+			_dummy.configure("boss")
+		if _dummy.alive or _dummy.visible:
+			_retire_boss(_dummy, entry)
+		return
+	var want := "boss" if _flag("flag_elyra_named") else "frontline"
+	if _dummy.archetype == want and _dummy.alive and _dummy.visible:
+		return
+	_dummy.position = COMBAT_POCKET_FALLBACK
+	_dummy.configure(want) # revives at full HP: boss reset on load
+	_dummy.visible = true
+	if not entry.is_empty():
+		entry["aggroed"] = false
+		entry["returning"] = false
+		entry["boss_rise_done"] = false
+		entry["cooldown"] = 0.0
 
 
 ## Chapter rolled over (close beat): swap Ch3-12 enemies to the new
@@ -788,18 +983,34 @@ func _set_hud_context(context: StringName) -> void:
 ## manual save. Continue/Load merges the two (newer valid wins,
 ## SaveGame.load_slot_with_autosave). Doc05 throttle +
 ## never-mid-combat autosave gating are not implemented yet.
+## Central persist verdict: every attempt, landed or not, updates
+## last_persist_ok/reason and clears last_persist_kind on failure,
+## so no caller/UI can read a stale earlier success as "saved".
+func _persist_verdict(ok: bool, confirm: bool, reason: String) -> bool:
+	last_persist_ok = ok
+	last_persist_reason = reason
+	last_persist_kind = ("manual" if confirm else "autosave") \
+		if ok else ""
+	return ok
+
+
 func _persist(confirm: bool = false) -> bool:
 	if save == null:
-		return false
+		return _persist_verdict(false, confirm, "save_missing")
 	# Unvalidatable (e.g. newer-schema) state: never sync live values
 	# into it or write it. Syncing would mutate data this build does
 	# not understand; save_slot would refuse the write, but the
 	# in-memory dict (title/continue) must stay byte-identical too.
 	if not bool(SaveGame.validate(save.get("state")).get("ok", false)):
-		return false
+		return _persist_verdict(false, confirm,
+				"state_not_validatable")
 	_sync_state_from_live()
 	if not persist_enabled:
-		return false
+		return _persist_verdict(false, confirm, "persist_disabled")
+	if not confirm and bool(_aggro_state()["any"]):
+		autosave_pending_combat = true
+		return _persist_verdict(false, confirm,
+				"autosave_deferred_combat")
 	var wrote := false
 	if current_slot >= 0:
 		var result: Dictionary = SaveGame.save_slot(
@@ -807,17 +1018,28 @@ func _persist(confirm: bool = false) -> bool:
 			else SaveGame.save_autosave(
 				save.get("state"), current_slot)
 		wrote = bool(result.get("ok", false))
-		if wrote:
-			last_persist_kind = "manual" if confirm else "autosave"
 		var checked: Dictionary = SaveGame.validate(save.get("state"))
 		if bool(checked.get("ok", false)):
 			save.set("state", checked["state"])
-	elif save.has_method("save_now"):
-		wrote = bool((save.call("save_now") as Dictionary)
-				.get("ok", false))
+	else:
+		# No slot claimed: write NOTHING. The old save_now()
+		# fallback wrote the legacy default path (= slot 0's
+		# file) no matter which slot, if any, the player chose.
+		return _persist_verdict(false, confirm, "no_slot")
 	if wrote and confirm:
+		autosave_pending_combat = false
 		_dispatch_audio(&"save_confirm")
-	return wrote
+	return _persist_verdict(wrote, confirm,
+			"ok" if wrote else "write_failed")
+
+
+## G5 S-10 flush: deferred autosave lands on the first tick
+## with no aggroed enemy. _persist re-checks, so a re-aggro
+## between ticks simply re-defers.
+func _tick_autosave_deferred() -> void:
+	if autosave_pending_combat and not bool(_aggro_state()["any"]):
+		autosave_pending_combat = false
+		_persist(false)
 
 
 func _refresh_objective() -> void:
@@ -1062,7 +1284,15 @@ func _on_front_new_game(slot: int) -> void:
 		# S-10: the previous profile's autosave in this slot must
 		# never resurrect over the fresh manual claim.
 		SaveGame.clear_autosave(slot)
-	_persist(true) # claim the slot at once (overwrite confirmed)
+	# Claim the slot at once (overwrite confirmed). A failed claim
+	# is recorded centrally (last_persist_*) and warned, never
+	# silently presented as claimed: the old manual file is still
+	# what the title will show until a later write lands.
+	if persist_enabled and not _persist(true):
+		push_warning("New-game slot claim did not land: %s"
+				% last_persist_reason)
+	elif not persist_enabled:
+		_persist(true)
 	_start_game()
 
 
@@ -1087,7 +1317,14 @@ func _on_front_settings() -> void:
 
 
 func _on_save_and_title() -> void:
-	_persist(true)
+	# Exit to title either way (never trap the player in-session),
+	# but a failed manual write is recorded centrally and warned:
+	# the title summaries below show the last landed save, and
+	# last_persist_ok=false is the honest verdict, not "saved".
+	if not _persist(true) and persist_enabled:
+		push_warning("Save-and-title write did not land: %s"
+				% last_persist_reason)
+		_dispatch_audio(&"ui_denied")
 	_release_hd2d_streamed() # session boundary: title holds loco only
 	game_started = false
 	_set_hud_visible(false)
@@ -1160,10 +1397,14 @@ func _apply_loaded_state(place_player: bool) -> void:
 		state["form"] = FORM_IDS[0]
 	player.set_form(form_index)
 	var deltas: Dictionary = state.get("world_deltas", {})
-	var sys: Dictionary = deltas.get("systems", {})
+	# Corrupt-save inner types fail closed: only Dictionaries reach
+	# from_dict (typed param would error on string/array slots).
+	var sys: Dictionary = deltas.get("systems", {}) \
+			if typeof(deltas.get("systems")) == TYPE_DICTIONARY else {}
 	for key: String in ["progression", "inventory", "cooking", "crafting"]:
 		var holder: RefCounted = systems.get(key)
-		if holder != null and sys.has(key) and holder.has_method("from_dict"):
+		if holder != null and typeof(sys.get(key)) == TYPE_DICTIONARY \
+				and holder.has_method("from_dict"):
 			holder.call("from_dict", sys[key])
 	var recovery: RefCounted = systems.get("recovery")
 	if recovery != null:
@@ -1204,6 +1445,7 @@ func _apply_loaded_state(place_player: bool) -> void:
 			player.global_position = SANCTUARY_POS[sid] + Vector3.UP
 			_rig.global_position = player.global_position
 	_apply_state_swaps()
+	_sync_boss_load_state() # A-118: boss identity from save flags
 	_sync_dialogue_seen()
 	_alba_reoffer_shown = false
 	_alba_abandon_shown = false
@@ -1782,12 +2024,31 @@ func _on_region_enemy_died(entry: Dictionary) -> void:
 		_dispatch_enemy_audio(dead, &"defeat")
 	else:
 		_dispatch_audio(&"hit_weakness") # legacy dummy-less entry
+	# A-118 first-defeat gate: record a boss defeat in the save at
+	# death (the _persist below lands it), so quitting before the
+	# outro/beat dialogue finishes cannot re-farm the boss reward
+	# or downgrade the boss to a normal enemy on reload. A repeat
+	# boss kill (outro recovery, out-of-order chapter boss) pays
+	# no XP/coin; normal enemies keep their repeat reward. An
+	# out-of-order beat boss (Gate Widow) respawns on load / when
+	# its beat comes up next — first defeat alone never retires
+	# it, or the refused beat could never land (softlock).
+	var reward := true
+	if dead != null and dead.is_boss and save != null:
+		var defeat_flag := _boss_first_defeat_flag(
+				String(entry.get("id", "")))
+		reward = not _flag(defeat_flag)
+		if reward:
+			var state: Dictionary = save.get("state")
+			if typeof(state.get("quest_flags")) != TYPE_DICTIONARY:
+				state["quest_flags"] = {}
+			(state["quest_flags"] as Dictionary)[defeat_flag] = true
 	var progression: RefCounted = systems.get("progression")
-	if progression != null and int(progression.call(
+	if reward and progression != null and int(progression.call(
 			"gain_xp", 25.0)) > 0: # tuning proposal, 48 owns balance
 		_dispatch_audio(&"level_up")
 	var inv: RefCounted = systems.get("inventory")
-	if inv != null: # coin source so vendor trade is reachable (82)
+	if reward and inv != null: # coin source: vendor trade reachable (82)
 		inv.set("coin", int(inv.get("coin"))
 				+ (60 if dead != null and dead.is_boss else 12))
 		_dispatch_audio(&"pickup_material")
@@ -1956,6 +2217,7 @@ func _tick_quest_zones() -> void:
 			_dispatch_audio(&"quest_update")
 			_sync_story_unlocks()
 			_apply_state_swaps() # e.g. masonry ruins the marble house
+			_sync_authored_bosses(true) # A-118: Widow beat up next
 			_persist()
 			_refresh_objective()
 	elif chapter >= 3:
@@ -2054,6 +2316,7 @@ func try_authored_interact() -> String:
 		_dispatch_audio(&"quest_update")
 		_sync_story_unlocks()
 		_apply_state_swaps()
+		_sync_authored_bosses(true) # A-118: Widow beat up next
 		_persist()
 		_refresh_objective()
 		return "authored:" + String(trigger["id"])
@@ -2268,7 +2531,7 @@ func try_sanctuary_service(service: String,
 	var fail := func(reason: String) -> Dictionary:
 		last_sanctuary_service_result = {"ok": false,
 			"service": service, "sanctuary_id": sanctuary_id,
-			"reason": reason}
+			"reason": reason, "persisted": false}
 		_dispatch_audio(&"ui_denied")
 		return last_sanctuary_service_result
 	if service not in ["repair", "skill_reset"]:
@@ -2314,7 +2577,10 @@ func try_sanctuary_service(service: String,
 			"allocation_system": "none_yet",
 			"skill_milestones_preserved": milestones}
 		_dispatch_audio(&"interact_confirm")
-	_persist() # autosave leg (S-10); never the manual slot file
+	# Autosave leg (S-10); never the manual slot file. The write
+	# result is part of the verdict: a failed/disabled persist must
+	# never be reported to the player as "Autosaved" (G5 honesty).
+	last_sanctuary_service_result["persisted"] = _persist()
 	return last_sanctuary_service_result
 
 
@@ -2326,10 +2592,14 @@ func _on_service_requested(vendor_id: String, service: String) -> void:
 	if service in ["repair", "skill_reset"]:
 		var verdict := try_sanctuary_service(service, vendor_id)
 		# S-10 in the verdict text: services autosave only; the
-		# manual save from resting here is untouched.
-		var text := "Repaired. Shards whole again. (Autosaved.)" \
+		# manual save from resting here is untouched. Claim the
+		# autosave only when the write actually landed (G5).
+		var saved_note := "(Autosaved.)" \
+			if bool(verdict.get("persisted", false)) \
+			else "(Autosave failed — not saved.)"
+		var text := "Repaired. Shards whole again. " + saved_note \
 			if service == "repair" \
-			else "Skills reset. Crystal ranks remain. (Autosaved.)"
+			else "Skills reset. Crystal ranks remain. " + saved_note
 		service_screen.report_service(verdict, text)
 		return
 	var inv: RefCounted = systems.get("inventory")
@@ -2361,8 +2631,18 @@ func _on_service_requested(vendor_id: String, service: String) -> void:
 			text = "Maren's care: wounds eased."
 		"repair_town_object":
 			text = "Repaired. Briarford stands a little straighter."
+	# Persist BEFORE reporting (paid economy leg, G5 honesty like
+	# the sanctuary services above): coin spent + effect applied
+	# must land together, or the verdict/text must say not saved --
+	# otherwise a reload silently refunds the payment while the
+	# player was told the service was simply "done".
+	var persisted := _persist()
 	last_service_result = {"ok": true, "service": service,
-			"spent": int(paid.get("spent", 0))}
+			"spent": int(paid.get("spent", 0)),
+			"persisted": persisted}
+	if persist_enabled:
+		text += " (Autosaved.)" if persisted \
+			else " (Autosave failed — not saved.)"
 	match service:
 		"cleanse":
 			_dispatch_audio(&"sanctuary_cleanse")
@@ -2375,7 +2655,6 @@ func _on_service_requested(vendor_id: String, service: String) -> void:
 		_:
 			_dispatch_audio(&"interact_confirm")
 	service_screen.report_service(last_service_result, text)
-	_persist()
 
 
 # ------------------------------------------------------------- HUD lane
@@ -3105,6 +3384,7 @@ func _physics_process(delta: float) -> void:
 	_tick_enemy(delta)
 	_tick_world(delta)
 	_tick_audio_state(delta) # refreshes combat hold residency reads
+	_tick_autosave_deferred() # G5: flush combat-deferred autosave
 	_tick_hd2d_residency()
 	if _dummy != null and _dummy.alive and player.global_position \
 			.distance_to(_dummy.global_position) < 9.0:

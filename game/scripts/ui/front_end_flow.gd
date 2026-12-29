@@ -89,7 +89,7 @@ func _ready() -> void:
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.add_theme_color_override("font_color", UiKit.PAPER_TEXT)
 	outer.add_child(_status)
-	if is_inside_tree():
+	if is_inside_tree() and not get_viewport().size_changed.is_connected(_layout):
 		get_viewport().size_changed.connect(_layout)
 	_layout()
 

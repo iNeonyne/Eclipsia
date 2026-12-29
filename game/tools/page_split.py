@@ -89,6 +89,34 @@ def rgba_mib(w, h):
     return w * h * 4 / 1048576
 
 
+def alpha_audit(path):
+    """Alpha-integrity audit of one atlas/page PNG.
+
+    Palette (FASTOCTREE) quantization of RGBA rewrites opaque
+    alpha 255 -> 254 and seeds stray low alpha, so shipped
+    core8dir/cast8dir atlases measure semi-transparent share
+    ~1.0 in every cell even where source frames are hard-alpha
+    (studio/evidence/cast-cycle20/ REPORT.md S2). The signature
+    is alpha-254 pixels outnumbering alpha-255: a genuinely
+    semi-transparent page (death fade, baked shadow) keeps its
+    opaque body at 255. Split pages paste source pixels exact,
+    so splitting a quantized source silently inherits the
+    defect into the shipping pages; split() refuses such
+    sources unless explicitly overridden.
+    """
+    with Image.open(path) as img:
+        mode = img.mode
+        hist = img.convert("RGBA").getchannel("A").histogram()
+    return {
+        "mode": mode,
+        "alpha0": hist[0],
+        "semi": sum(hist[1:255]),
+        "alpha254": hist[254],
+        "alpha255": hist[255],
+        "quantized_alpha": hist[254] > hist[255] and hist[254] > 0,
+    }
+
+
 # --- planner constants (parsed, never restated) -----------------
 
 def planner_constants(gd_path=None):
@@ -96,11 +124,20 @@ def planner_constants(gd_path=None):
     gd = pathlib.Path(gd_path or ROOT / "scripts/world/"
                       "cast_residency.gd").read_text()
 
-    def const(name):
-        m = re.search(rf"const {name} := ([\d.]+)", gd)
+    def const(name, _seen=()):
+        # Numeric literal, or compat alias chain (D27:
+        # MAX_SAFE_MIB := GUIDE_MIB := 512.0).
+        if name in _seen:
+            raise SplitError(
+                f"planner const {name} alias cycle")
+        m = re.search(
+            rf"const {name} := ([\d.]+|[A-Z_][A-Z0-9_]*)\b", gd)
         if not m:
             raise SplitError(f"planner const {name} not found")
-        return float(m.group(1))
+        value = m.group(1)
+        if value[0].isdigit():
+            return float(value)
+        return const(value, _seen + (name,))
 
     def table(name):
         m = re.search(rf"const {name} := \{{(.*?)\}}", gd, re.S)
@@ -530,7 +567,8 @@ def render_tres(group, res_prefix):
 
 
 def split(plan, out_dir, game_root=ROOT,
-          res_prefix=DEFAULT_RES_PREFIX, allow_asset_write=False):
+          res_prefix=DEFAULT_RES_PREFIX, allow_asset_write=False,
+          allow_quantized_alpha=False):
     out_dir = pathlib.Path(out_dir).resolve()
     assets = (pathlib.Path(game_root) / "assets").resolve()
     if not allow_asset_write and (
@@ -539,6 +577,33 @@ def split(plan, out_dir, game_root=ROOT,
             f"refusing to write split pages into shipped assets "
             f"({out_dir}); dry-run elsewhere, adoption needs "
             "--allow-asset-write + owner go")
+    if not allow_quantized_alpha:
+        bad = []
+        seen = set()
+        for group in plan["groups"]:
+            if group["alias_of"]:
+                continue
+            src = pathlib.Path(game_root) / group["source_png"]
+            if not src.exists():
+                src = pathlib.Path(group["source_png"])
+            if str(src) in seen or not src.exists():
+                continue
+            seen.add(str(src))
+            audit = alpha_audit(src)
+            if audit["quantized_alpha"]:
+                bad.append(f"{group['source_png']} "
+                           f"(mode={audit['mode']} "
+                           f"alpha254={audit['alpha254']} "
+                           f"alpha255={audit['alpha255']})")
+        if bad:
+            raise SplitError(
+                "refusing to split palette-quantized-alpha "
+                "source(s); split pages would inherit alpha "
+                "254/stray semi alpha (cast-cycle20 S2). "
+                "Rebuild the atlas alpha-exact (RGBA paste, "
+                "never palette-quantize RGBA) or pass "
+                "--allow-quantized-alpha to override: "
+                + "; ".join(bad))
     out_dir.mkdir(parents=True, exist_ok=True)
     written = {}
     for group in plan["groups"]:
@@ -773,10 +838,10 @@ def _report(plan):
           f"{t['output_rgba_mib']:.2f}MiB (exact, zero padding)")
     print(f"S2 planner bound {p['elyra_cap']:.2f}+"
           f"{p['cast_cap']:.2f}+{p['overhead']:.2f}={s2:.2f}MiB "
-          f"{'PASS' if s2 <= p['max_safe'] else 'FAIL'} vs D23 "
-          f"max-safe {p['max_safe']:.0f}MiB (arithmetic only; "
-          "static residency still FAIL until adoption + flag "
-          "flip + frozen rerun)")
+          f"{'PASS' if s2 <= p['max_safe'] else 'FAIL'} vs D27 "
+          f"~{p['max_safe']:.0f}MiB guide (arithmetic only, "
+          "guide not a hard gate; static residency WARN + "
+          "frozen/device proof still owed)")
     return t
 
 
@@ -793,6 +858,11 @@ def main(argv=None):
     ap.add_argument("--allow-asset-write", action="store_true",
                     help="permit --out inside game/assets "
                          "(adoption only; needs owner go)")
+    ap.add_argument("--allow-quantized-alpha",
+                    action="store_true",
+                    help="permit splitting palette-quantized-"
+                         "alpha sources (alpha 254 signature); "
+                         "default refuses, see alpha_audit")
     args = ap.parse_args(argv)
     try:
         if args.mode == "verify":
@@ -811,7 +881,8 @@ def main(argv=None):
                 ap.error("split needs --out")
             manifest = split(plan, args.out, args.game_root,
                              args.res_prefix,
-                             args.allow_asset_write)
+                             args.allow_asset_write,
+                             args.allow_quantized_alpha)
             print(f"wrote {manifest['totals']['output_pages']} "
                   f"pages + {manifest['totals']['tres_files']}"
                   f" tres + manifest.json to {args.out}")

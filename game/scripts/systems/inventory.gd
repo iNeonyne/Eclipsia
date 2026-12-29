@@ -118,6 +118,8 @@ func pay_service(vendor_id: String, service: String) -> Dictionary:
 	if service not in services:
 		return {"ok": false, "reason": "no_service"}
 	var price := int(services[service])
+	if price < 0:
+		return {"ok": false, "reason": "invalid_price"} # never mint coin
 	if coin < price:
 		return {"ok": false, "reason": "insufficient_coin"}
 	coin -= price
@@ -130,9 +132,33 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	coin = maxi(int(d.get("coin", 0)), 0)
+	# Corrupt-save types fail closed (SysRecovery pattern): a plain-
+	# sanitised save can still carry strings/arrays in these slots.
+	var raw_coin: Variant = d.get("coin", 0)
+	coin = maxi(int(raw_coin), 0) \
+			if typeof(raw_coin) in [TYPE_INT, TYPE_FLOAT] \
+			and is_finite(float(raw_coin)) else 0
 	_items.clear()
-	var raw: Dictionary = d.get("items", {})
-	for id: String in raw: # drop unknown ids / clamp to stack on load
-		add(id, int(raw[id]))
-	_stock_left = (d.get("stock_left", {}) as Dictionary).duplicate()
+	var raw: Variant = d.get("items", {})
+	if typeof(raw) == TYPE_DICTIONARY:
+		for id: Variant in raw: # drop unknown ids / clamp to stack
+			if typeof(raw[id]) in [TYPE_INT, TYPE_FLOAT] \
+					and is_finite(float(raw[id])):
+				add(String(id), int(raw[id]))
+	_stock_left.clear()
+	var raw_stock: Variant = d.get("stock_left", {})
+	if typeof(raw_stock) == TYPE_DICTIONARY:
+		for key: Variant in raw_stock:
+			# Only known limited vendor lines, clamped 0..limit:
+			# a negative value would read as infinite staple stock
+			# in buy(), an over-limit value as infinite limited.
+			var parts := String(key).split("/", false, 1)
+			if parts.size() != 2 \
+					or typeof(raw_stock[key]) not in [TYPE_INT, TYPE_FLOAT] \
+					or not is_finite(float(raw_stock[key])):
+				continue
+			var entry := _stock_entry(parts[0], parts[1])
+			if entry.is_empty() or int(entry["limit"]) < 0:
+				continue
+			_stock_left[String(key)] = clampi(int(raw_stock[key]),
+					0, int(entry["limit"]))

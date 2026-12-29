@@ -153,7 +153,13 @@
    "repeat": "once",
    "play_window": "ch1",
    "retire_at": "chapter1_close",
-   "skip": "allowed_after_first_viewing"
+   "skip": "allowed_after_first_viewing",
+   "flag_readers": {
+    "flag_resonance_gate_open": "boss_entry_variant gate_open (staging)",
+    "flag_gate_opened_by_resonance": "boss_entry_variant=alerted (staging, pending world wiring)",
+    "flag_gate_opened_by_crank": "boss_entry_variant=quiet (staging, pending world wiring)"
+   },
+   "pending_gate_enforcement": "add flag_resonance_gate_open to requires_flags only after game/ world lane wires resonance_gate_interact before the arena (arena-blazium candidate already hard-requires in its own staging, cycle3)"
   },
   {
    "sequence_id": "ch1_boss_outro",
@@ -534,6 +540,204 @@
    "conditional": true,
    "play_mode": "start_line_only",
    "quest_guard": "SecondBowlQuest.select_abandon_line/select_reaccept_line authoritative; conditional bundle, start_line only"
+  },
+  {
+   "sequence_id": "ch1_resonance_gate",
+   "kind": "main",
+   "source_trigger": "resonance_gate_interact",
+   "event": "resonance_gate_interact",
+   "location": "resonance_gate_causeway",
+   "actors_present": [
+    "elyra",
+    "nia",
+    "maren"
+   ],
+   "requires_flags": [
+    "flag_elyra_named"
+   ],
+   "forbids_flags": [
+    "flag_resonance_gate_open"
+   ],
+   "sets_on_finish": [],
+   "choice_sets": [
+    "flag_resonance_gate_open",
+    "flag_gate_opened_by_resonance",
+    "flag_gate_opened_by_crank"
+   ],
+   "choice_required_flags_any": [
+    "flag_resonance_gate_open"
+   ],
+   "flag_readers": {
+    "flag_resonance_gate_open": "SecondBowlQuest.boss_entry_variant + this rule forbids (once)",
+    "flag_gate_opened_by_resonance": "boss_entry_variant=alerted + branch_reader_lines ch1_reader_gate_resonance",
+    "flag_gate_opened_by_crank": "boss_entry_variant=quiet + branch_reader_lines ch1_reader_gate_crank"
+   },
+   "objective": {
+    "id": "obj_ch1_resonance_gate",
+    "type": "reach",
+    "text": "Open the resonance gate.",
+    "failure": "none_no_timer",
+    "retry": "retry_in_place"
+   },
+   "repeat": "once",
+   "play_window": "ch1",
+   "retire_at": "chapter1_close",
+   "skip": "retry_until_choice_lands",
+   "quest_guard": "SecondBowlQuest.can_start_main_sequence authoritative (kind=main branch file)",
+   "pending_world_wiring": "arena-blazium town candidate wired cycle3 (maps/story_world.gd: gate interact before arena, boss entry hard-requires there, alerted/quiet staging); game/ main gate trigger still owed, so boss_intro does NOT hard-require flag_resonance_gate_open in this data until that trigger exists (else game/ soft-locks)"
+  },
+  {
+   "sequence_id": "ch1_banner_shrine",
+   "kind": "branch",
+   "source_trigger": "banner_shrine_examine",
+   "event": "banner_shrine_examine",
+   "location": "banner_road_shrine",
+   "actors_present": [
+    "elyra",
+    "nia",
+    "maren"
+   ],
+   "requires_flags": [
+    "flag_ch1_found_done"
+   ],
+   "forbids_flags": [
+    "flag_banner_raised",
+    "flag_banner_left_resting"
+   ],
+   "sets_on_finish": [],
+   "choice_sets": [
+    "flag_banner_raised",
+    "flag_banner_left_resting"
+   ],
+   "choice_required_flags_any": [
+    "flag_banner_raised",
+    "flag_banner_left_resting"
+   ],
+   "flag_readers": {
+    "flag_banner_raised": "branch_reader_lines ch1_reader_banner_raised + world banner state swap (pending)",
+    "flag_banner_left_resting": "branch_reader_lines ch1_reader_banner_left + world banner state swap (pending)"
+   },
+   "objective": {
+    "id": "obj_ch1_banner_shrine",
+    "type": "reach",
+    "text": "Look at the fallen banner.",
+    "failure": "none_no_timer",
+    "retry": "retry_in_place"
+   },
+   "repeat": "once",
+   "play_window": "ch1",
+   "retire_at": "chapter1_close",
+   "skip": "retry_until_choice_lands",
+   "quest_guard": "SecondBowlQuest.can_start_main_sequence authoritative (kind=branch)"
+  },
+  {
+   "sequence_id": "ch1_graves",
+   "kind": "branch",
+   "source_trigger": "graves_examine",
+   "event": "graves_examine",
+   "location": "west_graves",
+   "actors_present": [
+    "elyra",
+    "nia",
+    "maren"
+   ],
+   "requires_flags": [
+    "flag_ch1_found_done"
+   ],
+   "forbids_flags": [
+    "flag_graves_tended",
+    "flag_graves_witnessed"
+   ],
+   "sets_on_finish": [],
+   "choice_sets": [
+    "flag_graves_tended",
+    "flag_graves_witnessed"
+   ],
+   "choice_required_flags_any": [
+    "flag_graves_tended",
+    "flag_graves_witnessed"
+   ],
+   "flag_readers": {
+    "flag_graves_tended": "branch_reader_lines ch1_reader_graves_tended (Alba, public-tier) + world markers swap (pending)",
+    "flag_graves_witnessed": "branch_reader_lines ch1_reader_graves_witnessed (Alba, public-tier)"
+   },
+   "objective": {
+    "id": "obj_ch1_graves",
+    "type": "reach",
+    "text": "Stop at the old markers.",
+    "failure": "none_no_timer",
+    "retry": "retry_in_place"
+   },
+   "repeat": "once",
+   "play_window": "ch1",
+   "retire_at": "chapter1_close",
+   "skip": "retry_until_choice_lands",
+   "quest_guard": "SecondBowlQuest.can_start_main_sequence authoritative (kind=branch)"
+  },
+  {
+   "sequence_id": "ch1_corruption_pocket",
+   "kind": "branch",
+   "source_trigger": "corruption_pocket_interact",
+   "event": "corruption_pocket_interact",
+   "location": "west_corruption_pocket",
+   "actors_present": [
+    "elyra",
+    "nia"
+   ],
+   "requires_flags": [
+    "flag_dawnbrand_resonance_done"
+   ],
+   "forbids_flags": [
+    "flag_corruption_pocket_cleansed"
+   ],
+   "sets_on_finish": [],
+   "choice_sets": [
+    "flag_corruption_pocket_engaged",
+    "flag_corruption_pocket_marked"
+   ],
+   "resolution_sets": [
+    "flag_corruption_pocket_cleansed"
+   ],
+   "flag_readers": {
+    "flag_corruption_pocket_engaged": "corruption_pocket_state + resolve_corruption_pocket (combat outcome)",
+    "flag_corruption_pocket_marked": "corruption_pocket_state (marker; return later, no timer)",
+    "flag_corruption_pocket_cleansed": "this rule forbids + corruption_pocket_state"
+   },
+   "objective": {
+    "id": "obj_ch1_corruption_pocket",
+    "type": "cleanse",
+    "text": "Cleanse the corruption pocket.",
+    "failure": "pocket_remains_no_timer_no_penalty",
+    "retry": "retry_in_place_or_mark_and_return"
+   },
+   "repeat": "repeat_until_resolved",
+   "play_window": "ch1",
+   "retire_at": "chapter1_close",
+   "skip": "skip_before_choice_no_state_change; skip_after_choice_keeps_engaged_or_marked",
+   "quest_guard": "SecondBowlQuest.can_start_main_sequence + resolve_corruption_pocket authoritative; single authored Ch1 pocket (per-pocket ids owed before adding more)"
+  },
+  {
+   "sequence_id": "ch1_branch_readers",
+   "kind": "conditional",
+   "source_trigger": "integrator_selects_single_line_only",
+   "event": "branch_reader_line",
+   "location": "briarford_or_road_by_context",
+   "actors_present": [
+    "elyra",
+    "nia",
+    "maren",
+    "alba"
+   ],
+   "requires_flags": [],
+   "forbids_flags": [],
+   "sets_on_finish": [],
+   "repeat": "repeat_conditional_line",
+   "play_window": "ch1",
+   "retire_at": "chapter1_close",
+   "skip": "single_line_only",
+   "conditional": true,
+   "play_mode": "start_line_only",
+   "quest_guard": "SecondBowlQuest.branch_reader_lines(state, context) authoritative; never play bundle whole"
   }
  ]
 }

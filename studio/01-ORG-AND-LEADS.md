@@ -2,13 +2,12 @@
 
 > **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
-> Companion to `00-CHARTER.md`. At committed HEAD `123a049`: role
+> Companion to `00-CHARTER.md`. On disk: role
 > playbooks `workflows/roles/` (16 roles, 01–18), topic playbooks
-> `workflows/` (119 topics, 01–120) + `tools/` (27 tool files),
-> finder `find_playbook.py` (132 routes). A parallel `workflows/`
-> fix wave is mid-sync uncommitted (excluded from the cycle-2
-> commit); its counts/role changes are not cited as committed.
-> / `ROUTER.md`; overlaps: `BOUNDARIES.md` (one owner per subject).
+> `workflows/` (146 topics, 01–143 excl. cut 11/36) + `tools/`
+> (28 tool files), finder `find_playbook.py` (160 routes) /
+> `ROUTER.md`; overlaps: `BOUNDARIES.md` (one owner per subject).
+> Counts on disk, synced 2026-12-28.
 > Neonyne is director and does not control agents: the coordinator decides
 > count, roles, tickets, and parallelism, and reports one digest.
 

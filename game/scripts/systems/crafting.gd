@@ -23,8 +23,15 @@ func max_makeable(recipe_id: String, inv: SysInventory) -> int:
 		return 0
 	var n := 999
 	for id: String in r["ingredients"]:
-		n = mini(n, inv.count(id) / int(r["ingredients"][id]))
+		var per := int(r["ingredients"][id])
+		if per < 1:
+			return 0 # malformed recipe row: never divide by it
+		n = mini(n, inv.count(id) / per)
+	if int(r.get("count", 0)) < 1:
+		return 0
 	var out := SysBalance.item(String(r["output"]))
+	if out.is_empty():
+		return 0
 	var room := (int(out["stack"]) - inv.count(String(r["output"]))) \
 		/ int(r["count"])
 	return maxi(mini(n, room), 0)
@@ -80,5 +87,7 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	learned.clear()
-	for id: Variant in d.get("learned", []):
-		learn(String(id))
+	var raw_learned: Variant = d.get("learned", [])
+	if typeof(raw_learned) == TYPE_ARRAY:
+		for id: Variant in raw_learned:
+			learn(String(id))

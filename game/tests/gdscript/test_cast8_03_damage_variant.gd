@@ -118,19 +118,24 @@ func test_boss_dummy_syncs_66_33_generic_dummy_50_25() -> void:
 	b.take_damage(240.0) # 600 -> 360 = 60%
 	assert_eq(b.damage_tier, 1, "boss 60% HP -> tier 1")
 	assert_eq(b.phase, 2, "boss 60% HP -> phase 2")
-	# Boss set is idle+walk only: hurt plays idle, status
-	# names the played state (resolver contract).
-	assert_eq(b.damage_status, "d1:fallback_base:idle",
-			"boss D1 fallback honest (no art)")
+	# Boss set is full since cycle19 (attack/hurt/death landed):
+	# status names the played state (resolver contract) and
+	# fallback_base = still no damage-overlay art. First hit
+	# plays hurt; the phase-3 transition beat is RECOVERY,
+	# which reads as attack.
+	assert_eq(b.damage_status, "d1:fallback_base:hurt",
+			"boss D1 fallback honest (no overlay art)")
 	b.take_damage(180.0) # 360 -> 180 = 30%
 	assert_eq(b.damage_tier, 2, "boss 30% HP -> tier 2")
 	assert_eq(b.phase, 3, "boss 30% HP -> phase 3")
-	assert_eq(b.damage_status, "d2:fallback_base:idle",
-			"boss D2 fallback honest (no art)")
+	assert_eq(b.damage_status, "d2:fallback_base:attack",
+			"boss D2 fallback honest (no overlay art)")
 	b.revive()
 	assert_eq(b.damage_tier, 0, "boss revive clears tier")
 	assert_eq(b.phase, 1, "boss revive resets phase")
-	b.queue_free()
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	b.free()
 	# Generic dummy at the same fractions: 60% base, 30% D1.
 	var g := Combat3DRemnantDummy.new()
 	add_child(g)
@@ -139,7 +144,7 @@ func test_boss_dummy_syncs_66_33_generic_dummy_50_25() -> void:
 	assert_eq(g.damage_tier, 0, "generic 60% HP stays base")
 	g.take_damage(48.0) # 96 -> 48 = 30%
 	assert_eq(g.damage_tier, 1, "generic 30% HP -> tier 1")
-	g.queue_free()
+	g.free()
 	# Layer seam directly: is_boss flag selects the enters.
 	var layer := EnemySpriteLayer.new()
 	add_child(layer)
@@ -151,7 +156,7 @@ func test_boss_dummy_syncs_66_33_generic_dummy_50_25() -> void:
 			"layer boss heal 72% clears")
 	assert_eq(layer.set_hp_fraction(0.60, "idle"), 0,
 			"layer generic 60% stays base")
-	layer.queue_free()
+	layer.free()
 
 
 func test_resolver_fallback_chain_and_status() -> void:
@@ -250,7 +255,7 @@ func test_elyra_fallback_then_fake_variant_switch() -> void:
 	assert_eq(String(body.animation), "walk_s", "back to base")
 	assert_eq(body.frame, 2, "phase kept back to base")
 	assert_eq(ctrl.crystal_count(), 12, "12 shards throughout")
-	ctrl.queue_free()
+	ctrl.free()
 
 
 func test_elyra_health_signal_hook() -> void:
@@ -270,12 +275,15 @@ func test_elyra_health_signal_hook() -> void:
 	ctrl.unbind_player()
 	player.health_changed.emit(10.0, 100.0)
 	assert_eq(ctrl.damage_state, 1, "unbound: signal ignored")
-	ctrl.queue_free()
-	player.queue_free()
+	ctrl.free()
+	player.free()
 
 
 func test_enemy_fallback_then_fake_overlay_switch() -> void:
 	var d := Combat3DRemnantDummy.new()
+	# Sprite-contract test: force the sprite bind seam, production
+	# spawns use only-3D placeholders (CastVisualConfig).
+	d.use_sprite_visual = true
 	add_child(d)
 	d.configure("rusher") # husk_runner full set, 45 HP
 	assert_eq(d.damage_tier, 0, "enemy starts tier 0")
@@ -321,7 +329,7 @@ func test_enemy_fallback_then_fake_overlay_switch() -> void:
 	assert_eq(d.damage_tier, 0, "revive clears damage tier")
 	assert_eq(layer.damage_status, "d0:base:idle",
 			"revive status base")
-	d.queue_free()
+	d.free()
 	var g := Combat3DRemnantDummy.new()
 	add_child(g)
 	g.sprite_id = "no_such_sprite"
@@ -331,7 +339,7 @@ func test_enemy_fallback_then_fake_overlay_switch() -> void:
 	assert_eq(g.damage_tier, 1, "capsule enemy tier recorded")
 	assert_eq(g.damage_status, "d1:fallback_base:hurt",
 			"capsule enemy status honest")
-	g.queue_free()
+	g.free()
 
 
 func test_enemy_partial_set_variant_on_played_state() -> void:

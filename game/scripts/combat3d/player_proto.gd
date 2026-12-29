@@ -74,6 +74,10 @@ var buffer := Combat3DInputBuffer.new()
 var shards: Combat3DShardRig
 var _dash_dir: Vector3 = Vector3(0, 0, -1)
 var _mesh: MeshInstance3D
+## Shape placeholder visual (McVisualConfig.USE_PLACEHOLDER): bright
+## capsule/head/cone scene, no Elyra art. Null when disabled or the
+## scene failed to load (white capsule + shards stay as fallback).
+var placeholder: Node3D
 var visual_socket: Node3D ## HQ model parent (LOD0/LOD1 children)
 var has_visual: bool = false
 var has_lod1: bool = false
@@ -120,7 +124,45 @@ func _build() -> void:
 	visual_socket = Node3D.new()
 	visual_socket.name = "VisualSocket"
 	add_child(visual_socket)
+	if McVisualConfig.USE_PLACEHOLDER:
+		_attach_placeholder()
 	try_load_visual()
+
+
+## Attach the shape placeholder scene (single swap point:
+## McVisualConfig). Its "Body" mesh becomes _mesh so existing
+## visible/hide logic keeps working; the white proto capsule and
+## the shard-rig visual hide (logic unchanged). On any load
+## failure the capsule/shards stay visible -- never invisible MC.
+func _attach_placeholder() -> bool:
+	if placeholder != null:
+		return true
+	if not ResourceLoader.exists(McVisualConfig.PLACEHOLDER_SCENE_PATH):
+		push_warning("PlayerProto: placeholder scene missing; "
+				+ "capsule fallback.")
+		return false
+	var packed := load(McVisualConfig.PLACEHOLDER_SCENE_PATH) \
+			as PackedScene
+	var node := packed.instantiate() as Node3D \
+			if packed != null else null
+	if node == null:
+		push_warning("PlayerProto: placeholder scene bad; "
+				+ "capsule fallback.")
+		return false
+	node.name = "McPlaceholder"
+	add_child(node)
+	placeholder = node
+	var body := node.get_node_or_null("Body") as MeshInstance3D
+	if body != null:
+		_mesh.visible = false # white proto capsule replaced
+		_mesh = body
+	if shards != null:
+		shards.visible = false # no Elyra shard art on placeholder
+	return true
+
+
+func is_placeholder_active() -> bool:
+	return placeholder != null and placeholder.visible
 
 ## Attach HQ visual (+ optional LOD1); hides capsule, keeps shards.
 ## Both are optimized in place (see optimize_visual).
@@ -144,6 +186,8 @@ func attach_visual(node: Node3D, lod1: Node3D = null) -> bool:
 		visual_stats["lod1_meshes"] = lod1_stats["meshes"]
 		visual_stats["lod1_triangles"] = lod1_stats["triangles"]
 	_mesh.visible = false
+	if placeholder != null:
+		placeholder.visible = false # whole placeholder, not just body
 	has_visual = true
 	visual_attached.emit(node)
 	return true
@@ -151,6 +195,8 @@ func attach_visual(node: Node3D, lod1: Node3D = null) -> bool:
 ## Load HQ + LOD1 paths if present (PackedScene/glb import); else
 ## keep the capsule. Returns true only when a visual was attached.
 func try_load_visual() -> bool:
+	if McVisualConfig.USE_PLACEHOLDER:
+		return false # placeholder mode: no Elyra HQ art load at all
 	if has_visual or visual_scene_path.is_empty() \
 			or not ResourceLoader.exists(visual_scene_path):
 		return false

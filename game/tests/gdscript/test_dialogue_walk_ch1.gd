@@ -10,13 +10,15 @@ func test_loader_is_index_driven_and_data_validates() -> void:
 	var dlg := DialogueBox.new()
 	assert_true(dlg.load_data(), str(dlg.load_errors))
 	# Paths come from data/dialogue_index.json files[], in order.
-	assert_eq(dlg.loaded_paths.size(), 2)
+	assert_eq(dlg.loaded_paths.size(), 3)
 	assert_eq(dlg.loaded_paths[0], "res://data/dialogue_ch1_main.json")
 	assert_eq(dlg.loaded_paths[1],
 		"res://data/dialogue_sq_west_second_bowl.json")
+	assert_eq(dlg.loaded_paths[2],
+		"res://data/dialogue_ch1_branches.json")
 	var result := dlg.validate_data()
 	assert_true(bool(result["ok"]), str(result["failures"]))
-	assert_eq(int((result["counts"] as Dictionary)["sequences"]), 22)
+	assert_eq(int((result["counts"] as Dictionary)["sequences"]), 27)
 	# Every authored line reachable (orphan/cycle/forbidden lint
 	# inside validate_data): reachable == total spoken+choice lines.
 	assert_true(int((result["counts"] as Dictionary)["reachable_lines"]) > 0)
@@ -36,7 +38,7 @@ func test_walk_every_sequence_and_choice_branch() -> void:
 		var reached := dlg.reachable_line_ids(seq_id)
 		for lid: String in all_ids:
 			assert_true(reached.has(lid), seq_id + " orphan " + lid)
-		if seq_id in DialogueBox.CONDITIONAL_SEQUENCES:
+		if dlg.is_conditional_sequence(seq_id):
 			# Selector entry lines are declared in data.
 			assert_false(dlg.entry_line_ids(seq_id).is_empty(), seq_id)
 			continue

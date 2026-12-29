@@ -141,15 +141,19 @@ func test_authored_dressing_solid_collision() -> void:
 
 func test_region_fallback_collision_for_no_col_prop() -> void:
 	var region := RegionModels.new()
-	# west_aldenmere_vista ships no COL (briarford fallback case);
-	# as a region prop it must gain the same shrunk-box guard.
+	# west_aldenmere_vista ships no COL; as a region prop it must
+	# gain the same authored per-mesh proxy guard as Briarford
+	# (17 grounded cube meshes), not the single fallback box.
 	region.call("_place", {"id": "vista_probe",
 			"path": "res://assets/models/registry/"
 					+ "west_aldenmere_vista.glb",
 			"lod1": "", "pos": Vector3.ZERO, "yaw": 0.0,
 			"scale": 1.0, "kind": "prop"})
-	assert_eq(region.fallback_collision, 1, "fallback boxed once")
-	assert_true(_shapes_under(region) >= 1, "fallback shape present")
+	assert_eq(region.fallback_collision, 0, "no fallback box")
+	assert_eq(region.authored_proxy_collision, 1,
+			"authored proxy once")
+	assert_eq(_shapes_under(region), 17,
+			"17 grounded-mesh proxy shapes")
 	region.free()
 
 

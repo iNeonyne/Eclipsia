@@ -1,0 +1,25 @@
+{
+  "1_marmor": {
+    "meshes": 21,
+    "tris": 5892,
+    "size": [
+      2.77,
+      2.16,
+      2.86
+    ],
+    "file_bytes": 196496,
+    "source": "art/town-well-marmor/well_grey.glb"
+  },
+  "2_current": {
+    "meshes": 1,
+    "tris": 596,
+    "size": [
+      2.177,
+      1.96,
+      2.77
+    ],
+    "file_bytes": 45936,
+    "source": "game/assets/models/props/west_prop_well.glb",
+    "note": "COL_west_prop_well collision cube (12 tris) excluded from render/stats"
+  }
+}

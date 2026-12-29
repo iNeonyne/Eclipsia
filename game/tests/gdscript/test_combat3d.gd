@@ -50,7 +50,9 @@ func test_shard_rig_12_orbit_to_dual() -> void:
 		rig.tick(0.016)
 	assert_eq(rig.state, Combat3DShardRig.State.ORBIT)
 	assert_true(rig.is_assembled())
-	rig.queue_free()
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	rig.free()
 
 func test_telegraph_floor_and_fire() -> void:
 	var t := Combat3DTelegraphDecal.new()
@@ -61,7 +63,7 @@ func test_telegraph_floor_and_fire() -> void:
 	assert_false(t.tick(0.44))
 	assert_true(t.tick(0.02)) # fires at >=0.45
 	assert_false(t.active)
-	t.queue_free()
+	t.free()
 
 func test_remnant_hp_hurt_death_revive() -> void:
 	var d := Combat3DRemnantDummy.new()
@@ -79,7 +81,7 @@ func test_remnant_hp_hurt_death_revive() -> void:
 	d.revive()
 	assert_true(d.alive)
 	assert_almost_eq(d.hp, Combat3DRemnantDummy.MAX_HP, 0.001)
-	d.queue_free()
+	d.free()
 
 func test_player_dash_iframes_and_attack() -> void:
 	var arena := Combat3DArena.new()
@@ -108,7 +110,7 @@ func test_player_dash_iframes_and_attack() -> void:
 	assert_true(arena.dummies[0].hp < hp_before)
 	assert_eq(arena.player.shards.state, Combat3DShardRig.State.DUAL)
 	assert_false(arena.player.try_attack(arena.candidates())) # cooldown
-	arena.queue_free()
+	arena.free()
 
 func test_arena_telegraph_strike_and_dodge() -> void:
 	var arena := Combat3DArena.new()
@@ -154,7 +156,7 @@ func test_arena_telegraph_strike_and_dodge() -> void:
 	for i in 50:
 		arena.tick(0.016)
 	assert_true(arena.player.hp < 100.0)
-	arena.queue_free()
+	arena.free()
 
 func test_arena_scene_loads() -> void:
 	var scene: PackedScene = load("res://scenes/combat3d_arena.tscn")
@@ -164,7 +166,7 @@ func test_arena_scene_loads() -> void:
 	assert_true(inst is Combat3DArena)
 	(inst as Combat3DArena).build() # _ready may not fire off-tree in Autowork
 	assert_eq((inst as Combat3DArena).dummies.size(), 3)
-	inst.queue_free()
+	inst.free()
 
 func _arena_with_player_at(pos: Vector3) -> Combat3DArena:
 	var arena := Combat3DArena.new()
@@ -189,7 +191,7 @@ func test_form_kit_structure() -> void:
 		add_child(d)
 		d.configure(arch)
 		assert_true(float(d.attack_params()["telegraph"]) >= 0.45)
-		d.queue_free()
+		d.free()
 
 func test_shard_sword_scythe_allocations() -> void:
 	var rig := Combat3DShardRig.new()
@@ -217,7 +219,7 @@ func test_shard_sword_scythe_allocations() -> void:
 	rig.set_enhanced(true)
 	rig.tick(0.016)
 	assert_true(rig.shard_positions()[0].x < min_x) # ult spread wider
-	rig.queue_free()
+	rig.free()
 
 func test_forms_attack_and_switch() -> void:
 	var arena := _arena_with_player_at(Vector3(0, 0.1, 0.5))
@@ -238,7 +240,7 @@ func test_forms_attack_and_switch() -> void:
 	assert_true(p.try_attack(arena.candidates()))
 	assert_true(arena.dummies[1].hp < hp1 and arena.dummies[2].hp < hp2)
 	assert_false(p.set_form(7))
-	arena.queue_free()
+	arena.free()
 
 func test_skills_per_form() -> void:
 	var arena := _arena_with_player_at(Vector3(0, 0.1, 0.5))
@@ -277,7 +279,7 @@ func test_skills_per_form() -> void:
 	assert_true(p.try_skill(2, arena.candidates()) >= 1)
 	assert_true(arena.dummies[1].status.is_active(
 			Combat3DStatus.Kind.BURN))
-	arena.queue_free()
+	arena.free()
 
 func test_ultimate_self_damage_floor() -> void:
 	var arena := _arena_with_player_at(Vector3(0, 0.1, 3.5))
@@ -300,7 +302,7 @@ func test_ultimate_self_damage_floor() -> void:
 	assert_true(p.try_ultimate())
 	assert_almost_eq(p.hp, 85.0, 0.001) # full 15% cost
 	assert_almost_eq(p.ult_damage_mult, 1.5, 0.001)
-	arena.queue_free()
+	arena.free()
 
 func test_status_buildup_trigger_decay() -> void:
 	var s := Combat3DStatus.new()
@@ -343,7 +345,7 @@ func test_poise_break_interrupt_and_hyperarmor() -> void:
 	out = bruiser.take_hit(5.0, 999.0)
 	assert_false(bool(out["staggered"]))
 	assert_eq(bruiser.state, Combat3DRemnantDummy.State.WINDUP)
-	arena.queue_free()
+	arena.free()
 
 func test_enemy_ai_chase_and_caps() -> void:
 	var arena := _arena_with_player_at(Vector3(0, 0.1, 3.5))
@@ -371,7 +373,7 @@ func test_enemy_ai_chase_and_caps() -> void:
 	arena.tick(0.016)
 	assert_true(arena.tokens_used() <= Combat3DArena.MAX_TELEGRAPHS)
 	assert_true(arena.active_telegraphs() <= 3)
-	arena.queue_free()
+	arena.free()
 
 func test_boss_phases_66_33() -> void:
 	var arena := _arena_with_player_at(Vector3(0, 0.1, 3.5))
@@ -393,4 +395,4 @@ func test_boss_phases_66_33() -> void:
 	boss.take_hit(10.0)
 	assert_eq(phases.size(), 2) # hooks fire once each
 	assert_true(float(boss.attack_params()["telegraph"]) >= 0.45)
-	arena.queue_free()
+	arena.free()

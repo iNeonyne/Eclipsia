@@ -41,23 +41,13 @@ func test_touch_cluster_hidden_in_dialogue() -> void:
 
 
 func test_authored_ground_zones() -> void:
-	var script := load("res://scenes/world/briarford_models.gd")
-	# Plaza centre: cobble mask on, stone-grey.
-	var plaza: Color = script.ground_colour(0.0, 0.0)
-	assert_true(plaza.r > plaza.g, "plaza warm stone")
-	# Grass field: green-dominant, no cobble.
-	var grass: Color = script.ground_colour(30.0, -30.0)
-	assert_true(grass.g > grass.r, "grass zone")
-	# Ford water: blue-dominant.
-	var ford: Color = script.ground_colour(24.5, 5.0)
-	assert_true(ford.b > ford.r, "ford water zone")
-	# Battlefield ash west: desaturated vs grass.
-	var ash: Color = script.ground_colour(-58.0, 0.0)
-	assert_true(absf(ash.r - ash.g) < absf(grass.r - grass.g),
-			"ash desaturated")
-	# Street darker/warmer than adjacent grass.
-	var street: Color = script.ground_colour(0.0, 10.0)
-	assert_true(street.r > grass.r, "street warm dirt")
+	# Cycle3 truth: authored 3D ground zones lived in the deleted
+	# briarford_models.gd (Cainos pivot d451b2ce). Pin retirement;
+	# 2D town ground is proven in arena-blazium town selftest.
+	assert_false(ResourceLoader.exists(
+			"res://scenes/world/briarford_models.gd"))
+	assert_false(ResourceLoader.exists(
+			"res://scenes/world/briarford_models.tscn"))
 
 
 func test_tree_palette_darkens_once() -> void:

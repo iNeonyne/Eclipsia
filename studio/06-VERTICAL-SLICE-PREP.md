@@ -1,5 +1,8 @@
 # 06 — Vertical Slice Prep: Briarford Street → Plaza → Shrine
 
+> **HISTORY / SUPERSEDED (stale-info-audit banner 2026-12-30):** This document is from the Unity / 3D / HD-2D era and is **history/variant only — do not follow where it conflicts** with current truth: final game **2D high top-down, Cainos style anchor, Blazium + GDScript, Unity stopped** (Unity APK stopped by user 2026-12-29), whole-sprite chibi no parts/layers, A-114 one crystal blade, Chapter 1 NOT READY / Gate 1A 0/18. Current authority: `studio/HANDOFF-NEW-MUSE.md` → `studio/WORKFLOW-2026-12-29.md` → `studio/CURRENT.md` truth block. Nothing deleted; kept as variant/history.
+
+
 > **Status: PREP / PROPOSAL ONLY (2026-12-27).** No integration, no mass
 > production, no publish/spend. Nothing here is final or in-game until its
 > code passes independent QC (maker ≠ QC); art has no art-QC gate (maker checks + Neonyne look verdict). **HD-2D (direction lock 2026-12-28):** detailed 2D cast 256x384, 8-dir guaranteed / 16-dir stretch, isometric 3D town, mobile-only Android, Blazium 0.9.149/GDScript, 12 white shards as separate 2D sprites. Pixel Snapper banned; Unfaker allowed. QC: independent code QC, **no independent art-QC gate**, user (Neonyne) look verdict. Tool status: see `workflows/BOUNDARIES.md` Tool Status (single source; do not restate installed/not-installed lists here). Repo layout: `art/ docs/ game/ story/ studio/ tools/ workflows/`.
@@ -9,7 +12,7 @@
 > 45 (vegetation), 50 (iso design), 52 (rendering), 53 (terrain/ground),
 > 54 (texture craft), 55 (staging), 57 (CI), 58 (QC),
 > 60 (controller/physics/collision), 61 (enemy roster), 21 (world scale) + `roles/`.
-> Find via `find_playbook.py "<task>"` / `ROUTER.md` (132 routes).
+> Find via `find_playbook.py "<task>"` / `ROUTER.md` (160 routes).
 > Numbers marked `[proposal]` are starting budgets to validate in-engine /
 > on-device, never proven facts.
 

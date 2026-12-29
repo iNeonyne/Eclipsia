@@ -72,7 +72,9 @@ func test_service_screen_vendor_cooking_crafting() -> void:
 	assert_eq(inv.count("repair_kit"), 0)
 	assert_eq(inv.count("timber"), 2)
 	screen.close()
-	screen.queue_free()
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	screen.free()
 
 
 func test_region_authoring_valid() -> void:
@@ -130,7 +132,7 @@ func test_elyra_lod_socket_optimize() -> void:
 	assert_eq(mesh1.cast_shadow,
 			GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 	assert_eq(player.shards.shard_count(), 12) # shards stay separate
-	player.queue_free()
+	player.free()
 
 
 func _make_main() -> Main3D:
@@ -205,4 +207,4 @@ func test_main_service_and_region_wiring() -> void:
 	assert_false(widow.is_empty())
 	main._on_region_enemy_died(widow)
 	assert_false(main._flag("flag_ch2_gate_widow_defeated"))
-	main.queue_free()
+	main.free()

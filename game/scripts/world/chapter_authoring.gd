@@ -171,8 +171,8 @@ static func advance(state: Dictionary, flag: String) -> Dictionary:
 	if bool(flags.get(flag, false)):
 		return {"ok": true, "reason": "already_set"}
 	if next_flag(state) != flag:
-		return {"ok": false,
-			"reason": "out_of_order_expected_" + next_flag(state)}
+		return {"ok": false, "reason": "out_of_order",
+			"expected": next_flag(state), "flag": flag}
 	flags[flag] = true
 	if flag.ends_with("_close_done"):
 		state["chapter"] = chapter + 1

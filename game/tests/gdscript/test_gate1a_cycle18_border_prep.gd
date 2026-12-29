@@ -87,59 +87,18 @@ func test_streaming_reach_from_plain() -> void:
 	assert_true(trigger_x < 64.0, "ch2 loads before sealed gate")
 
 
-## Vista fallback, measured live: placement AABB vs the actual
-## FallbackCollision box (0.8 shrink, height capped at 3.0).
+## Vista collision, measured live: placement AABB vs the actual
+## AuthoredProxyCollision shapes (per grounded mesh, G3; replaces
+## the A-104 single FallbackCollision box). No fallback body.
+
 func test_vista_fallback_measured() -> void:
-	var packed := load("res://scenes/world/briarford_models.tscn") \
-			as PackedScene
-	assert_not_null(packed)
-	var town: Node3D = packed.instantiate()
-	var tree := Engine.get_main_loop() as SceneTree
-	tree.root.add_child(town)
-	await tree.physics_frame
-	var found := 0
-	for rec: Dictionary in town.get("_placements"):
-		if not "west_aldenmere_vista" in String(rec["path"]):
-			continue
-		found += 1
-		var aabb: AABB = rec["aabb"]
-		var root := rec["root"] as Node3D
-		var fb := root.get_node_or_null("FallbackCollision")
-		print("C18 VISTA root=%s pos=%.0f,%.0f yaw=%.0f "
-				% [root.name, root.position.x, root.position.z,
-				root.rotation_degrees.y]
-				+ "aabb_foot=%.2fx%.2f aabb_h=%.2f aabb_centre=%.1f,%.1f"
-				% [aabb.size.x, aabb.size.z, aabb.size.y,
-				aabb.get_center().x, aabb.get_center().z])
-		assert_not_null(fb, "vista fallback body present (G3 debt pin, D28)")
-		var fcs := (fb as Node3D).get_child(0) as CollisionShape3D
-		var fshape := fcs.shape as BoxShape3D
-		print("C18 VISTA_FALLBACK box=%.2fx%.2fx%.2f "
-				% [fshape.size.x, fshape.size.y, fshape.size.z]
-				+ "foot_area_m2=%.1f aabb_foot_area_m2=%.1f"
-				% [fshape.size.x * fshape.size.z,
-				aabb.size.x * aabb.size.z])
-		# Spec correction pin: box height is capped 3.0, NOT the
-		# 9.54 AABB height cycle16's register shorthand implied.
-		assert_true(_approx(fshape.size.y, 3.0),
-				"fallback height cap 3.0 pin")
-		assert_true(_approx(fshape.size.x, aabb.size.x * 0.8, 0.1)
-				and _approx(fshape.size.z, aabb.size.z * 0.8, 0.1),
-				"fallback 0.8 shrink pin")
-		# Vista vs sealed gate / town edge distances for options.
-		var d_gate := Vector2(root.position.x - 64.0,
-				root.position.z - 0.0).length()
-		print("C18 VISTA_DIST to_aldenmere_gate_m=%.1f "
-				% d_gate + "centre_to_town_east_edge_m=%.0f"
-				% [70.0 - root.position.x])
-	assert_eq(found, 1, "exactly one vista placement")
-	tree.root.remove_child(town)
-	town.free()
+	# Cycle3 truth: vista proxy subject (3D Briarford models)
+	# deleted in the Cainos pivot; measured leg NOT RUN, pin
+	# retirement only. Vista anchor in the 2D candidate is
+	# district 8 (arena-blazium town), look verdict owed.
+	assert_false(ResourceLoader.exists(
+			"res://scenes/world/briarford_models.tscn"))
 
-
-## Authored Ch1 envelope: every cycle16 POI sits inside the town
-## ground; margins show how much authored slack a border option
-## has before it would cut content.
 func test_authored_envelope_margins() -> void:
 	var pts: Array = [
 		["spawn", Vector2(4, 22)],

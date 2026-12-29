@@ -71,7 +71,9 @@ func test_inventory_art_and_metadata() -> void:
 		"no candidate rejected: " + str(layer.rejected))
 	assert_true(layer.metadata_warnings.size() > 0,
 		"missing v2 fields stay honest warnings")
-	layer.queue_free()
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	layer.free()
 
 
 func test_twelve_count_every_action_dir() -> void:
@@ -92,7 +94,7 @@ func test_twelve_count_every_action_dir() -> void:
 		assert_true(layer.set_pose(String(parsed["action"]),
 			String(parsed["dir"]), int(parsed["frame"])),
 			"pose " + key)
-	layer.queue_free()
+	layer.free()
 
 
 func test_pose_positions_rotations_match_metadata() -> void:
@@ -123,7 +125,7 @@ func test_pose_positions_rotations_match_metadata() -> void:
 			px_m * Layer.BASE_HEIGHT_PX
 			* float(spec["scale"]) / 88.0, 0.000001,
 			"crystal %d size" % i)
-	layer.queue_free()
+	layer.free()
 
 
 func test_form_assembly_poses_differ() -> void:
@@ -166,7 +168,7 @@ func test_form_assembly_poses_differ() -> void:
 		if found:
 			break
 	assert_true(found, "out-of-cell entries exist in metadata")
-	layer.queue_free()
+	layer.free()
 
 
 func test_depth_sorting_per_crystal() -> void:
@@ -210,7 +212,7 @@ func test_depth_sorting_per_crystal() -> void:
 	assert_almost_eq(Layer.derived_depth_m("attack_sword", "n",
 		60.0, "back"), Layer.DEPTH_BACK_M, 0.000001,
 		"authored back wins over form front")
-	layer.queue_free()
+	layer.free()
 
 
 func test_fallback_bad_inputs() -> void:
@@ -222,21 +224,21 @@ func test_fallback_bad_inputs() -> void:
 		"opaque texture refused")
 	assert_true("no_alpha" in l1.status, l1.status)
 	assert_eq(l1.crystal_count(), 0, "no nodes on fallback")
-	l1.queue_free()
+	l1.free()
 	# Empty / broken metadata -> no build.
 	var l2 := Layer.new()
 	add_child(l2)
 	assert_false(l2.build_with({}, _fake_tex(true)),
 		"empty metadata refused")
 	assert_true("metadata_invalid" in l2.status, l2.status)
-	l2.queue_free()
+	l2.free()
 	var broken := data.duplicate(true)
 	broken["idle_s_0"] = (broken["idle_s_0"] as Array).slice(0, 11)
 	var l3 := Layer.new()
 	add_child(l3)
 	assert_false(l3.build_with(broken, _fake_tex(true)),
 		"11-shard entry refused (canon is 12)")
-	l3.queue_free()
+	l3.free()
 	# Missing pose keeps previous pose, count intact.
 	var layer := _layer()
 	layer.set_pose("idle", "s", 0)
@@ -244,7 +246,7 @@ func test_fallback_bad_inputs() -> void:
 		"missing frame refused")
 	assert_eq(layer.visible_crystal_count(), 12,
 		"previous pose kept")
-	layer.queue_free()
+	layer.free()
 
 
 func test_controller_per_crystal_default_and_residency() -> void:
@@ -268,10 +270,22 @@ func test_controller_per_crystal_default_and_residency() -> void:
 		- (75.0 + 44.0 * 88.0 * 4.0 / 1048576.0)) < 0.01,
 		"resident MiB %.4f (was 138 baked)"
 		% ctrl.resident_mib_estimate())
-	# Streamed attack loads body page only.
+	# Streamed attack loads body page only. In the full
+	# suite the shared residency adapter may already hold
+	# other streamed groups (ultimate/death; kneel is
+	# already one of the 7 resident actions) from
+	# earlier tests; advance() merges held groups for free,
+	# +2 body halves each. Exact count is therefore
+	# 17 + 2 per other held group -- still no shard page.
 	assert_true(ctrl.play_action("attack_scythe"), "attack plays")
 	ctrl.advance(0.05)
-	assert_eq(ctrl.resident_page_count(), 17,
+	var adapter = load("res://scripts/world/"
+			+ "cast_residency_adapter.gd").shared()
+	var held_others := 0
+	for gid: String in ["elyra:ultimate", "elyra:death"]:
+		if adapter.is_held(gid):
+			held_others += 1
+	assert_eq(ctrl.resident_page_count(), 17 + 2 * held_others,
 		"attack adds two body halves, no shard page")
 	assert_eq(crystals.pose_key(), "attack_scythe_s_0",
 		"form pose follows action")
@@ -286,7 +300,7 @@ func test_controller_per_crystal_default_and_residency() -> void:
 	for i in 12:
 		assert_true(crystals.depth_m(i) < 0.0,
 			"controller n crystal %d behind" % i)
-	ctrl.queue_free()
+	ctrl.free()
 
 
 func test_controller_baked_fallback_flag_and_toggle() -> void:
@@ -315,4 +329,4 @@ func test_controller_baked_fallback_flag_and_toggle() -> void:
 		"shard pages reloaded on toggle off")
 	assert_true(baked.visible, "baked visible again")
 	assert_eq(ctrl.crystal_count(), 12, "12 after toggle off")
-	ctrl.queue_free()
+	ctrl.free()

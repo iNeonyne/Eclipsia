@@ -362,5 +362,75 @@ class PlanErrors(unittest.TestCase):
         self.assertFalse(g["anims"][0]["loop"])
 
 
+class PlannerAlias(unittest.TestCase):
+    def test_alias_chain_resolves(self):
+        # D27 shape: MAX_SAFE_MIB := GUIDE_MIB := 512.0.
+        with tempfile.TemporaryDirectory() as tmp:
+            gd = pathlib.Path(tmp) / "cast_residency.gd"
+            gd.write_text(GD.replace(
+                "const MAX_SAFE_MIB := 512.0",
+                "const GUIDE_MIB := 512.0\n"
+                "const MAX_SAFE_MIB := GUIDE_MIB"))
+            self.assertEqual(
+                ps.planner_constants(gd)["max_safe"], 512.0)
+
+
+class QuantizedAlphaGuard(unittest.TestCase):
+    """cast-cycle20 S2: palette-quantized RGBA rewrites opaque
+    alpha 255 -> 254; split() must refuse such sources so the
+    shipping split pages never inherit the defect silently."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = make_tree(pathlib.Path(self.tmp.name) / "game")
+        self.atlas = (self.root / "assets/characters/cast_ch1"
+                      / "testling_core8dir_atlas.png")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _quantize_atlas(self):
+        img = Image.open(self.atlas).convert("RGBA")
+        alpha = img.getchannel("A").point(
+            lambda a: 254 if a == 255 else a)
+        img.putalpha(alpha)
+        img.save(self.atlas)
+
+    def test_alpha_audit_signatures(self):
+        hard = ps.alpha_audit(self.atlas)
+        self.assertFalse(hard["quantized_alpha"])
+        self.assertEqual(hard["alpha254"], 0)
+        self.assertGreater(hard["alpha255"], 0)
+        self._quantize_atlas()
+        bad = ps.alpha_audit(self.atlas)
+        self.assertTrue(bad["quantized_alpha"])
+        self.assertEqual(bad["alpha255"], 0)
+        self.assertGreater(bad["alpha254"], 0)
+        # Genuine semi alpha (fade/shadow) with an opaque body
+        # is not the quantization signature.
+        fade = pathlib.Path(self.tmp.name) / "fade.png"
+        img = Image.new("RGBA", (64, 64), (10, 20, 30, 255))
+        img.paste(Image.new("RGBA", (64, 16), (10, 20, 30, 90)),
+                  (0, 48))
+        img.save(fade)
+        self.assertFalse(ps.alpha_audit(fade)["quantized_alpha"])
+
+    def test_split_refuses_quantized_source(self):
+        self._quantize_atlas()
+        out = pathlib.Path(self.tmp.name) / "out"
+        with self.assertRaises(ps.SplitError) as ctx:
+            ps.split(ps.plan_all(self.root), out, self.root)
+        self.assertIn("quantized-alpha", str(ctx.exception))
+        self.assertFalse(out.exists())
+
+    def test_split_override_allows_quantized_source(self):
+        self._quantize_atlas()
+        out = pathlib.Path(self.tmp.name) / "out"
+        manifest = ps.split(ps.plan_all(self.root), out,
+                            self.root,
+                            allow_quantized_alpha=True)
+        self.assertGreater(manifest["totals"]["output_pages"], 0)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -28,7 +28,9 @@ func _make_main() -> Main3D:
 
 func _free_main() -> void:
 	if is_instance_valid(_main):
-		_main.queue_free()
+		# free() not queue_free(): off-tree test roots never flush the
+		# deletion queue before Autowork counts orphans (whole subtree).
+		_main.free()
 	_main = null
 
 
@@ -212,3 +214,43 @@ func test_s12_stub_ui_opens_and_routes_free_services() -> void:
 	assert_eq(int(_main.last_sanctuary_service_result["cost"]), 0)
 	_main.service_screen.close()
 	_free_main()
+
+
+# --- G5: persist-failure honesty -----------------------------------
+# A sanctuary service whose autosave write did not land must never
+# tell the player "(Autosaved.)"; only a landed write may claim it.
+
+func test_s12_persist_failure_never_claims_autosaved() -> void:
+	_clear_slot_files(0)
+	_main = _make_main() # persist_enabled = false: write cannot land
+	_main.front_end.emit_signal("new_game_requested", 0)
+	var state: Dictionary = _main.save.get("state")
+	state["sanctuary_id"] = "briarford"
+	state["discovered_sanctuaries"] = ["briarford"]
+	_main.player.hp = 12.0
+	assert_true(_main.service_screen.open_sanctuary("briarford"))
+	_main.service_screen.perform_service("repair")
+	assert_true(bool(_main.last_sanctuary_service_result["ok"]),
+		"service itself still applies in-session")
+	assert_false(bool(_main.last_sanctuary_service_result["persisted"]),
+		"failed/disabled write recorded in the verdict")
+	assert_false(_main.service_screen.status_text.contains(
+		"(Autosaved.)"), _main.service_screen.status_text)
+	assert_true(_main.service_screen.status_text.contains("not saved"),
+		_main.service_screen.status_text)
+	assert_false(FileAccess.file_exists(SaveGame.autosave_path(0)),
+		"no autosave file behind the honest text")
+	# Landed write: only now may the UI claim the autosave.
+	_main.persist_enabled = true
+	_main.service_screen.perform_service("skill_reset")
+	assert_true(bool(_main.last_sanctuary_service_result["ok"]))
+	assert_true(bool(_main.last_sanctuary_service_result["persisted"]),
+		"landed write recorded in the verdict")
+	assert_true(_main.service_screen.status_text.contains(
+		"(Autosaved.)"), _main.service_screen.status_text)
+	assert_true(FileAccess.file_exists(SaveGame.autosave_path(0)),
+		"autosave file exists behind the claim")
+	_main.persist_enabled = false
+	_main.service_screen.close()
+	_free_main()
+	_clear_slot_files(0)

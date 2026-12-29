@@ -1,5 +1,7 @@
 # Eclipsia — Development Roadmap & Acceptance Criteria
 
+> **2026-12-29 locked-style roadmap (candidate, wins on style/camera/scale):** `studio/ROADMAP-STYLE-ARENA-CH1-2026-12-29.md` — arena proof gate to Chapter 1, Playbooks 149-152. Older roadmap below = history/planning input, not current style truth.
+
 > **Master directive pointer (2026-12-27):** the canonical primary
 > directive is `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
 > (Neonyne adopted 2026-12-27; Blazium 0.9.149 / GDScript). Read it

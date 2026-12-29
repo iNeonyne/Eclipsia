@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "base_version": "0.1.0",
+  "patch_version": 1,
+  "notes": "Chapter 1 grey preview patch channel test",
+  "pck": {
+    "file": "patch_v1.pck",
+    "url": "https://github.com/iNeonyne/Eclipsia/releases/download/updates/patch_v1.pck",
+    "sha256": "974406b245f6b8e9cdc077033c43c9d6e77d0a0edc47daf2cb416ba27483f3ff",
+    "size": 276324
+  }
+}

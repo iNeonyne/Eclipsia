@@ -25,7 +25,9 @@ func _free_main() -> void:
 	if is_instance_valid(_main):
 		if _main.service_screen != null:
 			_main.service_screen.close()
-		_main.queue_free()
+		# free() not queue_free(): off-tree test roots never flush the
+		# deletion queue before Autowork counts orphans (whole subtree).
+		_main.free()
 	_main = null
 
 
@@ -83,17 +85,25 @@ func test_sanctuary_interact_rests_then_opens_service_menu() -> void:
 		return t.begins_with("Reset skills")), str(texts))
 	assert_true(texts.has("Leave sanctuary"), str(texts))
 	assert_true(texts.has("Close"), str(texts))
-	# Repair row API routes to main, free, verdict says autosaved.
+	# Repair row API routes to main, free. Persist is disabled in
+	# tests, so no autosave landed: the verdict must say so and
+	# never claim "Autosaved" after a failed write (G5 honesty).
 	_main.player.hp = 12.0
 	screen.perform_service("repair")
 	assert_eq(_main.player.hp, Combat3DPlayerProto.MAX_HP)
 	assert_true(bool(_main.last_sanctuary_service_result["ok"]))
-	assert_true(screen.status_text.contains("Autosaved"),
+	assert_false(bool(_main.last_sanctuary_service_result["persisted"]))
+	assert_false(screen.status_text.contains("Autosaved"),
+		screen.status_text)
+	assert_true(screen.status_text.contains("not saved"),
 		screen.status_text)
 	screen.perform_service("skill_reset")
 	assert_true(bool(_main.last_sanctuary_service_result["ok"]))
 	assert_eq(int(_main.last_sanctuary_service_result["cost"]), 0)
-	assert_true(screen.status_text.contains("Autosaved"),
+	assert_false(bool(_main.last_sanctuary_service_result["persisted"]))
+	assert_false(screen.status_text.contains("Autosaved"),
+		screen.status_text)
+	assert_true(screen.status_text.contains("not saved"),
 		screen.status_text)
 	# Leave row closes and unpauses.
 	for b: Button in _buttons(screen):
@@ -179,7 +189,7 @@ func test_slot_screens_explain_and_confirm_both_files() -> void:
 	front._ask_confirm(&"overwrite", 1)
 	assert_true(front._status.text.contains("replaced"),
 		front._status.text)
-	front.queue_free()
+	front.free()
 
 
 func test_pause_save_and_title_is_labelled_manual() -> void:
@@ -189,7 +199,7 @@ func test_pause_save_and_title_is_labelled_manual() -> void:
 	panel._ready()
 	var texts := _button_texts(panel)
 	assert_true(texts.has("Save & Title (manual save)"), str(texts))
-	panel.queue_free()
+	panel.free()
 
 
 # --- touch dp audit at POCO density --------------------------------
@@ -220,7 +230,7 @@ func test_touch_dp_audit_poco() -> void:
 	assert_true(float(screen._title.get_theme_font_size(
 		"font_size")) / per_dp >= 17.9, "title font floored")
 	screen.close()
-	screen.queue_free()
+	screen.free()
 	# Front-end slot rows at the same density.
 	var front := FrontEndFlow.new()
 	front.per_dp_override = per_dp
@@ -234,7 +244,7 @@ func test_touch_dp_audit_poco() -> void:
 				b.custom_minimum_size.y / per_dp])
 	var fgap := front._body.get_theme_constant("separation")
 	assert_true(float(fgap) / per_dp >= 7.9, "front gap %d" % fgap)
-	front.queue_free()
+	front.free()
 	# Pause rows (built with the override in place).
 	var panel := PauseSettingsPanel.new()
 	panel.settings_path = "user://ui_cycle16_settings.cfg"
@@ -247,4 +257,4 @@ func test_touch_dp_audit_poco() -> void:
 			"pause %s %.1fdp" % [b.text,
 				b.custom_minimum_size.y / per_dp])
 	panel.close()
-	panel.queue_free()
+	panel.free()

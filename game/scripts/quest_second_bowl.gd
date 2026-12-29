@@ -26,6 +26,10 @@ extends RefCounted
 ## may grant S2/S3.
 
 const PLAY_WINDOW_CHAPTER := 1
+## Legacy conditional bundles. New bundles declare conditional:true
+## (+ start_lines) in dialogue data and conditional:true in their
+## trigger rule; conditional_sequences() unions both, so adding a
+## bundle is a data edit, never a guard edit (cycle2 Lane C).
 const CONDITIONAL_SEQUENCES: Array[String] = [
 	"sq_second_bowl_progress", "sq_second_bowl_abandon_reaccept"]
 ## Sequences startable as whole scenes; anything else (main-chain ids,
@@ -36,8 +40,12 @@ const PLAYABLE_SEQUENCES: Array[String] = [
 ## Main-chain sequences (dialogue_ch1_main.json). The integrator
 ## routes EVERY dialogue finish through on_dialogue_finished, which
 ## applies each sequence's sets_on_finish from the trigger contract.
-## Anything outside PLAYABLE + MAIN (line ids from
+## Anything outside PLAYABLE + story_sequences() (line ids from
 ## start_line, barks, typos) is refused and never marks seen.
+## story_sequences() = MAIN + trigger rules declaring kind main or
+## branch (e.g. dialogue_ch1_branches.json gate/shrine/graves/
+## corruption): new story sequences wire in by data alone, but a
+## sequence with no trigger rule still fails closed.
 const MAIN_SEQUENCES: Array[String] = [
 	"ch1_wake", "ch1_first_fight", "ch1_found", "ch1_sanctuary",
 	"ch1_naming", "ch1_boss_intro", "ch1_boss_outro", "ch1_briarford",
@@ -46,6 +54,27 @@ const MAIN_SEQUENCES: Array[String] = [
 	"ch1_early_veywatch_solo", "ch1_early_veywatch_escort"]
 const JOURNAL_ACCEPT: Array[String] = [
 	"jrnl_sq_west_second_bowl_title_accept", "jrnl_sq_west_second_bowl_accept"]
+## Branch flag readers (cycle2 Lane C): the named later reader for
+## every gate/shrine/graves choice flag. Ordered for sequential
+## playback at the meal (Alba graves, Maren banner, Nia gate);
+## banner/gate lines also fit road staging. Exclusive pairs list
+## the positive side first: a corrupt save carrying both sides
+## reads deterministically instead of speaking both variants.
+## Returns [{flag, line_id, speaker, context}]; integrator plays
+## each via DialogueBox.start_line, never the bundle whole.
+const BRANCH_READERS: Array = [
+	{"pair": ["flag_graves_tended", "flag_graves_witnessed"],
+		"lines": ["ch1_reader_graves_tended",
+			"ch1_reader_graves_witnessed"],
+		"speaker": "alba", "contexts": ["meal"]},
+	{"pair": ["flag_banner_raised", "flag_banner_left_resting"],
+		"lines": ["ch1_reader_banner_raised", "ch1_reader_banner_left"],
+		"speaker": "maren", "contexts": ["meal", "road"]},
+	{"pair": ["flag_gate_opened_by_resonance",
+			"flag_gate_opened_by_crank"],
+		"lines": ["ch1_reader_gate_resonance", "ch1_reader_gate_crank"],
+		"speaker": "nia", "contexts": ["meal", "road"]},
+]
 const OBJ_POT := "obj_sq_west_second_bowl_00_pot"
 const OBJ_MILLOW := "obj_sq_west_second_bowl_01_millow"
 const OBJ_FORD := "obj_sq_west_second_bowl_02_ford"
@@ -101,6 +130,75 @@ static func sets_on_finish(sequence_id: String) -> Array:
 	return out
 
 
+## Story sequences the start/finish guards accept: the authored
+## main chain plus every trigger rule declaring kind main/branch.
+## A dialogue sequence with no rule (or kind conditional/side) is
+## not story-startable here, however it was loaded.
+static func story_sequences() -> Array[String]:
+	var out: Array[String] = []
+	out.append_array(MAIN_SEQUENCES)
+	for seq_id: String in trigger_rules():
+		var rule: Dictionary = trigger_rules()[seq_id]
+		if String(rule.get("kind", "")) in ["main", "branch"] \
+				and seq_id not in out:
+			out.append(seq_id)
+	return out
+
+
+static func is_story_sequence(sequence_id: String) -> bool:
+	return sequence_id in story_sequences()
+
+
+## Conditional bundles (start_line only): legacy const plus every
+## trigger rule declaring conditional:true.
+static func conditional_sequences() -> Array[String]:
+	var out: Array[String] = []
+	out.append_array(CONDITIONAL_SEQUENCES)
+	for seq_id: String in trigger_rules():
+		var rule: Dictionary = trigger_rules()[seq_id]
+		if bool(rule.get("conditional", false)) and seq_id not in out:
+			out.append(seq_id)
+	return out
+
+
+static func is_conditional_sequence(sequence_id: String) -> bool:
+	return sequence_id in conditional_sequences()
+
+
+## Flags a dialogue choice may set/clear: only those a trigger rule
+## declares in choice_sets. Undeclared flag_* sets refuse, so data
+## drift can never invent save state (fail closed, cycle2 Lane C).
+static func declared_choice_flags() -> Array[String]:
+	var out: Array[String] = []
+	for seq_id: String in trigger_rules():
+		var rule: Dictionary = trigger_rules()[seq_id]
+		for flag_v: Variant in rule.get("choice_sets", []):
+			if String(flag_v) not in out:
+				out.append(String(flag_v))
+	return out
+
+
+## Choice flags that must land before a sequence may mark seen
+## (rule choice_required_flags_any; empty = no such requirement).
+static func _choice_required_any(sequence_id: String) -> Array:
+	var rule: Dictionary = trigger_rules().get(sequence_id, {})
+	var out: Array = []
+	for flag_v: Variant in rule.get("choice_required_flags_any", []):
+		out.append(String(flag_v))
+	return out
+
+
+static func _choice_landed(state: Dictionary, sequence_id: String) -> bool:
+	var required := _choice_required_any(sequence_id)
+	if required.is_empty():
+		return true
+	var flags := _flags(state)
+	for flag_v: Variant in required:
+		if bool(flags.get(String(flag_v), false)):
+			return true
+	return false
+
+
 static func objective_contract(objective_id: String) -> Dictionary:
 	var c: Dictionary = OBJECTIVE_CONTRACTS.get(objective_id, {})
 	var out := c.duplicate()
@@ -138,23 +236,33 @@ static func fail_objective(state: Dictionary, objective_id: String,
 ## a finish out of order (registry trust alone was a soft-skip hole).
 static func can_start_main_sequence(state: Dictionary,
 		sequence_id: String) -> Dictionary:
-	if sequence_id not in MAIN_SEQUENCES:
+	if is_conditional_sequence(sequence_id):
+		return {"ok": false,
+			"reason": "conditional_bundle_start_line_only",
+			"missing": [], "forbidden": []}
+	if not is_story_sequence(sequence_id):
 		return {"ok": false, "reason": "not_main_sequence",
 			"missing": [], "forbidden": []}
 	if is_retired(state):
 		return {"ok": false, "reason": "play_window_retired_ch1",
 			"missing": [], "forbidden": []}
-	# Every main-chain beat is repeat=once in the trigger contract.
-	# Flags alone cannot enforce that for ch1_boss_intro (it sets no
-	# flag of its own, so its gate re-opened on every arena entry
-	# until the boss died); the seen list is the once-only record.
-	var seen: Variant = state.get("seen_dialogue", [])
-	if typeof(seen) == TYPE_ARRAY and (seen as Array).has(sequence_id):
-		return {"ok": false, "reason": "already_seen",
-			"missing": [], "forbidden": []}
 	var rule: Dictionary = trigger_rules().get(sequence_id, {})
 	if rule.is_empty():
 		return {"ok": false, "reason": "trigger_rule_missing",
+			"missing": [], "forbidden": []}
+	# repeat=once beats: the seen list is the once-only record
+	# (flags alone cannot enforce it for ch1_boss_intro, which sets
+	# no flag of its own). Two exemptions, both anti-soft-lock:
+	# repeat_until_resolved sequences (corruption pocket) re-fire
+	# until their forbids flag lands; and a choice beat seen
+	# without its choice landing (skipped/legacy save) re-offers
+	# instead of locking the gate/shrine/graves choice forever.
+	var seen: Variant = state.get("seen_dialogue", [])
+	if String(rule.get("repeat", "once")) == "once" \
+			and typeof(seen) == TYPE_ARRAY \
+			and (seen as Array).has(sequence_id) \
+			and _choice_landed(state, sequence_id):
+		return {"ok": false, "reason": "already_seen",
 			"missing": [], "forbidden": []}
 	var flags := _flags(state)
 	var missing: Array[String] = []
@@ -349,8 +457,12 @@ static func can_offer(state: Dictionary) -> bool:
 ## Gate for DialogueBox.start_sequence. Conditional bundles are refused:
 ## their lines are mutually exclusive and must be selected singly.
 static func can_start_sequence(state: Dictionary, sequence_id: String) -> Dictionary:
-	if sequence_id in CONDITIONAL_SEQUENCES:
+	if is_conditional_sequence(sequence_id):
 		return {"ok": false, "reason": "conditional_bundle_start_line_only"}
+	if is_story_sequence(sequence_id):
+		# Main/branch story beats share the trigger-contract gate,
+		# whichever entry point the integrator calls.
+		return can_start_main_sequence(state, sequence_id)
 	if sequence_id not in PLAYABLE_SEQUENCES:
 		return {"ok": false, "reason": "not_second_bowl_sequence"}
 	if is_retired(state):
@@ -445,16 +557,31 @@ static func return_pot(state: Dictionary) -> Dictionary:
 	return {"ok": true, "reason": ""}
 
 
-## DialogueBox.choice_made sets applier: the offer choice declares
-## {quest_state: active|offered}; route through accept()/defer() so
-## journal unlocks and the opens-after gate always apply. Unknown
-## keys/values refuse (fail closed, nothing half-applied).
+## DialogueBox.choice_made sets applier. Authored set kinds:
+## {quest_state: active|offered} (Second Bowl offer, routed through
+## accept()/defer() so journal unlocks and the opens-after gate
+## always apply), objective_index 0, and boolean flag_* sets a
+## trigger rule declares in choice_sets (gate/shrine/graves/
+## corruption choices; false clears an exclusive sibling or a
+## stale engaged/marked state). Everything is validated before
+## anything applies, and the quest transition runs before flag
+## writes, so a refused choice never half-lands. Unknown
+## keys/values refuse (fail closed).
 static func apply_choice_sets(state: Dictionary, sets: Dictionary) -> Dictionary:
 	if sets.is_empty():
 		return {"ok": true, "reason": "no_sets"}
+	var declared := declared_choice_flags()
+	var flag_sets: Dictionary = {}
 	for key: String in sets:
-		if key not in ["quest_state", "objective_index"]:
-			return {"ok": false, "reason": "unknown_choice_set_" + key}
+		if key in ["quest_state", "objective_index"]:
+			continue
+		if key in declared and typeof(sets[key]) == TYPE_BOOL:
+			flag_sets[key] = bool(sets[key])
+		else:
+			return {"ok": false, "reason": "unknown_choice_set",
+				"key": key}
+	if not flag_sets.is_empty() and is_retired(state):
+		return {"ok": false, "reason": "play_window_retired_ch1"}
 	# The only authored objective_index set is 0 (offer accept).
 	# Anything else is data drift: refuse instead of silently
 	# ignoring it while applying the quest_state half.
@@ -462,16 +589,28 @@ static func apply_choice_sets(state: Dictionary, sets: Dictionary) -> Dictionary
 		var oi: Variant = sets["objective_index"]
 		if (typeof(oi) != TYPE_INT and typeof(oi) != TYPE_FLOAT) \
 				or float(oi) != 0.0:
-			return {"ok": false, "reason": "unknown_objective_index_set"}
+			return {"ok": false,
+				"reason": "unknown_objective_index_set",
+				"value": oi}
+	var quest_result: Dictionary = {"ok": true, "reason": ""}
 	match String(sets.get("quest_state", "")):
 		"active":
-			return accept(state)
+			quest_result = accept(state)
 		"offered":
-			return defer(state)
+			quest_result = defer(state)
 		"":
-			return {"ok": true, "reason": "no_quest_state_set"}
+			quest_result = {"ok": true, "reason": "no_quest_state_set"}
 		_:
-			return {"ok": false, "reason": "unknown_quest_state_set"}
+			return {"ok": false, "reason": "unknown_quest_state_set",
+				"value": String(sets.get("quest_state", ""))}
+	if not bool(quest_result.get("ok", false)):
+		return quest_result
+	var applied: Array[String] = []
+	for flag: String in flag_sets:
+		_flags(state)[flag] = bool(flag_sets[flag])
+		applied.append(flag)
+	quest_result["applied_flags"] = applied
+	return quest_result
 
 
 ## Machine-readable bark eligibility (data gate fields, not the
@@ -612,6 +751,83 @@ static func select_reaccept_line(state: Dictionary) -> String:
 		"dlg_sq_west_second_bowl_reaccept_02"][delivered]
 
 
+
+static func branch_reader_lines(state: Dictionary,
+		context: String = "meal") -> Array:
+	var out: Array = []
+	if is_retired(state):
+		return out
+	var flags := _flags(state)
+	for reader_v: Variant in BRANCH_READERS:
+		var reader: Dictionary = reader_v
+		if context not in (reader["contexts"] as Array):
+			continue
+		var pair: Array = reader["pair"]
+		for i: int in pair.size():
+			if bool(flags.get(String(pair[i]), false)):
+				out.append({"flag": String(pair[i]),
+					"line_id": String((reader["lines"] as Array)[i]),
+					"speaker": String(reader["speaker"]),
+					"context": context})
+				break # one side per pair, ever
+	return out
+
+
+## Remnant entry variant from the resonance-gate method (reader
+## for flag_resonance_gate_open + method flags). Resonance wins a
+## corrupt both-set save (the Remnant heard her: alerted).
+## gate_not_opened = gate beat not landed yet; staging must not
+## fake a method. World staging of alerted/quiet is integrator.
+static func boss_entry_variant(state: Dictionary) -> Dictionary:
+	var flags := _flags(state)
+	if bool(flags.get("flag_gate_opened_by_resonance", false)):
+		return {"variant": "alerted", "gate_open": true,
+			"method": "resonance"}
+	if bool(flags.get("flag_gate_opened_by_crank", false)):
+		return {"variant": "quiet", "gate_open": true,
+			"method": "crank"}
+	return {"variant": "gate_not_opened",
+		"gate_open": bool(flags.get("flag_resonance_gate_open", false)),
+		"method": ""}
+
+
+## Corruption pocket state (single authored Ch1 pocket; reader
+## for engaged/marked/cleansed). Precedence cleansed > engaged >
+## marked > untouched, so stale lower states never mask progress.
+static func corruption_pocket_state(state: Dictionary) -> String:
+	var flags := _flags(state)
+	if bool(flags.get("flag_corruption_pocket_cleansed", false)):
+		return "cleansed"
+	if bool(flags.get("flag_corruption_pocket_engaged", false)):
+		return "engaged"
+	if bool(flags.get("flag_corruption_pocket_marked", false)):
+		return "marked"
+	return "untouched"
+
+
+## Pocket fight outcome, called by combat/integrator. Win:
+## cleansed lands, engaged/marked clear. Lose/flee: engaged
+## clears only — the pocket stays retryable in place, no timer,
+## no penalty, never retry-locked. Refuses when not engaged, so
+## a stray outcome can never fake a cleanse.
+static func resolve_corruption_pocket(state: Dictionary,
+		cleansed: bool) -> Dictionary:
+	if is_retired(state):
+		return {"ok": false, "reason": "play_window_retired_ch1",
+			"pocket_state": corruption_pocket_state(state)}
+	if corruption_pocket_state(state) != "engaged":
+		return {"ok": false, "reason": "pocket_not_engaged",
+			"pocket_state": corruption_pocket_state(state)}
+	var flags := _flags(state)
+	flags["flag_corruption_pocket_engaged"] = false
+	if cleansed:
+		flags["flag_corruption_pocket_cleansed"] = true
+		flags["flag_corruption_pocket_marked"] = false
+	return {"ok": true, "reason": "",
+		"pocket_state": corruption_pocket_state(state),
+		"retry": not cleansed}
+
+
 ## Dialogue-completion hook (data-side sets_on_finish). Skip-safe:
 ## offer skip = defer; delivery/cart/complete skip still applies the
 ## physical beat already interacted with; meal skip before first viewing
@@ -621,11 +837,11 @@ static func select_reaccept_line(state: Dictionary) -> String:
 static func on_dialogue_finished(state: Dictionary, sequence_id: String,
 		skipped: bool) -> Dictionary:
 	var applied: Array[String] = []
-	if sequence_id in CONDITIONAL_SEQUENCES:
+	if is_conditional_sequence(sequence_id):
 		return {"ok": false, "reason": "conditional_bundle_start_line_only",
 			"retry": false, "applied": applied}
 	if sequence_id not in PLAYABLE_SEQUENCES \
-			and sequence_id not in MAIN_SEQUENCES:
+			and not is_story_sequence(sequence_id):
 		# Unknown/line/bark id: refuse, never pollute seen_dialogue
 		# (a start_line finish reports its line id here).
 		return {"ok": false, "reason": "unknown_sequence",
@@ -639,21 +855,51 @@ static func on_dialogue_finished(state: Dictionary, sequence_id: String,
 		state["seen_dialogue"] = []
 	var seen: Array = state["seen_dialogue"]
 	var q := quest(state).duplicate()
-	if sequence_id in MAIN_SEQUENCES:
+	if is_story_sequence(sequence_id):
 		var gate := can_start_main_sequence(state, sequence_id)
 		if not bool(gate["ok"]):
-			# Idempotent replay of a landed beat is a no-op success;
-			# anything else out of order refuses and changes nothing
-			# (no flags, no seen pollution, no chapter advance).
-			var landed := seen.has(sequence_id)
-			for f_v: Variant in sets_on_finish(sequence_id):
-				landed = landed and bool(_flags(state).get(String(f_v), false))
-			if landed:
-				return {"ok": true, "reason": "already_done",
-					"retry": false, "applied": applied}
-			return {"ok": false, "reason": String(gate["reason"]),
-				"retry": false, "applied": applied,
-				"missing": gate["missing"], "forbidden": gate["forbidden"]}
+			# Choice beats set their forbids flags mid-sequence
+			# (choice_made fires before dialogue_finished), so at
+			# finish the gate sees its own choice as forbidden.
+			# That is the landed beat, not an out-of-order finish:
+			# proceed to mark seen when nothing is missing and
+			# every forbidden flag is this sequence's own declared
+			# choice set. (Main beats set flags on finish, so
+			# their forbids are still unset at this check.)
+			var rule: Dictionary = trigger_rules().get(sequence_id, {})
+			var own_choice: Array = rule.get("choice_sets", [])
+			var own_forbidden_only := not _choice_required_any(
+				sequence_id).is_empty() \
+				and _choice_landed(state, sequence_id) \
+				and (gate["missing"] as Array).is_empty()
+			for f_v: Variant in gate["forbidden"]:
+				if String(f_v) not in own_choice:
+					own_forbidden_only = false
+			if not own_forbidden_only:
+				# Idempotent replay of a landed beat is a no-op
+				# success; anything else out of order refuses and
+				# changes nothing (no flags, no seen pollution, no
+				# chapter advance).
+				var landed := seen.has(sequence_id) \
+					and _choice_landed(state, sequence_id)
+				for f_v: Variant in sets_on_finish(sequence_id):
+					landed = landed and bool(
+						_flags(state).get(String(f_v), false))
+				if landed:
+					return {"ok": true, "reason": "already_done",
+						"retry": false, "applied": applied}
+				return {"ok": false, "reason": String(gate["reason"]),
+					"retry": false, "applied": applied,
+					"missing": gate["missing"],
+					"forbidden": gate["forbidden"]}
+		if not _choice_landed(state, sequence_id):
+			# Choice beat finished without its choice landing
+			# (skipped past the choice, or UI/data drift): never
+			# mark seen, never fake the flag — re-offer the beat.
+			# Same anti-soft-lock rule as the meal skip below.
+			return {"ok": false,
+				"reason": "choice_not_landed_retry",
+				"retry": true, "applied": applied}
 	# D12 grants declared by the trigger rule are pre-validated
 	# before anything applies: an unknown beat id or an S3 without
 	# its S2 (counting grants earlier in the same list) refuses the
@@ -662,7 +908,7 @@ static func on_dialogue_finished(state: Dictionary, sequence_id: String,
 	# returned above, so a grant added to data later never backfills
 	# an already-seen beat (backfill policy: none).
 	var milestone_grants: Array = grants_on_finish(sequence_id) \
-		if sequence_id in MAIN_SEQUENCES else []
+		if is_story_sequence(sequence_id) else []
 	if not milestone_grants.is_empty():
 		var sim_tiers: Dictionary = {}
 		for form_id: String in FORM_IDS:

@@ -576,13 +576,14 @@ func _ensure_split_state(visual: String, moving: bool) -> String:
 
 func unbind() -> void:
 	_release_residency()
+	# free() not queue_free()+remove_child(): detached immediately
+	# either way; queued deletion never flushes off-tree/headless
+	# and leaks as orphans (leak triage 2026-12-29).
 	if _spr != null:
-		_spr.queue_free()
-		remove_child(_spr)
+		_spr.free()
 		_spr = null
 	if _blob != null:
-		_blob.queue_free()
-		remove_child(_blob)
+		_blob.free()
 		_blob = null
 	sprite_id = ""
 	damage_tier = 0

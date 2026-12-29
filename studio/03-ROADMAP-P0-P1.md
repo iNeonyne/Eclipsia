@@ -1,5 +1,24 @@
 # 03 — Roadmap: Eclipsia plan (replaces stale P0/P1 body, 2026-12-28)
 
+> **HISTORY / SUPERSEDED (stale-info-audit banner 2026-12-30):** This document is from the Unity / 3D / HD-2D era and is **history/variant only — do not follow where it conflicts** with current truth: final game **2D high top-down, Cainos style anchor, Blazium + GDScript, Unity stopped** (Unity APK stopped by user 2026-12-29), whole-sprite chibi no parts/layers, A-114 one crystal blade, Chapter 1 NOT READY / Gate 1A 0/18. Current authority: `studio/HANDOFF-NEW-MUSE.md` → `studio/WORKFLOW-2026-12-29.md` → `studio/CURRENT.md` truth block. Nothing deleted; kept as variant/history.
+
+
+> **2026-12-29 locked-style roadmap (candidate, wins on style/camera/scale):** `studio/ROADMAP-STYLE-ARENA-CH1-2026-12-29.md` — arena proof gate to Chapter 1, Playbooks 149-152. Older roadmap below = history/planning input, not current style truth.
+
+> **UNITY WORKFLOW TRUTH 2026-12-29 (user direction, supersedes stale HD-2D/Blazium-first wording below; history preserved, do not follow conflicts):** Eclipsia moves to **Unity** workflow now — proof slice first, then decision gate, no full migration before user look/feel verdict. Chapter 1 first, **grey, no textures, simple layout**, open isometric, mobile Android (POCO X6 Pro class). Art: **3D detailed anime**; 2D kept only for UI/portraits/textures. **Assets kept; Chapter 1 map deleted by user choice, no archive** — rebuild fresh simple in Unity, do not restore/copy old map as active. Characters/mobs: **simple 3D placeholders only; no mob/character 3D models until user says** (Mint CC0 bases are candidate bases only). **MC/Elyra updates only inside hourly studio update**, not separate updates. Gate 1A **0/18**, Chapter 1 **NOT READY**, strictly-final art **0**; device/FPS/touch/listening/playtest/look NOT RUN.
+>
+> **Clean Unity workflow:** read `workflows/146-unity-unity7.md` first for any Unity task (finder: `python3 workflows/find_playbook.py "unity addressables gltfast humanoid"`). Unity 6.7 LTS compatibility first; **Unity 7 beta feature only if proven better** than 6.7 in recorded test/device proof, labelled beta-risk, with fallback. C# clean structure, data/dialogue/story as text/JSON separate from code, pinned package versions + lockfile, one plugin at a time with proof + licence recorded. Day-1 free stack: URP, Input System, Cinemachine, Addressables, **glTFast (required: Unity cannot import GLB natively; M2 59 + Mint bases are GLB)**, uGUI/TextMeshPro, AI Navigation, Test Framework, Yarn Spinner, DOTween free; UniVRM/MToon only if VRM route (VRM 1.0 only). No paid plugin/purchase without approval.
+>
+> **Non-negotiables before first Unity build:** **Addressables remote catalog + content-state preservation set up before first build** or small updates never work; durable Android keystore decision; signing break vs Blazium debug APK noted. Small updates = Addressables (GitHub test channel; Play build later = Play Asset Delivery/In-App Updates, self-updater removed). **Humanoid** rig/retarget is the character win (Mint bases unrigged: rig → Humanoid Avatar → retarget proof or honest FAIL).
+>
+> **Proof tooling (adapted Danm72/ai-gamedev-kit ideas, MIT):** dev-only JSON **bridge** (`get_state`/real input/`screenshot`, localhost, stripped from release/Play), API lookup do-not-guess pinned to exact editor/package versions, **guard** hooks (`tools/unity_guard.py`), **process cap** (`tools/engine_slot.sh`), proof before done (player-camera screenshot at game size, test failed first or independent breaker). CLI stays backbone; Beckett/Unity MCP = live-debug extra only, tested on copy. Independent code QC, makers never self-QC; honest PASS/FAIL/NOT RUN; no push/APK/release without explicit approval for that release; no force-push; Pixel Snapper banned.
+>
+> **Multi-Muse lanes (user 2026-12-29: include M2 in Unity rewrite; set studio up for two or more Muses):** Lane A (this Muse) = integrator default + Unity proof/core/integration/QC coordination, MC candidate, keep other Muses updated. **M2 (Lane B) now also codes Unity C# in separate claimed files/systems** (Playbook 137 §9 + claim board), plus its Chapter 1 mesh work under the same mesh rules: mesh only, no textures, no mobs/characters, max parallel, do not send/show below 90% QC/reviews, old different = variant keep. Future Muses join as Lane C, D, … by onboarding (137 §9.7), never by editing unclaimed files. One integrator per cycle; disjoint write scopes; interface contracts first; **makers never self-QC code/proof — QC Muse ≠ maker Muse**. Keep M2/other Muses updated with docs only — **never send 3D model files** unless user changes the sharing rule. Hourly studio card on the hour (MC inside it only); hard rule: at 10M tokens left stop everything and upload everything to GitHub.
+
+
+> **CURRENT TRUTH 2026-12-29 12:00 Asia/Damascus (supersedes stale HD-2D wording below): Chapter 1 first; user does not care about rest yet. Art style: 3D detailed anime. Chapter 1 NOT READY, Gate 1A 0/18, strictly-final art 0. Tokens 152M remaining. Code independent QC route PASS; full suite/device/listening/playtest/look/frozen-tree NOT RUN. Elyra MC merged candidate only, no weapons, hair/face included, not final/integrated; next verdict/retopo/UV/texture/rig. M2: 35 Chapter 1 prop meshes candidate, rest buildings/vegetation/terrain running, mesh only, no textures, no mobs/characters until user says, 90% QC before send. Old different models = variants, do not delete everything old. Playbooks 141 texture, 142 hair, 143 face, 144 rigs/bones, 145 3D animation. Roadmap Space manual update only; this file update does not auto-refresh Space.**
+>
+
 > ****Elyra locked design (Neonyne, 2026-12-28, cycle 15, LEDGER D25):** locked refs `~/workspace/elyra-res/front-fixed-512x768-128c.png` + `back-fixed-512x768-128c.png` + `side-nocore-512x768-128c.png` (512×768 masters). White bob, full gold halo, NO ear units; **purple scarf wrap + single long tail KEPT** (resolves D22 scarf ambiguity; purple = scarf + inside lining, <15%); black variant-C combat gown, high slits, long side panels, bare arms/clean seams, black cloth gloves gold trim, armoured thigh boots gold knee diamonds/bands; dress gold minimal. **Core: no chest core (front), no core in side profile, blue segmented spine core on the back upper-back→waist gold-framed (8 orb segments as drawn in back-fixed — supersedes D22 short/3-segment wording, flagged for look verdict).** **Crystals 0 in idle (D24 ditched/paused; refs' floating shards are pre-ditch residue, removed in previews; weapon-form assembly OPEN, combat not redesigned).** Dark-town previews 1x/2x in `studio/evidence/elyra-final-cycle15/previews/`; **user look verdict NOT RUN**; nothing integrated/final.**
 >
 > **Crystal companion/shards DITCHED/PAUSED for now (Neonyne, 2026-12-28, cycle 14, LEDGER D24):** no floating crystals in Elyra idle design (idle crystal expectation **0**); the 6 faceted white variant-B proposal is **ditched/paused, not a lock**. Existing candidates with floating idle crystals are **non-conforming** for idle — rebuild owed, none final/integrated. **Weapon-form implications OPEN user decision:** Dual/Sword/Scythe shard assembly (keep / redesign / replace) is undecided; combat is **not redesigned** by this update and existing shard code stands as-is pending that decision, not as endorsed final design. `workflows/` sync owed (not edited by this lane).
@@ -56,11 +75,12 @@
   **No independent art-QC gate:** maker conformance checks + Neonyne
   look/identity verdict.
 - **Approvals (Neonyne, each time):** publish/send/spend, canon/identity
-  look, listening/device verdicts, resume-after-stop, every GitHub
-  push/PR/merge/release/APK, and **any 2D/3D asset push or
-  asset-adjacent change** (`.import` sidecars, export presets,
-  shipping-set picks). No asset pushes, no APK publish/send without
-  explicit approval. No force-push.
+  look, listening/device verdicts, resume-after-stop, and every
+  release/APK publish/send. **Push rule (Neonyne, 2026-12-28):
+  push everything to GitHub is allowed, 2D/3D assets included** —
+  integrator-claimed/executed per `studio/TWO-MUSE-CLAIM-BOARD.md`
+  §Push rules, superseding older zero-assets/per-asset-approval
+  wording. **No APK publish/send** under this rule. No force-push.
 - **Cadence:** max-parallel disjoint lanes with one integrator;
   **this roadmap is updated every cycle** (baseline numbers, phase
   verdicts, lane map, decision queue); **user update every 30
@@ -79,10 +99,9 @@ E NOT RUN (debug APK PASS local, device NOT RUN), F partial, G not started (old 
 vocabulary retained in `GATE-MAP.md` for traceability only). Cycle 1
 was committed as `123a049` with zero assets pushed; cycle-2 lanes +
 integrator wiring are uncommitted, integrated by the integrator, and
-await independent QC as a whole + frozen-tree rerun. Committed
-Playbook counts 119 topics / 16 roles / 27 tool files / 132 routes;
-parallel `workflows/` fix wave mid-sync uncommitted (excluded from
-the cycle-2 commit), its counts/decisions not cited as committed.
+await independent QC as a whole + frozen-tree rerun. Playbook
+counts on disk (synced 2026-12-28): 146 topics / 16 roles / 28 tool
+files / 160 routes.
 
 ### What is proven (and exactly how far it goes)
 
@@ -181,10 +200,12 @@ sidecars (commit or exclude); mipmaps off for 2D pages, page splits
 compression (ASTC/ETC2) only with approval + A/B evidence; then
 C2-TRUTH-02 frozen-tree truth rerun on the new HEAD (full Autowork,
 residency, exit-leak count).
-**⚠ User asset-adjacent approval flag:** every step that stages,
-commits, or excludes assets/`.import`/export presets needs Neonyne's
-explicit go (D13/D10). Lanes prepare packs and numbers; they do not
-stage assets on their own.
+**Asset staging:** pushing assets (incl. `.import` sidecars) is
+allowed under the 2026-12-28 push-everything rule; staging/
+committing/excluding assets or changing export presets/shipping
+sets is still integrator-claimed work with QC — lanes prepare
+packs and numbers, they do not stage assets on their own, and
+look/integration verdicts are unchanged.
 **Exit gate (D27):** no hard RAM cap — streaming/optimization
 working set toward ~512 MiB sprite guide / ~1.5–2 GB game guide
 on 12 GB class with headroom (over-guide alone does not FAIL
@@ -335,8 +356,9 @@ spend).
 unit costs; form unlocks per story (Sword ch2, Scythe ch4, ultimate
 ch8; S2/S3 per D12); release preparation (signing, store listing,
 privacy) as preparation only — publish/send/APK distribution each
-need explicit approval; milestone archive mirror per `MIRROR.md`
-rules, never force-push.
+need explicit approval (GitHub push of everything incl. assets is
+allowed per the push rule and is not a release); milestone archive
+mirror per `MIRROR.md` rules, never force-push.
 **Exit gate per chapter:** same proof ladder as Chapter 1 (route,
 truth, device, playtest, Neonyne verdict) — no chapter inherits
 Chapter 1's verdicts.
@@ -403,7 +425,7 @@ C2-CONSUME-01 / C2-S23-01 applied cycle 9 (D1/D12 decided; independent QC owed).
 | D26 | **Decided 2026-12-28 (Neonyne, cycle 15): Dual = short pure-crystal daggers, glowing white cracks, separate combat-only layer; Sword/Scythe PAUSED** | Candidate `evidence/elyra-final-cycle15/weapon-dual/` validator PASS/WARN; **look NOT RUN**; nothing integrated/final | Phase C, D3, combat forms |
 | D27 | **Decided 2026-12-28 (Neonyne, cycle 16): NO hard RAM cap — target 12 GB RAM class first, do not use it all, leave headroom; resident sprites ~512 MiB guide / full game ~1.5–2 GB guide, guides not hard gates; optimize/stream still required** (supersedes D23 budget; master 512 in 256 cell stands) | 914.23 over guide WARN, audit 12/15 hard + guide 3/5; S1 town 274.47/combat 358.47 + S2 163.47 PASS arithmetic within guide, credit inactive; residency not a FAIL gate solely on budget, G6 NOT PASS (frozen/FPS/credit); QC owed, device NOT RUN; evidence `evidence/budget-cycle16/` | Phase A/C/E, G6, D8/D9 |
 | EF9 | Env-fit A/B look verdict — **capture PASS cycle10 (56/56, 6/6 sheets), look NOT RUN** (Neonyne); device leg in Phase E | No mass repaint/rescale; 64 px/m + 128×160 proposals superseded | Phase C mass production |
-| D9/D10 | Lower-tier device (Q-13, D27: 12 GB class first, leave headroom); publish/send/APK/push/spend, each time | Claim 12 GB-class-first; nothing authorised | G1A-P item 6, Phase G |
+| D9/D10 | Lower-tier device (Q-13, D27: 12 GB class first, leave headroom); publish/send/APK/spend, each time (GitHub push of everything incl. assets allowed 2026-12-28, integrator-executed, no APK publish, no force-push) | Claim 12 GB-class-first; push authorised as stated, publish/APK/spend not | G1A-P item 6, Phase G |
 
 ### Internal decisions (coordinator/studio; evidence-driven, recorded in LEDGER)
 
@@ -422,7 +444,7 @@ C2-CONSUME-01 / C2-S23-01 applied cycle 9 (D1/D12 decided; independent QC owed).
 
 | # | Risk | Trigger (observable) | Response |
 |---|---|---|---|
-| R1 | Residency over ~512 MiB guide (D27, no hard cap) + streaming credit inactive → optimization debt; G6 NOT PASS on frozen/FPS/credit (not budget alone) blocks readiness claims | Worst resident 914.23 MiB over guide WARN; S1/S2 bounds within guide arithmetic; split/dedupe/ASTC/frozen not yet landed | Stream/optimize toward guide with headroom on 12 GB class; exact sets/numbers each cycle; never stage assets without go |
+| R1 | Residency over ~512 MiB guide (D27, no hard cap) + streaming credit inactive → optimization debt; G6 NOT PASS on frozen/FPS/credit (not budget alone) blocks readiness claims | Worst resident 914.23 MiB over guide WARN; S1/S2 bounds within guide arithmetic; split/dedupe/ASTC/frozen not yet landed | Stream/optimize toward guide with headroom on 12 GB class; exact sets/numbers each cycle; stage assets only under an integrator claim (push-everything rule) |
 | R2 | EF9 ranking late → town repaint/rescale built twice, or cast/town readability fails at phone size | Phase C-style mass content before EF9 pack; door 0.90H unaddressed | EF9 pack ranked next; freeze mass repaint until verdict; greybox/code inputs continue |
 | R3 | Headless PASS mistaken for playable/ready (scripted route, teleport-staged balance, static draws) | Status language drops caveats; % complete without denominator | PASS/FAIL/NOT RUN with scope on every claim; gate verdicts only per GATE-MAP |
 | R4 | Device reality (thermal/FPS/touch/listening) invalidates headless tuning | First POCO soak misses budget or telegraphs unreadable | Smoke early (C2-BUILT-01), budgets as proposals until measured, scaling tiers pre-agreed |
@@ -431,7 +453,7 @@ C2-CONSUME-01 / C2-S23-01 applied cycle 9 (D1/D12 decided; independent QC owed).
 | R7 | Decision queue (D3/EF9/palette; D1/D12/D13/D14 decided cycle 9) starves lanes into inventing canon/assets | Lane builds around a BLOCKED default | BLOCKED reported honestly; lanes pivot to unblocked queue; defaults are safe states |
 | R8 | Parallel uncommitted lanes diverge; integration/QC becomes the bottleneck | Cycle diff grows without integrator pass; suite fails in other lanes' files | One integrator, disjoint scopes, frozen-tree rerun each cycle, QC staffed as a lane |
 | R9 | Chapter/region scope pull before Chapter 1 gate passes | Ch2 production starts pre-G1A-P | Outline/exploration only with spare capacity; Phase G entry gate enforced |
-| R10 | Asset/APK/publish boundary crossed by momentum | Staging `.import`/assets or sending APK without named go | Approval flags in Phase A/E; gitleaks + read-back before any authorised push/send |
+| R10 | APK/publish boundary crossed by momentum (asset push itself is allowed) | Sending/publishing an APK without named go, force-push, or unclaimed push over the other Muse's tree | Claim-board §Push rules; integrator-claimed push only, gitleaks + read-back before push/send |
 
 ## 6. Honest unknowns
 
@@ -444,16 +466,12 @@ This roadmap is updated every cycle as evidence replaces unknowns —
 a number here that disagrees with `CURRENT.md`/`LEDGER.md` means the
 roadmap update is owed, not that the newer claim wins silently.
 
-## Cycle update — Playbook fix wave (2026-12-28, uncommitted)
+## Cycle update — Playbook fix wave (2026-12-28, counts synced)
 
-Committed HEAD counts cited in this roadmap: **119 topics / 16 roles
-/ 27 tool files / 132 finder routes**. A parallel `workflows/` fix
-wave is mid-sync in the working tree and **excluded from the cycle-2
-commit** (coupled `tools/studio/` changes likewise); its counts,
-new/retired playbooks, validator claims and `BOUNDARIES.md`
-decision list are **not cited as committed** and do not decide
-LEDGER D1/D12/D13/D14. Re-sync studio counts/pointers in the same
-change when that wave lands, then re-verify. NOT RUN: device/FPS/
+On-disk counts cited in this roadmap (synced 2026-12-28): **146
+topics (01–148 excl. cut 11/36) / 16 roles / 28 tool files / 160
+finder routes**. Studio counts/pointers re-synced to disk in this
+change; counts alone do not decide LEDGER D1/D12/D13/D14. NOT RUN: device/FPS/
 touch/thermal, listening, playtest, user art verdict; APK export
 FAIL (config, build-tools 36 missing). Next: loop re-review → fix →
 re-verify → roadmap update each cycle; game lanes continue Gate
@@ -461,7 +479,7 @@ re-verify → roadmap update each cycle; game lanes continue Gate
 
 ## Cycle update — Playbook loop cycle 2 (2026-12-28)
 
-Re-review found remaining majors; fixes applied: blue/heraldry/shard-mesh/ultimate/cell/renderer/desktop contradictions, 54 HD-2D, shard draw truth (12 Sprite3D draws worst case), 41 vs 121 contract (121 wins), cooking/healing single truth, art-QC wording, tool/command truth, finder fences/routes, validator checks, PB-D namespace (Ledger D = studio queue), sprite validator navy threshold + tests. Verified: validator PASS (119/16/27, 132 routes), finder/studio/sprite tests PASS. Debug APK export PASS per BOUNDARIES/evidence; device/release/Play NOT RUN. Next loop: re-review, fix, re-verify, roadmap update.
+Re-review found remaining majors; fixes applied: blue/heraldry/shard-mesh/ultimate/cell/renderer/desktop contradictions, 54 HD-2D, shard draw truth (12 Sprite3D draws worst case), 41 vs 121 contract (121 wins), cooking/healing single truth, art-QC wording, tool/command truth, finder fences/routes, validator checks, PB-D namespace (Ledger D = studio queue), sprite validator navy threshold + tests. Verified: validator PASS (then 119/16/27, 132-route finder), finder/studio/sprite tests PASS. Debug APK export PASS per BOUNDARIES/evidence; device/release/Play NOT RUN. Next loop: re-review, fix, re-verify, roadmap update.
 
 ## Cycle update — Playbook loop cycle 3 (2026-12-28, pushed da1f408)
 
@@ -475,7 +493,7 @@ S2/S3 / D13 residency / D14 heraldry replacement recorded DECIDED in
 BOUNDARIES (APK publish, asset deletion, history rewrite NOT
 approved); local decision IDs renamed <topic>-Q<n> (PB-D = BOUNDARIES
 locks only); bloat trims 41/58/50/53/45; historical snapshots
-labelled; counts 119 topics / 16 roles / 27 tool files / 132 routes.
+labelled; counts then 119 topics / 16 roles / 27 tool files / 132-route finder.
 Verified: validator PASS, finder tests 18/18, gitleaks clean,
 independent QC PASS after fix-and-recheck. NOT RUN: device/FPS/touch,
 listening, playtest, user art verdict. Next loop: re-review, fix,
@@ -902,7 +920,7 @@ by this lane). No git add/commit/push, no asset/`.import`
 change by this lane.
 
 ### Playbook gap audit (2026-12-28) — pushed (remote main)
-New 122 portrait production, 123 weapon layer (D24-D26 conflict flagged), 124 12GB budget proposal, 125 chapter ETA, 126 art review, 127 Pixelorama sheets + tools/pixelorama, 128 HD-2D fit (scale conflict flagged). Token 10M hard rule in 74/BOUNDARIES. 126 topics/139 routes/28 tools. Finder 37/37, QC FAILs fixed.
+New 122 portrait production, 123 weapon layer (D24-D26 conflict flagged), 124 12GB budget proposal, 125 chapter ETA, 126 art review, 127 Pixelorama sheets + tools/pixelorama, 128 HD-2D fit (scale conflict flagged). Token 10M hard rule in 74/BOUNDARIES. 126 topics / 139-route finder / 28 tools (then). Finder 37/37, QC FAILs fixed.
 
 ### Playbook cycle 24 + identity sweep (2026-12-28) — pushed (remote main)
 Seed24 audit (65/22/81/48/113/117/111/114 roles06/12/17), identity conflict flag in 23 files, no identity settled. Finder 37/37, gitleaks clean, QC PASS. Residual: roles/README counts/coverage 122-128, unflagged incidental identity in 41/59/28/56.
@@ -993,7 +1011,7 @@ playtest/look/adoption NOT RUN.**
   Maker fixes + independent re-QC owed before any wiring.
 
 ### Playbook cycle 27 (2026-12-28) — pushed (remote main)
-Seed27 audit, art status blockout/candidate/production aligned 58/roles14/02, finder gitleaks route (140 routes, 39 tests). QC PASS.
+Seed27 audit, art status blockout/candidate/production aligned 58/roles14/02, finder gitleaks route (140-route finder then, 39 tests). QC PASS.
 
 ### Playbook cycle 28 (2026-12-28) — pushed (remote main)
 Seed28 audit, thin 96/115/98/119 expanded, role09 numbers pointer, header flag de-blockquote. Finder 39/39 QC PASS.
@@ -1078,3 +1096,317 @@ for every cycle-18 lane.
 
 ### Playbook cycle 36 (2026-12-28) — pushed (remote main verified)
 Seed36 audit 15/08/99/03/96/76/91/90 roles11/17/02: 15/76 purple=corruption identity RED danger, 08 gl_compatibility/mobile-only override fence. Thin 85/89/86/102. 7 files zero assets finder42/42 gitleaks clean QC FAIL residual fixed-rechecked PASS.
+
+## Cycle update — roadmap sync cycle 20 (2026-12-28)
+
+Cycle-19+20 lanes synced into roadmap/CURRENT/STATUS/LEDGER +
+handoff `handoffs/2026-12-28-cycle20-roadmap-sync.md` (studio
+`*.md` only; no git, `workflows/` untouched — sync owed).
+**Gate 1A: 0/2 (0/11 G1A-G, 0/7 G1A-P); Chapter 1 NOT READY;
+strictly-final art 0; device/listening/playtest/look NOT RUN.**
+Maker claims only except QC19/artist re-review as stated;
+independent QC owed for cycle-20 lanes.
+
+- **Cast integrated cycle19** (`evidence/cast-integrate-cycle19/`,
+  `qc-cycle19/`, `artist-cycle19/`): Millow/Ford + enemy split
+  pages placed (120 split), verify PASS 0 fails, QC19 checks
+  fails=0; artist candidate PASS/conditional, final FAIL all.
+  Push snapshot (`push-cycle19/`) 581 stable-include/10 hold,
+  point-in-time — regenerate after freeze, no push claimed here.
+- **Residency cycle20** (`evidence/residency-gate-cycle20/`):
+  duplicate 12.54→1.29 MiB fixed, audit 15/15 hard PASS
+  frozen-window, guide 3/5, static 947.98 WARN vs D27 ~512 guide,
+  S2 163.47; G6 NOT PASS (Q-1/FPS/device/QC NOT RUN,
+  `test_npc_lazybind_cycle4` FAIL).
+- **Cast cycle20** (`evidence/cast-cycle20/`): Millow/Ford
+  candidate validator PASS both, integration NOT RUN; enemy
+  death structural PASS 8/8, atlas-alpha FAIL (quantization),
+  older-4 sets art FAIL; villager/boss-phase/damage gaps remain.
+- **Elyra cycle20 candidates** (`evidence/elyra-cycle20/`,
+  `portrait-weapon-cycle20/`): 8-dir idle/walk/attack/hurt +
+  portraits/dual-dagger, validator PASS, derived/procedural
+  limits stated; look/integration NOT RUN, not final.
+- **Town/systems cycle20** (`evidence/town-cycle20/`,
+  `systems-cycle20/`): recapture PASS 42/42, D28 proofs PASS,
+  EF9 look NOT RUN; audio/UI targeted PASS, full suite
+  INCOMPLETE (900 s timeout; import + quiet rerun owed).
+
+## Cycle update — non-art 2026-12-29 (lazybind/atlas-code/QC/import enforcement)
+
+Non-art lanes synced into roadmap/CURRENT/STATUS (no art
+edited, no push, no APK; art cycles after cycle 20 not synced
+by this lane; `workflows/` sync owed). Moving tree, HEAD
+`1feeca80`. **Gate 1A: 0/2 (0/11 G1A-G, 0/7 G1A-P); Chapter 1
+NOT READY; strictly-final art 0; G6 NOT PASS;
+device/listening/playtest/look NOT RUN.** This update passes
+no gate and moves no phase exit.
+
+- **Lazybind FAIL fixed, PASS** (`evidence/lazybind-atlas-code-2026-12-29/`,
+  independent QC `evidence/qc-nonart-2026-12-29/` **PASS**):
+  root cause 13 cycle-19 split pages never imported (missing
+  `.ctex`) + stale pins. `--import` PASS, 0 missing `.ctex`
+  (120 split PNGs), 14 `.import` uid-only diffs; pins 5 named
+  NPCs / 10 pages / 60.0 MiB (QC: faithful to SPECS design);
+  `test_npc_lazybind_cycle4` PASS 4/83 (far 60.000/10 → plaza
+  127.500/184), `test_cast8_01_enemy_sprite` PASS 15/464,
+  residency/softgate regressions PASS. Removes the cycle-20
+  lazybind FAIL from the G6 blocker list; G6 still NOT PASS
+  (Q-1 frozen/FPS/device owed, full suite NOT RUN below).
+- **Atlas alpha: guard PASS, shipped pixels FAIL.**
+  `page_split.py` refuses palette-quantized sources
+  (alpha254 > alpha255) unless explicitly overridden; 16/16
+  python tests, real tree refuses 24 sources/writes nothing
+  (QC PASS). Alpha-exact rebuild of shipped atlases remains
+  an art-lane FAIL/owed item — roadmap cast phase unchanged.
+- **Systems hardening + Playbook validator PASS** (QC):
+  `test_systems_hardening_20261229` 8 tests, combined targeted
+  27/578/0; `validate_studio.py` exit 0 (146 topics / 16 roles
+  / 28 tool files / 160 routes), finder tests 53 OK. QC notes:
+  unguarded `neighbours` cast, `main_3d` save-slot reliance on
+  upstream sanitiser (non-blocking, ticket-worthy).
+- **Import-before-autotest enforced**
+  (`evidence/import-before-autotest-2026-12-29/`, maker;
+  independent QC PASS `evidence/qc-import-before-autotest-2026-12-29/`): `game/tools/run_blazium.sh` autowork/autotest/
+  playthrough/run import first and fail closed (no skip flag,
+  `all` imports once); `game/tools/proof_ladder.sh` blocks
+  AUTOTEST/RUNTIME/BUILT as NOT RUN when IMPORTED fails.
+  Stub-binary tests 7/7 PASS; real-tree import/full suite
+  NOT RUN by this lane. Standing rule for every later lane:
+  direct `--aw-*` runs must import first on the same tree —
+  a pre-import suite measured 672 tests / 33,016 failing
+  asserts from the missing-`.ctex` cascade alone.
+- **Full Autowork suite NOT RUN:** QC attempt OOM-killed
+  (exit 137 at `test_integrator_cycle2`, ~520 script-sections,
+  0 FAIL lines before kill). Next: quiet-tree/frozen full
+  suite via the enforcing runner (memory-aware), C2-TRUTH-02/
+  Q-1 frozen rerun, atlas alpha-exact rebuild. (Runner
+  enforcement independent QC PASS 2026-12-29.)
+
+## Cycle update — non-art 2026-12-29 (Gate 1A proof QC PASS + chunk guard)
+
+Non-art sync into roadmap/CURRENT/STATUS only (no art/code/
+assets edited by this lane, no push, no APK; art after cycle 20
+not synced here; `workflows/` sync owed). Moving tree, HEAD
+`1feeca80` + uncommitted lanes. **Gate 1A: 0/18 criteria
+(0/11 G1A-G, 0/7 G1A-P; sub-gates 0/2); Chapter 1 NOT READY;
+strictly-final art 0; G6 NOT PASS.** This update passes no gate
+criterion and moves no phase exit — it closes scripted-proof
+caveats, not human/device legs.
+
+- **Gate 1A route proof PASS, independent QC PASS**
+  (`evidence/gate1a-route-proof-2026-12-29/` maker;
+  `evidence/qc-chunk-delta-gate1a-2026-12-29/` QC rerun):
+  `game/tools/run_blazium.sh gate1a` (import first enforced,
+  isolated save-slot prefix, fail-closed) **PASS 46/46 checks,
+  exit 0, 0 FAIL, 0 SCRIPT ERROR**, maker run 6 and QC rerun
+  with identical numbers. Closes the baseline walk's caveats:
+  boss killed in-route through real Input only (no direct
+  damage/HP top-up/teleport; TTK 22.8 s sim, 42 hits, phases
+  [1,2,3], HP 100→34 min/end, max_walk_step 0.275 m,
+  max_step 0.537 m dash/knockback); fresh-save persist ON
+  (empty-slot claim, autosave after boss outro, reload into
+  second Main3D); branch any-order leg Ford-before-Millow
+  (reverse of baseline) with cart-early refusal +
+  cart-after-both; chapter 2 reached. Baseline playthrough
+  PASS 35/35; targeted `test_ch1_playthrough` PASS 3/41
+  (incl. no-cheat-legs pin). Dialogue still finished
+  programmatically — reading/human legs NOT proven.
+- **Chunk activation delta guard PASS (20 §10.4), QC-fixed:**
+  `ChunkStreaming.update()` no longer proposes activation with
+  deltas pending (deferred `deltas_not_applied`, incl. cache
+  hits), `mark_deltas_applied()` refuses pre-marks outside
+  LOADED/DORMANT, coordinator shows/enables only via guarded
+  `activate_chunk()`, threaded instances land hidden+disabled.
+  Independent QC found + fixed 3 residual holes in
+  `streaming_coordinator.gd`: tick deferral never emitted
+  `chunk_deltas_requested` (now emits + forces stale instance
+  off), threaded completion left pre-existing node simulating
+  (now forced off), `already_active` exemption removed.
+  Guard suite **PASS 9 tests / 68 asserts / 0 failing**;
+  regressions `test_systems_streaming_lane` 10/113,
+  `test_systems_cycle2` 8/90, `test_ch1_playthrough` 3/41,
+  import first before every run. Flagged, not fixed: auto-mode
+  cache hit creates no instance (fails closed; re-instantiation
+  is an integrator contract hole) and resident `auto=false`
+  activation semantics (design call owed).
+- **Studio validator PASS:** `tools/studio/validate_studio.py`
+  exit 0 — 146 topics / 16 roles / 28 tool files, 160 finder
+  routes, 0 missing targets (rerun by this sync lane after
+  doc edits; see report).
+- **Still NOT RUN / next:** human fresh-save playthrough (G1),
+  marker-off/any-order human (G2/G10), device/FPS/touch,
+  listening, Neonyne look verdict, frozen-tree rerun, full
+  Autowork suite. Next ranked non-art: frozen/quiet full suite
+  via enforcing runner, gate-verdict packet for G1A-G using
+  this proof as scripted evidence (human legs still owed),
+  cache-hit re-instantiation contract fix.
+
+## Cycle update — non-art 2026-12-29 (full suite PASS + QC PASS)
+
+Non-art sync into roadmap/CURRENT/STATUS only (no art/code/
+assets edited by this lane, no push, no APK; art after cycle 20
+not synced here; `workflows/` sync owed). Moving tree, HEAD
+`1feeca80` + uncommitted lanes. **Gate 1A: 0/18 criteria
+(0/11 G1A-G, 0/7 G1A-P; sub-gates 0/2); Chapter 1 NOT READY;
+strictly-final art 0; G6 NOT PASS.** This update passes no gate
+criterion and moves no phase exit.
+
+- **Full Autowork suite PASS:** **722 tests / 45,697 asserts /
+  0 failing**, independent QC **PASS**. Supersedes the earlier
+  2026-12-29 full-suite NOT RUN (QC attempt OOM-killed exit
+  137, 0 FAIL lines before kill) and cycle-20 INCOMPLETE
+  (900 s timeout) as the current full-suite verdict; those
+  attempts stay recorded above as history.
+- **Studio validator PASS:** `tools/studio/validate_studio.py`
+  exit 0 — 146 topics / 16 roles / 28 tool files, 160 finder
+  routes, 0 missing targets (rerun by this sync lane after
+  doc edits; see report).
+- **Still NOT RUN / next:** human fresh-save playthrough (G1),
+  marker-off/any-order human (G2/G10), device/FPS/touch,
+  listening, Neonyne look verdict, frozen-tree rerun. Next
+  ranked non-art: frozen-tree full-suite rerun, gate-verdict
+  packet for G1A-G (human legs still owed), cache-hit
+  re-instantiation contract fix, atlas alpha-exact rebuild.
+
+## Two-Muse sync protocol (2026-12-28, lane 3)
+
+Two Muse instances (A and B) work Eclipsia in parallel. This section
+is the sync contract between them; it changes no gate verdict.
+**Honest state at writing (cycle-20 sync, moving tree; local HEAD
+`1feeca80` on `main` with uncommitted lanes): Gate 1A 0/2
+(0/11 G1A-G, 0/7 G1A-P), Chapter 1 NOT READY, strictly-final art 0,
+device/listening/playtest/look NOT RUN.** The MC (Elyra) cycle-20
+8-dir/portrait/weapon set is a **candidate only** — validator PASS,
+derived/procedural limits stated, look/integration NOT RUN, **not
+final, not integrated**; no sync, card, or Space refresh may present
+it (or any candidate) as final.
+
+### Single source of truth
+
+- The **authoritative local checkout** (`~/workspace/Eclipsia`) is
+  the source of truth. GitHub is an archive mirror only; chat, the
+  hourly card, and every Space are derivatives and never outrank
+  the repo.
+- Within the repo, one owner per fact: `studio/CURRENT.md` =
+  current state (wins on conflict with summaries); `GATE-MAP.md` =
+  Gate 1A criteria of record; `LEDGER.md` = metrics + decision
+  queue; this roadmap = plan, phases, and cycle updates;
+  `studio/evidence/<lane>/` = the proof behind every claim;
+  `STATUS.md` = pointer + headline only, no history appended.
+- **Claim board:** `studio/TWO-MUSE-CLAIM-BOARD.md` is the one
+  canonical board (exists since 2026-12-28; no
+  `studio/CLAIM-BOARD.md` — do not create a second board). Lane
+  claims, write scopes, and push execution are claimed there
+  before work starts (137 §3); handoffs link their board row.
+- Every claim is PASS / FAIL / NOT RUN / BLOCKED **bound to the tree
+  it ran on** (HEAD + dirty scope, or frozen-window manifest).
+  A claim with no evidence path and no tree binding does not sync.
+
+### Who updates what
+
+- **Muse A — production + evidence.** Game/art/systems lanes,
+  evidence bundles, maker claims with exact scope/caveats, and the
+  draft cycle facts (what changed, evidence paths, FAIL/NOT RUN
+  legs). A never QCs its own code/proof and never upgrades a maker
+  claim to a verdict.
+- **Muse B — QC verdicts + Playbook.** Independent QC of A's code/
+  proof (verdicts as-stated: PASS targeted / FAIL / NOT RUN, never
+  silently widened), and the Playbook loop in `workflows/`
+  (review/fix, counts, finder/routes). B does not edit production
+  files to make QC pass; defects go back to A as tickets.
+- **Art:** no art-QC gate for either Muse — maker conformance
+  checks (A) + Neonyne look/identity verdict. B may record
+  conformance/QC facts but cannot pass look.
+- **Shared studio docs** (`CURRENT.md`, `STATUS.md`, this roadmap,
+  `LEDGER.md`, handoffs): exactly **one designated sync writer per
+  cycle**, named in the cycle handoff. The other Muse supplies
+  inputs (A: production evidence; B: QC verdicts + Playbook state)
+  and re-reads the result; it does not edit the same files in
+  parallel. QC verdicts are incorporated verbatim in scope — the
+  sync writer may summarise, never soften a FAIL or drop a NOT RUN.
+- **Push everything is allowed (Neonyne, 2026-12-28), 2D/3D
+  assets included**, as integrator-claimed work per the claim
+  board's §Push rules (one pusher, HEAD/tree check, gitleaks,
+  no force-push). **No APK publish/send** and no other
+  publish/release without Neonyne's explicit go; sync lanes are
+  docs-only unless their ticket says otherwise.
+
+### Cycle sync cadence
+
+1. **Cycle start:** both re-read `CURRENT.md`, `STATUS.md`, this
+   roadmap's latest cycle update, `LEDGER.md` decision queue, the
+   claim board (`studio/TWO-MUSE-CLAIM-BOARD.md`), and the latest
+   handoff; record HEAD, branch, and dirty scope before writing
+   anything. Disjoint lane scopes claimed on the board + sync
+   writer named.
+2. **Mid-cycle:** sync only blockers, Neonyne decisions, and
+   verdict-changing FAILs. No headline changes on partial evidence.
+3. **Cycle end (before the digest):** lanes freeze or are labelled
+   moving-tree; A hands over evidence paths + maker claims, B hands
+   over QC verdicts + Playbook state; the sync writer updates
+   `CURRENT.md` first, then the `STATUS.md` headline, then a dated
+   cycle update in this roadmap, then `LEDGER.md`/handoff. The
+   other Muse re-reads the diff before the digest goes out.
+4. **User updates:** one digest, no per-agent spam; 30-minute
+   updates while loops run use only already-synced facts. The
+   hourly card (below) is the fuller snapshot, not a second truth.
+
+### Conflict / HEAD mismatch resolution
+
+- On any mismatch (different HEAD, branch, or overlapping dirty
+  files; contradictory verdicts), **both stop writing shared docs**
+  and record: each side's HEAD, branch, dirty paths, evidence tree
+  binding, and timestamp. No merge/rebase/reset/force-push to
+  "fix" it, and never pick a winner by timestamp alone.
+- Resolution order: (1) evidence + independent QC verdict beat any
+  summary claim; (2) `CURRENT.md` beats `STATUS.md`/roadmap
+  headlines on current state; (3) `GATE-MAP.md` beats both on gate
+  criteria; (4) the local checkout beats GitHub, card, and Space.
+- A claim proven on one tree is **stale, not false**, on another:
+  it syncs as "PASS on `<HEAD>` + scope; NOT RUN on current tree"
+  until rerun. Gate counts (e.g. Gate 1A 0/2) change only on
+  evidence + QC on an identified tree, never by reconciliation.
+- The coordinator/integrator names the resolution and the single
+  writer who applies it; the other Muse re-reads the resolved
+  files and confirms HEAD + headline match before lanes resume.
+
+### Hourly card inputs
+
+The card is assembled only from synced repo facts; a missing input
+is shown as NOT RUN/unknown, never filled from memory or chat:
+
+- Timestamp (with timezone), cycle number, HEAD + branch + dirty
+  scope (moving tree vs frozen window stated).
+- Headline: Gate 1A count with G1A-G/G1A-P split, Chapter 1
+  readiness, strictly-final art count — currently **0/2 (0/11,
+  0/7), NOT READY, 0**.
+- MC/art status per candidate: evidence path, validator/conformance
+  result, look/integration verdict — currently Elyra cycle-20
+  **candidate, validator PASS, look/integration NOT RUN, not final**.
+- A-side: production lanes finished this hour, evidence paths,
+  maker PASS/FAIL/NOT RUN with scope (e.g. full suite INCOMPLETE,
+  `test_npc_lazybind_cycle4` FAIL, G6 NOT PASS — as last synced).
+- B-side: QC verdicts issued/owed (makers never self-QC) and
+  Playbook state (cycles pushed, counts, finder/routes).
+- Standing NOT RUN legs (device/listening/playtest/look until
+  actually run), Neonyne decisions needed, next ranked lanes,
+  push status (push everything incl. assets allowed,
+  integrator-executed; APK publish never under that rule), and
+  Space refresh status/time (below).
+
+### Manual Space refresh
+
+- Spaces do **not** auto-sync from the repo. After each cycle sync
+  that changes the roadmap or headline, the designated sync writer
+  **manually refreshes the Eclipsia Docs Space** (the roadmap lives
+  there; there is no separate Roadmap Space): current roadmap
+  content + headline, stamped with cycle, HEAD, and date.
+- Refresh is done only when the rendered Space page has been
+  checked against the repo files; the handoff/card records who
+  refreshed and when. Until verified, the Space is labelled stale
+  and the repo wins on any conflict — never claim "Space updated"
+  on intent or on an unverified edit.
+- The Final Assets Space is separate: only final/production assets
+  go there. Candidates — including the MC cycle-20 set — are
+  excluded until Neonyne's look verdict + integration make them
+  final, which has not happened (strictly-final art: 0).

@@ -22,7 +22,9 @@ func _params(archetype: String) -> Dictionary:
 	add_child(d)
 	d.configure(archetype)
 	var p := d.attack_params()
-	d.queue_free()
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	d.free()
 	return p
 
 
@@ -56,7 +58,7 @@ func test_token_costs_by_archetype_and_boss_phase() -> void:
 		boss.phase = ph
 		assert_eq(int(boss.attack_params()["token_cost"]), 2,
 				"boss phase %d" % ph)
-	boss.queue_free()
+	boss.free()
 
 
 ## Exhaustive subsets of a full 6-roster: the draft predicate
@@ -212,4 +214,4 @@ func test_arena_boss_plus_fodder_fills_budget_third_waits() -> void:
 				* STEP >= Combat3DArena.GRANT_SPACING - STEP,
 				"grant spacing frames %d"
 				% (grant_frames[i] - grant_frames[i - 1]))
-	arena.queue_free()
+	arena.free()

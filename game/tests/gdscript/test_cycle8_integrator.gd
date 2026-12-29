@@ -52,14 +52,20 @@ func test_enemy_presentation_per_archetype() -> void:
 		e.take_damage(99999.0)
 		assert_true(not e.alive and not bar.visible,
 				arch + " hp bar hides on death")
-		e.queue_free()
+		# free() not queue_free(): off-tree test roots never flush the
+		# deletion queue before Autowork counts orphans (whole subtree).
+		e.free()
 
 
 func test_npc_nameplates_and_shadows() -> void:
 	var npcs := NpcStaging.new()
 	add_child(npcs)
 	npcs.build()
-	assert_eq(npcs.staged_ids.size(), 8)
+	# staged_ids stays the 8 authored kit bodies; the 6 detailed
+	# ambient NPCs are placeholder_ids in the only-3D era.
+	assert_eq(npcs.staged_ids.size(), NpcStaging.STAGED.size())
+	assert_eq(npcs.placeholder_ids.size(),
+			NpcStaging.DETAILED_STAGED.size())
 	assert_eq(npcs.missing, [])
 	# Contact discs fold into one MultiMesh (perf lane), not a
 	# node per NPC: one instance under every staged body.
@@ -67,7 +73,10 @@ func test_npc_nameplates_and_shadows() -> void:
 			as MultiMeshInstance3D
 	assert_true(discs != null, "ground shadow discs")
 	if discs != null:
-		assert_eq(discs.multimesh.instance_count, 8)
+		# One disc per body: 8 kit + 6 detailed placeholders.
+		assert_eq(discs.multimesh.instance_count,
+				NpcStaging.STAGED.size()
+					+ NpcStaging.DETAILED_STAGED.size())
 		assert_eq(discs.visibility_range_end, NpcStaging.CULL_END)
 		assert_eq(discs.cast_shadow,
 				GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
@@ -107,4 +116,4 @@ func test_npc_nameplates_and_shadows() -> void:
 					> float(CastCatalog.npc_body_spec(id)["height"]),
 					id + " plate above head")
 	assert_eq(plates, NpcStaging.NAMES.size())
-	npcs.queue_free()
+	npcs.free()

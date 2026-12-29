@@ -66,6 +66,16 @@ const CELL_MIB := 0.375 ## 256x384 cell, RGBA8: 256*384*4/2^20.
 const ELYRA_CAP_RGBA_MIB := 54.0
 const CAST_CACHE_CAP_RGBA_MIB := 72.0
 const OVERHEAD_RESERVE_RGBA_MIB := 37.47
+## Enforced planner budget (2026-12-29): Elyra + cast caps.
+## Overhead is reserved outside the planner (UI/models/world),
+## so S2 = 126 + 37.47 = 163.47 MiB. Before this, the shared
+## adapter never configured a budget and the planner defaulted
+## to the 512 MiB guide -- the S2 bound was arithmetic only,
+## not enforced. Pinned displayed groups still load over
+## budget, flagged; non-pinned prefetch evicts/defers at 126.
+## This is a streaming working-set budget, not a hard RAM cap
+## (D27: 12 GB class, leave headroom, ~512 MiB sprite guide).
+const PLANNER_BUDGET_RGBA_MIB := 126.0 ## 54 + 72, see above.
 ## Encounter rule (cycle12): at most 3 distinct sprite
 ## archetypes co-resident per encounter. Rationale: 4-archetype
 ## pinned worst (attack+walk x2 = 78 RGBA MiB) busts the 72 cast
@@ -143,11 +153,20 @@ static func group_rgba_mib(group_id: String) -> float:
 	var parts := group_id.split(":")
 	if parts.size() == 2 and parts[0] == "elyra":
 		return float(ELYRA_ACTION_RGBA_MIB.get(parts[1], -1.0))
-	if parts.size() == 3 and parts[0] == "cast":
+	if parts.size() == 3 and parts[0] == "cast" and parts[1] != "":
 		return float(STATE_RGBA_MIB.get(parts[2], -1.0))
-	if parts.size() == 3 and parts[0] == "page":
+	if parts.size() == 3 and parts[0] == "page" and parts[2] != "":
 		return float(WHOLE_PAGE_RGBA_MIB.get(parts[1], -1.0))
 	return -1.0
+
+
+## Group id from an untyped caller entry: String/StringName only,
+## else "" (unknown group). String([])/String({}) error and
+## String(123) would invent an id, so never coerce.
+static func _gid(value: Variant) -> String:
+	if typeof(value) in [TYPE_STRING, TYPE_STRING_NAME]:
+		return String(value)
+	return ""
 
 
 func effective_mib(rgba_mib: float) -> float:
@@ -185,17 +204,32 @@ func request(wanted: Array, pinned: Array) -> Dictionary:
 	_tick += 1
 	var pinned_set := {}
 	for id in pinned:
-		pinned_set[String(id)] = true
+		if _gid(id) != "":
+			pinned_set[_gid(id)] = true
+	# Dedupe wanted (priority order kept): a repeated id is one
+	# group, so it must not defer twice or double-count touches.
+	# Invalid entries collapse to one "" unknown_group deferral.
+	var unique_wanted: Array = []
+	var seen := {}
+	for id in wanted:
+		var gid := _gid(id)
+		if not seen.has(gid):
+			seen[gid] = true
+			unique_wanted.append(gid)
+	wanted = unique_wanted
 	var load: Array[String] = []
 	var evict: Array[String] = []
 	var deferred: Array = []
-	# Touch everything wanted so LRU reflects this request even
-	# for groups that end up deferred (they were asked for).
+	# Touch everything wanted so LRU reflects this request.
+	# Entries for groups that end up deferred/evicted are
+	# pruned before return (below): LRU bookkeeping stays
+	# bounded by the resident set, never by request history.
 	for id in wanted:
-		_last_used[String(id)] = _tick
+		if _gid(id) != "":
+			_last_used[_gid(id)] = _tick
 	# Pinned first: load unconditionally (flagged if over cap).
 	for id in wanted:
-		var gid := String(id)
+		var gid := _gid(id)
 		if not pinned_set.has(gid):
 			continue
 		if group_rgba_mib(gid) < 0.0:
@@ -208,7 +242,8 @@ func request(wanted: Array, pinned: Array) -> Dictionary:
 	# (Pinned alone over cap stays, flagged over_budget.)
 	var wanted_set := {}
 	for id in wanted:
-		wanted_set[String(id)] = true
+		if _gid(id) != "":
+			wanted_set[_gid(id)] = true
 	while resident_effective_mib() > budget_mib:
 		var victim := _lru_victim(wanted_set, pinned_set)
 		if victim == "":
@@ -218,7 +253,7 @@ func request(wanted: Array, pinned: Array) -> Dictionary:
 	# Non-pinned in priority order: fit, evicting LRU unpinned
 	# residents that are not wanted this tick, else defer.
 	for id in wanted:
-		var gid := String(id)
+		var gid := _gid(id)
 		if pinned_set.has(gid) or _resident.has(gid):
 			continue
 		var cost := group_rgba_mib(gid)
@@ -238,6 +273,13 @@ func request(wanted: Array, pinned: Array) -> Dictionary:
 		else:
 			deferred.append({"id": gid,
 					"reason": "over_budget_no_evictable"})
+	# Bound LRU bookkeeping to residents: deferred, unknown and
+	# evicted groups keep no _last_used entry (a later request
+	# that loads one re-touches it then). Without this, varied
+	# deferred/unknown ids grew the dict for the whole session.
+	for gid in _last_used.keys():
+		if not _resident.has(gid):
+			_last_used.erase(gid)
 	return {
 		"load": load,
 		"evict": evict,
@@ -254,8 +296,9 @@ func request(wanted: Array, pinned: Array) -> Dictionary:
 func release(ids: Array) -> Array[String]:
 	var freed: Array[String] = []
 	for id in ids:
-		var gid := String(id)
-		if _resident.erase(gid):
+		var gid := _gid(id)
+		if gid != "" and _resident.erase(gid):
+			_last_used.erase(gid) # no unbounded LRU bookkeeping
 			freed.append(gid)
 	return freed
 
@@ -265,6 +308,7 @@ func release_all() -> Array[String]:
 	for id in resident_ids():
 		freed.append(String(id))
 	_resident.clear()
+	_last_used.clear()
 	return freed
 
 
@@ -295,7 +339,7 @@ func _lru_victim(wanted_set: Dictionary,
 static func validate_encounter(archetype_ids: Array) -> Dictionary:
 	var distinct: Array[String] = []
 	for id in archetype_ids:
-		var aid := String(id)
+		var aid := _gid(id)
 		if aid != "" and aid not in distinct:
 			distinct.append(aid)
 	var excess: Array[String] = []

@@ -137,7 +137,7 @@ func _ready() -> void:
 	back.visible = false
 	back.name = "SettingsBack"
 	outer.add_child(back)
-	if is_inside_tree():
+	if is_inside_tree() and not get_viewport().size_changed.is_connected(_layout):
 		get_viewport().size_changed.connect(_layout)
 	_layout()
 	# This panel can be built before AudioWiring creates its buses

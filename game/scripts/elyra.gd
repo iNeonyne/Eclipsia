@@ -157,6 +157,13 @@ var _anim_name := ""
 var _dash_ghosts: Array[Dictionary] = [] ## {pos, row, col, life}
 
 
+func _init() -> void:
+	# Parent forms at birth: it is created in the member
+	# initializer, so waiting for _ready leaked it whenever an
+	# Elyra was freed off-tree (leak triage 2026-12-29).
+	add_child(forms)
+
+
 func _ready() -> void:
 	y_sort_enabled = true
 	var shape := CollisionShape2D.new()
@@ -177,7 +184,6 @@ func _ready() -> void:
 	_shard_sprite = _make_anim_sprite(SHARD_FRAMES_PATH, "ShardSprite",
 		Vector2(0.0, 84.0 - 160.0), 112.0 / 148.0)
 	_update_body_animation(true)
-	add_child(forms)
 	forms.facing = facing
 	forms.owner_max_hp = MAX_HP
 	forms.strike_requested.connect(_on_forms_strike)

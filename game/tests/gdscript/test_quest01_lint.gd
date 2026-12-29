@@ -39,6 +39,17 @@ func _matrix_failures(rules: Array) -> Array[String]:
 			readers[String(flag_v)] = true
 		for flag_v: Variant in rule.get("sets_on_finish", []):
 			writers[String(flag_v)] = true
+		# Choice/resolution writers + named flag readers mirror
+		# DialogueTriggerRegistry.validate() (cycle2 Lane C).
+		for flag_v: Variant in rule.get("choice_sets", []):
+			writers[String(flag_v)] = true
+		for flag_v: Variant in rule.get("resolution_sets", []):
+			writers[String(flag_v)] = true
+		var flag_readers: Dictionary = rule.get("flag_readers", {}) \
+			if typeof(rule.get("flag_readers", {})) == TYPE_DICTIONARY \
+			else {}
+		for flag_v: Variant in flag_readers:
+			readers[String(flag_v)] = true
 		var waivers: Dictionary = rule.get("flag_reader_waivers", {}) \
 			if typeof(rule.get("flag_reader_waivers", {})) \
 				== TYPE_DICTIONARY else {}
@@ -64,10 +75,10 @@ func test_registry_lint_passes_on_shipped_ch1_data() -> void:
 	var registry := DialogueTriggerRegistry.new()
 	var result := registry.validate()
 	assert_true(bool(result["ok"]), str(result["failures"]))
-	assert_eq(int((result["counts"] as Dictionary)["sequences"]), 22)
+	assert_eq(int((result["counts"] as Dictionary)["sequences"]), 27)
 	assert_eq(int((result["counts"] as Dictionary)["main_sequences"]), 15)
 	var rules: Array = _load_json(TRIGGERS_PATH)["sequences"]
-	assert_eq(rules.size(), 22)
+	assert_eq(rules.size(), 27)
 	assert_true(_matrix_failures(rules).is_empty(),
 		str(_matrix_failures(rules)))
 

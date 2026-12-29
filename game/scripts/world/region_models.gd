@@ -42,7 +42,8 @@ var budgeted := false ## streaming sets this before add_child
 var state_flags: Dictionary = {} ## quest flags for state-alternate swaps
 var placed_count := 0
 var col_converted := 0
-var fallback_collision := 0 ## tall no-COL placements boxed (cycle2 G3)
+var fallback_collision := 0 ## tall no-COL placements on single AABB box (G3 debt)
+var authored_proxy_collision := 0 ## no-COL placements on per-mesh proxies (G3)
 var merged_instances := 0 ## ground tiles folded into MultiMesh
 var merged_groups := 0 ## MultiMesh draw calls replacing them
 var _ground_queue: Array[Dictionary] = []
@@ -946,10 +947,40 @@ static func author_tree_palette(node: Node) -> void:
 
 
 
-## Walk-through guard (briarford _ensure_collision parity, cycle2
-## G3): a building/prop placement whose GLB shipped no COL /
-## -colonly collision gets a shrunk AABB box. Ground tiles and
-## vegetation stay walkable/soft by design.
+## Walk-through guard (briarford _ensure_collision parity, G3):
+## a building/prop placement whose GLB shipped no COL / -colonly
+## collision gets one authored-proxy box per grounded mesh node
+## (bottom <0.8 m, top >0.8 m world; mesh-local AABB, height cap
+## 3.0 m world) -- exact for cube-built props like
+## west_aldenmere_vista, gaps stay walkable. Unsafe shapes (no
+## grounded mesh, >32 grounded, floating mass with bottom <2.0 m
+## in the capsule band) keep the single shrunk-AABB
+## FallbackCollision. Ground tiles/vegetation never reach here.
+const PROXY_MAX_SHAPES := 32
+const PROXY_GROUND_MAX_Y := 0.8
+const PROXY_FLOAT_MIN_Y := 2.0
+const PROXY_HEIGHT_CAP := 3.0
+
+
+## Per-mesh AABBs in lod0 space (COL excluded): [name, aabb].
+static func _mesh_aabbs(lod0: Node3D) -> Array:
+	var out: Array = []
+	var stack: Array = [[lod0, Transform3D.IDENTITY]]
+	while not stack.is_empty():
+		var item: Array = stack.pop_back()
+		var n: Node = item[0]
+		var xf: Transform3D = item[1]
+		if n != lod0 and n is Node3D:
+			xf = xf * (n as Node3D).transform
+		if n is MeshInstance3D and (n as MeshInstance3D).mesh \
+				and not String(n.name).begins_with("COL"):
+			out.append([String(n.name),
+					xf * (n as MeshInstance3D).get_aabb()])
+		for c in n.get_children():
+			stack.append([c, xf])
+	return out
+
+
 func _ensure_collision(root: Node3D, lod0: Node3D) -> void:
 	var stack: Array[Node] = [lod0]
 	while not stack.is_empty():
@@ -959,15 +990,48 @@ func _ensure_collision(root: Node3D, lod0: Node3D) -> void:
 		stack.append_array(n.get_children())
 	var aabb := _subtree_aabb(lod0) # local helper: no class cycle
 	# Sample AABB is lod0-local; root scale applies, yaw is the
-	# body's own rotation so the box stays footprint-aligned.
+	# body's own rotation so boxes stay footprint-aligned.
 	var scale_f := root.scale.x
 	if aabb.size.y * scale_f < 0.8:
+		return
+	var grounded: Array = []
+	var unsafe := false
+	for pair: Array in _mesh_aabbs(lod0):
+		var ma: AABB = pair[1]
+		var bottom := ma.position.y * scale_f
+		var top := (ma.position.y + ma.size.y) * scale_f
+		if top <= PROXY_GROUND_MAX_Y:
+			continue
+		if bottom < PROXY_GROUND_MAX_Y:
+			if ma.size.x > 0.05 and ma.size.z > 0.05:
+				grounded.append(pair)
+		elif bottom < PROXY_FLOAT_MIN_Y:
+			unsafe = true
+	if not unsafe and not grounded.is_empty() \
+			and grounded.size() <= PROXY_MAX_SHAPES:
+		var body := StaticBody3D.new()
+		body.name = "AuthoredProxyCollision"
+		for pair: Array in grounded:
+			var ma: AABB = pair[1]
+			var cs := CollisionShape3D.new()
+			cs.name = "Proxy_" + String(pair[0]).validate_node_name()
+			var shape := BoxShape3D.new()
+			shape.size = Vector3(ma.size.x,
+					minf(ma.size.y, PROXY_HEIGHT_CAP / scale_f),
+					ma.size.z)
+			cs.shape = shape
+			cs.position = Vector3(ma.get_center().x,
+					shape.size.y * 0.5, ma.get_center().z)
+			body.add_child(cs)
+		root.add_child(body)
+		authored_proxy_collision += 1
 		return
 	var body := StaticBody3D.new()
 	body.name = "FallbackCollision"
 	var cs := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(aabb.size.x * 0.8, minf(aabb.size.y, 3.0),
+	shape.size = Vector3(aabb.size.x * 0.8,
+			minf(aabb.size.y, PROXY_HEIGHT_CAP / scale_f),
 			aabb.size.z * 0.8)
 	cs.shape = shape
 	body.add_child(cs)
@@ -975,7 +1039,6 @@ func _ensure_collision(root: Node3D, lod0: Node3D) -> void:
 	body.position = Vector3(aabb.get_center().x,
 			shape.size.y * 0.5, aabb.get_center().z)
 	fallback_collision += 1
-
 
 static func _subtree_aabb(sample: Node3D) -> AABB:
 	var out := AABB()

@@ -65,7 +65,9 @@ func test_drawn_area_equals_strike_area_circle_and_lane() -> void:
 	# Back to circle restores disc mesh.
 	t.start(2.0, 0.9, "circle")
 	assert_true(t._outer.mesh is CylinderMesh)
-	t.queue_free()
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	t.free()
 
 func test_telegraph_time_floor_and_fire_frame_all_archetypes() -> void:
 	var t := Combat3DTelegraphDecal.new()
@@ -96,14 +98,14 @@ func test_telegraph_time_floor_and_fire_frame_all_archetypes() -> void:
 					"%s p%d fired %.4f < %.2f" % [arch, ph, fired_at, dur])
 			assert_true(fired_at < dur + STEP + 0.0001)
 			assert_false(t.active)
-		d.queue_free()
+		d.free()
 	# Below-floor request clamps to exactly 0.45, fires at frame 27.
 	t.start(1.7, 0.1)
 	assert_almost_eq(t.duration, 0.45, 0.0001)
 	for k in 26:
 		assert_false(t.tick(STEP))
 	assert_true(t.tick(STEP)) # 27/60 = 0.45
-	t.queue_free()
+	t.free()
 
 func test_arena_caps_six_enemies_three_telegraphs() -> void:
 	var arena := Combat3DArena.new()
@@ -129,7 +131,7 @@ func test_arena_caps_six_enemies_three_telegraphs() -> void:
 	assert_true(max_active >= 1, "telegraphs actually ran")
 	assert_true(max_active <= 3, "active telegraphs %d" % max_active)
 	assert_true(max_tokens <= 3, "tokens %d" % max_tokens)
-	arena.queue_free()
+	arena.free()
 
 func test_form_switch_shard_counts() -> void:
 	var expect := {Combat3DFormKit.Form.DUAL: [6, 6],
@@ -173,7 +175,7 @@ func test_form_switch_shard_counts() -> void:
 			assert_true(wide >= 6, "crescent spread %d/9" % wide)
 			for i in [9, 10, 11]:
 				assert_true(absf(pos[i].x) <= 0.45)
-	p.queue_free()
+	p.free()
 
 func test_ultimate_self_damage_floor_1hp() -> void:
 	var p := Combat3DPlayerProto.new()
@@ -187,7 +189,7 @@ func test_ultimate_self_damage_floor_1hp() -> void:
 	p.ult_cooldown_left = 0.0
 	assert_false(p.try_ultimate()) # at 1 HP: refused, no death
 	assert_almost_eq(p.hp, 1.0, 0.001)
-	p.queue_free()
+	p.free()
 
 func test_buffer_matrix_200ms() -> void:
 	var b := Combat3DInputBuffer.new()
@@ -238,8 +240,8 @@ func test_buffered_press_survives_until_legal_frame() -> void:
 	arena.consume_buffered(3199)
 	assert_true(arena.player.attack_cooldown_left > 0.0,
 			"buffered attack executed")
-	arena.queue_free()
-	p.queue_free()
+	arena.free()
+	p.free()
 
 func test_cancel_matrix_spot_checks() -> void:
 	var arena := Combat3DArena.new()
@@ -271,4 +273,4 @@ func test_cancel_matrix_spot_checks() -> void:
 	for k in 60:
 		arena.tick(STEP)
 	assert_almost_eq(p.hp, hp, 0.001, "cancelled strike never lands")
-	arena.queue_free()
+	arena.free()

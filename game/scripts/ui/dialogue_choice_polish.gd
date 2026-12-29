@@ -43,7 +43,9 @@ func _ready() -> void:
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint.visible = false
 	add_child(_hint)
-	get_viewport().size_changed.connect(_layout_hint)
+	var vp := get_viewport() # idempotent _ready (see dialogue.gd)
+	if vp != null and not vp.size_changed.is_connected(_layout_hint):
+		vp.size_changed.connect(_layout_hint)
 	_layout_hint()
 
 

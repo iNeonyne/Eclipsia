@@ -245,6 +245,16 @@ static func validate_all() -> Array[String]:
 				e.append("vendor_banned:%s/%s" % [vid, s["item"]])
 			elif bool(d.get("staple", false)) and int(s.get("limit", 0)) != -1:
 				e.append("staple_can_stock_out:%s/%s" % [vid, s["item"]])
+			# limit is -1 (staple) or >=1; 0/<-1 reads as infinite
+			# stock in buy(). price_override must stay positive.
+			if int(s.get("limit", 0)) == 0 or int(s.get("limit", 0)) < -1:
+				e.append("vendor_limit_invalid:%s/%s" % [vid, s.get("item", "")])
+			if s.has("price_override") and int(s["price_override"]) <= 0:
+				e.append("vendor_price_override_invalid:%s/%s"
+						% [vid, s.get("item", "")])
+		for svc: String in v.get("services", {}):
+			if int(v["services"][svc]) < 0:
+				e.append("vendor_service_negative:%s/%s" % [vid, svc])
 	for src: String in HEALING:
 		if src not in HEAL_SOURCES:
 			e.append("heal_source_not_closed:" + src)
@@ -291,3 +301,5 @@ static func _check_recipes(recipes: Dictionary, e: Array[String],
 			var out: Dictionary = item(String(r.get("output", "")))
 			if out.is_empty() or out["category"] not in CRAFT_OUTPUT_CATEGORIES:
 				e.append("craft_output:" + rid)
+			if int(r.get("count", 0)) < 1 or int(r.get("chapter_min", 0)) < 1:
+				e.append("craft_count_or_chapter: " + rid)

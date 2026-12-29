@@ -31,6 +31,17 @@ const LOAD_RADIUS := 155.0
 const UNLOAD_RADIUS := 225.0
 const BUILD_PER_FRAME := 6
 const TICK := 0.25
+## A-116 failure backoff/blacklist: a failed region load must not
+## retry on every 0.25 s tick (retry + warning storm for a missing/
+## corrupt scene). Automatic retries back off exponentially
+## (1/2/4/8 s, capped); after FAILURE_BLACKLIST_AFTER consecutive
+## failures the region is blacklisted and automatic retries stop.
+## Recovery is explicit only: force_load()/pin() (caller intent,
+## e.g. fast travel) or leaving past UNLOAD_RADIUS (force_unload)
+## clears the failure state; a successful load clears it too.
+const FAILURE_BACKOFF_BASE_SECONDS := 1.0
+const FAILURE_BACKOFF_MAX_SECONDS := 30.0
+const FAILURE_BLACKLIST_AFTER := 5
 
 var _focus: Node3D = null
 var _focus_pos := Vector3.ZERO
@@ -38,6 +49,8 @@ var _has_focus_pos := false
 var _resident: Dictionary = {} ## id -> RegionModels
 var _loading: Dictionary = {} ## id -> scene_path (threaded)
 var _pinned: Dictionary = {}
+var _failures: Dictionary = {} ## rid -> {count, retry_at, blacklisted}
+var _clock := 0.0 ## seconds; advanced in _process (pauses with tree)
 var _accum := 0.0
 var loads_started := 0
 var unloads_done := 0
@@ -107,15 +120,63 @@ func pin(rid: String, on: bool) -> void:
 		_pinned.erase(rid)
 
 
+## Explicit caller intent (pin/fast-travel/test): bypasses backoff
+## and blacklist, clearing the failure state for one fresh attempt.
+## Automatic proximity retries go through _auto_load() instead.
 func force_load(rid: String) -> void:
+	_failures.erase(rid)
+	_start_load(rid)
+
+
+func _auto_load(rid: String) -> void:
+	if _auto_retry_blocked(rid):
+		return
+	_start_load(rid)
+
+
+func _start_load(rid: String) -> void:
 	if not streaming_eligible(rid):
 		return # unknown, or PH-01 dormant duplicate (not a border)
 	if _resident.has(rid) or _loading.has(rid):
 		return
 	var path := scene_path(rid)
-	if ResourceLoader.load_threaded_request(path) == OK:
+	var err := ResourceLoader.load_threaded_request(path)
+	if err == OK:
 		_loading[rid] = path
 		loads_started += 1
+	else:
+		_note_failure(rid, "request_error_%d" % err)
+
+
+## Record one consecutive failure; returns the backoff delay in
+## seconds, or -1.0 once blacklisted (no automatic retry).
+func _note_failure(rid: String, reason: String) -> float:
+	var count := int(_failures.get(rid, {}).get("count", 0)) + 1
+	var blacklisted := count >= FAILURE_BLACKLIST_AFTER
+	var delay := minf(FAILURE_BACKOFF_BASE_SECONDS \
+			* pow(2.0, float(count - 1)),
+			FAILURE_BACKOFF_MAX_SECONDS)
+	_failures[rid] = {"count": count,
+		"retry_at": -1.0 if blacklisted else _clock + delay,
+		"blacklisted": blacklisted, "reason": reason}
+	push_warning("ModelStreaming: load failed %s (%s, failure %d%s)"
+			% [scene_path(rid), reason, count,
+			", blacklisted" if blacklisted
+			else ", retry in %.0fs" % delay])
+	return -1.0 if blacklisted else delay
+
+
+func _auto_retry_blocked(rid: String) -> bool:
+	var entry: Dictionary = _failures.get(rid, {})
+	if entry.is_empty():
+		return false
+	return bool(entry["blacklisted"]) \
+			or _clock < float(entry["retry_at"])
+
+
+## Failure state for one region ({} when healthy); diagnostics/tests.
+func failure_state(rid: String) -> Dictionary:
+	return (_failures.get(rid, {}) as Dictionary).duplicate()
 
 
 func force_unload(rid: String) -> void:
@@ -124,6 +185,9 @@ func force_unload(rid: String) -> void:
 		_resident.erase(rid)
 		unloads_done += 1
 	_loading.erase(rid)
+	# Leaving the area ends the failure episode: re-approaching a
+	# blacklisted region retries fresh instead of staying dead.
+	_failures.erase(rid)
 
 
 ## Propagate quest flags to resident regions and every future
@@ -143,7 +207,8 @@ func stats() -> Dictionary:
 	for rid in _resident:
 		placed += (_resident[rid] as RegionModels).placed_count
 	return {"resident": resident_ids(), "loading": _loading.keys(),
-		"placed": placed, "loads": loads_started, "unloads": unloads_done}
+		"placed": placed, "loads": loads_started, "unloads": unloads_done,
+		"failures": _failures.duplicate(true)}
 
 
 func tick_now() -> void:
@@ -153,12 +218,15 @@ func tick_now() -> void:
 		var d := Vector2(pos.x, pos.z).distance_to(
 			Vector2(REGIONS[rid].x, REGIONS[rid].z))
 		if d <= LOAD_RADIUS:
-			force_load(rid)
+			_auto_load(rid)
 		elif d > UNLOAD_RADIUS and not _pinned.has(rid):
 			force_unload(rid)
 
 
 func _process(delta: float) -> void:
+	if not is_finite(delta) or delta <= 0.0:
+		return ## NaN delta would wedge tick + backoff clock forever.
+	_clock += delta
 	_accum += delta
 	if _accum >= TICK:
 		_accum = 0.0
@@ -173,14 +241,22 @@ func _process(delta: float) -> void:
 func _poll_loading() -> void:
 	for rid in _loading.keys():
 		var path: String = _loading[rid]
-		match ResourceLoader.load_threaded_get_status(path):
+		var status := ResourceLoader.load_threaded_get_status(path)
+		match status:
 			ResourceLoader.THREAD_LOAD_LOADED:
 				_loading.erase(rid)
 				var packed := ResourceLoader.load_threaded_get(path) \
 					as PackedScene
 				if packed == null:
+					_note_failure(rid, "not_a_packed_scene")
 					continue
-				var region := packed.instantiate() as RegionModels
+				var instance := packed.instantiate()
+				var region := instance as RegionModels
+				if region == null:
+					instance.free()
+					_note_failure(rid, "not_a_region_scene")
+					continue
+				_failures.erase(rid) # success clears backoff
 				region.budgeted = true
 				region.state_flags = state_flags.duplicate()
 				region.position = REGIONS[rid]
@@ -194,4 +270,4 @@ func _poll_loading() -> void:
 			ResourceLoader.THREAD_LOAD_FAILED, \
 			ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 				_loading.erase(rid)
-				push_warning("ModelStreaming: load failed " + path)
+				_note_failure(rid, "threaded_status_%d" % status)

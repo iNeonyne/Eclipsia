@@ -34,8 +34,8 @@ func level() -> int:
 ## Returns levels gained (0+). XP never negative, cap is hard.
 func gain_xp(amount: float) -> int:
 	var before := level()
-	if not is_finite(amount):
-		return 0 ## NaN/INF XP must not poison the save value.
+	if not is_finite(amount) or amount <= 0.0:
+		return 0 ## NaN/INF/negative gain never de-levels or poisons.
 	xp = maxf(xp + amount, 0.0)
 	return level() - before
 
@@ -71,6 +71,8 @@ func crystal_unlocks() -> Array[String]:
 
 ## Gain resonance; returns newly unlocked contract ids (may be empty).
 func gain_resonance(amount: int) -> Array[String]:
+	if amount <= 0:
+		return [] ## A gain never strips earned crystal unlocks.
 	var before := crystal_unlocks()
 	resonance = maxi(resonance + amount, 0)
 	var fresh: Array[String] = []
@@ -97,6 +99,11 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	var raw_xp := float(d.get("xp", 0.0))
+	var raw_v: Variant = d.get("xp", 0.0)
+	var raw_xp := float(raw_v) \
+			if typeof(raw_v) in [TYPE_INT, TYPE_FLOAT] else 0.0
 	xp = maxf(raw_xp, 0.0) if is_finite(raw_xp) else 0.0
-	resonance = maxi(int(d.get("resonance", 0)), 0)
+	var raw_r: Variant = d.get("resonance", 0)
+	resonance = maxi(int(raw_r), 0) \
+			if typeof(raw_r) in [TYPE_INT, TYPE_FLOAT] \
+			and is_finite(float(raw_r)) else 0

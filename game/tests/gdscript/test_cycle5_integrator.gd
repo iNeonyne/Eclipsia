@@ -47,34 +47,22 @@ func test_plaza_draw_calls_within_budget() -> void:
 	assert_true(int(plaza["total_estimate"]) <= 260,
 			"plaza total est %d (regression ceiling)"
 			% plaza["total_estimate"])
-	# Merge preserved geometry: merged surfaces carry real tris and
-	# collision bodies still exist under BriarfordModels.
-	var models := main.get_node("BriarfordModels")
-	# 136, not the cycle5-era 127: _outskirts() variant/battlefield
-	# placements were authored after this pin (truth rerun
-	# 2026-12-28: placed=136 merged=136->295, plaza total_est 69,
-	# town route PASS — stale pin, not a placement regression).
-	# merged_instances increments once per placement in both merge
-	# branches, so merged == placed is the no-drop invariant; the
-	# exact count still fails loudly on any placement change.
-	assert_eq(int(models.get("merged_instances")), 136)
-	assert_eq(int(models.get("merged_instances")),
-			int(models.get("_placed")),
-			"every placement folded by static merge")
-	var bodies := 0
-	var merged_tris := 0
-	var stack: Array[Node] = [models]
-	while not stack.is_empty():
-		var n: Node = stack.pop_back()
-		if n is StaticBody3D:
-			bodies += 1
-		if n is MeshInstance3D and n.name.begins_with("MergedStatic"):
-			merged_tris += SysPerfBudget.mesh_triangles(
-					(n as MeshInstance3D).mesh)
-		stack.append_array(n.get_children())
-	assert_true(bodies > 50, "collision bodies %d" % bodies)
-	assert_true(merged_tris > 10000, "merged tris %d" % merged_tris)
-	main.queue_free()
+	# Cycle3 truth: BriarfordModels/greybox 3D town was deleted in
+	# the Cainos pivot (d451b2ce); the merged-geometry leg is
+	# retired, not faked. Main must compose without it (proto
+	# ground fallback) and report the layers as not loaded. The
+	# plaza budget asserts above now measure the fallback scene —
+	# they are ceilings, not proof of the deleted town.
+	assert_false(ResourceLoader.exists(
+			"res://scenes/world/briarford_models.tscn"))
+	assert_false(ResourceLoader.exists(
+			"res://scenes/greybox_briarford.tscn"))
+	assert_null(main.get_node_or_null("BriarfordModels"))
+	assert_false(main.models_loaded)
+	assert_false(main.greybox_loaded)
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	main.free()
 
 
 func test_atlas_family_shared_one_texture() -> void:
@@ -140,7 +128,7 @@ func test_ch3_triggers_through_main() -> void:
 	for entry: Dictionary in main.region_enemies:
 		ch4 += 1 if int(entry.get("chapter", 0)) == 4 else 0
 	assert_eq(ch4, 3)
-	main.queue_free()
+	main.free()
 
 
 func test_trigger_at_only_next_beat() -> void:
@@ -172,7 +160,7 @@ func test_npc_idle_animation_staging() -> void:
 	assert_not_null(alba, "merged mesh body, not Sprite3D")
 	assert_false(npcs.get_node("NPC_alba") is Sprite3D)
 	if alba == null:
-		npcs.queue_free()
+		npcs.free()
 		return
 	assert_not_null(alba.mesh)
 	var base: Vector3 = NpcStaging.STAGED["alba"]
@@ -207,4 +195,4 @@ func test_npc_idle_animation_staging() -> void:
 		npcs.tick_animation(2.0 + float(i) * 0.016, far_focus)
 	assert_true(absf(angle_difference(_npc_yaw(alba), home_yaw)) < 0.05,
 			"home facing yaw %.3f want %.3f" % [_npc_yaw(alba), home_yaw])
-	npcs.queue_free()
+	npcs.free()

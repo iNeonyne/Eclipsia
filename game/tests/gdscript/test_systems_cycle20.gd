@@ -35,7 +35,9 @@ func _free_main() -> void:
 	if is_instance_valid(_main):
 		if _main.service_screen != null:
 			_main.service_screen.close()
-		_main.queue_free()
+		# free() not queue_free(): off-tree test roots never flush the
+		# deletion queue before Autowork counts orphans (whole subtree).
+		_main.free()
 	_main = null
 
 

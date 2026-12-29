@@ -18,6 +18,7 @@ func _check(name: String, ok: bool) -> void:
 
 func _ready() -> void:
 	_test_layouts()
+	await _test_offtree_and_idempotent_ready()
 	await _test_scene_routing()
 	await get_tree().process_frame
 	print("MOBILE_HUD_TEST SUMMARY checks=%d failures=%d" % [
@@ -76,6 +77,96 @@ func _test_layouts() -> void:
 		and sizes[&"form_switch"] >= 48.0)
 
 
+## Off-tree first _ready + repeat _ready idempotency. Off-tree,
+## the panel has not loaded persisted settings yet, so boot-apply
+## can only see DEFAULTS; entering the tree must re-apply the
+## persisted values (children _ready, panel load included, runs
+## before the parent repeat). Repeats must not duplicate
+## children/connections, and must re-sync mirrors from the panel
+## (source of truth) rather than clobber live changes.
+func _test_offtree_and_idempotent_ready() -> void:
+	var path := "user://mobile_hud_offtree_test_settings.cfg"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	var seed := ConfigFile.new()
+	seed.set_value("settings", "left_handed", true)
+	seed.set_value("settings", "joystick_scale", 0.85)
+	seed.set_value("settings", "joystick_opacity", 0.5)
+	seed.set_value("settings", "marker_mode", "Off")
+	seed.set_value("settings", "haptics", false)
+	seed.set_value("settings", "text_speed", 1.5)
+	_check("offtree_seed_written", seed.save(path) == OK)
+
+	var mobile := MobileHud.new()
+	mobile._ready() # manual, off-tree
+	_check("offtree_builds_children",
+		not mobile.is_inside_tree() and mobile.hud != null
+		and mobile.touch != null and mobile.pause_panel != null)
+	_check("offtree_boot_sees_defaults_pre_load",
+		mobile.marker_mode == "Full"
+		and not mobile.touch.left_handed
+		and mobile.haptics_enabled)
+	# Point the panel at the seeded file before it enters the
+	# tree and loads; never touch the real user://settings.cfg.
+	mobile.pause_panel.settings_path = path
+	add_child(mobile)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check("offtree_persisted_settings_applied_on_tree_entry",
+		mobile.touch.left_handed
+		and mobile.marker_mode == "Off"
+		and not mobile.haptics_enabled
+		and is_equal_approx(mobile.text_speed, 1.5)
+		and is_equal_approx(mobile.joystick_opacity, 0.5)
+		and is_equal_approx(mobile.touch.joystick_opacity, 0.5)
+		and is_equal_approx(mobile.touch.hud_scale, 0.85)
+		and is_equal_approx(mobile.hud.hud_scale, 0.85))
+
+	var child_count := mobile.get_child_count()
+	var touch_layer := mobile.get_node("TouchLayer")
+	var setting_conns := \
+		mobile.pause_panel.setting_changed.get_connections().size()
+	var viewport_conns := 0
+	for conn: Dictionary in \
+			get_viewport().size_changed.get_connections():
+		if (conn["callable"] as Callable).get_object() == mobile:
+			viewport_conns += 1
+	_check("viewport_hook_connected_once", viewport_conns == 1)
+	mobile._ready()
+	mobile._ready()
+	await get_tree().process_frame
+	var viewport_conns_after := 0
+	for conn: Dictionary in \
+			get_viewport().size_changed.get_connections():
+		if (conn["callable"] as Callable).get_object() == mobile:
+			viewport_conns_after += 1
+	_check("repeat_ready_no_duplicate_children",
+		mobile.get_child_count() == child_count
+		and touch_layer.get_child_count() == 1)
+	_check("repeat_ready_no_duplicate_connections",
+		mobile.pause_panel.setting_changed.get_connections().size()
+			== setting_conns
+		and viewport_conns_after == 1)
+	_check("repeat_ready_keeps_persisted_settings",
+		mobile.touch.left_handed and mobile.marker_mode == "Off"
+		and is_equal_approx(mobile.touch.hud_scale, 0.85))
+
+	# A drifted mirror is re-synced from the panel on repeat...
+	mobile.marker_mode = "Full"
+	mobile.touch.left_handed = false
+	mobile._ready()
+	_check("repeat_ready_resyncs_mirrors_from_panel",
+		mobile.marker_mode == "Off" and mobile.touch.left_handed)
+	# ...but a live panel change is never clobbered by a repeat.
+	mobile.pause_panel.set_setting(&"marker_mode", "Direction")
+	mobile._ready()
+	_check("repeat_ready_keeps_live_change",
+		mobile.marker_mode == "Direction")
+
+	remove_child(mobile)
+	mobile.free()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
+
 func _test_scene_routing() -> void:
 	var mobile := MobileHud.new()
 	add_child(mobile)
@@ -83,9 +174,13 @@ func _test_scene_routing() -> void:
 	await get_tree().process_frame
 	var touch := mobile.touch
 	touch.size = Vector2(1280, 720)
+	# Default = 6 combat + form_switch + always-visible flask (D1);
+	# interact is the only contextual 9th button.
 	_check("interact_hidden_by_default",
 		&"interact" not in touch.visible_actions()
-		and touch.visible_actions().size() == 7)
+		and &"form_switch" in touch.visible_actions()
+		and &"flask" in touch.visible_actions()
+		and touch.visible_actions().size() == 8)
 
 	var seen: Array[String] = []
 	mobile.action_pressed.connect(
@@ -107,7 +202,8 @@ func _test_scene_routing() -> void:
 
 	mobile.set_interact_available(true, "Talk")
 	_check("interact_shown_contextually",
-		&"interact" in touch.visible_actions())
+		&"interact" in touch.visible_actions()
+		and touch.visible_actions().size() == 9)
 	touch.simulate_press(3, layout[&"interact"]["pos"])
 	touch.simulate_release(3)
 	_check("interact_routed",

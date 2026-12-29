@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 # Eclipsia Blazium proof ladder (Cycle 8). Usage:
 #   proof_ladder.sh [--with-apk <out.apk>] [--json <out.json>]
-# Rungs: STATIC -> AUTOTEST -> IMPORTED -> RUNTIME -> BUILT -> DEVICE.
+# Rungs: STATIC -> IMPORTED -> AUTOTEST -> RUNTIME -> BUILT -> DEVICE.
+# Import-before-autotest is enforced (2026-12-29): if IMPORTED
+# fails, AUTOTEST/RUNTIME/BUILT are NOT RUN (blocked), never run
+# against an unimported tree — missing .ctex files otherwise
+# cascade into thousands of fake test failures (see
+# studio/evidence/lazybind-atlas-code-2026-12-29/).
 # DEVICE is always NOT RUN here (needs Neonyne go + real phone).
 # Exit 1 if any run rung fails. Local only: never sends/publishes.
 set -uo pipefail
@@ -22,10 +27,18 @@ run() { local rung="$1"; shift; echo "== $rung: $*"
 echo "Blazium: $(timeout 30 "$B" --headless --version 2>/dev/null)"
 run STATIC python3 "$PROJECT/tools/residency_audit.py"
 run IMPORTED "$B" --headless --path "$PROJECT" --import
-run AUTOTEST "$B" --headless --path "$PROJECT" --aw-dir=res://tests/gdscript
-grep -E "Tests Run|Passing|Failing" /tmp/eclipsia-ladder-AUTOTEST.log || true
-run RUNTIME "$B" --headless --path "$PROJECT" --quit-after 180
-if [ -n "$APK" ]; then
+if [ "${R[IMPORTED]}" = PASS ]; then
+  run AUTOTEST "$B" --headless --path "$PROJECT" --aw-dir=res://tests/gdscript
+  grep -E "Tests Run|Passing|Failing" /tmp/eclipsia-ladder-AUTOTEST.log || true
+  run RUNTIME "$B" --headless --path "$PROJECT" --quit-after 180
+else
+  R[AUTOTEST]=NOT_RUN; R[RUNTIME]=NOT_RUN
+  echo "AUTOTEST NOT RUN (blocked: IMPORTED ${R[IMPORTED]}; import-before-autotest enforced)"
+  echo "RUNTIME NOT RUN (blocked: IMPORTED ${R[IMPORTED]})"
+fi
+if [ -n "$APK" ] && [ "${R[IMPORTED]}" != PASS ]; then
+  R[BUILT]=NOT_RUN; echo "BUILT NOT RUN (blocked: IMPORTED ${R[IMPORTED]})"
+elif [ -n "$APK" ]; then
   mkdir -p "$(dirname "$APK")"
   run BUILT "$B" --headless --path "$PROJECT" --export-debug "Android" "$APK"
   if [ "${R[BUILT]}" = PASS ] && [ -f "$APK" ]; then

@@ -22,9 +22,11 @@ func test_chapter_authoring_valid_and_ordered() -> void:
 
 
 func test_npc_staging_merged_bodies_culled() -> void:
-	# NPC-01 contract: 8 merged vertex-colour MeshInstance3D bodies
-	# (NOT Sprite3D billboards), nameplates for named cast only, one
-	# contact-disc MultiMesh = 14 staging draws, all actor-culled.
+	# NPC-01 contract + only-3D placeholders (2026-12-29): 8 kit
+	# bodies + 6 detailed placeholder bodies, all merged
+	# vertex-colour MeshInstance3D (NOT Sprite3D billboards),
+	# nameplates for named cast + placeholder role labels, one
+	# contact-disc MultiMesh, all actor-culled.
 	var npcs := NpcStaging.new()
 	add_child(npcs)
 	npcs.build()
@@ -85,15 +87,18 @@ func test_npc_staging_merged_bodies_culled() -> void:
 				assert_true(distinct.size() >= 4,
 						"%s palette slots %d" % [id, distinct.size()])
 				var spec := CastCatalog.npc_body_spec(id)
+				var want_h := float(spec.get("height",
+						1.45 if id == "messenger_boy" else 1.7))
 				var aabb := body.mesh.get_aabb()
-				assert_true(aabb.size.y > 0.85 * float(spec["height"])
-						and aabb.size.y < 1.15 * float(spec["height"]),
+				assert_true(aabb.size.y > 0.85 * want_h
+						and aabb.size.y < 1.15 * want_h,
 						"%s height %.2f spec %.2f" % [id,
-						aabb.size.y, float(spec["height"])])
+						aabb.size.y, want_h])
 				assert_true(aabb.size.x > 0.3 and aabb.size.z > 0.3,
 						id + " 3D volume, not flat")
 			# Feet stay at the unchanged staging point (idle bob only).
-			var base: Vector3 = NpcStaging.STAGED[id]
+			var base: Vector3 = NpcStaging.STAGED.get(id,
+					NpcStaging.DETAILED_STAGED.get(id, Vector3.ZERO))
 			assert_almost_eq(body.position.x, base.x, 0.021, id + " x")
 			assert_almost_eq(body.position.z, base.z, 0.001, id + " z")
 			assert_true(body.position.y >= 0.0
@@ -102,14 +107,16 @@ func test_npc_staging_merged_bodies_culled() -> void:
 			plates += 1
 		elif child.name == "NpcShadowDiscs":
 			discs += 1
-	assert_eq(bodies, 8)
-	assert_eq(plates, NpcStaging.NAMES.size())
+	var placeholders := NpcStaging.DETAILED_STAGED.size() \
+			if CastVisualConfig.USE_3D_PLACEHOLDERS else 0
+	assert_eq(bodies, 8 + placeholders)
+	assert_eq(plates, NpcStaging.NAMES.size() + placeholders)
 	assert_eq(discs, 1)
-	# Draws: 8 bodies + named plates + 1 disc MultiMesh, no more.
+	# Draws: bodies + plates + 1 disc MultiMesh, no more.
 	assert_eq(npcs.get_child_count(),
-			8 + NpcStaging.NAMES.size() + 1)
+			8 + placeholders * 2 + NpcStaging.NAMES.size() + 1)
 	assert_eq(int(SysPerfBudget.audit(npcs)["counts"]["draw_calls"]),
-			8 + NpcStaging.NAMES.size() + 1)
+			8 + placeholders * 2 + NpcStaging.NAMES.size() + 1)
 	npcs.queue_free()
 
 

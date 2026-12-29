@@ -56,7 +56,7 @@ A ticket missing any mandatory field is not Ready and cannot be Done.
 2. **Briefs must name playbook + role.** Find them first via
    `workflows/ROUTER.md` or
    `python3 workflows/find_playbook.py "<task>"`
-   (`--grep "<term>"` searches inside playbooks; 132 routes, `--list` shows
+   (`--grep "<term>"` searches inside playbooks; 160 routes, `--list` shows
    all). Overlap/conflict: `workflows/BOUNDARIES.md` decides the
    owner. Every ticket brief names the
    relevant playbook file(s) in `workflows/` and the owning

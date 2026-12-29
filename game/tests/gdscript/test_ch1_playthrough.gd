@@ -46,3 +46,28 @@ func test_playthrough_covers_authored_beat_order() -> void:
 			"boss_staged", "boss_dead",
 			"west_shut_before_meal", "take_pot"]:
 		assert_true(source.contains(gate), "gate check " + gate)
+
+
+func test_gate1a_proof_has_no_cheat_legs() -> void:
+	# tools/gate1a_route_proof.gd closes the baseline walk's three
+	# caveats; pin that it cannot silently regain them: boss killed
+	# by Input (no direct damage), no HP top-up / teleport staging,
+	# persist ON with an isolated-slot refusal, reverse branch.
+	var source := FileAccess.get_file_as_string(
+		"res://tools/gate1a_route_proof.gd")
+	assert_false(source.is_empty(), "gate1a proof exists")
+	for cheat: String in ["take_damage", "take_hit",
+			".hp = 9999", "player.hp = ",
+			"global_position =", "persist_enabled = false",
+			"debug_unlock_all = true"]:
+		assert_false(source.contains(cheat), "no cheat leg: " + cheat)
+	for gate: String in ["ECLIPSIA_SAVE_SLOT_PREFIX",
+			"fresh_save_claimed", "boss_killed_in_route_input_only",
+			"boss_phases_cycled", "autosave_persisted_boss_outro",
+			"cart_refuses_before_both_deliveries",
+			"reload_into_second_main"]:
+		assert_true(source.contains(gate), "gate1a check " + gate)
+	var ford := source.find("\"branch_ford_first\"")
+	var millow := source.find("\"branch_millow_second\"")
+	assert_gt(ford, -1, "ford-first branch present")
+	assert_gt(millow, ford, "reverse branch: Ford before Millow")

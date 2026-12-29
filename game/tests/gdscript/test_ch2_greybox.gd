@@ -48,4 +48,6 @@ func test_greybox_scene_markers_triggers_collision() -> void:
 	# Duplicate sibling names get auto-renamed, so count by type not name.
 	assert_true(world.find_children("*", "StaticBody3D",
 		true, false).size() >= 20)
-	world.queue_free()
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	world.free()

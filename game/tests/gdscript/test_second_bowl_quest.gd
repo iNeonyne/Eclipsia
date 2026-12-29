@@ -157,9 +157,18 @@ func test_accept_and_offer_finish_require_both_open_flags() -> void:
 
 func test_sequence_order_gates_and_unknown_ids_refused() -> void:
 	var s := _open_state()
-	# Unknown / main-chain ids are not waved through the side gate.
-	for seq: String in ["ch1_wake", "sq_second_bowl_nope", ""]:
+	# Unknown ids are not waved through any gate.
+	for seq: String in ["sq_second_bowl_nope", ""]:
 		assert_false(bool(SecondBowlQuest.can_start_sequence(s, seq)["ok"]))
+	# Main-chain ids share the trigger-contract gate (cycle2 Lane C):
+	# ch1_wake is startable in a fresh state, refused once seen/done.
+	assert_true(bool(SecondBowlQuest.can_start_sequence(
+			SaveGame.default_state(), "ch1_wake")["ok"]))
+	var woken := SaveGame.default_state()
+	woken["quest_flags"] = {"flag_ch1_wake_done": true}
+	woken["seen_dialogue"] = ["ch1_wake"]
+	assert_false(bool(SecondBowlQuest.can_start_sequence(
+			woken, "ch1_wake")["ok"]))
 	# Out of order: deliveries/cart/complete refuse before accept.
 	for seq: String in ["sq_second_bowl_millow", "sq_second_bowl_ford",
 			"sq_second_bowl_cart", "sq_second_bowl_complete"]:

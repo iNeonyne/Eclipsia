@@ -58,6 +58,9 @@ const SPEAKER_NAMES := {
 }
 ## Conditional bundles (mutually exclusive lines): start_line only,
 ## never start_sequence — playing one whole speaks every variant.
+## Legacy ids; new bundles declare conditional:true and/or multiple
+## start_lines in dialogue data and are refused data-driven via
+## is_conditional_sequence() (cycle2 Lane C), no guard edit needed.
 const CONDITIONAL_SEQUENCES: Array[String] = [
 	"sq_second_bowl_progress", "sq_second_bowl_abandon_reaccept",
 ]
@@ -129,7 +132,11 @@ func _ready() -> void:
 	if _panel == null:
 		_build_ui()
 	_panel.visible = _active
-	get_viewport().size_changed.connect(_layout_panel)
+	# Idempotent: tests drive _ready() manually after add_child
+	# (in-tree full suite double-connected size_changed x5).
+	var vp := get_viewport()
+	if vp != null and not vp.size_changed.is_connected(_layout_panel):
+		vp.size_changed.connect(_layout_panel)
 	_layout_panel()
 
 
@@ -337,6 +344,18 @@ func get_line(line_id: String) -> Dictionary:
 	return _lines_by_id.get(line_id, {})
 
 
+## Conditional bundle? Legacy const, declared conditional:true, or
+## multiple declared start_lines (mutually exclusive entries).
+func is_conditional_sequence(sequence_id: String) -> bool:
+	if sequence_id in CONDITIONAL_SEQUENCES:
+		return true
+	var seq := get_sequence(sequence_id)
+	if seq.is_empty():
+		return false
+	return bool(seq.get("conditional", false)) \
+		or (seq.get("start_lines", []) as Array).size() > 1
+
+
 ## Side-quest extras for the integrator/HUD: objectives, barks, journal,
 ## reward, opens_after_flags, state_schema (all play_window ch1).
 func side_quest_data() -> Dictionary:
@@ -377,6 +396,39 @@ func validate_data() -> Dictionary:
 					var opt_next := String(opt.get("next", ""))
 					if opt_next != END and not ids.has(opt_next):
 						failures.append("choice target missing: " + String(opt.get("id", "")))
+					# Choice sets grammar: quest_state/objective_index
+					# (Second Bowl) or boolean flag_* declared in the
+					# trigger contract (checked cross-file by the
+					# registry validator). Anything else is drift the
+					# runner would refuse at play time.
+					var opt_sets: Dictionary = opt.get("sets", {}) \
+						if typeof(opt.get("sets", {})) == TYPE_DICTIONARY \
+						else {}
+					if typeof(opt.get("sets", {})) != TYPE_DICTIONARY:
+						failures.append("choice sets not an object: "
+							+ String(opt.get("id", "")))
+					for set_key: String in opt_sets:
+						if set_key in ["quest_state", "objective_index"]:
+							continue
+						if not set_key.begins_with("flag_") \
+								or typeof(opt_sets[set_key]) != TYPE_BOOL:
+							failures.append("choice set outside grammar: "
+								+ set_key + " in "
+								+ String(opt.get("id", "")))
+				# Fake-choice lint: multi-option choices must differ
+				# in target or sets, unless waived as an authored
+				# perform-beat (naming). Identical options promise a
+				# branch that does not exist.
+				if opts.size() >= 2 \
+						and String(line.get("choice_waiver", "")) == "":
+					var signatures: Dictionary = {}
+					for opt_v2: Variant in opts:
+						var opt2: Dictionary = opt_v2
+						signatures[String(opt2.get("next", "")) + "|" \
+							+ JSON.stringify(opt2.get("sets", {}))] = true
+					if signatures.size() < 2:
+						failures.append("fake choice (identical options): "
+							+ lid)
 				continue
 			line_count += 1
 			if not SPEAKER_NAMES.has(String(line.get("speaker", ""))):
@@ -419,6 +471,20 @@ func validate_data() -> Dictionary:
 	# cycles are content that can never / never-stop playing.
 	var reachable := 0
 	for seq_id: String in _sequences:
+		# Conditional bundles must declare their selector entries;
+		# declared entries must exist in the sequence.
+		var seq_doc: Dictionary = _sequences[seq_id]
+		var seq_line_ids: Dictionary = {}
+		for line_v2: Variant in seq_doc.get("lines", []):
+			seq_line_ids[String((line_v2 as Dictionary).get("id", ""))] = true
+		for entry_v: Variant in seq_doc.get("start_lines", []):
+			if not seq_line_ids.has(String(entry_v)):
+				failures.append("start_lines target missing: "
+					+ String(entry_v) + " in " + seq_id)
+		if is_conditional_sequence(seq_id) \
+				and (seq_doc.get("start_lines", []) as Array).is_empty():
+			failures.append("conditional bundle without start_lines: "
+				+ seq_id)
 		var reached := reachable_line_ids(seq_id)
 		reachable += reached.size()
 		for line_v: Variant in (_sequences[seq_id] as Dictionary).get("lines", []):
@@ -626,7 +692,7 @@ func current_line_id() -> String:
 func start_sequence(sequence_id: String, start_line_id: String = "") -> bool:
 	if _sequences.is_empty():
 		load_data()
-	if sequence_id in CONDITIONAL_SEQUENCES:
+	if is_conditional_sequence(sequence_id):
 		push_warning("DialogueBox: conditional bundle is start_line only: "
 			+ sequence_id)
 		return false
@@ -782,10 +848,19 @@ func _show(line: Dictionary) -> void:
 			btn.pressed.connect(_on_choice.bind(line, opt))
 			_choice_box.add_child(btn)
 			if _choice_box.get_child_count() == 1:
-				var first := btn
+				# Capture the instance id, not the button: if the
+				# box is freed before the deferred call flushes,
+				# a captured node makes the engine log "Lambda
+				# capture at index 0 was freed" (counted as a
+				# failing assert by autowork, surfacing in
+				# whichever test next awaits a frame -- the
+				# briarford vista fallback test in full suite).
+				# An int capture can never be freed; resolve and
+				# validate at call time instead.
+				var first_id := btn.get_instance_id()
 				(func() -> void:
-					# Freed capture arrives as null if the box is
-					# freed before the deferred call (cycle20).
+					var first := instance_from_id(first_id) \
+							as Button
 					if is_instance_valid(first) \
 							and first.is_inside_tree():
 						first.grab_focus()).call_deferred()

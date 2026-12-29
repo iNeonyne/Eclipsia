@@ -92,7 +92,9 @@ func test_fresh_save_chain_to_second_bowl_and_close() -> void:
 	_finish()
 	assert_eq(int((_main.save.get("state") as Dictionary)
 			.get("chapter", 1)), 2)
-	_main.queue_free()
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	_main.free()
 	_main = null
 
 

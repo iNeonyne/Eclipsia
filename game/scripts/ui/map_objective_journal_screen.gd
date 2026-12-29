@@ -11,6 +11,8 @@ extends CanvasLayer
 ##             sanctuary, current}]  undiscovered places are never
 ##             drawn or listed by name (PB46 fog/knowledge states)
 ##   player_pos: Vector2 0..1, objective_pos: Vector2 0..1
+##   (alias objective_position accepted; Vector2/Vector2i/
+##   [x, y]/{x, y} coerced, invalid or negative = hidden)
 ##   marker_mode: "Full" | "Direction" | "Off" (canon toggle, PB46
 ##             §7.2 — Off hides the objective pin and direction)
 ##   objectives: [{id, title, place, person, reason, tracked, done,
@@ -226,7 +228,9 @@ func _ready() -> void:
 	_body.add_theme_constant_override("separation", 8)
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	outer.add_child(_body)
-	get_viewport().size_changed.connect(_layout)
+	var vp := get_viewport() # idempotent _ready (see dialogue.gd)
+	if vp != null and not vp.size_changed.is_connected(_layout):
+		vp.size_changed.connect(_layout)
 	_layout()
 
 
@@ -401,15 +405,16 @@ func _build_map() -> void:
 	_map.per_dp = _per_dp()
 	_map.places = places
 	_map.player_pos = _data.get("player_pos", Vector2(0.5, 0.5))
-	_map.objective_pos = _data.get("objective_pos", Vector2(-1, -1)) \
+	var objective := objective_pos_from(_data)
+	_map.objective_pos = objective \
 		if mode == "Full" else Vector2(-1, -1)
 	_map.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_map.place_tapped.connect(func(id: String) -> void:
 		place_selected.emit(id))
 	_body.add_child(_map)
-	if mode == "Direction" and _data.has("objective_pos"):
+	if mode == "Direction" and objective.x >= 0.0:
 		_label(objective_direction_text(_map.player_pos,
-			_data["objective_pos"], mode))
+			objective, mode))
 	elif mode == "Off":
 		_label("Quest markers off — the journal has the words.")
 	var zoom_row := HBoxContainer.new()
@@ -595,6 +600,36 @@ static func clamp_pan(pan: Vector2, canvas: Vector2,
 	var slack := canvas * (clampf(zoom, ZOOM_MIN, ZOOM_MAX) - 1.0) * 0.5
 	return Vector2(clampf(pan.x, -slack.x, slack.x),
 		clampf(pan.y, -slack.y, slack.y))
+
+
+## Objective pin from provider data: canonical objective_pos,
+## alias objective_position. Accepts Vector2/Vector2i/[x, y]/
+## {x, y} (JSON-shaped providers); missing, malformed, non-finite
+## or negative -> Vector2(-1, -1) hidden sentinel, never a crash
+## assigning a Variant into the typed pin. Canonical key wins
+## when both are present, even if it hides the pin.
+static func objective_pos_from(data: Dictionary) -> Vector2:
+	var raw: Variant = data.get("objective_pos",
+		data.get("objective_position", null))
+	var pos := Vector2(-1.0, -1.0)
+	if raw is Vector2:
+		pos = raw
+	elif raw is Vector2i:
+		pos = Vector2(raw)
+	elif raw is Array and (raw as Array).size() >= 2 \
+			and _is_number(raw[0]) and _is_number(raw[1]):
+		pos = Vector2(float(raw[0]), float(raw[1]))
+	elif raw is Dictionary and _is_number(raw.get("x")) \
+			and _is_number(raw.get("y")):
+		pos = Vector2(float(raw["x"]), float(raw["y"]))
+	if not (is_finite(pos.x) and is_finite(pos.y)) \
+			or pos.x < 0.0 or pos.y < 0.0:
+		return Vector2(-1.0, -1.0)
+	return Vector2(clampf(pos.x, 0.0, 1.0), clampf(pos.y, 0.0, 1.0))
+
+
+static func _is_number(value: Variant) -> bool:
+	return typeof(value) == TYPE_INT or typeof(value) == TYPE_FLOAT
 
 
 ## Compass words for Direction marker mode; empty when Off/arrived.

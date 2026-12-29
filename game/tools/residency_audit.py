@@ -357,6 +357,18 @@ def run(mutate=None):
     elyra_cap = _const(planner_src, "ELYRA_CAP_RGBA_MIB")
     cast_cap = _const(planner_src, "CAST_CACHE_CAP_RGBA_MIB")
     overhead = _const(planner_src, "OVERHEAD_RESERVE_RGBA_MIB")
+    # Enforced planner budget (2026-12-29): adapter must
+    # configure Elyra+cast (126) in _init; before that the
+    # planner defaulted to the 512 guide and S2 was
+    # arithmetic only. Credit requires enforcement.
+    planner_budget = _const(planner_src,
+                            "PLANNER_BUDGET_RGBA_MIB")
+    budget_enforced = (
+        planner_budget is not None
+        and None not in (elyra_cap, cast_cap)
+        and abs(planner_budget - (elyra_cap + cast_cap)) < 1e-9
+        and "planner.configure(Planner.PLANNER_BUDGET_RGBA_MIB"
+        in adapter_src)
     flag_off = "const DEFAULT_ENABLED := false" in adapter_src
     loaders_wired = all(
         "cast_residency_adapter.gd" in _src(rel)
@@ -380,9 +392,11 @@ def run(mutate=None):
         and "request_encounter" in adapter_src
     check("runtime_planner_wired_behind_flag",
           None not in (elyra_cap, cast_cap, overhead)
-          and loaders_wired and threaded,
+          and loaders_wired and threaded and budget_enforced,
           f"elyra_cap={elyra_cap} cast_cap={cast_cap} "
-          f"overhead={overhead} loaders_wired={loaders_wired} "
+          f"overhead={overhead} planner_budget={planner_budget} "
+          f"budget_enforced={budget_enforced} "
+          f"loaders_wired={loaders_wired} "
           f"threaded_adapter={threaded} flag_default_off={flag_off} "
           f"split_shipped={len(split_shipped)} "
           f"loaders_split={loaders_split}")
@@ -412,6 +426,7 @@ def run(mutate=None):
     # path is adopted. Static worst above remains a guide
     # WARN by construction (all split pages priced resident).
     lossless_credit = (not flag_off and split_adopted
+                       and budget_enforced
                        and runtime_rgba is not None
                        and runtime_rgba <= GUIDE_MIB)
     astc_credit = (not flag_off and bool(ASTC_ALLOWLIST_PREFIXES)
@@ -424,6 +439,8 @@ def run(mutate=None):
           f"split_shipped={len(split_shipped)} "
           f"s2_lossless={runtime_rgba} vs guide {GUIDE_MIB} "
           f"astc_allowlist={list(ASTC_ALLOWLIST_PREFIXES)} "
+          f"planner_budget={planner_budget} "
+          f"budget_enforced={budget_enforced} "
           f"lossless_credit={lossless_credit} "
           f"astc_credit={astc_credit} -- device VRAM/FPS/"
           f"look NOT RUN, credit is bound+adoption arithmetic")

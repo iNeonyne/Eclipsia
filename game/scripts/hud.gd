@@ -175,7 +175,9 @@ func _ready() -> void:
 	_build_journal_ui()
 	set_objective("Objective: cleanse the corrupted remnant")
 	_refresh_cooldowns()
-	get_viewport().size_changed.connect(_layout)
+	var vp := get_viewport() # idempotent _ready (see dialogue.gd)
+	if vp != null and not vp.size_changed.is_connected(_layout):
+		vp.size_changed.connect(_layout)
 	_layout()
 	_update_process_state()
 

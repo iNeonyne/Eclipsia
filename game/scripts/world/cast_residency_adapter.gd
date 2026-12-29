@@ -61,6 +61,14 @@ var _inflight: Dictionary = {} ## gid -> path (threaded)
 var _refs: Dictionary = {} ## gid -> acquire refcount
 
 
+## Default budget is the enforced S2 planner budget
+## (Elyra 54 + cast 72 = 126 MiB, overhead reserved outside
+## the planner), NOT the planner's 512 MiB guide default.
+## configure() remains for tests / a future ASTC divisor.
+func _init() -> void:
+	planner.configure(Planner.PLANNER_BUDGET_RGBA_MIB, 1.0)
+
+
 static func shared():
 	if _shared == null:
 		# Self class_name is likewise unregistered pre-import;
@@ -113,7 +121,8 @@ func configure(budget_mib: float, divisor: float) -> Array[String]:
 
 
 func register_group(gid: String, path: String) -> bool:
-	if Planner.group_rgba_mib(gid) < 0.0 or path == "":
+	if Planner.group_rgba_mib(gid) < 0.0 \
+			or not path.begins_with("res://"):
 		return false
 	_paths[gid] = path
 	return true
@@ -145,8 +154,14 @@ func request(wanted: Array, pinned: Array,
 				"over_budget": false,
 				"resident_effective_mib":
 					planner.resident_effective_mib()}
-	for gid: String in paths:
-		register_group(gid, String(paths[gid]))
+	# Untyped caller dict: only String gid -> String res:// path
+	# registers; a typed `for gid: String` loop or String(value)
+	# coercion would error/invent ids on hostile input.
+	for key: Variant in paths:
+		if typeof(key) in [TYPE_STRING, TYPE_STRING_NAME] \
+				and typeof(paths[key]) in [TYPE_STRING,
+						TYPE_STRING_NAME]:
+			register_group(String(key), String(paths[key]))
 	# Displayed (refcounted) groups ride every request pinned:
 	# eviction must never free a page a loader is showing.
 	var all_wanted: Array = []
@@ -156,10 +171,15 @@ func request(wanted: Array, pinned: Array,
 			all_wanted.append(gid)
 			all_pinned.append(gid)
 	for id in wanted:
-		if String(id) not in all_wanted:
-			all_wanted.append(String(id))
+		# Invalid entries become "" so the planner defers them as
+		# unknown_group (named, never silently dropped/coerced).
+		var gid := String(id) if typeof(id) in [TYPE_STRING,
+				TYPE_STRING_NAME] else ""
+		if gid not in all_wanted:
+			all_wanted.append(gid)
 	for id in pinned:
-		if String(id) not in all_pinned:
+		if typeof(id) in [TYPE_STRING, TYPE_STRING_NAME] \
+				and String(id) not in all_pinned:
 			all_pinned.append(String(id))
 	var plan: Dictionary = planner.request(all_wanted, all_pinned)
 	for gid: String in plan["evict"]:
@@ -187,10 +207,23 @@ func request_encounter(archetype_groups: Dictionary,
 	var wanted: Array = []
 	var deferred_extra: Array = []
 	var violations: Array[String] = []
-	for archetype: String in archetype_groups:
-		for id in archetype_groups[archetype]:
-			var gid := String(id)
-			if archetype in excess and gid not in pinned:
+	for key: Variant in archetype_groups:
+		if typeof(key) not in [TYPE_STRING, TYPE_STRING_NAME]:
+			continue # unmapped archetype: no cast page resident
+		var archetype := String(key)
+		var groups: Variant = archetype_groups[key]
+		if typeof(groups) not in [TYPE_ARRAY,
+				TYPE_PACKED_STRING_ARRAY]:
+			deferred_extra.append({"id": archetype,
+					"reason": "invalid_archetype_groups"})
+			continue
+		for id in groups:
+			var gid := String(id) if typeof(id) in [TYPE_STRING,
+					TYPE_STRING_NAME] else ""
+			if gid == "":
+				deferred_extra.append({"id": gid,
+						"reason": "unknown_group"})
+			elif archetype in excess and gid not in pinned:
 				deferred_extra.append({"id": gid,
 						"reason": "encounter_archetype_cap"})
 			else:

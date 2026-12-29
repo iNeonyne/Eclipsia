@@ -23,7 +23,9 @@ func test_hq_visual_socket_fallback_and_attach() -> void:
 	assert_false(p._mesh.visible) # capsule hidden, shards remain
 	assert_eq(p.shards.shard_count(), 12)
 	assert_eq(fake_hq.get_parent(), p.visual_socket)
-	p.queue_free()
+	# free() not queue_free(): off-tree test roots never flush the
+	# deletion queue before Autowork counts orphans (whole subtree).
+	p.free()
 
 func test_form_reapply_does_not_restart_assembly() -> void:
 	var p := Combat3DPlayerProto.new()
@@ -37,7 +39,7 @@ func test_form_reapply_does_not_restart_assembly() -> void:
 	assert_almost_eq(p.shards.assembly_t, t, 0.001)
 	p.set_form(Combat3DFormKit.Form.SCYTHE) # real switch restarts
 	assert_almost_eq(p.shards.assembly_t, 0.0, 0.001)
-	p.queue_free()
+	p.free()
 
 func test_counter_retaliates_through_arena() -> void:
 	var arena := Combat3DArena.new()
@@ -51,7 +53,7 @@ func test_counter_retaliates_through_arena() -> void:
 	assert_false(arena.player.take_damage(14.0)) # negated
 	assert_almost_eq(arena.player.hp, Combat3DPlayerProto.MAX_HP, 0.001)
 	assert_true(enemy.hp < hp_before) # retaliation dealt damage
-	arena.queue_free()
+	arena.free()
 
 func test_lane_telegraph_exact_area_and_floor() -> void:
 	var t := Combat3DTelegraphDecal.new()
@@ -66,7 +68,7 @@ func test_lane_telegraph_exact_area_and_floor() -> void:
 	t.start(1.7, 0.65) # circle still exact
 	assert_true(t.contains(Vector3(1.6, 0, 0)))
 	assert_false(t.contains(Vector3(1.8, 0, 0)))
-	t.queue_free()
+	t.free()
 
 func test_boss_phase_shapes_and_stagger_survives() -> void:
 	var boss := Combat3DRemnantDummy.new()
@@ -91,7 +93,7 @@ func test_boss_phase_shapes_and_stagger_survives() -> void:
 	assert_eq(String(boss.attack_params()["shape"]), "circle")
 	assert_true(float(boss.attack_params()["radius"]) >= 3.0)
 	assert_true(float(boss.attack_params()["telegraph"]) >= 0.45)
-	boss.queue_free()
+	boss.free()
 
 func test_rusher_lane_and_enemy_separation() -> void:
 	var arena := Combat3DArena.new()
@@ -107,4 +109,4 @@ func test_rusher_lane_and_enemy_separation() -> void:
 	var gap := arena.dummies[0].position.distance_to(
 			arena.dummies[1].position)
 	assert_true(gap >= 0.85)
-	arena.queue_free()
+	arena.free()

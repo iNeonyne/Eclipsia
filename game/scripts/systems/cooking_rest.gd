@@ -93,13 +93,22 @@ func to_dict() -> Dictionary:
 
 func from_dict(d: Dictionary) -> void:
 	learned.clear()
-	for id: Variant in d.get("learned", []):
-		learn(String(id))
+	var raw_learned: Variant = d.get("learned", [])
+	if typeof(raw_learned) == TYPE_ARRAY:
+		for id: Variant in raw_learned:
+			learn(String(id))
 	active_buff = String(d.get("active_buff", ""))
 	if active_buff not in SysBalance.MEAL_BUFF_CLASSES:
 		active_buff = ""
-	var raw_left := float(d.get("buff_remaining", 0.0))
-	buff_remaining = maxf(raw_left, 0.0) if is_finite(raw_left) else 0.0
+	var raw_v: Variant = d.get("buff_remaining", 0.0)
+	var raw_left := float(raw_v) \
+			if typeof(raw_v) in [TYPE_INT, TYPE_FLOAT] else 0.0
+	# Clamp to one meal: corrupt save must not grant a permanent buff.
+	buff_remaining = clampf(raw_left, 0.0, SysBalance.MEAL_DURATION_SECONDS) \
+			if is_finite(raw_left) else 0.0
 	if buff_remaining <= 0.0:
 		active_buff = "" ## Expired/NaN-duration buff must not persist.
-	shared_meals = maxi(int(d.get("shared_meals", 0)), 0)
+	var raw_shared: Variant = d.get("shared_meals", 0)
+	shared_meals = maxi(int(raw_shared), 0) \
+			if typeof(raw_shared) in [TYPE_INT, TYPE_FLOAT] \
+			and is_finite(float(raw_shared)) else 0

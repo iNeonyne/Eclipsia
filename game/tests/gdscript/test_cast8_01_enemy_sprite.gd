@@ -40,6 +40,9 @@ func _spawn(archetype: String,
 		override_id: String = "") -> Combat3DRemnantDummy:
 	var d := Combat3DRemnantDummy.new()
 	add_child(d)
+	# Only-3D placeholders are the shipped default; this file is
+	# the sprite-bind contract, so force the sprite path.
+	d.use_sprite_visual = true
 	d.sprite_id = override_id
 	d.configure(archetype)
 	return d
@@ -247,7 +250,9 @@ func test_bind_hides_capsule_shared_scale_feet_pivot() -> void:
 				.visible, arch + " dressing hidden")
 		assert_not_null(layer.get_node_or_null("ContactShadow"),
 				arch + " contact blob")
-		d.queue_free()
+		# free() not queue_free(): off-tree test roots never flush the
+		# deletion queue before Autowork counts orphans (whole subtree).
+		d.free()
 
 
 func test_live_drive_sectors_walk_attack_hurt_death() -> void:
@@ -310,7 +315,7 @@ func test_live_drive_sectors_walk_attack_hurt_death() -> void:
 	d.tick(0.016)
 	assert_eq(String(_sprite(d).animation), "idle_w",
 			"revived rusher re-faces west idle")
-	d.queue_free()
+	d.free()
 
 
 func test_former_partial_archetype_full_no_capsule_pop() -> void:
@@ -329,7 +334,7 @@ func test_former_partial_archetype_full_no_capsule_pop() -> void:
 			"caster death plays death_s (cycle19 art)")
 	assert_almost_eq(d.rotation_degrees.x, 0.0, 0.001,
 			"no capsule pop/fall on death")
-	d.queue_free()
+	d.free()
 
 
 func test_capsule_fallback_and_override() -> void:
@@ -346,11 +351,11 @@ func test_capsule_fallback_and_override() -> void:
 	assert_true(capsule_visible, "capsule visible on fallback")
 	assert_true((d.get_node("Presentation") as Node3D).visible,
 			"dressing visible on fallback")
-	d.queue_free()
+	d.free()
 	var g := _spawn("frontline", "grave_mite")
 	assert_eq(g.sprite_status, "bound:grave_mite",
 			"override binds full grave_mite set")
-	g.queue_free()
+	g.free()
 
 
 func test_boss_phase_recorded_no_fake_swap() -> void:
@@ -372,17 +377,38 @@ func test_boss_phase_recorded_no_fake_swap() -> void:
 	assert_eq(d.sprite_status, "bound:corrupted_remnant_boss",
 			"boss bound full (cycle19)")
 	var frames_before := _sprite(d).sprite_frames
+	assert_true(frames_before.resource_path.contains(
+			"corrupted_remnant_boss_"),
+			"boss starts on its split set: "
+			+ frames_before.resource_path)
 	d.take_damage(240.0) # 600 -> 360 = 60% crosses 66%
 	assert_eq(d.phase, 2, "boss phase 2 at <=66%")
-	assert_eq(_sprite(d).sprite_frames, frames_before,
-			"phase 2 keeps core8dir set (no fake swap)")
+	# No fake swap = never the single-direction phases set.
+	# The frames object itself may legitimately change: the
+	# hit swaps the per-state split pages (idle -> hurt/attack;
+	# exposed 2026-12-29 when the boss attack/hurt/death split
+	# pages were finally imported and started loading).
+	assert_ne(_sprite(d).sprite_frames, phases,
+			"phase 2 does not swap to phases set")
+	assert_true(_sprite(d).sprite_frames.resource_path.contains(
+			"corrupted_remnant_boss_")
+			and not _sprite(d).sprite_frames.resource_path
+			.contains("_phases_"),
+			"phase 2 keeps boss split set: "
+			+ _sprite(d).sprite_frames.resource_path)
 	assert_eq((d.get_node("EnemySpriteLayer")
 			as EnemySpriteLayer).phase, 2, "layer recorded p2")
 	d.take_damage(180.0) # 360 -> 180 = 30% crosses 33%
 	assert_eq(d.phase, 3, "boss phase 3 at <=33%")
-	assert_eq(_sprite(d).sprite_frames, frames_before,
-			"phase 3 keeps core8dir set (no fake swap)")
-	d.queue_free()
+	assert_ne(_sprite(d).sprite_frames, phases,
+			"phase 3 does not swap to phases set")
+	assert_true(_sprite(d).sprite_frames.resource_path.contains(
+			"corrupted_remnant_boss_")
+			and not _sprite(d).sprite_frames.resource_path
+			.contains("_phases_"),
+			"phase 3 keeps boss split set: "
+			+ _sprite(d).sprite_frames.resource_path)
+	d.free()
 
 
 func test_archetype_swap_rebinds_sprite() -> void:
@@ -396,7 +422,7 @@ func test_archetype_swap_rebinds_sprite() -> void:
 	var layer := d.get_node("EnemySpriteLayer") as Node3D
 	assert_almost_eq(layer.scale.x, 1.0 / 1.9, 0.0001,
 			"boss counter-scale after swap")
-	d.queue_free()
+	d.free()
 
 
 ## F1: blob world yaw is the EF7 iso 45 deg at every facing
@@ -409,6 +435,7 @@ func test_contact_blob_iso_aligned_at_every_facing() -> void:
 		# Inside the real tree: off-tree global transforms do
 		# not propagate, and world yaw is the claim under test.
 		var d := Combat3DRemnantDummy.new()
+		d.use_sprite_visual = true # sprite contract, see _spawn
 		tree.root.add_child(d)
 		await tree.process_frame
 		await tree.process_frame

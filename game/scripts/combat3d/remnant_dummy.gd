@@ -90,6 +90,9 @@ var sprite_id: String = "" ## per-spawn override ("" = archetype map)
 var sprite_display_height_m: float = \
 		EnemySpriteLayer.DEFAULT_DISPLAY_HEIGHT_M ## main passes its cell const
 var sprite_status: String = "capsule_fallback:not_bound"
+var use_sprite_visual := false ## seam: force the sprite bind
+## path (sprite-contract tests / sprite restore); production
+## spawns never set it, so CastVisualConfig decides.
 ## CAST8-03 damage tier mirror (layer is source of truth):
 ## generic 0 base, 1 <=50% HP, 2 <=25% HP; boss 1 <=66%,
 ## 2 <=33% (121 s4 phase enters, cycle7); status records
@@ -127,12 +130,14 @@ func configure(p_archetype: String) -> void:
 	# Presentation is archetype-shaped; main builds before
 	# configuring, so rebuild it for the real job.
 	if _dressing != null:
-		_dressing.queue_free()
-		remove_child(_dressing)
+		# free() not queue_free()+remove_child(): the removed subtree
+		# is detached immediately either way, but a queued deletion
+		# never flushes for off-tree/headless roots and leaks as
+		# orphans (leak triage 2026-12-29: ~12 nodes per configure).
+		_dressing.free()
 		_dressing = null
 		if _hp_bar != null:
-			_hp_bar.queue_free()
-			remove_child(_hp_bar)
+			_hp_bar.free()
 			_hp_bar = null
 			_hp_fill = null
 		_build_presentation()
@@ -281,6 +286,18 @@ func _build_presentation() -> void:
 ## them (fallback contract). Re-run on every presentation
 ## rebuild, so configure("boss") swaps the sprite too.
 func _bind_sprite() -> void:
+	# Only-3D placeholders (CastVisualConfig): capsule + crystal
+	# dressing is the body; no sprite layer is created or loaded.
+	if CastVisualConfig.USE_3D_PLACEHOLDERS \
+			and not use_sprite_visual:
+		sprite_status = "placeholder_3d"
+		if _mesh != null:
+			_mesh.visible = true
+		if _dressing != null:
+			_dressing.visible = true
+		if _hp_bar != null:
+			_hp_bar.position.y = 2.05
+		return
 	if _sprite_layer == null:
 		_sprite_layer = EnemySpriteLayer.new()
 		_sprite_layer.name = "EnemySpriteLayer"
@@ -309,11 +326,20 @@ func sprite_bound() -> bool:
 ## syncs through the 66/33 phase enters (121 s4); every other
 ## archetype stays generic 50/25.
 func _sync_damage_tier() -> void:
+	var visual := EnemySpriteLayer.visual_state(state,
+			hurt_left > 0.0 and alive, false)
 	if _sprite_layer == null:
+		# Only-3D placeholders: no sprite layer, but tier/status are
+		# gameplay state (boss phases, honest fallback) and must not
+		# go stale at tier 0 (cycle3 baseline: 9 cast8 asserts).
+		damage_tier = Hd2dDamageVariant.tier_for_boss(
+				hp_frac(), damage_tier) if is_boss \
+			else Hd2dDamageVariant.tier_for(hp_frac(), damage_tier)
+		damage_status = Hd2dDamageVariant.status_for(
+				visual, damage_tier, 0)
 		return
-	damage_tier = _sprite_layer.set_hp_fraction(hp_frac(),
-			EnemySpriteLayer.visual_state(state,
-					hurt_left > 0.0 and alive, false), is_boss)
+	damage_tier = _sprite_layer.set_hp_fraction(
+			hp_frac(), visual, is_boss)
 	damage_status = _sprite_layer.damage_status
 
 

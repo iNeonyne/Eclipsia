@@ -14,6 +14,12 @@ extends Node
 ## 3D chunk contract (chunk_streaming.gd) is opt-in via
 ## set_focus_3d()/claim_chunk(); its threaded adapter
 ## (auto_threaded_loads) is default-off and device proof NOT RUN.
+## In auto mode the adapter owns instances end to end: threaded
+## completion instantiates hidden, unload frees, and a cache hit
+## (claim or tick — core flips CACHED straight to LOADED with no
+## load signal) re-instantiates hidden from the retained packed
+## scene before deltas are requested, so activation never
+## "succeeds" on a missing node.
 
 const Streaming := preload("res://scripts/world/resource_streaming.gd")
 const Chunks := preload("res://scripts/world/chunk_streaming.gd")
@@ -27,6 +33,12 @@ signal chunk_activate_requested(id: String)
 signal chunk_deactivate_requested(id: String)
 signal chunk_load_cancelled(id: String)
 signal chunk_load_failed(id: String, reason: String)
+## Resident chunk needs save deltas applied + marked before it may
+## activate (20 §10.4); emitted instead of chunk_activate_requested
+## whenever activation is deferred for pending deltas — fast-travel
+## claim, and every tick_chunks() tick that defers (integrator
+## applies + marks, next tick proposes activation).
+signal chunk_deltas_requested(id: String)
 
 const TICK_SECONDS := 0.25 ## 4 Hz decision tick; dash crosses a cell in ~1 s.
 
@@ -41,6 +53,10 @@ var auto_threaded_loads := false ## opt-in threaded adapter
 var chunk_root: Node3D = null ## instances land here when auto
 var _focus_3d: Variant = null ## Vector3 once set
 var _threaded: Dictionary = {} ## id -> scene_path in flight
+var _packed_cache: Dictionary = {} ## id -> PackedScene retained
+## while CACHED/resident so a cache hit can re-instantiate
+## without a threaded load; pruned to those states (cache_cap
+## in the core bounds the CACHED share).
 var last_plan: Dictionary = {}
 var ticks := 0
 
@@ -124,13 +140,46 @@ func tick_chunks() -> Dictionary:
 			_free_chunk_instance(id)
 			chunks.complete_unload(id)
 	for id: String in last_chunk_plan.get("activate", []):
+		if auto_threaded_loads:
+			# Resident with deltas applied but no instance
+			# (cache hit the deferred path did not cover, or
+			# the node was freed): re-instantiate first, or
+			# activation would succeed on nothing.
+			var ensured := _ensure_chunk_instance(id)
+			if not bool(ensured["ok"]):
+				_report_instance_failure(id,
+					String(ensured["reason"]))
+				continue
 		chunk_activate_requested.emit(id)
 		if auto_threaded_loads:
-			_set_chunk_instance_active(id, true)
+			# Guarded: instance shows only if chunks.activate()
+			# passes (deltas applied); also moves state to ACTIVE
+			# so the plan does not re-propose every tick.
+			activate_chunk(id)
 	for id: String in last_chunk_plan.get("deactivate", []):
 		chunk_deactivate_requested.emit(id)
 		if auto_threaded_loads:
 			_set_chunk_instance_active(id, false)
+	for entry: Dictionary in last_chunk_plan.get("deferred", []):
+		if String(entry.get("reason", "")) == "deltas_not_applied":
+			# Same prompt as the claim path: without it a
+			# proximity-loaded chunk defers forever with no
+			# signal for the integrator to act on. Auto mode
+			# first re-instantiates a cache hit (unload freed
+			# the node; the core flipped CACHED -> LOADED with
+			# no load entry) so deltas land on a real node,
+			# then forces it off — a resident chunk with
+			# deltas pending must not simulate.
+			var deferred_id := String(entry.get("id", ""))
+			if auto_threaded_loads:
+				var ensured := _ensure_chunk_instance(deferred_id)
+				if not bool(ensured["ok"]):
+					_report_instance_failure(deferred_id,
+						String(ensured["reason"]))
+					continue
+			chunk_deltas_requested.emit(deferred_id)
+			if auto_threaded_loads:
+				_set_chunk_instance_active(deferred_id, false)
 	for id: String in last_chunk_plan.get("cancel", []):
 		# Queued load cancelled before it started: tell the
 		# integrator, and drop any threaded entry so a later
@@ -139,6 +188,7 @@ func tick_chunks() -> Dictionary:
 		chunk_load_cancelled.emit(id)
 	if auto_threaded_loads:
 		poll_threaded()
+	_prune_packed_cache()
 	return last_chunk_plan
 
 
@@ -175,15 +225,85 @@ func claim_chunk(id: String, reason: String = "fast_travel") -> Dictionary:
 				_start_threaded(id)
 		"cache_hit", "already_loaded", "already_dormant", \
 				"already_active":
-			# Resident already (incl. ACTIVE: request_load reports
-			# "already_" + state): no load will ever fire, so the
-			# fast-travel caller needs the activation request
-			# now (deltas first, then chunks.activate(id); for
-			# already_active that call is a harmless refusal and
-			# the instance is simply shown/enabled again).
-			chunk_activate_requested.emit(id)
 			if auto_threaded_loads:
-				_set_chunk_instance_active(id, true)
+				# A cache hit has no instance (unload freed
+				# it; dropped loads never made one) and no
+				# load will ever fire to create it. Re-
+				# instantiate hidden now, before the delta
+				# prompt / activation below. Failure is a
+				# failed claim (pin rolled back, chunk
+				# failed with cooldown), never a LOADED
+				# soft-lock with nothing under chunk_root.
+				var ensured := _ensure_chunk_instance(id)
+				if not bool(ensured["ok"]):
+					_report_instance_failure(id,
+						String(ensured["reason"]))
+					if not pin_preexisting:
+						chunks.unpin(id, reason)
+					_prune_packed_cache()
+					return {"ok": false,
+						"reason": String(ensured["reason"])}
+			# Resident already: no load will ever fire, so the
+			# fast-travel caller needs the next step now. Delta
+			# guard (20 §10.4): a fresh cache hit / loaded chunk
+			# whose deltas are pending must NOT be activated or
+			# shown — request deltas instead; the integrator
+			# applies + marks them, then claim_chunk()/activate_
+			# chunk() again. Resident with deltas applied
+			# activates (or simply re-shows) immediately; no
+			# already_active exemption — ACTIVE normally implies
+			# deltas landed, and if that invariant is ever
+			# broken the guard, not the exemption, wins.
+			if not chunks.deltas_applied(id):
+				result["activation"] = "deltas_not_applied"
+				chunk_deltas_requested.emit(id)
+				if auto_threaded_loads:
+					_set_chunk_instance_active(id, false)
+			else:
+				result["activation"] = "requested"
+				chunk_activate_requested.emit(id)
+				if auto_threaded_loads:
+					activate_chunk(id)
+	_prune_packed_cache()
+	return result
+
+
+## Guarded activation: chunks.activate() decides (deltas must be
+## applied); the instance is shown/enabled only on success, or if
+## already ACTIVE. Refusal keeps/puts the instance hidden+disabled
+## so a delta-pending chunk never simulates. Returns the core
+## result ({ok, reason}).
+func activate_chunk(id: String) -> Dictionary:
+	if chunks.state_of(id) == ChunkStreaming.ACTIVE:
+		if not chunks.deltas_applied(id):
+			_set_chunk_instance_active(id, false)
+			return {"ok": false, "reason": "deltas_not_applied"}
+		if auto_threaded_loads:
+			# ACTIVE with the node freed/missing: re-create
+			# it, or already_active shows nothing. Failure
+			# stays retryable (state untouched) — the next
+			# claim/activate retries once a root exists.
+			var ensured := _ensure_chunk_instance(id)
+			if not bool(ensured["ok"]):
+				chunk_load_failed.emit(id,
+					String(ensured["reason"]))
+				return ensured
+		_set_chunk_instance_active(id, true)
+		return {"ok": true, "reason": "already_active"}
+	if auto_threaded_loads and chunks.deltas_applied(id) \
+			and chunks.state_of(id) in [ChunkStreaming.LOADED,
+				ChunkStreaming.DORMANT]:
+		# Ensure BEFORE the core flips to ACTIVE: a missing
+		# instance (cache hit, freed node) is re-created, and
+		# an instantiation failure fails the chunk with
+		# cooldown instead of stranding it ACTIVE + invisible.
+		var ensured := _ensure_chunk_instance(id)
+		if not bool(ensured["ok"]):
+			_report_instance_failure(id,
+				String(ensured["reason"]))
+			return ensured
+	var result := chunks.activate(id)
+	_set_chunk_instance_active(id, bool(result["ok"]))
 	return result
 
 
@@ -195,6 +315,12 @@ func _start_threaded(id: String) -> void:
 	if _threaded.has(id) or not bool(chunks.begin_load(id)["ok"]):
 		return
 	var path := chunks.scene_path_of(id)
+	if not ResourceLoader.exists(path):
+		# Retired/missing scene (e.g. deleted 3D Briarford): fail
+		# the load with a signal, never an engine error cascade.
+		chunks.fail_load(id)
+		chunk_load_failed.emit(id, "scene_missing")
+		return
 	var err := ResourceLoader.load_threaded_request(path)
 	if err != OK:
 		chunks.fail_load(id)
@@ -230,15 +356,85 @@ func poll_threaded() -> int:
 			chunk_load_failed.emit(id, "no_chunk_root"
 					if packed != null else "not_a_packed_scene")
 			continue
+		# Retain the packed scene while resident/CACHED: unload
+		# frees the instance, and a later cache hit (including
+		# this load dropping into cache) re-instantiates from
+		# here instead of threading a fresh load.
+		_packed_cache[id] = packed
 		var result := chunks.complete_load(id)
-		if String(result.get("reason", "")) != "dropped_to_cache" \
-				and chunk_root.get_node_or_null(id) == null:
-			var instance := packed.instantiate() as Node3D
-			instance.name = id
-			chunk_root.add_child(instance)
+		if String(result.get("reason", "")) != "dropped_to_cache":
+			# LOADED is resident-not-simulating: stay hidden +
+			# disabled until deltas land and activate_chunk()
+			# passes the delta guard. A pre-existing node under
+			# this id (stale instance the unload path did not
+			# free) is forced off too, not left simulating.
+			var ensured := _ensure_chunk_instance(id)
+			if not bool(ensured["ok"]):
+				_report_instance_failure(id,
+					String(ensured["reason"]))
+			else:
+				_set_chunk_instance_active(id, false)
 		done += 1
 		break # one instantiation per poll: hitch budget
+	_prune_packed_cache()
 	return done
+
+
+## Auto mode only: make sure chunk_root holds this chunk's
+## instance, creating it hidden + disabled if missing (cache
+## hit, dropped-to-cache claim, freed node). Existing instance
+## is left as-is; callers set visibility. Packed scene comes
+## from the retained cache; load() is only the fallback for a
+## core the integrator drove by hand (resource should already
+## be in the loader cache — that is what CACHED means).
+func _ensure_chunk_instance(id: String) -> Dictionary:
+	if chunk_root == null:
+		return {"ok": false, "reason": "no_chunk_root"}
+	var existing := chunk_root.get_node_or_null(id)
+	if existing != null:
+		if existing is Node3D:
+			return {"ok": true, "reason": "already_instantiated"}
+		return {"ok": false, "reason": "not_a_node3d"}
+	var path := chunks.scene_path_of(id)
+	var packed := _packed_cache.get(id) as PackedScene
+	if packed == null or packed.resource_path != path:
+		if not ResourceLoader.exists(path):
+			return {"ok": false, "reason": "scene_missing"}
+		packed = load(path) as PackedScene
+		if packed == null:
+			return {"ok": false, "reason": "not_a_packed_scene"}
+		_packed_cache[id] = packed
+	var instance := packed.instantiate() as Node3D
+	if instance == null:
+		return {"ok": false, "reason": "not_a_node3d"}
+	instance.name = id
+	instance.visible = false
+	instance.process_mode = Node.PROCESS_MODE_DISABLED
+	chunk_root.add_child(instance)
+	return {"ok": true, "reason": "instantiated"}
+
+
+## Instantiation failure for a resident chunk: fail it with
+## cooldown (LOADED/DORMANT) and tell the integrator, instead
+## of leaving it resident with no instance. ACTIVE is left
+## untouched so a later claim/activate can retry the ensure.
+func _report_instance_failure(id: String, reason: String) -> void:
+	if chunks.state_of(id) in [ChunkStreaming.LOADED,
+			ChunkStreaming.DORMANT]:
+		chunks.fail_load(id)
+	chunk_load_failed.emit(id, reason)
+	_prune_packed_cache()
+
+
+## Retained packed scenes live only while the core keeps the
+## chunk CACHED or resident; eviction/unload-without-cache/
+## failure drops the reference so cache_cap bounds memory.
+func _prune_packed_cache() -> void:
+	for id: String in _packed_cache.keys():
+		if chunks.state_of(id) not in [ChunkStreaming.CACHED,
+				ChunkStreaming.LOADED, ChunkStreaming.DORMANT,
+				ChunkStreaming.ACTIVE]:
+			_packed_cache.erase(id)
 
 
 func _set_chunk_instance_active(id: String, active: bool) -> void:

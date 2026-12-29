@@ -24,7 +24,9 @@ func _make_main() -> Main3D:
 
 func _free_main() -> void:
 	if is_instance_valid(_main):
-		_main.queue_free()
+		# free() not queue_free(): off-tree test roots never flush the
+		# deletion queue before Autowork counts orphans (whole subtree).
+		_main.free()
 	_main = null
 
 
@@ -138,7 +140,7 @@ func test_telegraph_marker_rim_floor_and_extent() -> void:
 		for v in verts:
 			assert_true(Vector2(v.x, v.z).length() <= 1.401,
 					"ring rim never overdraws strike radius")
-	marker.queue_free()
+	marker.free()
 
 
 func test_input_buffer_200ms_and_clock_guard() -> void:

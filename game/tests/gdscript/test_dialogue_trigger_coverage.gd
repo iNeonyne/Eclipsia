@@ -96,7 +96,7 @@ func test_every_side_sequence_has_trigger_and_rule() -> void:
 		var seq_id := String(seq_id_v)
 		if not main_ids.has(seq_id):
 			side_ids.append(seq_id)
-	assert_eq(side_ids.size(), 7)
+	assert_eq(side_ids.size(), 12)
 	for seq_id: String in side_ids:
 		assert_true(registry.trigger_for_sequence(seq_id) != "",
 			"no trigger label for " + seq_id)
@@ -157,7 +157,7 @@ func test_dialogue_box_refuses_conditional_bundles_and_ledger_holds() -> void:
 	# shared-table only, no duplicate sequence ids (validate_data).
 	var result := dlg.validate_data()
 	assert_true(bool(result["ok"]), str(result["failures"]))
-	assert_eq(int((result["counts"] as Dictionary)["sequences"]), 22)
+	assert_eq(int((result["counts"] as Dictionary)["sequences"]), 27)
 	# Tomas/Vey never speak in Ch.1: no such speaker anywhere.
 	for seq_id_v: Variant in dlg.sequence_ids():
 		for speaker_v: Variant in DialogueTriggerRegistry.new() \

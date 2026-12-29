@@ -26,27 +26,38 @@ func _free_main() -> void:
 	for action in ["move_left", "move_right", "move_up", "move_down"]:
 		Input.action_release(action)
 	if is_instance_valid(_main):
-		_main.queue_free()
+		# free() not queue_free(): off-tree test roots never flush the
+		# deletion queue before Autowork counts orphans (whole subtree).
+		_main.free()
 	_main = null
 
 
-func test_hd2d_bound_12_crystals_no_3d_mc_visible() -> void:
+func test_placeholder_mc_no_elyra_art() -> void:
+	# User 2026-12-29: simple shape 3D placeholder, no Elyra art.
+	# McVisualConfig.USE_PLACEHOLDER on => HD-2D controller never
+	# bound, placeholder shapes visible, shard visual hidden.
 	_main = _make_main()
-	assert_eq(_main.hd2d_status, "bound")
-	assert_not_null(_main.elyra_hd2d)
-	assert_eq(int(_main.elyra_hd2d.call("crystal_count")), 12,
-			"12 white 2D crystals")
-	for child in _main.player.get_children():
-		if child is MeshInstance3D or child.name == "VisualSocket" \
-				or child == _main.player.get("shards"):
-			assert_false((child as Node3D).visible,
-					"3D MC/shards hidden: " + child.name)
+	assert_true(McVisualConfig.USE_PLACEHOLDER)
+	assert_eq(_main.hd2d_status, "placeholder_mc")
+	assert_null(_main.elyra_hd2d)
+	assert_true(_main.player.is_placeholder_active())
+	assert_true(_main.player._mesh.visible, "placeholder body visible")
+	assert_false(_main.player.shards.visible, "shard art hidden")
+	assert_eq(_main.player.shards.shard_count(), 12,
+			"shard logic unchanged")
 	_free_main()
 
 
 func test_facing_sectors_follow_movement_input() -> void:
 	_main = _make_main()
-	var ctrl: Node3D = _main.elyra_hd2d
+	# Placeholder mode: Main3D no longer auto-binds the HD-2D
+	# controller, so bind it manually here -- facing-sector logic
+	# itself is unchanged and still covered.
+	var ctrl := (load(Main3D.ELYRA_HD2D_PATH) as Script).new() as Node3D
+	ctrl.name = "ElyraHd2d"
+	_main.add_child(ctrl)
+	ctrl.call("bind_player", _main.player)
+	_main.elyra_hd2d = ctrl
 	ctrl.set("manual_mode", true)
 	# Screen dirs via real InputMap -> Main3D iso axes -> player.facing
 	# -> controller sector. (action, expected 16-sector name)

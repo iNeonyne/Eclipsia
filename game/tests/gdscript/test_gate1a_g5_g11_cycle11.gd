@@ -94,6 +94,12 @@ func test_g5_overwrite_asks_first_occupied_and_corrupt() -> void:
 	assert_eq(emitted.size(), 0, "no silent overwrite of corrupt")
 	flow._pick_new_slot(0, false) # empty: immediate, nothing to lose
 	assert_eq(emitted, [0])
+	# Stubs are not children of flow (no _ready), so flow.free()
+	# alone leaked them + their buttons/theme resources at exit
+	# (46 ObjectDB / 5 CanvasItem, leak triage 2026-12-29).
+	flow._body.free()
+	flow._status.free()
+	flow._title_label.free()
 	flow.free()
 
 
@@ -243,7 +249,9 @@ func test_g11_q9_drawn_equals_strike_all_attacks() -> void:
 				d.signature_pending = true
 				rows.append([arch, "signature", d.attack_params()])
 				d.signature_pending = false
-		d.queue_free()
+		# free() not queue_free(): off-tree test roots never flush the
+		# deletion queue before Autowork counts orphans (whole subtree).
+		d.free()
 	var largest_area := 0.0
 	var largest_id := ""
 	for row: Array in rows:
@@ -271,7 +279,7 @@ func test_g11_q9_drawn_equals_strike_all_attacks() -> void:
 				" grid_samples=", g[1], " mismatches=", g[0])
 	assert_eq(largest_id, "boss/signature",
 			"Signature is the largest telegraph presentation")
-	t.queue_free()
+	t.free()
 
 
 func test_g11_q9_signature_sheet_contract() -> void:
@@ -320,7 +328,7 @@ func test_g11_q9_signature_sheet_contract() -> void:
 			" rim_m=", TelegraphMarker3D.rim_thickness(
 					float(p["radius"])),
 			" diameter_m=", float(p["radius"]) * 2.0)
-	marker.queue_free()
+	marker.free()
 	# Windup consumes pending; recovery authors the punish window
 	# and clears signature so it fires once per phase-3 entry.
 	d._set_state(Combat3DRemnantDummy.State.IDLE)
@@ -333,7 +341,7 @@ func test_g11_q9_signature_sheet_contract() -> void:
 	assert_almost_eq(d._state_left, 1.2, 0.0001)
 	assert_false(bool(d.attack_params()["signature"]),
 			"once per phase-3 entry, then normal P3 slam")
-	d.queue_free()
+	d.free()
 
 
 func test_g11_q9_signature_arena_integration() -> void:
@@ -367,4 +375,4 @@ func test_g11_q9_signature_arena_integration() -> void:
 			break
 	assert_true(fired, "signature fired and entered recovery")
 	assert_false(boss.signature_active)
-	arena.queue_free()
+	arena.free()

@@ -65,20 +65,21 @@ func test_region_scene_builds_with_collision() -> void:
 	region.free()
 
 
-func test_briarford_widened_outskirts_placed() -> void:
-	var packed := load("res://scenes/world/briarford_models.tscn") \
-		as PackedScene
-	assert_not_null(packed)
-	var world := packed.instantiate()
-	world.call("_ready")
-	var placed: int = world.get("_placed")
-	assert_true(placed >= 95, "placed %d" % placed)
-	for node_name in ["briar_workshop_b6", "briar_east_gate_b8",
-			"west_battle_shrine_b1", "west_aldenmere_gate_sealed_LOD0",
-			"var_cottage_roof-thatch_wall-rose"]:
-		assert_not_null(world.find_child(node_name, true, false), node_name)
-	world.free()
 
+func test_briarford_widened_outskirts_placed() -> void:
+	# Cycle3 truth: widened 3D Briarford deleted in the Cainos
+	# pivot; catalog/region legs above stay live, this leg pins
+	# retirement. 2D Briarford candidate: arena-blazium/maps/.
+	assert_false(ResourceLoader.exists(
+			"res://scenes/world/briarford_models.tscn"))
+	var briarford_placed := 0
+	for e in RegionModels.catalog():
+		if String(e.get("region", "")) == "briarford" \
+				and String(e.get("disposition", "")) == "placed":
+			briarford_placed += 1
+	assert_true(briarford_placed > 0,
+			"catalog keeps briarford placements as data: %d"
+				% briarford_placed)
 
 func test_streaming_hysteresis_and_force() -> void:
 	var streaming := ModelStreaming.new()

@@ -27,7 +27,9 @@ func _make_main() -> Main3D:
 
 func _free_main() -> void:
 	if is_instance_valid(_main):
-		_main.queue_free()
+		# free() not queue_free(): off-tree test roots never flush the
+		# deletion queue before Autowork counts orphans (whole subtree).
+		_main.free()
 	_main = null
 
 
@@ -246,7 +248,7 @@ func test_touch_flask_button_layout_pips_press() -> void:
 	touch.set_action_state(&"flask", true, 1.0)
 	touch.simulate_press(1, pos)
 	assert_eq(pressed, ["flask"], "locked flask must not re-fire")
-	touch.queue_free()
+	touch.free()
 
 
 func test_main_flask_drink_lock_interrupt_refill_save() -> void:

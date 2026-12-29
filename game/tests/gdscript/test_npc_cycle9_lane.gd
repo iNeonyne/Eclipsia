@@ -103,7 +103,8 @@ func test_bodies_move_and_discs_cover_route() -> void:
 			as MultiMeshInstance3D
 	assert_true(discs != null, "discs present")
 	if discs != null:
-		assert_eq(discs.multimesh.instance_count, 8)
+		assert_eq(discs.multimesh.instance_count,
+				8 + n.placeholder_ids.size())
 		for id: String in NpcStaging.ROUTES:
 			for leg: Array in NpcStaging.ROUTES[id]:
 				assert_true(discs.custom_aabb.has_point(

@@ -42,3 +42,4 @@ func test_scene_markers_collision_triggers() -> void:
 	assert_true(bool(scene.advance(Chapter3Quest.F_ENTITY)["ok"]))
 	assert_true(bool(scene.resolve_ashwing_survived()["ok"]))
 	assert_false(scene.find_child("PROTO_ArenaGateSlab", true, false).visible)
+	scene.free() # off-tree root: was never freed (116 orphans)

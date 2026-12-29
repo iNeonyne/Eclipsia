@@ -1,0 +1,81 @@
+[gd_scene load_steps=11 format=3 uid="uid://eclipsia_mc_placeholder"]
+
+; PLACEHOLDER main character (2026-12-29): simple bright shapes only,
+; deliberately NOT Elyra art. Feet at origin, facing -Z (cone nose),
+; ~1.7 m tall to match the player capsule collision (r 0.35, h 1.7).
+; Swap via McVisualConfig (scripts/characters/mc_visual_config.gd):
+; point PLACEHOLDER_SCENE_PATH at a real MC scene with this contract
+; (root Node3D, body mesh child named "Body"), or flip
+; USE_PLACEHOLDER off to restore the HD-2D Elyra sprite.
+
+[sub_resource type="StandardMaterial3D" id="Mat_body"]
+albedo_color = Color(1, 0.45, 0.05, 1)
+roughness = 0.6
+
+[sub_resource type="CapsuleMesh" id="Mesh_body"]
+material = SubResource("Mat_body")
+radius = 0.35
+height = 1.7
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_head"]
+albedo_color = Color(0.1, 0.85, 0.95, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="Mesh_head"]
+material = SubResource("Mat_head")
+radius = 0.26
+height = 0.52
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_nose"]
+albedo_color = Color(0.95, 0.1, 0.55, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="Mesh_nose"]
+material = SubResource("Mat_nose")
+top_radius = 0.0
+bottom_radius = 0.14
+height = 0.45
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="Mat_base"]
+albedo_color = Color(0.15, 0.15, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="Mesh_base"]
+material = SubResource("Mat_base")
+top_radius = 0.45
+bottom_radius = 0.45
+height = 0.06
+radial_segments = 24
+
+[node name="McPlaceholder3D" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.85, 0)
+mesh = SubResource("Mesh_body")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.55, 0)
+mesh = SubResource("Mesh_head")
+
+[node name="Nose" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.55, -0.4)
+rotation = Vector3(-1.5707963, 0, 0)
+mesh = SubResource("Mesh_nose")
+
+[node name="BaseDisc" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("Mesh_base")
+
+[node name="PlaceholderLabel" type="Label3D" parent="."]
+position = Vector3(0, 2.15, 0)
+billboard = 1
+pixel_size = 0.008
+font_size = 64
+outline_size = 12
+modulate = Color(1, 0.85, 0.2, 1)
+text = "MC PLACEHOLDER"

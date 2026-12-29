@@ -52,9 +52,28 @@ var haptics_enabled := true
 var text_speed := 1.0
 var joystick_opacity := 0.75
 var _dialogue: Node = null ## bound DialogueBox (text_speed target)
+var _built := false ## _ready assembly done; repeats are no-ops
 
 
+## Idempotent: a repeat call (manual call, request_ready, or a
+## manual off-tree call followed by the real in-tree _ready) must
+## not duplicate children or signal connections. It re-applies
+## boot settings and ensures the viewport hook exists, both of
+## which an off-tree first call could only do against defaults /
+## not at all: off-tree, PauseSettingsPanel._ready has not run,
+## so its persisted settings are not loaded yet and get_setting
+## returns DEFAULTS. Children _ready (panel load included) runs
+## before this parent repeat on entering the tree, so re-applying
+## here picks up the persisted values. Re-applying is also safe
+## after live changes: the panel is the source of truth, so this
+## re-syncs the mirrors to its current values, never stale ones.
 func _ready() -> void:
+	if _built:
+		_apply_boot_settings()
+		_connect_viewport()
+		_refresh_excluded.call_deferred()
+		return
+	_built = true
 	hud = CompactHud.new()
 	hud.name = "CompactHud"
 	add_child(hud)
@@ -118,16 +137,36 @@ func _ready() -> void:
 	pause_panel.save_and_title_requested.connect(
 		func() -> void: save_and_title_requested.emit())
 	pause_panel.setting_changed.connect(_on_setting_changed)
-	# Apply persisted settings at boot, not only on later changes:
-	# a left-handed / marker-mode player must not start mirrored
-	# wrong until they reopen settings.
+	_apply_boot_settings()
+	_connect_viewport()
+	_refresh_excluded.call_deferred()
+
+
+## Apply persisted settings at boot, not only on later changes:
+## a left-handed / marker-mode player must not start mirrored
+## wrong until they reopen settings. Called on first build and
+## on every repeat _ready (see there for the off-tree case).
+## No-op before the panel exists.
+func _apply_boot_settings() -> void:
+	if pause_panel == null:
+		return
 	for key: StringName in [&"joystick_scale", &"left_handed",
 			&"joystick_opacity", &"marker_mode", &"haptics",
 			&"text_speed"]:
 		_apply_setting(key, pause_panel.get_setting(key))
-	if is_inside_tree(): # off-tree tests build children manually
-		get_viewport().size_changed.connect(_refresh_excluded)
-	_refresh_excluded.call_deferred()
+
+
+## Guarded viewport hook: connecting an already-connected
+## Callable errors in Godot, so check first. Off-tree calls
+## (tests building children manually) skip; the later in-tree
+## _ready repeat above connects it then.
+func _connect_viewport() -> void:
+	if not is_inside_tree():
+		return
+	var viewport := get_viewport()
+	if viewport != null \
+			and not viewport.size_changed.is_connected(_refresh_excluded):
+		viewport.size_changed.connect(_refresh_excluded)
 
 
 func _on_setting_changed(key: StringName, value: Variant) -> void:
