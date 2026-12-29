@@ -1,5 +1,8 @@
 # Model Reuse Registry — NO DUPLICATES
 
+> **HISTORY / SUPERSEDED (stale-info-audit banner 2026-12-30):** This document is from the Unity / 3D / HD-2D era and is **history/variant only — do not follow where it conflicts** with current truth: final game **2D high top-down, Cainos style anchor, Blazium + GDScript, Unity stopped** (Unity APK stopped by user 2026-12-29), whole-sprite chibi no parts/layers, A-114 one crystal blade, Chapter 1 NOT READY / Gate 1A 0/18. Current authority: `studio/HANDOFF-NEW-MUSE.md` → `studio/WORKFLOW-2026-12-29.md` → `studio/CURRENT.md` truth block. Nothing deleted; kept as variant/history.
+
+
 Rule: before making any model, check this registry. Reuse/variant existing id; new model only if no id covers it. One canonical file per id; LOD/COL are variants of same id, not new models. Characters excluded by Neonyne direction. Update registry in same change as any new model.
 
 | id | path | bytes | sha16 | status |

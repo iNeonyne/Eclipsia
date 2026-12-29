@@ -1,6 +1,19 @@
 # Eclipsia Studio — Autonomous Studio
 
-> **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
+> **Playbooks archived 2026-12-29 (user decision):** all playbooks preserved at `archive/playbooks-2026-12-29/workflows/` (152 numbered, 216 files total, manifest-verified). Archived playbooks are historical reference only, not active authority; `workflows/README.md` is now only a pointer stub. References below to archived paths are lookup-only.
+
+> **UNITY WORKFLOW TRUTH 2026-12-29 (user direction, supersedes stale HD-2D/Blazium-first wording below; history preserved, do not follow conflicts):** Eclipsia moves to **Unity** workflow now — proof slice first, then decision gate, no full migration before user look/feel verdict. Chapter 1 first, **grey, no textures, simple layout**, open isometric, mobile Android (POCO X6 Pro class). Art: **3D detailed anime**; 2D kept only for UI/portraits/textures. **Assets kept; Chapter 1 map deleted by user choice, no archive** — rebuild fresh simple in Unity, do not restore/copy old map as active. Characters/mobs: **simple 3D placeholders only; no mob/character 3D models until user says** (Mint CC0 bases are candidate bases only). **MC/Elyra updates only inside hourly studio update**, not separate updates. Gate 1A **0/18**, Chapter 1 **NOT READY**, strictly-final art **0**; device/FPS/touch/listening/playtest/look NOT RUN.
+>
+> **Clean Unity workflow:** read `archive/playbooks-2026-12-29/workflows/146-unity-unity7.md` first for any Unity task (finder: `python3 archive/playbooks-2026-12-29/workflows/find_playbook.py "unity addressables gltfast humanoid"`). Unity 6.7 LTS compatibility first; **Unity 7 beta feature only if proven better** than 6.7 in recorded test/device proof, labelled beta-risk, with fallback. C# clean structure, data/dialogue/story as text/JSON separate from code, pinned package versions + lockfile, one plugin at a time with proof + licence recorded. Day-1 free stack: URP, Input System, Cinemachine, Addressables, **glTFast (required: Unity cannot import GLB natively; M2 59 + Mint bases are GLB)**, uGUI/TextMeshPro, AI Navigation, Test Framework, Yarn Spinner, DOTween free; UniVRM/MToon only if VRM route (VRM 1.0 only). No paid plugin/purchase without approval.
+>
+> **Non-negotiables before first Unity build:** **Addressables remote catalog + content-state preservation set up before first build** or small updates never work; durable Android keystore decision; signing break vs Blazium debug APK noted. Small updates = Addressables (GitHub test channel; Play build later = Play Asset Delivery/In-App Updates, self-updater removed). **Humanoid** rig/retarget is the character win (Mint bases unrigged: rig → Humanoid Avatar → retarget proof or honest FAIL).
+>
+> **Proof tooling (adapted Danm72/ai-gamedev-kit ideas, MIT):** dev-only JSON **bridge** (`get_state`/real input/`screenshot`, localhost, stripped from release/Play), API lookup do-not-guess pinned to exact editor/package versions, **guard** hooks (`tools/unity_guard.py`), **process cap** (`tools/engine_slot.sh`), proof before done (player-camera screenshot at game size, test failed first or independent breaker). CLI stays backbone; Beckett/Unity MCP = live-debug extra only, tested on copy. Independent code QC, makers never self-QC; honest PASS/FAIL/NOT RUN; no push/APK/release without explicit approval for that release; no force-push; Pixel Snapper banned.
+>
+> **Multi-Muse lanes (user 2026-12-29: include M2 in Unity rewrite; set studio up for two or more Muses):** Lane A (this Muse) = integrator default + Unity proof/core/integration/QC coordination, MC candidate, keep other Muses updated. **M2 (Lane B) now also codes Unity C# in separate claimed files/systems** (Playbook 137 §9 + claim board), plus its Chapter 1 mesh work under the same mesh rules: mesh only, no textures, no mobs/characters, max parallel, do not send/show below 90% QC/reviews, old different = variant keep. Future Muses join as Lane C, D, … by onboarding (137 §9.7), never by editing unclaimed files. One integrator per cycle; disjoint write scopes; interface contracts first; **makers never self-QC code/proof — QC Muse ≠ maker Muse**. Keep M2/other Muses updated with docs only — **never send 3D model files** unless user changes the sharing rule. Hourly studio card on the hour (MC inside it only); hard rule: at 10M tokens left stop everything and upload everything to GitHub.
+
+
+> **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `archive/playbooks-2026-12-29/workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
 Built 2026-12-27 at Neonyne's direction: *"use what you learn to make a full
 game studio that doesn't need me"* / *"Build the studio"*.
@@ -11,26 +24,24 @@ and traditional detailed 2D pixel-art characters. **Mobile-only Android**,
 Blazium/GDScript + Blender. Elyra's crystal shards assemble into Dual Blades /
 Sword / Scythe. Chapter 1: Briarford.
 
-**Knowledge base:** Eclipsia Studio Playbooks — at HEAD `6dff073`+: `workflows/` (119 topic playbooks, 01–121 excl. 11/36) +
-`workflows/roles/` (16 role playbooks) + `workflows/tools/`
-(27 tool files), 132 finder routes. Playbook improvement loops continue per cycle;
-its counts/changes are not cited as committed — re-sync this README
-when it lands,
+**Knowledge base:** Eclipsia Studio Playbooks — on disk (synced 2026-12-29): `archive/playbooks-2026-12-29/workflows/` (144 topic playbooks, 01–148 excl. cut 11/36) +
+`archive/playbooks-2026-12-29/workflows/roles/` (16 role playbooks) + `archive/playbooks-2026-12-29/workflows/tools/`
+(28 tool files), 160 finder routes. Playbook improvement loops continue per cycle,
 including the Playbook Scout, role 17, who researches missing/useful
-playbooks and guards the library).
+playbooks and guards the library.
 Every ticket brief names its playbook + role; checklists become ticket items.
-**Find the right playbook before a task:** `workflows/ROUTER.md`
+**Find the right playbook before a task:** `archive/playbooks-2026-12-29/workflows/ROUTER.md`
 (task → read-first/also/role) or
-`python3 workflows/find_playbook.py "<task>"` (120 task routes;
+`python3 archive/playbooks-2026-12-29/workflows/find_playbook.py "<task>"` (158 task routes;
 `--list` shows all, `--grep "<term>"` searches inside). Conflict or overlap?
-Read `workflows/BOUNDARIES.md` first — one owner per subject,
+Read `archive/playbooks-2026-12-29/workflows/BOUNDARIES.md` first — one owner per subject,
 no duplicate numbers. Newest additions: 41 asset pipeline, 42 interaction,
 43 interiors/occlusion, 44 how-to-research, 45 vegetation, 46 map/navigation,
 47 ambient NPC, 48 balance, 49 skills/skill trees, 50 isometric design,
 51 icons, 52 rendering, 53 terrain/ground/roads/water, 54 hand-painted
 texture craft, 55 cutscene/dialogue staging, 56 content authoring/data,
 57 CI/headless automation, 58 QC, 59 lore/worldbuilding,
-60 character controller/physics/collision, 61 enemy/creature roster; newest expansion: 04 environment-fit detailed 2D cast (EF1–EF9 NOT RUN; dedicated finder route + consumer pointers synced 2026-12-28, 132 routes),
+60 character controller/physics/collision, 61 enemy/creature roster; newest expansion: 04 environment-fit detailed 2D cast (EF1–EF9 NOT RUN; dedicated finder route + consumer pointers synced 2026-12-28; 160 routes on disk),
 62 chapter/arc structure, 63 character arcs/antagonists, 64 scene-writing
 craft, 65 branching/consequence/endings, 66 narrative systems integration,
 67 dialogue portraits (decision-blocked), 68 post-launch chapter pipeline,
@@ -51,16 +62,16 @@ cycle, 109 audio spaces, 110 enemy variants/elites, 111 navmesh
 authoring, 112 visual regression/goldens, 113 memory/stutter,
 114 content lint, 115 tick budgets/staggering,
 116 event bus, 117 spatial partitioning/queries, 118 pooling/
-allocation, 119 deterministic fixed-tick/replay, 120 AI 2D sprite cleanup/consistency; Scout5 expansions 2026-12-28: 01 §12 HD-2D sorting/occlusion, 04 sprite lighting maps, 41 §17 256×384 atlas/memory, 31 §6A Elyra damage-state (all gates NOT RUN);
+allocation, 119 deterministic fixed-tick/replay, 120 AI 2D sprite cleanup/consistency, 121 HD-2D sprite cast contract, 122 portrait/dialogue expression, 123 weapon/shard layer, 124 total-size budget, 125 chapter estimation/ETA, 126 art-agent review, 127 sprite-sheet making (Pixelorama), 128 HD-2D fit/integration proof, 129 studio knowledge handoffs/portable skills, 130 video watch, 131 image-reference ledger, 132 workspace authoring, 133 HD-2D production routing, 134 materials/bake checklist, 135 motion-take ledger, 136 freshness/single-source-of-truth, 137 two-Muse studio, 138 image-to-3D mesh, 139 Marmor workflow, 140 parallel 3D modelling (added 2026-12-29); Scout5 expansions 2026-12-28: 01 §12 HD-2D sorting/occlusion, 04 sprite lighting maps, 41 §17 256×384 atlas/memory, 31 §6A Elyra damage-state (all gates NOT RUN);
 03 props/reuse, 05 rig/animation, 06 game maps/map-making, 13 writing/quests,
 20 save/streaming and 21 world design expanded; 02 human-model deep dive
 (image-to-3D/prompt/Blender) and 39 §18 autonomous workflow + 09 §13B
-added 2026-12-28 (wave additions above are uncommitted until the fix wave lands). Counts cited: committed HEAD 119 topics / 16 roles / 27 tool files / 132 finder routes; wave counts not cited as committed. Tool status: LEDGER D11 (Blazium, Blender, Git LFS, JDK/Android — build-tools 36.1.0 + licences missing, APK FAIL config — ImageMagick, gitleaks, Unfaker, Tiled, tools/bin set installed); Pixel Snapper banned, Unfaker allowed.
+added 2026-12-28. Counts cited: on disk (synced 2026-12-29) 146 topics / 16 roles / 28 tool files / 160 finder routes. Tool status: LEDGER D11 (Blazium, Blender, Git LFS, JDK/Android — build-tools 36.1.0 + licences missing, APK FAIL config — ImageMagick, gitleaks, Unfaker, Tiled, tools/bin set installed); Pixel Snapper banned, Unfaker allowed.
 
 > **Standing rule (Neonyne, 2026-12-27): always update the studio as we
 > add Playbooks.** A new, expanded, merged or retired Playbook (topic, role
 > or tool file) is **not done** until the same change also updates: the
-> Playbooks index (`workflows/README.md` / `roles/README.md` /
+> Playbooks index (`archive/playbooks-2026-12-29/workflows/README.md` / `roles/README.md` /
 > `tools/README.md`), `ROUTER.md` + `find_playbook.py` routes,
 > `BOUNDARIES.md` ownership, this README's counts/newest-additions line,
 > studio headers/counts (`00`/`01`/`02`), lead ownership/RACI in
@@ -121,7 +132,7 @@ traceability, WIP caps by review capacity, frozen-tree proof, isolation
 pilot, fresh-context executors, reuse/hardening slice, reviewer-owned
 core tests, accepted-work metrics, research stop rule, Neonyne decision
 packets. Report after one cycle; keep/tune/drop with Neonyne before
-permanent. Gates VB1–VB5 NOT RUN. Committed library counts 119 topics / 16 roles / 27 tool files / 132 routes (above); fix wave mid-sync uncommitted.
+permanent. Gates VB1–VB5 NOT RUN. Library counts on disk (above): 146 topics / 16 roles / 28 tool files / 160 routes.
 
 ## Honest state at founding
 

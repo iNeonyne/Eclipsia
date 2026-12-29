@@ -1,5 +1,8 @@
 # Eclipsia — Whole-Game Non-Character Model Inventory (plan)
 
+> **HISTORY / SUPERSEDED (stale-info-audit banner 2026-12-30):** This document is from the Unity / 3D / HD-2D era and is **history/variant only — do not follow where it conflicts** with current truth: final game **2D high top-down, Cainos style anchor, Blazium + GDScript, Unity stopped** (Unity APK stopped by user 2026-12-29), whole-sprite chibi no parts/layers, A-114 one crystal blade, Chapter 1 NOT READY / Gate 1A 0/18. Current authority: `studio/HANDOFF-NEW-MUSE.md` → `studio/WORKFLOW-2026-12-29.md` → `studio/CURRENT.md` truth block. Nothing deleted; kept as variant/history.
+
+
 Status: **planning inventory only. No modelling done, nothing final.**
 Date: 2026-12-27. All existing and future items below are **candidates**
 candidate only; **no independent art-QC gate** — maker checks + Neonyne look/identity verdict (code that loads/places them gets independent code QC).

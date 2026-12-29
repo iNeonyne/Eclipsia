@@ -3,6 +3,11 @@
 > **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
 
 
+## 2026-12-29 — Story & roadmap review applied (user: "Review the story and the roadmap" / "You can change")
+- Workflow status STOPPED→RESUMED 23:06, Cainos combo downloaded state, Elyra variant 3 elegant pick, decision queue updated in `WORKFLOW-2026-12-29.md`; added §16 story/roadmap review: strengths, A-114/D4 blockers, content audit, reordered R0-R6 roadmap, ETA re-estimate (Ch.1 weeks, likely 2-3 months with verdict/device waits), decisions owed. Canon locks unchanged.
+- Supersession banners added to `ROADMAP-STYLE-ARENA-CH1-2026-12-29.md` (rigged parts/Spine/Addressables superseded), `CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md` §2 (HD-2D/isometric/shards superseded; audio+narrative valid), `GATE-MAP.md` (Blazium/Cainos current truth). History preserved below banners.
+- Deferred (cycle-1 conflict risk / canon): `CURRENT.md`, `03-ROADMAP-P0-P1.md`, story bible/canon edits — flagged in review, not edited. No commit/push/spend/delete. Gate 1A 0/18, device NOT RUN.
+
 ## 2026-12-28 — No borders, open soft gating (Neonyne, LEDGER D28; maker, QC owed)
 - **No borders:** traversal open, soft gating only (sealed gates = story locks on the interactable, quest machines refuse early/out-of-order beats, danger/band scaling). Border FAIL legs `GAP-BRIDGE-PLAIN`/`GAP-VISTA-FALLBACK` removed as G2/G10 border legs by design decision; vista fallback box reclassified **G3 collision debt** (authored COL/proxy owed, not passed); open-plain emptiness/finite edge = content debt, not a pass.
 - **Streaming scope:** proximity 155/225 m hysteresis, every non-dormant region load-eligible regardless of story flags (`ModelStreaming.streaming_eligible`); ch2 preload x=35 by design, resident cost under D27 guide WARN; PH-01 dormant duplicate sole exclusion (not a border).

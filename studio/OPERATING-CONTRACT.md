@@ -1,5 +1,18 @@
 # Eclipsia Studio Operating Contract
 
+> **Playbooks archived 2026-12-29 (user decision):** all playbooks preserved at `archive/playbooks-2026-12-29/workflows/` (152 numbered, 216 files total, manifest-verified). Archived playbooks are historical reference only, not active authority; `workflows/README.md` is now only a pointer stub. References below to archived paths are lookup-only.
+
+> **UNITY WORKFLOW TRUTH 2026-12-29 (user direction, supersedes stale HD-2D/Blazium-first wording below; history preserved, do not follow conflicts):** Eclipsia moves to **Unity** workflow now — proof slice first, then decision gate, no full migration before user look/feel verdict. Chapter 1 first, **grey, no textures, simple layout**, open isometric, mobile Android (POCO X6 Pro class). Art: **3D detailed anime**; 2D kept only for UI/portraits/textures. **Assets kept; Chapter 1 map deleted by user choice, no archive** — rebuild fresh simple in Unity, do not restore/copy old map as active. Characters/mobs: **simple 3D placeholders only; no mob/character 3D models until user says** (Mint CC0 bases are candidate bases only). **MC/Elyra updates only inside hourly studio update**, not separate updates. Gate 1A **0/18**, Chapter 1 **NOT READY**, strictly-final art **0**; device/FPS/touch/listening/playtest/look NOT RUN.
+>
+> **Clean Unity workflow:** read `archive/playbooks-2026-12-29/workflows/146-unity-unity7.md` first for any Unity task (finder: `python3 archive/playbooks-2026-12-29/workflows/find_playbook.py "unity addressables gltfast humanoid"`). Unity 6.7 LTS compatibility first; **Unity 7 beta feature only if proven better** than 6.7 in recorded test/device proof, labelled beta-risk, with fallback. C# clean structure, data/dialogue/story as text/JSON separate from code, pinned package versions + lockfile, one plugin at a time with proof + licence recorded. Day-1 free stack: URP, Input System, Cinemachine, Addressables, **glTFast (required: Unity cannot import GLB natively; M2 59 + Mint bases are GLB)**, uGUI/TextMeshPro, AI Navigation, Test Framework, Yarn Spinner, DOTween free; UniVRM/MToon only if VRM route (VRM 1.0 only). No paid plugin/purchase without approval.
+>
+> **Non-negotiables before first Unity build:** **Addressables remote catalog + content-state preservation set up before first build** or small updates never work; durable Android keystore decision; signing break vs Blazium debug APK noted. Small updates = Addressables (GitHub test channel; Play build later = Play Asset Delivery/In-App Updates, self-updater removed). **Humanoid** rig/retarget is the character win (Mint bases unrigged: rig → Humanoid Avatar → retarget proof or honest FAIL).
+>
+> **Proof tooling (adapted Danm72/ai-gamedev-kit ideas, MIT):** dev-only JSON **bridge** (`get_state`/real input/`screenshot`, localhost, stripped from release/Play), API lookup do-not-guess pinned to exact editor/package versions, **guard** hooks (`tools/unity_guard.py`), **process cap** (`tools/engine_slot.sh`), proof before done (player-camera screenshot at game size, test failed first or independent breaker). CLI stays backbone; Beckett/Unity MCP = live-debug extra only, tested on copy. Independent code QC, makers never self-QC; honest PASS/FAIL/NOT RUN; no push/APK/release without explicit approval for that release; no force-push; Pixel Snapper banned.
+>
+> **Multi-Muse lanes (user 2026-12-29: include M2 in Unity rewrite; set studio up for two or more Muses):** Lane A (this Muse) = integrator default + Unity proof/core/integration/QC coordination, MC candidate, keep other Muses updated. **M2 (Lane B) now also codes Unity C# in separate claimed files/systems** (Playbook 137 §9 + claim board), plus its Chapter 1 mesh work under the same mesh rules: mesh only, no textures, no mobs/characters, max parallel, do not send/show below 90% QC/reviews, old different = variant keep. Future Muses join as Lane C, D, … by onboarding (137 §9.7), never by editing unclaimed files. One integrator per cycle; disjoint write scopes; interface contracts first; **makers never self-QC code/proof — QC Muse ≠ maker Muse**. Keep M2/other Muses updated with docs only — **never send 3D model files** unless user changes the sharing rule. Hourly studio card on the hour (MC inside it only); hard rule: at 10M tokens left stop everything and upload everything to GitHub.
+
+
 **Version:** 1.0 · **Effective:** 2026-12-28 · **Owner:** Muse Studio Director
 
 This is the operational source of truth for agent workflow. It does not replace canon, GDDs or specialist technical specifications.
@@ -12,12 +25,12 @@ Apply this order, highest first:
 3. Confirmed canon and approved creative-direction records.
 4. Current project truth: `studio/CURRENT.md`, roadmap, gate evidence and decision ledger. These report state; they cannot silently amend canon.
 5. This contract and root `AGENTS.md`.
-6. The subject owner in `workflows/BOUNDARIES.md`, then its owning playbook and role guide.
+6. The subject owner in `archive/playbooks-2026-12-29/workflows/BOUNDARIES.md`, then its owning playbook and role guide.
 7. Supporting process docs, historical reports, research and agent assumptions.
 
 A newer user decision supersedes older contradictory project text. Record conflicts and update affected indexes/pointers in the same change; preserve historical evidence. If confirmed user decisions genuinely conflict without a clear recency/scope resolution, pause only that decision and continue unrelated work.
 
-**Current creative direction:** detailed HD-2D/isometric presentation: richly detailed 3D environments with traditional detailed 2D pixel-art characters. The full approved direction, audio policy and narrative mandate are recorded in `studio/CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md`. The current 3D town/engine foundation remains useful and is not discarded. Prototype character presentation, lighting, animation, rendering and Android performance before broad conversion. Older "3D characters" and "pure 2D world" wording is superseded as creative direction, not as evidence of what is currently implemented. Audio remains atmospheric/adaptive and text-only dialogue; do not introduce voice acting.
+**Current creative direction (2026-12-29):** 3D detailed anime, open isometric, Chapter 1 grey/no textures/simple layout, placeholders only; 2D UI/portraits/textures only. HD-2D wording below/elsewhere is historical where it conflicts. The full approved direction, audio policy and narrative mandate are recorded in `studio/CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md`. The current 3D town/engine foundation remains useful and is not discarded. Prototype character presentation, lighting, animation, rendering and Android performance before broad conversion. Older HD-2D sprite-cast and "pure 2D world" wording is superseded as creative direction, not as evidence of what is currently implemented. Audio remains atmospheric/adaptive and text-only dialogue; do not introduce voice acting.
 
 ## 2. Mission and autonomy
 
@@ -32,7 +45,7 @@ Use parallel specialists for genuinely independent scopes. Assign one owner per 
 1. **Orient:** read this contract, `AGENTS.md`, `studio/CURRENT.md`, active roadmap/gates/ledger, latest digest and affected canon.
 2. **Scope:** define the player-visible outcome, milestone, constraints, exclusions, risks and measurable acceptance criteria.
 3. **Research:** substantial/high-risk work benchmarks at least three relevant games or technical/art references, prefers primary sources, records citations and applicability, and ends in a decision, prototype or ticket. Small fixes do not need ceremony; avoid endless research.
-4. **Route:** use `workflows/ROUTER.md` and `workflows/find_playbook.py`; consult `BOUNDARIES.md`; name the owning playbook and role in substantive tickets. Read relevant skills before work.
+4. **Route:** use `archive/playbooks-2026-12-29/workflows/ROUTER.md` and `archive/playbooks-2026-12-29/workflows/find_playbook.py`; consult `BOUNDARIES.md`; name the owning playbook and role in substantive tickets. Read relevant skills before work.
 5. **Plan:** create dependency-aware tickets, one player-visible goal per ticket, disjoint ownership, test-first criteria, evidence requirements and rollback notes for risky work.
 6. **Build:** makers implement only assigned scope and attach reproducible evidence.
 7. **Verify:** independent QA reviews code, behavior, regressions, performance claims and integration. Maker checks are necessary, not approval. Art follows current art-QC policy and user taste/identity gates.
@@ -48,7 +61,7 @@ A ticket is not Done until integrated, criteria verified, evidence attached, req
 ## 5. Playbooks, roles and skills
 
 - The existing playbook library is the specialist knowledge base. Do not create duplicate generic guides.
-- Route with `workflows/ROUTER.md`; dynamic discovery uses `workflows/find_playbook.py`; ownership conflicts use `workflows/BOUNDARIES.md`.
+- Route with `archive/playbooks-2026-12-29/workflows/ROUTER.md`; dynamic discovery uses `archive/playbooks-2026-12-29/workflows/find_playbook.py`; ownership conflicts use `archive/playbooks-2026-12-29/workflows/BOUNDARIES.md`.
 - Expand/merge/retire a playbook only when duplication or a real coverage gap is proven. Preserve unique technical detail/history. Update index, router/finder, boundaries, role ownership, studio pointers and counts in the same change.
 - Skills are concise task-entry instructions that invoke playbooks/tools; playbooks remain detailed domain authority. No skill overrides canon, user direction, this contract or safety.
 - **Discover proactively:** when a task exposes a capability gap, Muse may search official documentation, reputable registries, GitHub and maintained upstream repositories for tools, libraries, engines, plugins, skills, command-line utilities and services. Compare viable options rather than defaulting to the first result.
@@ -74,7 +87,7 @@ Makers never solely approve their own code, gameplay, performance or proof claim
 
 - Android-first, story-driven dark-fantasy action RPG; Briarford/Chapter 1 is the active vertical-slice priority. Do not build later chapters ahead of current gates.
 - Preserve confirmed canon, mystery/reveal timing, character knowledge tiers, deaths, event order, colour laws and shard identity. Label material Confirmed, Working, Unresolved or Non-canon.
-- Approved visual target: HD-2D/isometric, detailed 3D environments + traditional detailed 2D pixel-art characters; cinematic hybrid lighting; rich terrain/weather/environmental interactions; adaptive VFX (spectacular for high-value moments, restrained/readable in ordinary combat). Prototype and budget for Android before broad implementation.
+- Approved visual target: 3D detailed anime isometric (Unity URP proof), grey Chapter 1 first; cinematic hybrid lighting; rich terrain/weather/environmental interactions; adaptive VFX (spectacular for high-value moments, restrained/readable in ordinary combat). Prototype and budget for Android before broad implementation.
 - Audio is atmospheric, adaptive and informative; crystal-shard sonic identity and corruption distinction matter. Dialogue stays text-only.
 - No placeholders counted as final. Preserve asset provenance/licences and candidate/final labels.
 - Use current Blazium/GDScript project configuration unless an evidence-backed technical decision authorizes change. Android performance and touch readability are hard constraints.

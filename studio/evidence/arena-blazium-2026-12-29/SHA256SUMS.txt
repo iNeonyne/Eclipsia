@@ -1,0 +1,1 @@
+4c0dc342814ebd3783b8f8b1ad8a011f337d64ff60bd898b6589320052f03714  Eclipsia-v0.1.0-arena-preview.1-android-debug.apk

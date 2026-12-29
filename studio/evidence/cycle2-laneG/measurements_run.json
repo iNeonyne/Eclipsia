@@ -1,0 +1,155 @@
+[
+ {
+  "file": "sfx_crystal_blade_assemble.wav",
+  "dur_s": 0.7,
+  "channels": 1,
+  "peak_dbfs": -4.0,
+  "rms_dbfs": -18.03,
+  "centroid_hz": 5056,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "sfx_crystal_blade_dissipate.wav",
+  "dur_s": 0.8,
+  "channels": 1,
+  "peak_dbfs": -7.0,
+  "rms_dbfs": -19.01,
+  "centroid_hz": 2580,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "sfx_crystal_blade_swing.wav",
+  "dur_s": 0.45,
+  "channels": 1,
+  "peak_dbfs": -4.0,
+  "rms_dbfs": -20.19,
+  "centroid_hz": 6782,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "sfx_telegraph_red_mob.wav",
+  "dur_s": 0.6,
+  "channels": 1,
+  "peak_dbfs": -3.0,
+  "rms_dbfs": -11.6,
+  "centroid_hz": 1342,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "sfx_telegraph_red_lock.wav",
+  "dur_s": 0.18,
+  "channels": 1,
+  "peak_dbfs": -3.0,
+  "rms_dbfs": -15.94,
+  "centroid_hz": 2016,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "sfx_ui_crystal_confirm.wav",
+  "dur_s": 0.4,
+  "channels": 1,
+  "peak_dbfs": -8.0,
+  "rms_dbfs": -21.26,
+  "centroid_hz": 3767,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "sfx_ui_crystal_cancel.wav",
+  "dur_s": 0.4,
+  "channels": 1,
+  "peak_dbfs": -8.0,
+  "rms_dbfs": -20.24,
+  "centroid_hz": 1679,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "sfx_quest_accept_chime.wav",
+  "dur_s": 1.1,
+  "channels": 1,
+  "peak_dbfs": -6.0,
+  "rms_dbfs": -17.73,
+  "centroid_hz": 2694,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "sfx_pickup_crystal_shard.wav",
+  "dur_s": 0.55,
+  "channels": 1,
+  "peak_dbfs": -7.0,
+  "rms_dbfs": -21.68,
+  "centroid_hz": 5699,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "sfx_crater_rumble_stinger.wav",
+  "dur_s": 1.6,
+  "channels": 1,
+  "peak_dbfs": -3.0,
+  "rms_dbfs": -14.13,
+  "centroid_hz": 389,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "sfx_step_ash_1.wav",
+  "dur_s": 0.22,
+  "channels": 1,
+  "peak_dbfs": -11.0,
+  "rms_dbfs": -27.57,
+  "centroid_hz": 3336,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "sfx_step_ash_2.wav",
+  "dur_s": 0.22,
+  "channels": 1,
+  "peak_dbfs": -11.0,
+  "rms_dbfs": -28.83,
+  "centroid_hz": 3129,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "sfx_step_ash_3.wav",
+  "dur_s": 0.22,
+  "channels": 1,
+  "peak_dbfs": -11.0,
+  "rms_dbfs": -29.38,
+  "centroid_hz": 3149,
+  "seam_absdiff": 0.0
+ },
+ {
+  "file": "amb_crater_wind_ash_loop.wav",
+  "dur_s": 16.0,
+  "channels": 2,
+  "peak_dbfs": -12.0,
+  "rms_dbfs": -24.96,
+  "centroid_hz": 1229,
+  "seam_absdiff": 0.00023
+ },
+ {
+  "file": "amb_briarford_dusk_loop.wav",
+  "dur_s": 16.0,
+  "channels": 2,
+  "peak_dbfs": -12.0,
+  "rms_dbfs": -29.06,
+  "centroid_hz": 1001,
+  "seam_absdiff": 0.00296
+ },
+ {
+  "file": "music_crater_explore_loop.wav",
+  "dur_s": 32.0,
+  "channels": 2,
+  "peak_dbfs": -5.0,
+  "rms_dbfs": -14.62,
+  "centroid_hz": 958,
+  "seam_absdiff": 6e-05
+ },
+ {
+  "file": "music_briarford_town_loop.wav",
+  "dur_s": 32.0,
+  "channels": 2,
+  "peak_dbfs": -5.0,
+  "rms_dbfs": -15.24,
+  "centroid_hz": 1395,
+  "seam_absdiff": 0.00039
+ }
+]

@@ -1,20 +1,114 @@
 # Eclipsia Studio — CURRENT (1 page, overwritten each cycle)
 
+<!-- eclipsia-2026-12-30-video-lessons -->
+> **VIDEO-LESSONS CONSOLIDATION 2026-12-30 (wins on conflict; full text WORKFLOW §6A + HANDOFF §17):** Ch.1 slice only + hook first 5 min + device-proof gate; 9-element style quantify measured vs Cainos (any FAIL/unmeasured = not sendable, user verdict final); perspective = high top-down front-face ratio, depth = Y-sort/foreground fade/parallax/value bands/contact shadow; picturesque vignettes on walked routes; landmarks at every route decision, loops/shortcuts/soft gates; story gameplay-first with visible carried consequences, core spine vs peripheral optional (peripheral never gates core), authored quests only (no filler); hit formula anticipation→contact→tiered impact bundle→recovery; TileMapLayer stack 32px anti-repeat; eased tweens (UI ignores time scale, rest values, killed on exit); shape language Elyra diamond/soft, Briarford rounded/warm, corruption sharp/fractured, RED telegraphs only; weapons later data-driven (Ch.1 one blade A-114); yt-dlp venv `~/workspace/tools/yt-dlp-venv` verified 2026.12.12 for user-video research. Chapter 1 NOT READY, Gate 1A 0/18, device/playtest NOT RUN.
+
+
+> **WEAPON RULING 2026-12-30 00:53 Asia/Damascus (user: "I want her to be able to make different weapons to use in fight but this for later" — wins on combat conflict):** **Chapter 1 A-114 unchanged: one crystal blade only**, shards attack-only, no idle crystals. **Later chapters: Elyra can make different weapons to fight with.** Dual/Sword/Scythe + any other forms parked (list not closed); design later as data-driven weapon-form system, **not Chapter 1 scope** — no form-switching/extra weapons/form UI in the slice.
+
+> **SCOPE LOCK 2026-12-30 00:29 Asia/Damascus (game-idea traps audit, user "Sure" — wins on scope conflict):** Too big YES (main risk) / too vague partly / too derivative some / too personal no / too late no. **Chapter 1 playable slice only** until Gate 1A re-proof; cut/park non-serving work (Ch.2–12 production, Dual/Sword/Scythe forms, 3D/Unity revival, mass production ahead of proof) — parked = variant/history, **no deletions**. Hook = first 5 minutes on phone: fluid Elyra, one crystal blade from shards (A-114), RED telegraph dodge, one personhood/ordinary-life beat, clear objective. **Device proof gate closed until POCO proof** — no scale-up, no "playable" claim; headless PASS = logic only. Full audit `WORKFLOW-2026-12-29.md` §1A.
+
+
+> **TRUTH BLOCK 2026-12-30 00:09 Asia/Damascus (stale-info-audit fix — wins on conflict; older blocks below are history, do not follow conflicts):** Final game is **2D high top-down** (high-angle three-quarter, Y-sort), **Cainos Pixel Art Top Down – Basic is the approved style anchor** (exact hexes in `studio/evidence/cainos-style-sheet/CAINOS-STYLE-SHEET.md`; raw store PNGs never in public repo). Engine **Blazium (Godot fork) + GDScript**, Android/POCO X6 Pro class. **Unity stopped** — Unity APK work stopped by user 2026-12-29 ("Stop apk on unity"); Unity/HD-2D/3D-detailed-anime/isometric/rigged-parts work is proof/variant/history only, do not restart unless user reverses. Elyra/cast/mobs: **whole-sprite chibi, no parts/layers**, 8 directions, 1px outline at game size; variant 3 elegant picked, centre panels/triangle removed entirely 2026-12-30 (user "No remove it"), open-gap cleaned keyframe QC84 candidate awaiting verdict before 8-dir set; Spriterrific forgotten do not use; device/look/audio deferred to wake. **A-114:** one crystal blade Ch.1, shards attack-only, no idle crystals. **Chapter 1 NOT READY, Gate 1A 0/18, strictly-final art 0, nothing 100% done; device/FPS/touch/playtest/listening NOT RUN.** Cadence: **full report every 3h, GitHub upload every 1h** (merge remote, everything incl. deletions except raw store PNGs/secrets/workflow-scope file; no force-push, no spam between reports). Makers never self-QC; candidate != done; Pixel Snapper banned; hard rule stop+upload at 10M tokens left.
+
+> **RESUME CYCLE 1 2026-12-29 23:06 (user: device later, "3 sure" resume):** New workflow `WORKFLOW-2026-12-29.md` + autonomous-game-dev/skill-gap-audit. Cainos Basic approved Briarford base; free combo downloaded to ~/workspace/assets-library/; Elyra Cainos variant 3 elegant picked, cleaned keyframe candidate, verdict owed before 8-dir. A-114 RULED: one crystal blade Ch.1, shards attack-only, Dual/Sword/Scythe later, no idle crystals. Lanes A town proof / B telegraph / B2 blade / C story / D settlement / F art candidates done; independent QC E: structural PASSes, defects named, **Gate 1A still 0/18, Chapter 1 NOT READY, final art 0, device/FPS/touch/playtest/look NOT RUN (device deferred by user)**. Evidence: studio/evidence/resume-cycle1-lane*/. No publish/push/spend/commit. Older blocks below are history where they conflict with workflow/canon above.
+
+> **Playbooks archived 2026-12-29 (user decision):** all playbooks preserved at `archive/playbooks-2026-12-29/workflows/` (152 numbered, 216 files total, manifest-verified). Archived playbooks are historical reference only, not active authority; `workflows/README.md` is now only a pointer stub. References below to archived paths are lookup-only.
+
+> **STYLE TRUTH 2026-12-29 16:36-16:41 (user: "100% this style", environment pretty, camera "Use it", character scale "Copy his" — supersedes 3D-detailed-anime / isometric / grey-no-texture / 3D-placeholder wording wherever it conflicts; history preserved below, do not follow conflicts):** High-angle **three-quarter top-down** orthographic camera, tilted ground **~50-60° pitch**, upright characters, follow+lookahead, elliptical ground rings/telegraphs (not pure overhead, not classic isometric diamond). **Character scale copy reference: ~150 px tall at 720p, numbered test 140/150/170 in arena slice, user picks readability** (supersedes 170-190 recommendation). **2D characters/mobs as rigged sprite parts** (paper-doll bones + procedural cloak/scarf/hair/halo springs; not frame sheets, not 3D models): **5 authored directions S/SE/E/NE/N + mirror = 8 played**, continuous movement + lean/lag, **not 32** unless slice evidence + user re-decides. Elyra locked design (149, sheet `workspace/user/files/1000536770_21_pels.png` cell 1): symmetric both hip cutouts/thigh boots/arm bands, complete thin gold halo diamond top, strong gold, purple major scarf+cloak lining, centre panel, open back **no spine cores**, no floating crystals idle, no weapon base (daggers parked separate). **Pretty 2D environment with depth, no 3D buildings** (150): painted chunks+autotile+path ribbons, scatter flowers/grass, layered tree/building/prop cutouts base+roof/canopy fade, fog/parallax/foreground. **Fluid combat VFX** (151): continuous slash arcs, ellipse rings, **RED telegraphs only**, dash afterimages, hitstop/shake, density budgeted (impact, not effects reel). Route B 2.5D ground plane + yaw-billboard sprites recommended, Route A pure-2D Y-sort fallback same art/rig, Route C true-3D skeleton not base (152). **Arena proof gate before full rewrite/Chapter 1 scale-up** (152 §4 + `studio/ROADMAP-STYLE-ARENA-CH1-2026-12-29.md`): Elyra rig + pretty arena + dummy mob/RED telegraph + APK on POCO FPS/touch/thermal + independent QC + user look/feel verdict = route/engine decision. Chapter 1 **NOT READY**, Gate 1A **0/18**, strictly-final art **0**, candidate != done. M2: no Unity install there; mesh work parked/variants (no 3D buildings in this style), code-spec/QC + 2D environment/rig support only as claimed; anything can move between Muses if current/version-noted. No push/APK publish without explicit approval; no force-push; Pixel Snapper banned; makers never self-QC; hard rule stop+upload at 10M tokens left (135M at 2026-12-29 16:00).
+>
+> Roadmap candidate: `studio/ROADMAP-STYLE-ARENA-CH1-2026-12-29.md`. Playbooks 149-152. Older blocks below timestamped history; style truth wins on conflict.
+
+> **STUDIO REVIEW 2026-12-29 (Unity move, docs only):** Chapter 1 NOT READY, Gate 1A 0/18, final art 0. Ready for proof slice only after G0 editor verified (install/login/headless/Android NOT RUN/pending); not ready for full migration. Map deleted no archive, assets kept, rebuild fresh simple grey. Dirty tree at review: main HEAD 1feeca80, 0 ahead/38 behind origin/main, 1,798 entries — no plain pull/rebase/push, no force-push, checkpoint decision owed (options in `studio/evidence/unity-studio-review-2026-12-29/README.md`). M2 docs update prepared, delivery NOT RUN. MC hourly-only. Older truth blocks below are timestamped history; Unity truth block wins on conflict.
+
+
+> **UNITY WORKFLOW TRUTH 2026-12-29 (user direction, supersedes stale HD-2D/Blazium-first wording below; history preserved, do not follow conflicts):** Eclipsia moves to **Unity** workflow now — proof slice first, then decision gate, no full migration before user look/feel verdict. Chapter 1 first, **grey, no textures, simple layout**, open isometric, mobile Android (POCO X6 Pro class). Art: **3D detailed anime**; 2D kept only for UI/portraits/textures. **Assets kept; Chapter 1 map deleted by user choice, no archive** — rebuild fresh simple in Unity, do not restore/copy old map as active. Characters/mobs: **simple 3D placeholders only; no mob/character 3D models until user says** (Mint CC0 bases are candidate bases only). **MC/Elyra updates only inside hourly studio update**, not separate updates. Gate 1A **0/18**, Chapter 1 **NOT READY**, strictly-final art **0**; device/FPS/touch/listening/playtest/look NOT RUN.
+>
+> **Clean Unity workflow:** read `workflows/146-unity-unity7.md` first for any Unity task (finder: `python3 workflows/find_playbook.py "unity addressables gltfast humanoid"`). Unity 6.7 LTS compatibility first; **Unity 7 beta feature only if proven better** than 6.7 in recorded test/device proof, labelled beta-risk, with fallback. C# clean structure, data/dialogue/story as text/JSON separate from code, pinned package versions + lockfile, one plugin at a time with proof + licence recorded. Day-1 free stack: URP, Input System, Cinemachine, Addressables, **glTFast (required: Unity cannot import GLB natively; M2 59 + Mint bases are GLB)**, uGUI/TextMeshPro, AI Navigation, Test Framework, Yarn Spinner, DOTween free; UniVRM/MToon only if VRM route (VRM 1.0 only). No paid plugin/purchase without approval. Easy-life setup before proof (Playbook 146 §6G): naming rules, shared grey palette, POCO touch spec, performance budget (30 FPS floor, draws/tris/memory reported), Yarn dialogue format with localisation IDs, licence ledger per plugin/asset, keystore/update-signing backup verified, screenshot comparison same angles numbered.
+>
+> **Non-negotiables before first Unity build:** **Addressables remote catalog + content-state preservation set up before first build** or small updates never work; durable Android keystore decision; signing break vs Blazium debug APK noted. Small updates = Addressables (GitHub test channel; Play build later = Play Asset Delivery/In-App Updates, self-updater removed). **Humanoid** rig/retarget is the character win (Mint bases unrigged: rig → Humanoid Avatar → retarget proof or honest FAIL).
+>
+> **Proof tooling (adapted Danm72/ai-gamedev-kit ideas, MIT):** dev-only JSON **bridge** (`get_state`/real input/`screenshot`, localhost, stripped from release/Play), API lookup do-not-guess pinned to exact editor/package versions, **guard** hooks (`tools/unity_guard.py`), **process cap** (`tools/engine_slot.sh`), proof before done (player-camera screenshot at game size, test failed first or independent breaker). CLI stays backbone; Beckett/Unity MCP = live-debug extra only, tested on copy. Independent code QC, makers never self-QC; honest PASS/FAIL/NOT RUN; no push/APK/release without explicit approval for that release; no force-push; Pixel Snapper banned.
+>
+> **Multi-Muse lanes (user 2026-12-29: include M2 in Unity rewrite; set studio up for two or more Muses):** Lane A (this Muse) = integrator default + Unity proof/core/integration/QC coordination, MC candidate, keep other Muses updated. **M2 (Lane B) now also codes Unity C# in separate claimed files/systems** (Playbook 137 §9 + claim board), plus its Chapter 1 mesh work under the same mesh rules: mesh only, no textures, no mobs/characters, max parallel, do not send/show below 90% QC/reviews, old different = variant keep. Future Muses join as Lane C, D, … by onboarding (137 §9.7), never by editing unclaimed files. One integrator per cycle; disjoint write scopes; interface contracts first; **makers never self-QC code/proof — QC Muse ≠ maker Muse**. Keep M2/other Muses updated with docs only — **never send 3D model files** unless user changes the sharing rule. Hourly studio card on the hour (MC inside it only); hard rule: at 10M tokens left stop everything and upload everything to GitHub.
+>
+
 > **Crystal companion/shards DITCHED/PAUSED for now (Neonyne, 2026-12-28, cycle 14, LEDGER D24):** no floating crystals in Elyra idle design (idle crystal expectation **0**); the 6 faceted white variant-B proposal is **ditched/paused, not a lock**. Existing candidates with floating idle crystals are **non-conforming** for idle — rebuild owed, none final/integrated. **Weapon-form implications OPEN user decision:** Dual/Sword/Scythe shard assembly (keep / redesign / replace) is undecided; combat is **not redesigned** by this update and existing shard code stands as-is pending that decision, not as endorsed final design. `workflows/` sync owed (not edited by this lane).
 
-> Updated 2026-12-28, roadmap sync cycle 19 (cycle-18 lanes synced:
-> **D28 no borders/open soft gating** applied maker-only;
-> **residency adoption EXECUTED** cast+Elyra-body, flag on, audit
-> still **FAIL** (duplicate 12.54 MiB, static 731.23 WARN vs ~512
-> guide), G6 NOT PASS; **Elyra colour+layers MERGED candidate**
-> validator PASS, look NOT RUN, not integrated; **Millow/Ford
-> 8-dir idle+talk candidates** PASS as candidate / validator FAIL
-> inherited, look/integration NOT RUN; **cast enemy fix** 0
-> per-file FAILs/448, batch FAIL death-subset rule only;
-> push-prep **BLOCKED** (live tree, regenerate after freeze; push
-> go zero-assets given, not executed by this lane); see §Cycle 18
-> below; decision pack `DECISION-PACK-CYCLE19-2026-12-28.md`
-> supersedes cycle-17 pack; zero assets pushed by this lane).
+> Updated 2026-12-29, doc/count sync (docs + validator only; no
+> push/APK): Playbook inventory verified on disk **146 topics**
+> (01–148 excl. cut 11/36; 138 image-to-3D mesh, 139 Marmor
+> workflow, 140 parallel 3D modelling, 141 texture making,
+> 142 anime hair mesh, 143 anime face mesh, 144 character
+> rigs & bones added 2026-12-29;
+> 141–143 review/fix loop 2026-12-29: 3D detailed anime
+> supersession, hair/face FAIL state, no-weapons parked) / 16
+> roles / 28 tool files / **160 finder routes**, 0 missing
+> targets. `workflows/*.md` totals 147 files = 142 numeric topics
+> + 5 non-topic files (AUDIT-2026-12-27, BOUNDARIES, README,
+> ROUTER, eclipsia-roadmap-draft) — 143 is a file count, not a
+> topic count. Earlier dated validator bullets below were run on
+> the then-current 135-topic/149-route inventory; their counts
+> were updated to the current inventory by this sync, verdicts
+> unchanged. Latest code proof: A-102 frozen-window suite maker
+> **PASS 732 tests / 45,856 asserts / 0 failing**
+> (`evidence/a102-suite-freeze-2026-12-29/`; independent QC
+> **NOT RUN/owed**, Orphaned Objects 11,057 leak leg open, not a
+> frozen-tree/Q-1 claim) and residency LRU-bound targeted maker
+> **PASS 30/357** (`evidence/residency-lru-bound-2026-12-29/`;
+> independent QC NOT RUN). No criterion verdict changes:
+> **Gate 1A 0/18 (0/11 G + 0/7 P), Chapter 1 NOT READY**,
+> strictly-final art 0; human/device/listening/playtest/look/
+> frozen-tree NOT RUN.
+> Updated 2026-12-29, non-art full-suite sync
+> (CURRENT/STATUS/roadmap only; no art/code/assets edited, no
+> push/APK): full Autowork suite **PASS 722 tests / 45,697
+> asserts / 0 failing**, independent QC **PASS**, studio
+> validator **PASS** exit 0 (139/16/28, 160 routes, 0 missing;
+> rerun by this sync lane) — see Headline bullet. Supersedes
+> the earlier 2026-12-29 full-suite NOT RUN/OOM verdicts below
+> as current state (kept as history). No criterion verdict
+> changes: **Gate 1A 0/18 (0/11 G + 0/7 P), Chapter 1 NOT
+> READY**, strictly-final art 0; human/device/listening/look/
+> frozen-tree NOT RUN.
+> Previous update 2026-12-29, non-art Gate1A-proof/chunk-guard sync
+> (CURRENT/STATUS/roadmap only; no art/code/assets edited, no
+> push/APK): Gate 1A route proof **PASS 46/46** maker + independent
+> QC rerun PASS, chunk activation delta guard **PASS 9/68** after
+> QC fixes, studio validator **PASS** exit 0 — see Headline bullet
+> + §Non-art 2026-12-29. No criterion verdict changes: **Gate 1A
+> 0/18 (0/11 G + 0/7 P), Chapter 1 NOT READY**; human/device/
+> listening/look/frozen/full-suite NOT RUN.
+> Previous update 2026-12-29, non-art A-107 doc sync (CURRENT/GATE-MAP only;
+> no art/code/assets edited, no revert/commit/push): headline
+> restated as **Gate 1A 0/18 criteria** (= 0/11 G1A-G + 0/7 G1A-P;
+> sub-gates 0/2), **Chapter 1 NOT READY**; MC placeholder direction
+> below; `doc06` pointer fixed in GATE-MAP to
+> `docs/docs/06_ROADMAP_AND_ACCEPTANCE.md` §5. No criterion verdict
+> changes; device/listening/playtest/look/full-suite NOT RUN.
+> Previous update 2026-12-29, non-art sync (lazybind/atlas-code maker +
+> independent non-art QC + import-before-autotest enforcement;
+> art cycles after cycle 20 **not synced by this lane** — see
+> §Non-art 2026-12-29 below; evidence
+> `evidence/lazybind-atlas-code-2026-12-29/`,
+> `evidence/qc-nonart-2026-12-29/`,
+> `evidence/import-before-autotest-2026-12-29/`; no art edited,
+> no push, no APK). Previous update: 2026-12-28, roadmap sync
+> cycle 20 (cycle-19+20 lanes
+> synced: cast **integrated cycle19** (Millow/Ford + enemy fix,
+> verify PASS, QC19 checks 0 fails; artist re-review candidate
+> PASS/conditional, final FAIL); **residency audit 15/15 hard
+> PASS** cycle20 frozen-window (duplicate 12.54→1.29 MiB fixed,
+> static 947.98 WARN vs ~512 guide, S2 163.47), **G6 still NOT
+> PASS**; Millow/Ford validator **PASS both** cycle20 candidate
+> (integration NOT RUN); Elyra 8-dir idle/walk/attack/hurt +
+> portraits/weapon **candidates** validator PASS, look NOT RUN,
+> not integrated/final; town/EF9 recapture PASS 42/42, look NOT
+> RUN; systems/audio/UI targeted PASS, full suite **INCOMPLETE**
+> (900 s timeout, 0 assert fails partial); `test_npc_lazybind`
+> **FAIL**; see §Cycle 19-20 below; handoff
+> `handoffs/2026-12-28-cycle20-roadmap-sync.md`; studio md only,
+> no git/workflows by this lane).
 > This page
 > is the only current-state summary; history in `CHANGELOG.md`, gate
 > mapping in `GATE-MAP.md`, metrics/decisions in `LEDGER.md`, cycle-2
@@ -23,10 +117,47 @@
 > "Chapter 1 ready".
 
 ## Headline
-- **Chapter 1: NOT READY. Gate 1A: 0/2 (0/11 G1A-G, 0/7 G1A-P PASS).**
+- **Chapter 1: NOT READY. Gate 1A: 0/18 criteria PASS (0/11 G1A-G + 0/7 G1A-P; sub-gates 0/2).**
+- **MC (Elyra) placeholder direction:** Elyra remains **placeholder/candidate only** — not integrated as final, **strictly-final art 0**, Neonyne look/identity verdict **NOT RUN**. Placeholder is allowed for G1A-G only when labelled + inventoried (criteria of record `docs/docs/06_ROADMAP_AND_ACCEPTANCE.md` §5); placeholder-zero is a G1A-P requirement and currently **FAIL**. No candidate/keyframe cycle is presented as done or as art progress by this non-art sync; art cycles after cycle 20 remain not synced here.
+- **Full Autowork suite PASS 2026-12-29 (independent QC PASS):**
+  **722 tests / 45,697 asserts / 0 failing**; studio validator
+  **PASS** exit 0 (`tools/studio/validate_studio.py`, 146 topics
+  / 16 roles / 28 tool files, 160 routes, 0 missing; rerun by
+  this sync lane). Supersedes earlier 2026-12-29 full-suite
+  NOT RUN (OOM-killed QC attempt, exit 137) and cycle-20
+  INCOMPLETE as the current full-suite verdict. **No gate
+  criterion passes by this: Gate 1A still 0/18 (0/11 G + 0/7 P),
+  Chapter 1 NOT READY, strictly-final art 0, G6 NOT PASS;
+  human/device/FPS/touch, listening, look, frozen-tree rerun
+  NOT RUN.**
+- **Non-art 2026-12-29 (maker + independent QC PASS targeted, moving tree):** `test_npc_lazybind_cycle4` FAIL **fixed, PASS 4/83** (headless `--import` generated the 13 missing split-page `.ctex`; pins to 5 named NPCs, far 60.000 MiB/10 → plaza 127.500/184; QC PASS exact); `test_cast8_01_enemy_sprite` PASS 15/464; `page_split.py` quantized-alpha guard **PASS** (16/16, real tree refuses 24 quantized sources, writes nothing) — shipped atlas alpha still **FAIL**, alpha-exact art rebuild owed; systems hardening **PASS** (8 tests; QC combined targeted 27/578/0); Playbook validator **PASS** (139/16/28, 160 routes, finder 53 OK). **Import-before-autotest now enforced** in `game/tools/run_blazium.sh` + `proof_ladder.sh` (stub tests 7/7 PASS, independent QC PASS `evidence/qc-import-before-autotest-2026-12-29/`; real-tree import/full suite NOT RUN). Full Autowork suite then **NOT RUN** (QC attempt OOM-killed exit 137, 0 FAIL lines before kill), since **PASS 722/45,697/0 + QC PASS** (bullet above); device/listening/playtest/look NOT RUN; **G6 NOT PASS**.
+- **Gate 1A route proof + chunk delta guard — independent QC PASS
+  2026-12-29 (moving tree, HEAD `1feeca80` + uncommitted lanes;
+  evidence `evidence/gate1a-route-proof-2026-12-29/`,
+  `evidence/qc-chunk-delta-gate1a-2026-12-29/`):** `run_blazium.sh
+  gate1a` (import first, isolated save prefix) **PASS 46/46 checks,
+  exit 0, 0 FAIL/SCRIPT ERROR** on maker run 6 and QC rerun
+  (identical numbers): boss killed in-route input-only (TTK 22.8 s,
+  42 hits, phases [1,2,3], HP 100→34, no top-up/teleport/direct
+  damage), fresh-save claim/autosave/reload PASS, Ford-before-Millow
+  branch + cart-early refusal/cart-after-both PASS, chapter 2
+  reached; baseline playthrough PASS 35/35. Chunk activation delta
+  guard (20 §10.4) **PASS**: no activation/show/enable with deltas
+  pending (incl. cache hits, tick, threaded, `already_active`);
+  QC found+fixed 3 residual holes (tick never prompted for deltas,
+  threaded stale node simulating, `already_active` exemption);
+  guard suite **PASS 9/68/0**, regressions streaming_lane 10/113,
+  systems_cycle2 8/90, ch1_playthrough 3/41. Open flagged: auto-mode
+  cache-hit re-instantiation hole (fails closed), resident
+  `auto=false` activation semantics (design call). Studio validator
+  **PASS** exit 0 (139/16/28, 160 routes, 0 missing). **No gate
+  criterion passes by this: Gate 1A still 0/18 (0/11 G + 0/7 P),
+  Chapter 1 NOT READY; human fresh-save/marker-off, device/FPS/
+  touch, listening, look, frozen-tree rerun NOT RUN; full suite
+  NOT RUN at that lane, since PASS 722/45,697/0 (bullet above).**
 - **No borders — open soft gating (D28, Neonyne cycle18):** traversal open, soft gating only (story locks/quest refusal/band scaling); border FAIL legs removed as G2/G10 legs (vista fallback = G3 debt); streaming proximity-only, non-dormant eligible regardless of story flags. G2/G3/G9/G10 stay NOT PASS; evidence `evidence/gate-softgate-cycle18/`, test PASS 4/45 headless maker, QC owed.
-- **Residency adoption EXECUTED cycle18** (`evidence/residency-adopt-cycle18/`): cast+Elyra-body scope, 88 PNG+46 .tres split pages placed, loaders rewired, flag `DEFAULT_ENABLED=true`, targeted suites PASS maker; audit **14/15 hard PASS, guide 3/5, overall FAIL** (duplicate waste 12.54 MiB FAIL, static worst 731.23 MiB WARN vs D27 ~512 guide, S2 163.47 within guide); **G6 NOT PASS**, independent QC/device/full suite NOT RUN. Baked shards export-excluded, retire/keep owed.
-- **Elyra merge + cast candidates cycle18, none integrated/final:** colour+layers merged candidate validator PASS (128-colour palette, detailed 9-orb spine restored, cyan bar rejected; `evidence/elyra-merge-cycle18/`), look/registration-unification NOT RUN/owed; Millow/Ford 80+80-frame 8-dir idle+talk candidates from existing authored masters, validator FAIL inherited semi-transparent/batch classes (`evidence/cast-millow-ford-cycle18/`); enemy cast fix 448 frames 0 per-file FAILs, batch FAIL death 8-dir subset rule only, independent validator NOT RUN (`evidence/cast-fix-cycle18/`).
+- **Residency: adoption EXECUTED cycle18, duplicate FIXED cycle20** (`evidence/residency-gate-cycle20/`): audit **15/15 hard PASS exit 0** frozen-window, guide 3/5, duplicate 12.54→**1.29 MiB PASS**, static worst 947.98 MiB WARN vs D27 ~512 guide (120 split pages after cycle19 cast integration), S2 163.47 within guide, runtime credit PASS arithmetic; **G6 still NOT PASS** (Q-1 frozen truth ladder/FPS/device NOT RUN/owed; `test_npc_lazybind_cycle4` FAIL at cycle20, fixed PASS 2026-12-29 — §Non-art). Baked shards export-excluded, retire/keep owed.
+- **Cast integrated cycle19, Elyra still candidate-only:** Millow/Ford + enemy-fix split pages integrated (verify PASS 0 fails, QC19 0 fails, artist candidate PASS/conditional, final FAIL); cycle20 Millow/Ford hard-alpha candidate validator **PASS both ids**, integration NOT RUN; enemy death contract structural PASS 8/8, **atlas-alpha FAIL** (quantized alpha) + older 4 sets art FAIL. Elyra cycle20 8-dir idle/walk/attack/hurt (176 composites, validator PASS master+cell) + portraits/dual-dagger candidates, look NOT RUN, **not integrated, strictly-final art 0**.
 - **RAM/budget (D27): NO hard RAM cap — target 12 GB RAM class first, do not use it all, leave headroom; resident sprites ~512 MiB guide / full game ~1.5–2 GB guide (guides, not hard gates); optimize/stream still required.**
 - Locks (Neonyne): **HD-2D** — detailed 2D cast **256×384 runtime cell (master sprites 512×768 authored in the 256×384 cell, D23), 8-dir
   guaranteed / 16-dir stretch**, isometric 3D town, **mobile-only
@@ -47,11 +178,9 @@
   **QC15 FAIL** idle tear → idlefix; **QC16 FAIL minor** audio
   "zero endpoints" wording, substantive cycle-16 claims PASS exact;
   **QC17 FAIL as stated** integration-prep claims, manifest PASS).
-- Library: committed HEAD counts **119 topics / 16 roles / 27 tool
-  files / 132 finder routes**. A parallel `workflows/` fix wave is
-  mid-sync in the working tree (uncommitted, excluded from the
-  cycle-2 commit); its counts are not cited as committed. B-pilot
-  VB1–VB5 NOT RUN.
+- Library: on-disk counts (synced 2026-12-29) **146 topics
+  (01–148 excl. cut 11/36) / 16 roles / 28 tool files / 160 finder
+  routes**. B-pilot VB1–VB5 NOT RUN.
 
 ## Cycle 1+2 proof (honest; evidence `studio/evidence/*-2026-12-28/`, `*-cycle2/`)
 - **Full Autowork PASS (cycle 2, after integrator wiring): 520 tests /
@@ -550,35 +679,175 @@
   device/listening/playtest/look NOT RUN.** Pack:
   `DECISION-PACK-CYCLE19-2026-12-28.md`. `workflows/` sync owed.
 
+## Cycle 19-20 lanes (synced cycle 20; moving tree, maker, QC owed)
+- **Cast integration cycle19** (`evidence/cast-integrate-cycle19/`):
+  Millow/Ford cast8dir + enemy core/split pages placed, verify
+  **PASS 0 fails** (40 anims/set, split cells pixel-identical,
+  import uids unique); split pages 88→120. Independent QC19
+  (`evidence/qc-cycle19/`) checks **fails=0** (softgate, cast-fix
+  448, Millow/Ford integrated byte-identical, Elyra merge palette/
+  reconstruction; Elyra not integrated). Artist re-review
+  (`evidence/artist-cycle19/`): Elyra merge static/portraits
+  candidate PASS, idle/walk palette-propagation only; Millow/Ford
+  CONDITIONAL PASS front dirs, validator FAIL then; enemy fix
+  candidate PASS full-batch validator x4; **final FAIL all**,
+  look NOT RUN. Push snapshot cycle19 (`evidence/push-cycle19/`):
+  581 stable-include, 10 hold paths, counts point-in-time only —
+  regenerate after freeze; no push claimed by this sync.
+- **Residency/Gate cycle20** (`evidence/residency-gate-cycle20/`):
+  duplicate fixed zero-pixel (walk f3 aliases f1, export-exclude
+  30 copies), audit **15/15 hard PASS** frozen-window (input
+  manifest identical before/after; not whole-repo freeze/Q-1),
+  guide 3/5, duplicate 1.29 MiB, static 947.98 WARN, S2 163.47.
+  Targeted PASS dup 3/158, adopt 4/38, cast-residency 9/51,
+  softgate 4/45; **`test_npc_lazybind_cycle4` FAIL** (4 tests,
+  pre-existing proof FAIL as stated). **Gate 1A 0/2 (0/11, 0/7),
+  G6 NOT PASS**, device/FPS/full suite/QC NOT RUN.
+- **Cast cycle20** (`evidence/cast-cycle20/`): Millow/Ford
+  hard-alpha + feet-368 candidate, talk contract accepts front-arc
+  subset or full 8-dir (validator tests 30 OK maker), validator
+  **PASS both ids** (WARNs only); integration/look/device NOT RUN.
+  Enemy death structural PASS 8/8; **FAIL atlas-alpha** (256-colour
+  quantization alpha 254/stray, all sets — rebuild alpha-exact
+  owed) and **FAIL older 4 sets** (remnant_soldier/husk_runner/
+  grave_mite/banner_warden death fade/shadow/semi). Gaps audit
+  PASS: villager sprites, boss-phase dirs, damage overlays
+  FAIL/not delivered (look/canon gates).
+- **Elyra cycle20 candidates** (`evidence/elyra-cycle20/`,
+  `evidence/portrait-weapon-cycle20/`): 8-dir idle32/walk64/
+  attack48/hurt32, 512 master + 256 cell, layers, 128-colour
+  palette, 0 off-palette/semi, blue spine back-only, 0 idle
+  crystals; validator **PASS all** master+cell (duplicate-frame
+  WARNs). Portraits 8-expression android-to-human + per-dagger
+  23-frame weapon timeline candidates. Limits: diagonal/transform-
+  derived, procedural attack/hurt, heuristic layers, single-dir
+  weapon; look/integration/device/builder-QC NOT RUN, not final.
+- **Town/EF9 + systems cycle20** (`evidence/town-cycle20/`,
+  `evidence/systems-cycle20/`): recapture **PASS 42/42**, sheets
+  4/4, HD-2D fit PASS (envfit 11/156), D28 proofs PASS; EF9 look/
+  device NOT RUN, no H lock. Audio dispatch audit PASS (82 events,
+  0 unknown), sanctuary/town cues + UiKit routing + touch floors
+  fixed headless, targeted/regressions PASS; full suite
+  **INCOMPLETE** 900 s timeout (0 assert fails/0 SCRIPT ERROR
+  partial, split-asset .ctex load FAILs — import + quiet rerun
+  owed); listening/device/playtest NOT RUN.
+- **Gate 1A still 0/2, Chapter 1 NOT READY, strictly-final art 0;
+  device/listening/playtest/look NOT RUN.** `workflows/` sync owed.
+
+## Non-art 2026-12-29 (maker + independent QC; moving tree, HEAD `1feeca80`)
+- **Lazybind fixed** (`evidence/lazybind-atlas-code-2026-12-29/`,
+  QC `evidence/qc-nonart-2026-12-29/` **PASS**): cycle-20 FAIL
+  root cause was 13 cycle-19 split pages never imported (missing
+  `.ctex`) + stale pins. Headless `--import` PASS exit 0, 0
+  missing split `.ctex` (120 PNGs, QC-checked), 14 `.import`
+  sidecars uid-only diffs, no PNG touched. Pins: NAMED =
+  alba/nia/maren/millow_repairer/ford_trader, 10 pages / 60.0 MiB
+  (QC: faithful to `npc_sprite_layer.gd` SPECS design, not
+  weakened; making Millow/Ford lazy is a design ticket).
+  `test_npc_lazybind_cycle4` **PASS 4/83**, far 60.000/10 →
+  plaza 127.500/184. Regressions PASS: cast8_02 6/351,
+  residency-adopt 4/38, residency-dup 3/158, cast-residency
+  9/51, softgate 4/45. `test_cast8_01_enemy_sprite` **PASS
+  15/464** (boss-phase assert now pins intent — never phases
+  set, always boss split set; QC: `set_phase` record-only,
+  intent preserved).
+- **Atlas alpha: code guard PASS, shipped pixels FAIL.**
+  `page_split.py` `alpha_audit()` (alpha254 > alpha255 =
+  quantization signature; genuine semi with opaque body does
+  not trip it) — `split()` refuses quantized sources unless
+  `--allow-quantized-alpha`; planner alias-chain parser fixed
+  (D27 `MAX_SAFE_MIB := GUIDE_MIB`). Python tests **16/16**,
+  real tree plans 76 groups / S2 163.47 then refuses exit 1
+  naming 24 quantized sources, writes nothing (QC PASS).
+  Shipped core8dir/cast8dir atlases remain palette-quantized:
+  **atlas-alpha FAIL** until art-lane alpha-exact rebuild.
+- **Systems hardening PASS** (`test_systems_hardening_20261229`,
+  8 tests; QC combined targeted **27 tests / 578 asserts / 0
+  failing**): corrupt-save inner types fail closed, stock/price/
+  buff/XP clamps, chunk-streaming config rejects NaN/INF/string,
+  balance validator extended, authored tables clean. QC notes
+  (non-blocking): unguarded `neighbours` cast in
+  `chunk_streaming.register`; `main_3d` `state`/`world_deltas`
+  rely on upstream save sanitiser.
+- **Playbook validator PASS** (QC): `validate_studio.py` exit 0
+  (146 topics / 16 roles / 28 tool files / 160 routes, missing
+  targets 0), `test_find_playbook.py` 53 OK.
+- **Import-before-autotest enforced**
+  (`evidence/import-before-autotest-2026-12-29/`, maker;
+  independent QC PASS `evidence/qc-import-before-autotest-2026-12-29/`): `run_blazium.sh autowork|autotest|playthrough|run`
+  import first and fail closed (no skip flag; `all` imports
+  once); `proof_ladder.sh` blocks AUTOTEST/RUNTIME/BUILT as
+  NOT RUN when IMPORTED fails (rung order corrected). Stub-
+  binary tests **7/7 PASS**; real-tree import/full suite NOT
+  RUN by this lane (moving tree, `.import` churn, prior OOM).
+- **Gate 1A route proof (detail) + chunk delta guard — independent QC PASS
+  2026-12-29 (moving tree, HEAD `1feeca80` + uncommitted lanes;
+  evidence `evidence/gate1a-route-proof-2026-12-29/`,
+  `evidence/qc-chunk-delta-gate1a-2026-12-29/`):** `run_blazium.sh
+  gate1a` (import first, isolated save prefix) **PASS 46/46 checks,
+  exit 0, 0 FAIL/SCRIPT ERROR** on maker run 6 and QC rerun
+  (identical numbers): boss killed in-route input-only (TTK 22.8 s,
+  42 hits, phases [1,2,3], HP 100→34, no top-up/teleport/direct
+  damage), fresh-save claim/autosave/reload PASS, Ford-before-Millow
+  branch + cart-early refusal/cart-after-both PASS, chapter 2
+  reached; baseline playthrough PASS 35/35. Chunk activation delta
+  guard (20 §10.4) **PASS**: no activation/show/enable with deltas
+  pending (incl. cache hits, tick, threaded, `already_active`);
+  QC found+fixed 3 residual holes (tick never prompted for deltas,
+  threaded stale node simulating, `already_active` exemption);
+  guard suite **PASS 9/68/0**, regressions streaming_lane 10/113,
+  systems_cycle2 8/90, ch1_playthrough 3/41. Open flagged: auto-mode
+  cache-hit re-instantiation hole (fails closed), resident
+  `auto=false` activation semantics (design call). Studio validator
+  **PASS** exit 0 (139/16/28, 160 routes, 0 missing). **No gate
+  criterion passes by this: Gate 1A still 0/18 (0/11 G + 0/7 P),
+  Chapter 1 NOT READY; human fresh-save/marker-off, device/FPS/
+  touch, listening, look, frozen-tree rerun, full suite NOT RUN.**
+- **Full suite since PASS:** full Autowork suite **PASS 722
+  tests / 45,697 asserts / 0 failing**, independent QC PASS,
+  validator PASS exit 0 (2026-12-29 sync; supersedes the
+  earlier QC attempt OOM-killed exit 137 at
+  `test_integrator_cycle2` after ~520 script-sections, 0 FAIL
+  lines before kill — that attempt stays NOT RUN as history).
+- **NOT RUN:** device/FPS/listening/playtest/look, frozen-tree
+  rerun. **Gate 1A still 0/2
+  (0/11, 0/7), Chapter 1 NOT READY, strictly-final art 0,
+  G6 NOT PASS** (Q-1 frozen/FPS/device owed). Art cycles after
+  cycle 20 not synced by this non-art lane; `workflows/` sync
+  owed.
+
 ## Where the build actually is
 Roadmap phases A–G (`03-ROADMAP-P0-P1.md` §2; old P0–P6 mapped in
-`GATE-MAP.md`): A residency/truth NOT PASS (adoption EXECUTED cycle18 flag-on, audit 14/15 hard + guide 3/5 FAIL duplicate 12.54, static 731.23 WARN vs ~512 guide D27, S2 163.47 within guide, G6 NOT PASS on duplicate/frozen/FPS/device; ASTC4 gate pending); B Gate 1A proof 0/11 +
-0/7 (QC15 FAIL/idlefix maker, cycle16 registers/UI/audio + cycle18 D28 softgate maker QC-owed;
+`GATE-MAP.md`): A residency/truth NOT PASS (adoption EXECUTED, audit 15/15 hard PASS cycle20 duplicate fixed, static 947.98 WARN vs ~512 guide D27, S2 163.47, G6 NOT PASS on Q-1 frozen/FPS/device (lazybind fixed PASS 2026-12-29, QC PASS targeted; full suite PASS 722/45,697/0, QC PASS); ASTC4 pending); B Gate 1A proof 0/11 +
+0/7 (full suite PASS 722/45,697/0 QC PASS 2026-12-29, superseding cycle20 INCOMPLETE;
 G5 S-10 separation+UI PASS/S-12 reachable but NOT PASS, G2/G3/G9/G10/G11 NOT PASS, border legs removed by D28 not passed); C cast production partial
-(Elyra cycle18 merged colour+layers candidate validator PASS + cycle16/15 candidates, artist
-FAILs above + EF9 cycle16 capture PASS, look verdicts NOT RUN, EF9
-before mass repaint; Millow/Ford candidates validator FAIL inherited, enemy fix 0 per-file FAILs/batch subset FAIL); D Ch1 playable partial (scripted route PASS,
-human/boss-in-route NOT RUN); E device proof NOT RUN (local APK built,
+(Elyra cycle20 8-dir + portrait/weapon candidates validator PASS, look NOT RUN;
+cast integrated cycle19, Millow/Ford cycle20 candidate validator PASS not integrated,
+enemy atlas-alpha + older-4 FAIL); D Ch1 playable partial (scripted route + boss-in-route/fresh-save/
+Ford-first branch proof PASS 46/46, QC PASS 2026-12-29; human NOT RUN); E device proof NOT RUN (local APK built,
 not sent); F vertical slice partial
 (unit costs NOT RUN — measure via constrained slice in parallel,
 not after E); G chapters/release not started, not authorised.
 
 ## Next (ranked; tickets in `tickets/P0-P1-TICKETS.md` §Cycle 2)
-1. Neonyne decision pack cycle 19 (`DECISION-PACK-CYCLE19-2026-12-28.md`):
-   Elyra merged-candidate look (9-orb spine, deep violet, rim,
-   anim scarf shortening, registration unification, portraits,
-   8-dir derived, Dual glow), Millow/Ford look divergences +
-   integration, cast validator death/talk subset rule (amend vs
-   accept batch FAIL), baked-shard retire/keep, duplicate-waste
-   fix scope, EF9/D14, Sword/Scythe later, ASTC4, push execution
-   after freeze, device. Ear none + scarf kept + D27 guide +
-   D28 no-borders + residency adoption go resolved — do not
-   re-ask. No mass repaint or sprite integration before the
-   relevant go; push zero assets only, integrator after freeze.
-2. Fix QC16 audio endpoint wording + QC17 loader/dry-run/
-   residency/shard-blocker defects (maker fix, independent re-QC);
-   remaining cycle-14/15/9 lanes QC; C2-TRUTH-02 frozen rerun;
-   C2-BUILT-01 export read-back (no send/publish without go).
+1. Neonyne look/device verdicts (pack cycle19 items still open
+   where not resolved cycle19-20): Elyra cycle20 candidate look
+   (derived dirs, procedural attack/hurt, portraits halo/framing,
+   Dual glow), Millow/Ford look divergences + cycle20 candidate
+   integration go, EF9/D14, baked-shard retire/keep, Sword/Scythe
+   later, ASTC4, push execution after freeze, device. Resolved —
+   do not re-ask: ear none, scarf kept, D27 guide, D28 no borders,
+   residency adoption, validator death/talk subset rules,
+   duplicate-waste fix. No mass repaint/integration before go;
+   push zero assets only, integrator after freeze.
+2. Independent QC cycle19-20 lanes (makers never self-QC;
+   lazybind/systems/page_split + import-before-autotest
+   enforcement QC PASS 2026-12-29); frozen-tree full-suite rerun (full suite PASS
+   722/45,697/0 + QC PASS 2026-12-29 on moving tree; prior OOM
+   exit 137 superseded), atlas alpha-exact
+   rebuild + older-4 cast fix, QC16/17
+   defects; C2-TRUTH-02/Q-1 frozen rerun; C2-BUILT-01 export
+   read-back (no send/publish without go).
 3. G5 build: S-10 throttle/combat gating, S-12 allocation state +
    integrity pool (UI reachable cycle16); G11: D4 ruling, Signature
    pose (cue candidate cycle16, listening owed). D12 canon nodes owed.

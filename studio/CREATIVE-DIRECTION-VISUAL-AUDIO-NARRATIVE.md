@@ -1,3 +1,13 @@
+> **HISTORY / SUPERSEDED (stale-info-audit banner 2026-12-30):** This document is from the Unity / 3D / HD-2D era and is **history/variant only — do not follow where it conflicts** with current truth: final game **2D high top-down, Cainos style anchor, Blazium + GDScript, Unity stopped** (Unity APK stopped by user 2026-12-29), whole-sprite chibi no parts/layers, A-114 one crystal blade, Chapter 1 NOT READY / Gate 1A 0/18. Current authority: `studio/HANDOFF-NEW-MUSE.md` → `studio/WORKFLOW-2026-12-29.md` → `studio/CURRENT.md` truth block. Nothing deleted; kept as variant/history.
+
+> **SUPERSEDED IN PART 2026-12-29 (story/roadmap review):** §2 visual
+> direction (HD-2D, isometric 3D world, 256x384 detailed cast, 12
+> shards, chest core/ear-unit/spine-core variants) is superseded by
+> high top-down 2.5D, Cainos 32x32 style anchor, chibi whole-sprite
+> Elyra variant 3 elegant, no floating crystals/spine cores in idle,
+> no weapon/VFX until user opens it. §3 audio and §4 narrative/canon
+> remain valid; canon locks unchanged. See WORKFLOW-2026-12-29 §1/§16.
+
 # Eclipsia — Creative Direction: Visuals, Audio & Narrative
 
 **Decision record:** 2026-12-28  

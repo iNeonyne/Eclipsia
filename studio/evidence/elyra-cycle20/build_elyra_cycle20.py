@@ -29,7 +29,7 @@ def is_purple(r, g, b): return r > 50 and b > r + 10 and b > g + 30 and r > g
 def is_blue(r, g, b): return b > 100 and b > r + 40 and b > g + 25 and r <= g + 10
 palette, seen = [], set()
 for r, g, b in cols:
-    c = (min(255, int(r * 1.18 + 10)), g, min(255, int(b * 0.97))) if is_purple(r, g, b) else (r, g, b)
+    c = (min(255, int(r * 1.03 + 2)), int(g * 0.90), min(255, int(b * 1.07 + 5))) if is_purple(r, g, b) else (r, g, b)
     if c in seen: c = (r, g, b)
     seen.add(c); palette.append(c)
 assert len(palette) == 128 and len(set(palette)) == 128
@@ -129,14 +129,28 @@ def shorten_scarf(a, d):
 def grade(a, d):
     a = a.copy().astype(int)
     pur = purple_mask(a.astype(np.uint8))
-    a[pur, 0] = np.minimum(255, a[pur, 0] * 1.18 + 10)
-    a[pur, 2] = a[pur, 2] * 0.97
+    a[pur, 0] = np.minimum(255, a[pur, 0] * 1.03 + 2)
+    a[pur, 1] = a[pur, 1] * 0.90
+    a[pur, 2] = np.minimum(255, a[pur, 2] * 1.07 + 5)
     if d not in BACK:  # blue spine back only: no chest/side core
         r, g, b = a[..., 0], a[..., 1], a[..., 2]
         blue = (a[..., 3] > 0) & (b > 100) & (b > r + 40) & (b > g + 25) & (r <= g + 10)
         a[blue, 0] = np.minimum(255, a[blue, 2] * 0.75)  # -> violet family
         a[blue, 1] = a[blue, 1] * 0.55
-    return snap(np.clip(a, 0, 255).astype(np.uint8))
+    return clean_detached(snap(np.clip(a, 0, 255).astype(np.uint8)))
+
+def clean_detached(a):
+    """Keep body + halo (ymin<110); drop severed scarf/skirt chunks
+    (floating-fabric / detached-crystal class, D24 idle gate)."""
+    lab, n = ndimage.label(a[..., 3] > 0)
+    if n <= 1: return a
+    sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+    keep = {int(np.argmax(sizes)) + 1}
+    for i in range(1, n + 1):
+        ys = np.where(lab == i)[0]
+        if len(ys) and ys.min() < 110: keep.add(i)
+    out = a.copy(); out[~np.isin(lab, list(keep))] = 0
+    return out
 
 def shear(a, top_dx):
     """Lean: horizontal shift grows from feet (planted) to head."""
@@ -215,11 +229,11 @@ def hurt_overlay(a, d, f):
     for pts in ([(x0 + 8, y0 + 22), (x0 + 24, y0 + 52), (x0 + 14, y0 + 78)],
                 [(x0 + 24, y0 + 52), (x0 + 38, y0 + 66)]):
         dr.line(pts, fill=(30, 30, 38, 255), width=3)
-    for i in range(5):  # blue seam dots along crack
+    for i in range(3):  # blue seam dots along crack
         x, y = x0 + 12 + i * 4, y0 + 30 + i * 13
-        dr.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(70, 160, 255, 255))
+        dr.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(70, 160, 255, 255))
     out = np.array(im); out[~op] = 0
-    return snap(out)
+    return clean_detached(snap(out))
 
 def split_layers(comp, d, weapon):
     r, g, b = (comp[..., i].astype(int) for i in range(3))

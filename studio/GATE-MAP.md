@@ -1,9 +1,60 @@
+> **CURRENT TRUTH 2026-12-29 23:08 (story/roadmap review; supersedes
+> Unity/HD-2D/grey blocks below, kept as history):** Blazium + GDScript,
+> Cainos Basic base style, chibi whole-sprite Elyra variant 3 elegant,
+> studio resumed, device test deferred by user. Gate 1A **0/18**,
+> Chapter 1 **NOT READY**, final art **0**, device/FPS/touch/listening/
+> playtest/look **NOT RUN**. Reordered roadmap: WORKFLOW-2026-12-29
+> §16.5 R0-R6. A-114 combat canon + D4/corpus A-106 rulings owed.
+
 # Gate 1A ↔ P-phase map (recorded 2026-12-28, GATE-MAP-01)
+
+> **UNITY WORKFLOW TRUTH 2026-12-29 (user direction, supersedes stale HD-2D/Blazium-first wording below; history preserved, do not follow conflicts):** Eclipsia moves to **Unity** workflow now — proof slice first, then decision gate, no full migration before user look/feel verdict. Chapter 1 first, **grey, no textures, simple layout**, open isometric, mobile Android (POCO X6 Pro class). Art: **3D detailed anime**; 2D kept only for UI/portraits/textures. **Assets kept; Chapter 1 map deleted by user choice, no archive** — rebuild fresh simple in Unity, do not restore/copy old map as active. Characters/mobs: **simple 3D placeholders only; no mob/character 3D models until user says** (Mint CC0 bases are candidate bases only). **MC/Elyra updates only inside hourly studio update**, not separate updates. Gate 1A **0/18**, Chapter 1 **NOT READY**, strictly-final art **0**; device/FPS/touch/listening/playtest/look NOT RUN.
+>
+> **Clean Unity workflow:** read `workflows/146-unity-unity7.md` first for any Unity task (finder: `python3 workflows/find_playbook.py "unity addressables gltfast humanoid"`). Unity 6.7 LTS compatibility first; **Unity 7 beta feature only if proven better** than 6.7 in recorded test/device proof, labelled beta-risk, with fallback. C# clean structure, data/dialogue/story as text/JSON separate from code, pinned package versions + lockfile, one plugin at a time with proof + licence recorded. Day-1 free stack: URP, Input System, Cinemachine, Addressables, **glTFast (required: Unity cannot import GLB natively; M2 59 + Mint bases are GLB)**, uGUI/TextMeshPro, AI Navigation, Test Framework, Yarn Spinner, DOTween free; UniVRM/MToon only if VRM route (VRM 1.0 only). No paid plugin/purchase without approval.
+>
+> **Non-negotiables before first Unity build:** **Addressables remote catalog + content-state preservation set up before first build** or small updates never work; durable Android keystore decision; signing break vs Blazium debug APK noted. Small updates = Addressables (GitHub test channel; Play build later = Play Asset Delivery/In-App Updates, self-updater removed). **Humanoid** rig/retarget is the character win (Mint bases unrigged: rig → Humanoid Avatar → retarget proof or honest FAIL).
+>
+> **Proof tooling (adapted Danm72/ai-gamedev-kit ideas, MIT):** dev-only JSON **bridge** (`get_state`/real input/`screenshot`, localhost, stripped from release/Play), API lookup do-not-guess pinned to exact editor/package versions, **guard** hooks (`tools/unity_guard.py`), **process cap** (`tools/engine_slot.sh`), proof before done (player-camera screenshot at game size, test failed first or independent breaker). CLI stays backbone; Beckett/Unity MCP = live-debug extra only, tested on copy. Independent code QC, makers never self-QC; honest PASS/FAIL/NOT RUN; no push/APK/release without explicit approval for that release; no force-push; Pixel Snapper banned.
+>
+> **Multi-Muse lanes (user 2026-12-29: include M2 in Unity rewrite; set studio up for two or more Muses):** Lane A (this Muse) = integrator default + Unity proof/core/integration/QC coordination, MC candidate, keep other Muses updated. **M2 (Lane B) now also codes Unity C# in separate claimed files/systems** (Playbook 137 §9 + claim board), plus its Chapter 1 mesh work under the same mesh rules: mesh only, no textures, no mobs/characters, max parallel, do not send/show below 90% QC/reviews, old different = variant keep. Future Muses join as Lane C, D, … by onboarding (137 §9.7), never by editing unclaimed files. One integrator per cycle; disjoint write scopes; interface contracts first; **makers never self-QC code/proof — QC Muse ≠ maker Muse**. Keep M2/other Muses updated with docs only — **never send 3D model files** unless user changes the sharing rule. Hourly studio card on the hour (MC inside it only); hard rule: at 10M tokens left stop everything and upload everything to GitHub.
+
+
+> **CURRENT TRUTH 2026-12-29 12:00 Asia/Damascus (supersedes stale HD-2D wording below): Chapter 1 first; user does not care about rest yet. Art style: 3D detailed anime. Chapter 1 NOT READY, Gate 1A 0/18, strictly-final art 0. Tokens 152M remaining. Code independent QC route PASS; full suite/device/listening/playtest/look/frozen-tree NOT RUN. Elyra MC merged candidate only, no weapons, hair/face included, not final/integrated; next verdict/retopo/UV/texture/rig. M2: 35 Chapter 1 prop meshes candidate, rest buildings/vegetation/terrain running, mesh only, no textures, no mobs/characters until user says, 90% QC before send. Old different models = variants, do not delete everything old. Playbooks 141 texture, 142 hair, 143 face, 144 rigs/bones, 145 3D animation. Roadmap Space manual update only; this file update does not auto-refresh Space.**
+>
 
 > **Crystal companion/shards DITCHED/PAUSED for now (Neonyne, 2026-12-28, cycle 14, LEDGER D24):** no floating crystals in Elyra idle design (idle crystal expectation **0**); the 6 faceted white variant-B proposal is **ditched/paused, not a lock**. Existing candidates with floating idle crystals are **non-conforming** for idle — rebuild owed, none final/integrated. **Weapon-form implications OPEN user decision:** Dual/Sword/Scythe shard assembly (keep / redesign / replace) is undecided; combat is **not redesigned** by this update and existing shard code stands as-is pending that decision, not as endorsed final design. `workflows/` sync owed (not edited by this lane).
 
-> One vocabulary for "ready". Criteria of record: doc06 §5 (G1A-G 11
-> items, G1A-P 7 items). Phases: `03-ROADMAP-P0-P1.md` §2 **A–G**
+> **Doc/count sync 2026-12-29 (docs + validator only): Gate 1A
+> 0/18 criteria PASS (0/11 G1A-G + 0/7 G1A-P; sub-gates 0/2),
+> Chapter 1 NOT READY — unchanged.** Playbook inventory verified
+> 138 topics / 16 roles / 28 tool files / 152 finder routes
+> (143 `workflows/*.md` files incl. 5 non-topic files). Latest
+> code proof in CURRENT.md: A-102 frozen-window suite maker PASS
+> 732/45,856/0 (independent QC NOT RUN, orphan leak leg open)
+> and residency LRU targeted maker PASS 30/357 (QC NOT RUN);
+> neither passes a gate criterion. Human/device/listening/
+> playtest/look/frozen-tree NOT RUN.
+>
+> **A-107 sync 2026-12-29 (non-art, docs only): Gate 1A 0/18
+> criteria PASS (0/11 G1A-G + 0/7 G1A-P; sub-gates 0/2),
+> Chapter 1 NOT READY.** Latest verified state is in
+> `CURRENT.md` (2026-12-29 non-art: lazybind PASS 4/83 + QC PASS
+> targeted, page_split alpha guard PASS / shipped atlas alpha
+> FAIL, systems hardening PASS, import-before-autotest enforced;
+> full suite/device/listening/playtest/look NOT RUN, G6 NOT PASS;
+> cast integrated cycle19, Elyra candidate-only cycle20).
+> Where the dated header/table below conflicts with CURRENT.md,
+> CURRENT.md wins; no criterion verdict changes by this sync.
+> **MC (Elyra) placeholder direction:** placeholder/candidate
+> only, not final/integrated, strictly-final art 0, look verdict
+> NOT RUN; labelled+inventoried placeholder is allowed for
+> G1A-G, placeholder-zero (G1A-P item 1) is FAIL.
+>
+> One vocabulary for "ready". Criteria of record:
+> `docs/docs/06_ROADMAP_AND_ACCEPTANCE.md` §5 ("doc06"; not
+> `studio/06-VERTICAL-SLICE-PREP.md`, whose §5 is the Elyra model
+> list, nor `workflows/06-level-town-design.md`) — G1A-G 11
+> items, G1A-P 7 items, 18 total. Phases: `03-ROADMAP-P0-P1.md` §2 **A–G**
 > (old P0–P6 retained below for traceability only). This map passes
 > nothing by itself. A gate passes only when every required
 > criterion is PASS on an identified/frozen tree; NOT RUN/BLOCKED on a
@@ -92,7 +143,7 @@ Old P-phase traceability: P0/P1 → A–B inputs; P2 → F; P3 → C–D;
 P4 → G1A-G verdict (B/D); P5–P6 → G1A-P verdict (E). P1 exit ≠
 G1A-G and P2 exit ≠ G1A-P (see below).
 
-## Criterion map (doc06 §5 → phase → verdict)
+## Criterion map (`docs/docs/06_ROADMAP_AND_ACCEPTANCE.md` §5 → phase → verdict; 0/18 PASS)
 | ID | Criterion (short) | Phase | Verdict |
 |---|---|---|---|
 | G1 | Fresh-save playthrough wake→boss→meal, any-order West | D→B | NOT RUN (headless route PASS 35/35 no-teleport, scripted dialogue/boss, HP topped; human fresh-save + any-order NOT RUN) |
