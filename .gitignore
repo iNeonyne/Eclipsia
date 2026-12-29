@@ -20,3 +20,11 @@ __pycache__/
 android/build/
 **/AssetStorePackages/
 *.unitypackage
+
+# Store-art proof screenshots (Cainos/Modular) local only, licence no redistribution
+studio/evidence/**/numbered_briarford_cainos_proof.png
+
+# Unity excluded from upload (local history only)
+unity/
+studio/evidence/unity-plugins-2026-12-29/cache/
+build/update/*.pck

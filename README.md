@@ -1,14 +1,31 @@
 # Eclipsia
 
-Story-driven dark-fantasy action RPG. Blazium Engine 0.9.149 + GDScript,
-HD-2D isometric (3D town, detailed 2D characters 256x384), mobile-only Android, open world,
-crystal-shard weapon forms.
+Story-driven dark-fantasy action RPG for Android. **Final game: 2D
+high top-down, Cainos Pixel Art Top Down – Basic style anchor,
+Blazium (Godot fork) 0.9.149 + GDScript.**
 
-- `game/` — Blazium project (Chapter 1 in progress, Gate 1A 0/2)
-- `docs/` — handoff docs 00-07 (roadmap = docs/docs/06)
-- `story/` — canon (gdd-canon.md), roadmap mirror, design
-- `workflows/` — Eclipsia Studio Playbooks + router
-- `studio/` — autonomous studio org, status, tickets
-- `tools/APPS.md` — apps pipeline
+**Chapter 1 NOT READY · Gate 1A 0/18 · strictly-final art 0.**
+Device/FPS/touch/playtest NOT RUN yet.
 
-Local-first: this repo is an archive mirror. No APK/release here.
+## New Muse / new developer start here
+
+1. [`studio/HANDOFF-NEW-MUSE.md`](studio/HANDOFF-NEW-MUSE.md) — full
+   swap-ready handoff: state, locks, Cainos exact hexes, Elyra,
+   A-114, assets/licences/re-download, skills, tools, build/test,
+   releases, boundaries, decisions owed.
+2. [`studio/WORKFLOW-2026-12-29.md`](studio/WORKFLOW-2026-12-29.md)
+3. [`studio/CURRENT.md`](studio/CURRENT.md)
+
+## Layout
+
+- `arena-blazium/` — playable arena/home/updater proof (see its README)
+- `game/` — main Chapter 1 Blazium project
+- `studio/` — workflow, status, evidence, `skills/` (skill docs copy)
+- `story/` — canon and design
+- `art/` — candidates incl. `art/elyra-cainos-handoff/`
+- `archive/playbooks-2026-12-29/` — historical playbooks, not authority
+- `unity/` — Unity proof/variant only (Unity APK work stopped)
+
+Raw store asset PNGs are not in this repo (licences forbid
+redistribution); re-download free packs per handoff §7. No secrets
+in this repo. GitHub only for APK/updates; small-download updates.

@@ -10,7 +10,7 @@ Read `AGENTS.md`, `studio/OPERATING-CONTRACT.md`, `studio/CURRENT.md`, active ro
 1. Confirm no Stop/Hold is active.
 2. Define player-visible outcome, milestone, scope, exclusions and acceptance evidence.
 3. Check canon and latest approved creative direction.
-4. Route through `workflows/ROUTER.md`; resolve ownership in `workflows/BOUNDARIES.md`; use `workflows/find_playbook.py`.
+4. Route through `archive/playbooks-2026-12-29/workflows/ROUTER.md`; resolve ownership in `archive/playbooks-2026-12-29/workflows/BOUNDARIES.md`; use `archive/playbooks-2026-12-29/workflows/find_playbook.py`.
 5. Read the owning role and playbooks. Read relevant task skills before implementation.
 6. For substantial work benchmark at least three relevant references; turn findings into a decision/prototype/ticket.
 7. Create complete tickets with `python3 tools/studio/new_ticket.py`. Use disjoint scopes, explicit integration owner and independent reviewer.
