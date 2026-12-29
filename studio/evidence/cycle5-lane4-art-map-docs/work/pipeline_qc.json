@@ -1,0 +1,269 @@
+{
+ "pipeline": "Snapper auto32 (no --palette; palette mode FAIL per compare) -> Unfaker quantize --palette palette_lock.txt (32, from manual-cleaned candidate) -> manual cleanup (binary alpha, zero transp RGB, isolated-px removal, pad/anchor, game150 1px outline fix)",
+ "input": "your_files/pixel-snapper-compare/00_input_variant3_raw.png (generated candidate, not store art)",
+ "snapper": {
+  "size": [
+   107,
+   237
+  ],
+  "colours": 32,
+  "opaque": 14465,
+  "alpha_binary": true,
+  "transp_rgb_nonzero": 10894,
+  "edge_px": 1208,
+  "edge_dark_pct": 72.6,
+  "isolated_px": 1,
+  "bbox": [
+   0,
+   0,
+   107,
+   237
+  ]
+ },
+ "unfaker_locked": {
+  "size": [
+   107,
+   237
+  ],
+  "colours": 24,
+  "opaque": 14465,
+  "alpha_binary": true,
+  "transp_rgb_nonzero": 10894,
+  "edge_px": 1208,
+  "edge_dark_pct": 77.1,
+  "isolated_px": 1,
+  "bbox": [
+   0,
+   0,
+   107,
+   237
+  ]
+ },
+ "manual_native_padded": {
+  "size": [
+   123,
+   253
+  ],
+  "colours": 24,
+  "opaque": 14464,
+  "alpha_binary": true,
+  "transp_rgb_nonzero": 0,
+  "edge_px": 1207,
+  "edge_dark_pct": 77.1,
+  "isolated_px": 0,
+  "bbox": [
+   8,
+   8,
+   115,
+   245
+  ]
+ },
+ "isolated_removed": 1,
+ "game150_padded_80x160_feet_y155": {
+  "size": [
+   80,
+   160
+  ],
+  "colours": 24,
+  "opaque": 5835,
+  "alpha_binary": true,
+  "transp_rgb_nonzero": 0,
+  "edge_px": 733,
+  "edge_dark_pct": 100.0,
+  "isolated_px": 0,
+  "bbox": [
+   6,
+   5,
+   74,
+   155
+  ]
+ },
+ "outline_checks": {
+  "native_downscale_48": {
+   "size": [
+    22,
+    48
+   ],
+   "colours": 23,
+   "opaque": 606,
+   "alpha_binary": true,
+   "transp_rgb_nonzero": 0,
+   "edge_px": 174,
+   "edge_dark_pct": 56.9,
+   "isolated_px": 0,
+   "bbox": [
+    0,
+    0,
+    22,
+    48
+   ]
+  },
+  "outline_fixed_48": {
+   "size": [
+    22,
+    48
+   ],
+   "colours": 23,
+   "opaque": 606,
+   "alpha_binary": true,
+   "transp_rgb_nonzero": 0,
+   "edge_px": 174,
+   "edge_dark_pct": 100.0,
+   "isolated_px": 0,
+   "bbox": [
+    0,
+    0,
+    22,
+    48
+   ]
+  },
+  "native_downscale_64": {
+   "size": [
+    29,
+    64
+   ],
+   "colours": 24,
+   "opaque": 1052,
+   "alpha_binary": true,
+   "transp_rgb_nonzero": 0,
+   "edge_px": 257,
+   "edge_dark_pct": 63.8,
+   "isolated_px": 0,
+   "bbox": [
+    0,
+    0,
+    29,
+    64
+   ]
+  },
+  "outline_fixed_64": {
+   "size": [
+    29,
+    64
+   ],
+   "colours": 24,
+   "opaque": 1052,
+   "alpha_binary": true,
+   "transp_rgb_nonzero": 0,
+   "edge_px": 257,
+   "edge_dark_pct": 100.0,
+   "isolated_px": 0,
+   "bbox": [
+    0,
+    0,
+    29,
+    64
+   ]
+  },
+  "native_downscale_96": {
+   "size": [
+    43,
+    96
+   ],
+   "colours": 24,
+   "opaque": 2353,
+   "alpha_binary": true,
+   "transp_rgb_nonzero": 0,
+   "edge_px": 443,
+   "edge_dark_pct": 65.0,
+   "isolated_px": 0,
+   "bbox": [
+    0,
+    0,
+    43,
+    96
+   ]
+  },
+  "outline_fixed_96": {
+   "size": [
+    43,
+    96
+   ],
+   "colours": 24,
+   "opaque": 2353,
+   "alpha_binary": true,
+   "transp_rgb_nonzero": 0,
+   "edge_px": 443,
+   "edge_dark_pct": 100.0,
+   "isolated_px": 0,
+   "bbox": [
+    0,
+    0,
+    43,
+    96
+   ]
+  },
+  "native_downscale_150": {
+   "size": [
+    68,
+    150
+   ],
+   "colours": 24,
+   "opaque": 5835,
+   "alpha_binary": true,
+   "transp_rgb_nonzero": 0,
+   "edge_px": 733,
+   "edge_dark_pct": 69.0,
+   "isolated_px": 0,
+   "bbox": [
+    0,
+    0,
+    68,
+    150
+   ]
+  },
+  "outline_fixed_150": {
+   "size": [
+    68,
+    150
+   ],
+   "colours": 24,
+   "opaque": 5835,
+   "alpha_binary": true,
+   "transp_rgb_nonzero": 0,
+   "edge_px": 733,
+   "edge_dark_pct": 100.0,
+   "isolated_px": 0,
+   "bbox": [
+    0,
+    0,
+    68,
+    150
+   ]
+  }
+ },
+ "palette_lock_hex": [
+  "#473845",
+  "#F6ECE8",
+  "#47245C",
+  "#352833",
+  "#311512",
+  "#5C4A55",
+  "#7C4396",
+  "#E3D2D6",
+  "#75606A",
+  "#9B5CAE",
+  "#CDB9C6",
+  "#8E7A90",
+  "#5E3178",
+  "#B09AAD",
+  "#4F2913",
+  "#6B4A33",
+  "#C99B8A",
+  "#E8C4B4",
+  "#EFE0DC",
+  "#C49A4A",
+  "#9A6B2A",
+  "#241A22",
+  "#2E1838",
+  "#E4C87E",
+  "#A8329E",
+  "#F4E3AC",
+  "#6E4A1E",
+  "#7A1626",
+  "#A81E32",
+  "#D63A4A",
+  "#B87FC2",
+  "#D65CC8"
+ ]
+}

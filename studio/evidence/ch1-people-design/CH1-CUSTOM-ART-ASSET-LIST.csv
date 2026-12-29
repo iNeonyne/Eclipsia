@@ -1,0 +1,40 @@
+id,asset,kind,canvas_native,body_px,dirs,animations,priority,source_method,status
+elyra_keyframe,Elyra keyframe (petal skirt family style),person,48x64,48,S,idle1,P0,custom-fit candidate,candidate-owed
+elyra_set,Elyra full set,person,48x64,48,8,idle4 walk8 run8 dash4 attack3hit hurt2 crank4 sit-eat4 rest2,P0,custom-fit,candidate-owed
+nia,Nia,person,40x56,42,8,idle4 walk8 run8 crank4 talk2 sit-eat4,P0,custom-fit,candidate-owed
+maren,Maren Holt,person,44x64,52,8,idle4 walk8 crank4 banner4 talk2,P0,custom-fit,candidate-owed
+alba,Sister Alba,person,44x60,46,4,idle4 walk8 serve4 stir4 talk2 sit2,P1,custom-fit,candidate-owed
+millow_repairer,Millow Repairer,person,44x60,45,4,idle4 walk8 work4 talk2 receive2,P1,custom-fit,candidate-owed
+ford_trader,Ford Trader,person,44x64,48,4,idle4 walk8 talk2 ledger2 point2,P1,custom-fit,candidate-owed
+town_smith,Townsfolk smith,person,44x60,46,4,idle4 walk8 forge4 talk2,P2,small-edit variant,candidate-owed
+town_stall,Townsfolk stall keeper,person,40x56,44,4,idle4 walk8 carry4 talk2,P2,small-edit variant,candidate-owed
+town_farmer,Townsfolk farmer/orchard,person,40x56,44,4,idle4 walk8 work4 talk2,P2,small-edit variant,candidate-owed
+town_elder,Townsfolk elder,person,36x52,40,4,idle4 walk8 talk2,P2,small-edit variant,candidate-owed
+town_child,Townsfolk child,person,32x44,32,4,idle4 walk8 run8 talk2,P2,custom-fit,candidate-owed
+town_keeper,Townsfolk ford/gate keeper,person,44x64,48,4,idle4 walk8 talk2,P2,small-edit variant,candidate-owed
+town_fisher,Townsfolk fisher,person,40x56,44,4,idle4 walk8 work4 talk2,P2,small-edit variant,candidate-owed
+town_baker,Townsfolk baker/mill hand,person,44x60,45,4,idle4 walk8 carry4 talk2,P2,small-edit variant,candidate-owed
+remnant,Remnant of the Field boss,mob,128x160,96-112,4,idle6 advance8 telegraph stagger2 dissolve8,P0,custom-fit,candidate-owed
+husk,Corruption husk,mob,40x48,36,4,idle4 move8 telegraph hit death,P0,custom-fit,candidate-owed
+brute,Corruption brute (if confirmed),mob,64x80,64,4,idle4 move8 telegraph hit death,P2,custom-fit,candidate-owed
+portraits_main,Portraits Elyra/Nia/Maren/Alba x4 expr,portrait,96x96,,S,static,P1,custom-fit,candidate-owed
+portraits_side,Portraits Repairer/Trader x2 expr,portrait,96x96,,S,static,P2,custom-fit,candidate-owed
+icons_ch1,Icons blade/bowl/banner/marker/crank/thread,icon,32x32,,S,static,P2,custom-fit,candidate-owed
+house_cottage,Cottage,house,160x192,,S,static,P1,custom-fit bible,candidate-owed
+house_two_storey,House 2-storey,house,192x256,,S,static,P1,custom-fit bible,candidate-owed
+inn_hearth,Alba's Hearth inn,house,256x288,,S,smoke VFX separate,P1,custom-fit bible,candidate-owed
+smithy,Smithy,house,256x288,,S,forge glow separate,P2,custom-fit bible,candidate-owed
+stall,Market stall,prop,96x96,,S,static,P2,custom-fit/downloaded edit,candidate-owed
+sanctuary,Sanctuary,prop,192x192,,S,static,P1,custom-fit,candidate-owed
+resonance_gate,Resonance gate,prop,128x160,,S,open/closed states,P0,custom-fit,candidate-owed
+banner_shrine,Banner shrine raised+fallen,prop,96x128,,S,2 states,P1,custom-fit,candidate-owed
+graves,Grave markers tended+leaning,prop,24x32,,S,2 states,P1,custom-fit,candidate-owed
+ford_gate,Ford gate,prop,128x128,,S,static,P2,custom-fit,candidate-owed
+crater_set,Crater wake set,environment,512x512,,S,static,P0,downloaded Cainos + small edits,candidate-owed
+terrain_props,Trees/props/terrain set,environment,32x32 tiles,,S,static,P0,downloaded Cainos Basic,candidate-owed
+dawnbrand_vfx,Dawnbrand resonance VFX,vfx,96x96,,S,flipbook,P0,custom-fit,candidate-owed
+blade_vfx,Crystal blade/shard/slash overlay,vfx,96x96,,4,assemble slash disperse,P0,custom-fit,candidate-owed
+dash_afterimage,Dash afterimage,vfx,48x64,,8,4f,P1,custom-fit,candidate-owed
+telegraphs,RED telegraph shapes ellipse+wedge,vfx,various,,S,windup active recovery,P0,custom-fit,candidate-owed
+hearth_interior,Hearth interior + meal table set,interior,512x384,,S,static,P1,downloaded Epic Interiors recoloured,candidate-owed
+smoke_forge,Chimney smoke + forge glow,vfx,32x64,,S,loop,P2,custom-fit,candidate-owed

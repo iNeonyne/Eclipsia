@@ -108,14 +108,37 @@ func _ready() -> void:
 		_play("idle_east")
 		camera.reset_smoothing()
 	elif _shot_mode == "story":
-		# Cycle3 proof frame: gate opened by crank, Remnant arena
-		# live east, objective/prompt/touch HUD on. Screenshot
-		# contains local store art: keep out of public repo.
-		player.position = Vector2(3440, 1088)
+		# Cycle5 recapture (cycle4 QC I-1): Remnant was a grey debug
+		# circle and Elyra occluded the gate marker. Player stands
+		# SW of the marker; candidate Remnant sprite (char-fix, local
+		# proof only, not integrated art) covers the dummy circle;
+		# debug status id hidden. Screenshot contains local store
+		# art: keep out of public repo (DO-NOT-COMMIT).
+		player.position = Vector2(3320, 1150)
 		facing = 2
 		_play("idle_east")
 		story.fire("resonance_gate_interact", 1)
 		story.fire("remnant_boss_arena_enter")
+		if story.get("_status_label") != null:
+			story._status_label.visible = false
+		if story.boss_dummy != null:
+			# Proof staging only: hide grey debug circle, keep dummy
+			# live/visible flag so HP/objective logic is unchanged.
+			story.boss_dummy.modulate.a = 0.0
+		var remnant_path := OS.get_environment("HOME") \
+			+ "/workspace/your_files/char-fix-cycle3/7_remnant_boss.png"
+		var remnant_img := Image.load_from_file(remnant_path)
+		if remnant_img != null:
+			var remnant := Sprite2D.new()
+			remnant.name = "RemnantCandidateProofSprite"
+			remnant.texture = ImageTexture.create_from_image(remnant_img)
+			remnant.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			remnant.position = Vector2(3680, 1088 - 95)
+			ysort.add_child(remnant)
+			_label(ysort, "Remnant (candidate)", Vector2(3596, 852), 20,
+				Color(0.98, 0.93, 0.75))
+		else:
+			push_warning("story shot: Remnant candidate sprite missing")
 		camera.reset_smoothing()
 	elif _shot_mode == "banner":
 		# Cycle4 packet: banner consequence (pennant+marker+toast).

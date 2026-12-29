@@ -1,0 +1,32 @@
+{
+  "briarford_town_loop": {
+    "gain_db": -9.06,
+    "pre_lufs": "-8.94",
+    "pre_tp": "0.14"
+  },
+  "corruption_dread_layer_loop": {
+    "gain_db": -6.4,
+    "pre_lufs": "-13.60",
+    "pre_tp": "-1.10"
+  },
+  "elyra_leitmotif_solo": {
+    "gain_db": -8.81,
+    "pre_lufs": "-9.19",
+    "pre_tp": "0.11"
+  },
+  "ambience_briarford_bed_loop": {
+    "gain_db": -1.58,
+    "pre_lufs": "-24.42",
+    "pre_tp": "-12.17"
+  },
+  "ambience_corruption_wind_loop": {
+    "gain_db": -4.33,
+    "pre_lufs": "-19.67",
+    "pre_tp": "-7.01"
+  },
+  "demo_town_to_corruption_crossfade": {
+    "gain_db": 0.77,
+    "pre_lufs": "-18.77",
+    "pre_tp": "-6.10"
+  }
+}

@@ -1,0 +1,145 @@
+{
+ "status": "candidate plan-into-town mapping; in-engine integration NOT RUN; user ruling owed on gate/Remnant geography (plan: before Briarford; town candidate: east arena after town)",
+ "spine": [
+  "crater",
+  "sanctuary",
+  "resonance_gate",
+  "remnant_field",
+  "west_road",
+  "briarford_ford_gate",
+  "market_green",
+  "albas_hearth"
+ ],
+ "districts_town_anchors": {
+  "1 West Entry/Ford Gate": [
+   820,
+   1088
+  ],
+  "2 Market Green": [
+   1856,
+   1216
+  ],
+  "3 Hearth Quarter": [
+   1280,
+   1664
+  ],
+  "4 Craft Row": [
+   2880,
+   1664
+  ],
+  "5 North Homes": [
+   1856,
+   544
+  ],
+  "6 Orchard & Ford": [
+   1856,
+   1920
+  ],
+  "7 Shrine/Graves Rise": [
+   3104,
+   608
+  ],
+  "8 East Vista": [
+   3456,
+   1088
+  ]
+ },
+ "edges": [
+  [
+   "crater",
+   "sanctuary"
+  ],
+  [
+   "sanctuary",
+   "resonance_gate"
+  ],
+  [
+   "resonance_gate",
+   "remnant_field"
+  ],
+  [
+   "remnant_field",
+   "west_road"
+  ],
+  [
+   "west_road",
+   "briarford_ford_gate"
+  ],
+  [
+   "briarford_ford_gate",
+   "market_green"
+  ],
+  [
+   "market_green",
+   "albas_hearth"
+  ],
+  [
+   "market_green",
+   "shrine_rise"
+  ],
+  [
+   "shrine_rise",
+   "east_vista"
+  ],
+  [
+   "market_green",
+   "orchard_ford"
+  ],
+  [
+   "orchard_ford",
+   "briarford_ford_gate"
+  ],
+  [
+   "albas_hearth",
+   "craft_row"
+  ],
+  [
+   "craft_row",
+   "shrine_rise"
+  ],
+  [
+   "west_road",
+   "banner_shrine"
+  ],
+  [
+   "banner_shrine",
+   "graves"
+  ],
+  [
+   "graves",
+   "briarford_ford_gate"
+  ]
+ ],
+ "river": "NW uplands -> west of Briarford -> ford at West Entry -> south orchard -> SE fields; crossings ford(core)/stepping stones(loop B)/east broken bridge(soft vista)",
+ "soft_borders": [
+  "corruption danger band NW/W",
+  "Aldenmere east road guarded/broken bridge",
+  "briar hedges N + river/orchard S with walk-out gaps"
+ ],
+ "gaps_vs_town_candidate": [
+  "river only a south ford strip in town scene, west river not continuous",
+  "crater/sanctuary/gate/Remnant not yet spine geography in town scene (east soft-gate/arena staging)",
+  "env scale tier unresolved (proof 02)",
+  "in-engine walk/collision/Y-sort for new vignette NOT RUN"
+ ],
+ "checks": {
+  "spine_connected_bfs": true,
+  "hard_borders": 0,
+  "nodes_reached": [
+   "albas_hearth",
+   "banner_shrine",
+   "briarford_ford_gate",
+   "craft_row",
+   "crater",
+   "east_vista",
+   "graves",
+   "market_green",
+   "orchard_ford",
+   "remnant_field",
+   "resonance_gate",
+   "sanctuary",
+   "shrine_rise",
+   "west_road"
+  ]
+ }
+}

@@ -43,6 +43,27 @@
 - **Stale-info audit:** `stale-info-audit` skill exists (custom-skills +
   `studio/skills/` mirror) — run it on truth docs; banner history, never
   delete without fresh explicit approval.
+- **Cycle 5 (2026-12-30, independent QC `studio/evidence/cycle5-qc/`):**
+  Combat lane **0 BLOCKED/FAIL** (no implementation; execution-risk block
+  stood at QC time — user has since given explicit go-ahead to process
+  the repo for git upload despite that check, 2026-12-30; combat feel
+  still unproven). Music/SFX **84** technical PASS, listening/integration
+  NOT RUN (`cycle5-lane2-music/`). VFX/UI **68 FAIL** visual proof,
+  engine/device NOT RUN (`cycle5-lane3-vfx-ui/`, code in
+  `game/scripts/{vfx,ui}/cainos_*_candidate.gd`). Art/Map/Docs **74**
+  mixed, scale tier unresolved (`cycle5-lane4-art-map-docs/`).
+  Progression **90 sendable candidate doc only**, validator+tests PASS
+  (`cycle5-lane5-progression/`; Ch.1 one blade, no skill tree/grind).
+  Also new: Cainos House Style Bible + Ch.1 people design/custom-art
+  specs (candidate, verdict owed; native ~48px authoring tier proposed,
+  2×/3× display — conflicts with older ~150px authoring wording, user
+  pick owed), Watabou village compare + world/town/city research.
+  **Conflict flagged, not resolved:** cycle5 lane4 used Pixel Snapper
+  while truth docs say **Pixel Snapper banned** (Unfaker allowed) — no
+  unban recorded; do not treat lane4 pipeline as approved until user
+  rules. Gate delta none: **Chapter 1 NOT READY, Gate 1A 0/18,
+  strictly-final art 0, nothing 100% done.** Skills mirror expanded
+  (`studio/skills/` ~116 dirs).
 
 ## 2. What the game is (locked direction)
 

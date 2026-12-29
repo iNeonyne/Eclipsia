@@ -1,5 +1,7 @@
 # Eclipsia Studio — CURRENT (1 page, overwritten each cycle)
 
+> **CYCLE 5 QC 2026-12-30 (independent, `studio/evidence/cycle5-qc/QC-REPORT.md` — wins on cycle-5 state):** Combat **0 BLOCKED/FAIL** (no implementation; user since gave explicit go-ahead to process repo for git upload despite execution-risk check — combat feel still unproven), Music/SFX **84** technical PASS / listening NOT RUN, VFX/UI **68 FAIL** visual proof, Art/Map/Docs **74** mixed (scale tier unresolved: native ~48px authoring + 2×/3× display proposed vs older ~150px wording, user pick owed), Progression **90 sendable candidate doc only**. New candidates: Cainos House Style Bible, Ch.1 people design/custom-art specs, Watabou compare, world/town/city research, expanded `studio/skills/` mirror. **Conflict flagged:** lane4 used Pixel Snapper vs standing **Pixel Snapper banned** — no unban recorded, user ruling owed. **Chapter 1 NOT READY, Gate 1A 0/18, strictly-final art 0, nothing 100% done; device/FPS/touch/playtest/listening/look NOT RUN.**
+
 
 > **MAP PLANNING 2026-12-30 (user "Sure use them"):** free Azgaar (region rivers/routes/borders) + Watabou (Briarford street grain) approved **reference only** — plan/data/SVG in `studio/evidence/map-planning-azgaar-watabou-2026-12-30/`, live exports NOT RUN, no paid tools, no production art/canon change, redraw in Cainos/Blazium. Spine crater→Briarford, branches rejoin, soft borders only. Gate 1A 0/18.
 
