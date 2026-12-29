@@ -1,0 +1,385 @@
+PASS attack/e/elyra_attack_e_f0_512x768.png
+PASS attack/e/elyra_attack_e_f1_512x768.png
+WARN attack/e/elyra_attack_e_f2_512x768.png
+     WARN feet centre x 310 vs 256 (>32px design target)
+WARN attack/e/elyra_attack_e_f3_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(105, 56, 506, 736)
+     WARN feet centre x 319 vs 256 (>32px design target)
+PASS attack/e/elyra_attack_e_f4_512x768.png
+PASS attack/e/elyra_attack_e_f5_512x768.png
+PASS attack/n/elyra_attack_n_f0_512x768.png
+PASS attack/n/elyra_attack_n_f1_512x768.png
+WARN attack/n/elyra_attack_n_f2_512x768.png
+     WARN feet centre x 329 vs 256 (>32px design target)
+WARN attack/n/elyra_attack_n_f3_512x768.png
+     WARN feet centre x 202 vs 256 (>32px design target)
+PASS attack/n/elyra_attack_n_f4_512x768.png
+PASS attack/n/elyra_attack_n_f5_512x768.png
+PASS attack/ne/elyra_attack_ne_f0_512x768.png
+PASS attack/ne/elyra_attack_ne_f1_512x768.png
+WARN attack/ne/elyra_attack_ne_f2_512x768.png
+     WARN feet centre x 300 vs 256 (>32px design target)
+WARN attack/ne/elyra_attack_ne_f3_512x768.png
+     WARN feet centre x 218 vs 256 (>32px design target)
+WARN attack/ne/elyra_attack_ne_f4_512x768.png
+     WARN feet centre x 290 vs 256 (>32px design target)
+PASS attack/ne/elyra_attack_ne_f5_512x768.png
+PASS attack/nw/elyra_attack_nw_f0_512x768.png
+PASS attack/nw/elyra_attack_nw_f1_512x768.png
+WARN attack/nw/elyra_attack_nw_f2_512x768.png
+     WARN feet centre x 289 vs 256 (>32px design target)
+WARN attack/nw/elyra_attack_nw_f3_512x768.png
+     WARN feet centre x 192 vs 256 (>32px design target)
+WARN attack/nw/elyra_attack_nw_f4_512x768.png
+     WARN feet centre x 222 vs 256 (>32px design target)
+PASS attack/nw/elyra_attack_nw_f5_512x768.png
+PASS attack/s/elyra_attack_s_f0_512x768.png
+PASS attack/s/elyra_attack_s_f1_512x768.png
+WARN attack/s/elyra_attack_s_f2_512x768.png
+     WARN feet centre x 331 vs 256 (>32px design target)
+WARN attack/s/elyra_attack_s_f3_512x768.png
+     WARN feet centre x 199 vs 256 (>32px design target)
+PASS attack/s/elyra_attack_s_f4_512x768.png
+PASS attack/s/elyra_attack_s_f5_512x768.png
+PASS attack/se/elyra_attack_se_f0_512x768.png
+PASS attack/se/elyra_attack_se_f1_512x768.png
+WARN attack/se/elyra_attack_se_f2_512x768.png
+     WARN feet centre x 307 vs 256 (>32px design target)
+WARN attack/se/elyra_attack_se_f3_512x768.png
+     WARN feet centre x 220 vs 256 (>32px design target)
+WARN attack/se/elyra_attack_se_f4_512x768.png
+     WARN feet centre x 290 vs 256 (>32px design target)
+PASS attack/se/elyra_attack_se_f5_512x768.png
+PASS attack/sw/elyra_attack_sw_f0_512x768.png
+PASS attack/sw/elyra_attack_sw_f1_512x768.png
+WARN attack/sw/elyra_attack_sw_f2_512x768.png
+     WARN feet centre x 290 vs 256 (>32px design target)
+WARN attack/sw/elyra_attack_sw_f3_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(7, 52, 487, 736)
+     WARN feet centre x 178 vs 256 (>32px design target)
+WARN attack/sw/elyra_attack_sw_f4_512x768.png
+     WARN feet centre x 223 vs 256 (>32px design target)
+PASS attack/sw/elyra_attack_sw_f5_512x768.png
+PASS attack/w/elyra_attack_w_f0_512x768.png
+PASS attack/w/elyra_attack_w_f1_512x768.png
+WARN attack/w/elyra_attack_w_f2_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 56, 430, 736)
+     WARN feet centre x 184 vs 256 (>32px design target)
+WARN attack/w/elyra_attack_w_f3_512x768.png
+     WARN feet centre x 194 vs 256 (>32px design target)
+PASS attack/w/elyra_attack_w_f4_512x768.png
+PASS attack/w/elyra_attack_w_f5_512x768.png
+PASS attack/e/layers/elyra_attack_e_f0_body_512x768.png
+PASS attack/e/layers/elyra_attack_e_f0_core_512x768.png
+PASS attack/e/layers/elyra_attack_e_f0_effects_512x768.png
+PASS attack/e/layers/elyra_attack_e_f0_halo_512x768.png
+PASS attack/e/layers/elyra_attack_e_f0_scarf_512x768.png
+PASS attack/e/layers/elyra_attack_e_f0_weapon_512x768.png
+PASS attack/e/layers/elyra_attack_e_f1_body_512x768.png
+PASS attack/e/layers/elyra_attack_e_f1_core_512x768.png
+PASS attack/e/layers/elyra_attack_e_f1_effects_512x768.png
+PASS attack/e/layers/elyra_attack_e_f1_halo_512x768.png
+PASS attack/e/layers/elyra_attack_e_f1_scarf_512x768.png
+PASS attack/e/layers/elyra_attack_e_f1_weapon_512x768.png
+WARN attack/e/layers/elyra_attack_e_f2_body_512x768.png
+     WARN feet centre x 310 vs 256 (>32px design target)
+PASS attack/e/layers/elyra_attack_e_f2_core_512x768.png
+PASS attack/e/layers/elyra_attack_e_f2_effects_512x768.png
+PASS attack/e/layers/elyra_attack_e_f2_halo_512x768.png
+PASS attack/e/layers/elyra_attack_e_f2_scarf_512x768.png
+PASS attack/e/layers/elyra_attack_e_f2_weapon_512x768.png
+WARN attack/e/layers/elyra_attack_e_f3_body_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(107, 79, 506, 736)
+     WARN feet centre x 319 vs 256 (>32px design target)
+PASS attack/e/layers/elyra_attack_e_f3_core_512x768.png
+PASS attack/e/layers/elyra_attack_e_f3_effects_512x768.png
+PASS attack/e/layers/elyra_attack_e_f3_halo_512x768.png
+PASS attack/e/layers/elyra_attack_e_f3_scarf_512x768.png
+PASS attack/e/layers/elyra_attack_e_f3_weapon_512x768.png
+PASS attack/e/layers/elyra_attack_e_f4_body_512x768.png
+PASS attack/e/layers/elyra_attack_e_f4_core_512x768.png
+PASS attack/e/layers/elyra_attack_e_f4_effects_512x768.png
+PASS attack/e/layers/elyra_attack_e_f4_halo_512x768.png
+PASS attack/e/layers/elyra_attack_e_f4_scarf_512x768.png
+PASS attack/e/layers/elyra_attack_e_f4_weapon_512x768.png
+PASS attack/e/layers/elyra_attack_e_f5_body_512x768.png
+PASS attack/e/layers/elyra_attack_e_f5_core_512x768.png
+PASS attack/e/layers/elyra_attack_e_f5_effects_512x768.png
+PASS attack/e/layers/elyra_attack_e_f5_halo_512x768.png
+PASS attack/e/layers/elyra_attack_e_f5_scarf_512x768.png
+PASS attack/e/layers/elyra_attack_e_f5_weapon_512x768.png
+PASS attack/n/layers/elyra_attack_n_f0_body_512x768.png
+PASS attack/n/layers/elyra_attack_n_f0_core_512x768.png
+PASS attack/n/layers/elyra_attack_n_f0_effects_512x768.png
+PASS attack/n/layers/elyra_attack_n_f0_halo_512x768.png
+PASS attack/n/layers/elyra_attack_n_f0_scarf_512x768.png
+PASS attack/n/layers/elyra_attack_n_f0_weapon_512x768.png
+PASS attack/n/layers/elyra_attack_n_f1_body_512x768.png
+PASS attack/n/layers/elyra_attack_n_f1_core_512x768.png
+PASS attack/n/layers/elyra_attack_n_f1_effects_512x768.png
+PASS attack/n/layers/elyra_attack_n_f1_halo_512x768.png
+PASS attack/n/layers/elyra_attack_n_f1_scarf_512x768.png
+PASS attack/n/layers/elyra_attack_n_f1_weapon_512x768.png
+WARN attack/n/layers/elyra_attack_n_f2_body_512x768.png
+     WARN feet centre x 329 vs 256 (>32px design target)
+PASS attack/n/layers/elyra_attack_n_f2_core_512x768.png
+PASS attack/n/layers/elyra_attack_n_f2_effects_512x768.png
+PASS attack/n/layers/elyra_attack_n_f2_halo_512x768.png
+PASS attack/n/layers/elyra_attack_n_f2_scarf_512x768.png
+PASS attack/n/layers/elyra_attack_n_f2_weapon_512x768.png
+WARN attack/n/layers/elyra_attack_n_f3_body_512x768.png
+     WARN feet centre x 202 vs 256 (>32px design target)
+PASS attack/n/layers/elyra_attack_n_f3_core_512x768.png
+PASS attack/n/layers/elyra_attack_n_f3_effects_512x768.png
+PASS attack/n/layers/elyra_attack_n_f3_halo_512x768.png
+PASS attack/n/layers/elyra_attack_n_f3_scarf_512x768.png
+PASS attack/n/layers/elyra_attack_n_f3_weapon_512x768.png
+PASS attack/n/layers/elyra_attack_n_f4_body_512x768.png
+PASS attack/n/layers/elyra_attack_n_f4_core_512x768.png
+PASS attack/n/layers/elyra_attack_n_f4_effects_512x768.png
+PASS attack/n/layers/elyra_attack_n_f4_halo_512x768.png
+PASS attack/n/layers/elyra_attack_n_f4_scarf_512x768.png
+PASS attack/n/layers/elyra_attack_n_f4_weapon_512x768.png
+PASS attack/n/layers/elyra_attack_n_f5_body_512x768.png
+PASS attack/n/layers/elyra_attack_n_f5_core_512x768.png
+PASS attack/n/layers/elyra_attack_n_f5_effects_512x768.png
+PASS attack/n/layers/elyra_attack_n_f5_halo_512x768.png
+PASS attack/n/layers/elyra_attack_n_f5_scarf_512x768.png
+PASS attack/n/layers/elyra_attack_n_f5_weapon_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f0_body_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f0_core_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f0_effects_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f0_halo_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f0_scarf_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f0_weapon_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f1_body_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f1_core_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f1_effects_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f1_halo_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f1_scarf_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f1_weapon_512x768.png
+WARN attack/ne/layers/elyra_attack_ne_f2_body_512x768.png
+     WARN feet centre x 300 vs 256 (>32px design target)
+PASS attack/ne/layers/elyra_attack_ne_f2_core_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f2_effects_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f2_halo_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f2_scarf_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f2_weapon_512x768.png
+WARN attack/ne/layers/elyra_attack_ne_f3_body_512x768.png
+     WARN feet centre x 218 vs 256 (>32px design target)
+PASS attack/ne/layers/elyra_attack_ne_f3_core_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f3_effects_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f3_halo_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f3_scarf_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f3_weapon_512x768.png
+WARN attack/ne/layers/elyra_attack_ne_f4_body_512x768.png
+     WARN feet centre x 290 vs 256 (>32px design target)
+PASS attack/ne/layers/elyra_attack_ne_f4_core_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f4_effects_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f4_halo_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f4_scarf_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f4_weapon_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f5_body_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f5_core_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f5_effects_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f5_halo_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f5_scarf_512x768.png
+PASS attack/ne/layers/elyra_attack_ne_f5_weapon_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f0_body_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f0_core_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f0_effects_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f0_halo_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f0_scarf_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f0_weapon_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f1_body_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f1_core_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f1_effects_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f1_halo_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f1_scarf_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f1_weapon_512x768.png
+WARN attack/nw/layers/elyra_attack_nw_f2_body_512x768.png
+     WARN feet centre x 289 vs 256 (>32px design target)
+PASS attack/nw/layers/elyra_attack_nw_f2_core_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f2_effects_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f2_halo_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f2_scarf_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f2_weapon_512x768.png
+WARN attack/nw/layers/elyra_attack_nw_f3_body_512x768.png
+     WARN feet centre x 192 vs 256 (>32px design target)
+PASS attack/nw/layers/elyra_attack_nw_f3_core_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f3_effects_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f3_halo_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f3_scarf_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f3_weapon_512x768.png
+WARN attack/nw/layers/elyra_attack_nw_f4_body_512x768.png
+     WARN feet centre x 222 vs 256 (>32px design target)
+PASS attack/nw/layers/elyra_attack_nw_f4_core_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f4_effects_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f4_halo_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f4_scarf_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f4_weapon_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f5_body_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f5_core_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f5_effects_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f5_halo_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f5_scarf_512x768.png
+PASS attack/nw/layers/elyra_attack_nw_f5_weapon_512x768.png
+PASS attack/s/layers/elyra_attack_s_f0_body_512x768.png
+PASS attack/s/layers/elyra_attack_s_f0_core_512x768.png
+PASS attack/s/layers/elyra_attack_s_f0_effects_512x768.png
+PASS attack/s/layers/elyra_attack_s_f0_halo_512x768.png
+PASS attack/s/layers/elyra_attack_s_f0_scarf_512x768.png
+PASS attack/s/layers/elyra_attack_s_f0_weapon_512x768.png
+PASS attack/s/layers/elyra_attack_s_f1_body_512x768.png
+PASS attack/s/layers/elyra_attack_s_f1_core_512x768.png
+PASS attack/s/layers/elyra_attack_s_f1_effects_512x768.png
+PASS attack/s/layers/elyra_attack_s_f1_halo_512x768.png
+PASS attack/s/layers/elyra_attack_s_f1_scarf_512x768.png
+PASS attack/s/layers/elyra_attack_s_f1_weapon_512x768.png
+WARN attack/s/layers/elyra_attack_s_f2_body_512x768.png
+     WARN feet centre x 331 vs 256 (>32px design target)
+PASS attack/s/layers/elyra_attack_s_f2_core_512x768.png
+PASS attack/s/layers/elyra_attack_s_f2_effects_512x768.png
+PASS attack/s/layers/elyra_attack_s_f2_halo_512x768.png
+PASS attack/s/layers/elyra_attack_s_f2_scarf_512x768.png
+PASS attack/s/layers/elyra_attack_s_f2_weapon_512x768.png
+WARN attack/s/layers/elyra_attack_s_f3_body_512x768.png
+     WARN feet centre x 199 vs 256 (>32px design target)
+PASS attack/s/layers/elyra_attack_s_f3_core_512x768.png
+PASS attack/s/layers/elyra_attack_s_f3_effects_512x768.png
+PASS attack/s/layers/elyra_attack_s_f3_halo_512x768.png
+PASS attack/s/layers/elyra_attack_s_f3_scarf_512x768.png
+PASS attack/s/layers/elyra_attack_s_f3_weapon_512x768.png
+PASS attack/s/layers/elyra_attack_s_f4_body_512x768.png
+PASS attack/s/layers/elyra_attack_s_f4_core_512x768.png
+PASS attack/s/layers/elyra_attack_s_f4_effects_512x768.png
+PASS attack/s/layers/elyra_attack_s_f4_halo_512x768.png
+PASS attack/s/layers/elyra_attack_s_f4_scarf_512x768.png
+PASS attack/s/layers/elyra_attack_s_f4_weapon_512x768.png
+PASS attack/s/layers/elyra_attack_s_f5_body_512x768.png
+PASS attack/s/layers/elyra_attack_s_f5_core_512x768.png
+PASS attack/s/layers/elyra_attack_s_f5_effects_512x768.png
+PASS attack/s/layers/elyra_attack_s_f5_halo_512x768.png
+PASS attack/s/layers/elyra_attack_s_f5_scarf_512x768.png
+PASS attack/s/layers/elyra_attack_s_f5_weapon_512x768.png
+PASS attack/se/layers/elyra_attack_se_f0_body_512x768.png
+PASS attack/se/layers/elyra_attack_se_f0_core_512x768.png
+PASS attack/se/layers/elyra_attack_se_f0_effects_512x768.png
+PASS attack/se/layers/elyra_attack_se_f0_halo_512x768.png
+PASS attack/se/layers/elyra_attack_se_f0_scarf_512x768.png
+PASS attack/se/layers/elyra_attack_se_f0_weapon_512x768.png
+PASS attack/se/layers/elyra_attack_se_f1_body_512x768.png
+PASS attack/se/layers/elyra_attack_se_f1_core_512x768.png
+PASS attack/se/layers/elyra_attack_se_f1_effects_512x768.png
+PASS attack/se/layers/elyra_attack_se_f1_halo_512x768.png
+PASS attack/se/layers/elyra_attack_se_f1_scarf_512x768.png
+PASS attack/se/layers/elyra_attack_se_f1_weapon_512x768.png
+WARN attack/se/layers/elyra_attack_se_f2_body_512x768.png
+     WARN feet centre x 307 vs 256 (>32px design target)
+PASS attack/se/layers/elyra_attack_se_f2_core_512x768.png
+PASS attack/se/layers/elyra_attack_se_f2_effects_512x768.png
+PASS attack/se/layers/elyra_attack_se_f2_halo_512x768.png
+PASS attack/se/layers/elyra_attack_se_f2_scarf_512x768.png
+PASS attack/se/layers/elyra_attack_se_f2_weapon_512x768.png
+WARN attack/se/layers/elyra_attack_se_f3_body_512x768.png
+     WARN feet centre x 220 vs 256 (>32px design target)
+PASS attack/se/layers/elyra_attack_se_f3_core_512x768.png
+PASS attack/se/layers/elyra_attack_se_f3_effects_512x768.png
+PASS attack/se/layers/elyra_attack_se_f3_halo_512x768.png
+PASS attack/se/layers/elyra_attack_se_f3_scarf_512x768.png
+PASS attack/se/layers/elyra_attack_se_f3_weapon_512x768.png
+WARN attack/se/layers/elyra_attack_se_f4_body_512x768.png
+     WARN feet centre x 290 vs 256 (>32px design target)
+PASS attack/se/layers/elyra_attack_se_f4_core_512x768.png
+PASS attack/se/layers/elyra_attack_se_f4_effects_512x768.png
+PASS attack/se/layers/elyra_attack_se_f4_halo_512x768.png
+PASS attack/se/layers/elyra_attack_se_f4_scarf_512x768.png
+PASS attack/se/layers/elyra_attack_se_f4_weapon_512x768.png
+PASS attack/se/layers/elyra_attack_se_f5_body_512x768.png
+PASS attack/se/layers/elyra_attack_se_f5_core_512x768.png
+PASS attack/se/layers/elyra_attack_se_f5_effects_512x768.png
+PASS attack/se/layers/elyra_attack_se_f5_halo_512x768.png
+PASS attack/se/layers/elyra_attack_se_f5_scarf_512x768.png
+PASS attack/se/layers/elyra_attack_se_f5_weapon_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f0_body_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f0_core_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f0_effects_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f0_halo_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f0_scarf_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f0_weapon_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f1_body_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f1_core_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f1_effects_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f1_halo_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f1_scarf_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f1_weapon_512x768.png
+WARN attack/sw/layers/elyra_attack_sw_f2_body_512x768.png
+     WARN feet centre x 290 vs 256 (>32px design target)
+PASS attack/sw/layers/elyra_attack_sw_f2_core_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f2_effects_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f2_halo_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f2_scarf_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f2_weapon_512x768.png
+WARN attack/sw/layers/elyra_attack_sw_f3_body_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(7, 73, 487, 736)
+     WARN feet centre x 178 vs 256 (>32px design target)
+PASS attack/sw/layers/elyra_attack_sw_f3_core_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f3_effects_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f3_halo_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f3_scarf_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f3_weapon_512x768.png
+WARN attack/sw/layers/elyra_attack_sw_f4_body_512x768.png
+     WARN feet centre x 223 vs 256 (>32px design target)
+PASS attack/sw/layers/elyra_attack_sw_f4_core_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f4_effects_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f4_halo_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f4_scarf_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f4_weapon_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f5_body_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f5_core_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f5_effects_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f5_halo_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f5_scarf_512x768.png
+PASS attack/sw/layers/elyra_attack_sw_f5_weapon_512x768.png
+PASS attack/w/layers/elyra_attack_w_f0_body_512x768.png
+PASS attack/w/layers/elyra_attack_w_f0_core_512x768.png
+PASS attack/w/layers/elyra_attack_w_f0_effects_512x768.png
+PASS attack/w/layers/elyra_attack_w_f0_halo_512x768.png
+PASS attack/w/layers/elyra_attack_w_f0_scarf_512x768.png
+PASS attack/w/layers/elyra_attack_w_f0_weapon_512x768.png
+PASS attack/w/layers/elyra_attack_w_f1_body_512x768.png
+PASS attack/w/layers/elyra_attack_w_f1_core_512x768.png
+PASS attack/w/layers/elyra_attack_w_f1_effects_512x768.png
+PASS attack/w/layers/elyra_attack_w_f1_halo_512x768.png
+PASS attack/w/layers/elyra_attack_w_f1_scarf_512x768.png
+PASS attack/w/layers/elyra_attack_w_f1_weapon_512x768.png
+WARN attack/w/layers/elyra_attack_w_f2_body_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 79, 405, 736)
+     WARN feet centre x 184 vs 256 (>32px design target)
+PASS attack/w/layers/elyra_attack_w_f2_core_512x768.png
+PASS attack/w/layers/elyra_attack_w_f2_effects_512x768.png
+PASS attack/w/layers/elyra_attack_w_f2_halo_512x768.png
+PASS attack/w/layers/elyra_attack_w_f2_scarf_512x768.png
+PASS attack/w/layers/elyra_attack_w_f2_weapon_512x768.png
+WARN attack/w/layers/elyra_attack_w_f3_body_512x768.png
+     WARN feet centre x 194 vs 256 (>32px design target)
+PASS attack/w/layers/elyra_attack_w_f3_core_512x768.png
+PASS attack/w/layers/elyra_attack_w_f3_effects_512x768.png
+PASS attack/w/layers/elyra_attack_w_f3_halo_512x768.png
+PASS attack/w/layers/elyra_attack_w_f3_scarf_512x768.png
+PASS attack/w/layers/elyra_attack_w_f3_weapon_512x768.png
+PASS attack/w/layers/elyra_attack_w_f4_body_512x768.png
+PASS attack/w/layers/elyra_attack_w_f4_core_512x768.png
+PASS attack/w/layers/elyra_attack_w_f4_effects_512x768.png
+PASS attack/w/layers/elyra_attack_w_f4_halo_512x768.png
+PASS attack/w/layers/elyra_attack_w_f4_scarf_512x768.png
+PASS attack/w/layers/elyra_attack_w_f4_weapon_512x768.png
+PASS attack/w/layers/elyra_attack_w_f5_body_512x768.png
+PASS attack/w/layers/elyra_attack_w_f5_core_512x768.png
+PASS attack/w/layers/elyra_attack_w_f5_effects_512x768.png
+PASS attack/w/layers/elyra_attack_w_f5_halo_512x768.png
+PASS attack/w/layers/elyra_attack_w_f5_scarf_512x768.png
+PASS attack/w/layers/elyra_attack_w_f5_weapon_512x768.png
+WARN batch: duplicate frame: attack/e/layers/elyra_attack_e_f3_halo_512x768.png == attack/e/layers/elyra_attack_e_f2_halo_512x768.png
+WARN batch: duplicate frame: attack/w/layers/elyra_attack_w_f3_halo_512x768.png == attack/w/layers/elyra_attack_w_f2_halo_512x768.png
+VERDICT PASS (336 files, tier=elyra, cell=512x768 master D23 mc-ready)

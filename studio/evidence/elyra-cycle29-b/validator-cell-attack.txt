@@ -1,0 +1,66 @@
+PASS attack/e/elyra_attack_e_f0_256x384.png
+PASS attack/e/elyra_attack_e_f1_256x384.png
+PASS attack/e/elyra_attack_e_f2_256x384.png
+WARN attack/e/elyra_attack_e_f3_256x384.png
+     WARN padding 2-3px (design >=4px, 121 §1) bbox=(35, 28, 253, 368)
+     WARN feet centre x 146 vs 128 (>16px design target)
+PASS attack/e/elyra_attack_e_f4_256x384.png
+PASS attack/e/elyra_attack_e_f5_256x384.png
+PASS attack/n/elyra_attack_n_f0_256x384.png
+PASS attack/n/elyra_attack_n_f1_256x384.png
+WARN attack/n/elyra_attack_n_f2_256x384.png
+     WARN feet centre x 148 vs 128 (>16px design target)
+PASS attack/n/elyra_attack_n_f3_256x384.png
+PASS attack/n/elyra_attack_n_f4_256x384.png
+PASS attack/n/elyra_attack_n_f5_256x384.png
+PASS attack/ne/elyra_attack_ne_f0_256x384.png
+PASS attack/ne/elyra_attack_ne_f1_256x384.png
+WARN attack/ne/elyra_attack_ne_f2_256x384.png
+     WARN padding 2-3px (design >=4px, 121 §1) bbox=(3, 22, 253, 368)
+WARN attack/ne/elyra_attack_ne_f3_256x384.png
+     WARN feet centre x 104 vs 128 (>16px design target)
+PASS attack/ne/elyra_attack_ne_f4_256x384.png
+PASS attack/ne/elyra_attack_ne_f5_256x384.png
+PASS attack/nw/elyra_attack_nw_f0_256x384.png
+PASS attack/nw/elyra_attack_nw_f1_256x384.png
+WARN attack/nw/elyra_attack_nw_f2_256x384.png
+     WARN feet centre x 150 vs 128 (>16px design target)
+WARN attack/nw/elyra_attack_nw_f3_256x384.png
+     WARN padding 2-3px (design >=4px, 121 §1) bbox=(6, 28, 253, 368)
+PASS attack/nw/elyra_attack_nw_f4_256x384.png
+PASS attack/nw/elyra_attack_nw_f5_256x384.png
+PASS attack/s/elyra_attack_s_f0_256x384.png
+PASS attack/s/elyra_attack_s_f1_256x384.png
+WARN attack/s/elyra_attack_s_f2_256x384.png
+     WARN feet centre x 149 vs 128 (>16px design target)
+WARN attack/s/elyra_attack_s_f3_256x384.png
+     WARN feet centre x 112 vs 128 (>16px design target)
+PASS attack/s/elyra_attack_s_f4_256x384.png
+PASS attack/s/elyra_attack_s_f5_256x384.png
+PASS attack/se/elyra_attack_se_f0_256x384.png
+PASS attack/se/elyra_attack_se_f1_256x384.png
+WARN attack/se/elyra_attack_se_f2_256x384.png
+     WARN padding 2-3px (design >=4px, 121 §1) bbox=(3, 26, 233, 368)
+WARN attack/se/elyra_attack_se_f3_256x384.png
+     WARN feet centre x 105 vs 128 (>16px design target)
+PASS attack/se/elyra_attack_se_f4_256x384.png
+PASS attack/se/elyra_attack_se_f5_256x384.png
+PASS attack/sw/elyra_attack_sw_f0_256x384.png
+PASS attack/sw/elyra_attack_sw_f1_256x384.png
+WARN attack/sw/elyra_attack_sw_f2_256x384.png
+     WARN feet centre x 150 vs 128 (>16px design target)
+WARN attack/sw/elyra_attack_sw_f3_256x384.png
+     WARN padding 2-3px (design >=4px, 121 §1) bbox=(4, 26, 253, 368)
+     WARN feet centre x 111 vs 128 (>16px design target)
+PASS attack/sw/elyra_attack_sw_f4_256x384.png
+PASS attack/sw/elyra_attack_sw_f5_256x384.png
+PASS attack/w/elyra_attack_w_f0_256x384.png
+PASS attack/w/elyra_attack_w_f1_256x384.png
+WARN attack/w/elyra_attack_w_f2_256x384.png
+     WARN padding 2-3px (design >=4px, 121 §1) bbox=(3, 28, 221, 368)
+     WARN feet centre x 106 vs 128 (>16px design target)
+WARN attack/w/elyra_attack_w_f3_256x384.png
+     WARN feet centre x 110 vs 128 (>16px design target)
+PASS attack/w/elyra_attack_w_f4_256x384.png
+PASS attack/w/elyra_attack_w_f5_256x384.png
+VERDICT PASS (48 files, tier=elyra, cell=256x384)
