@@ -1,0 +1,43 @@
+PASS studio/evidence/elyra-cycle21-a/death/e/elyra_death_e_f0_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/e/elyra_death_e_f1_256x384.png
+WARN studio/evidence/elyra-cycle21-a/death/e/elyra_death_e_f2_256x384.png
+     WARN feet centre x 159 vs 128 (>16px design target)
+WARN studio/evidence/elyra-cycle21-a/death/e/elyra_death_e_f3_256x384.png
+     WARN feet centre x 161 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle21-a/death/n/elyra_death_n_f0_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/n/elyra_death_n_f1_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/n/elyra_death_n_f2_256x384.png
+WARN studio/evidence/elyra-cycle21-a/death/n/elyra_death_n_f3_256x384.png
+     WARN feet centre x 152 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle21-a/death/ne/elyra_death_ne_f0_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/ne/elyra_death_ne_f1_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/ne/elyra_death_ne_f2_256x384.png
+WARN studio/evidence/elyra-cycle21-a/death/ne/elyra_death_ne_f3_256x384.png
+     WARN feet centre x 156 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle21-a/death/nw/elyra_death_nw_f0_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/nw/elyra_death_nw_f1_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/nw/elyra_death_nw_f2_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/nw/elyra_death_nw_f3_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/s/elyra_death_s_f0_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/s/elyra_death_s_f1_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/s/elyra_death_s_f2_256x384.png
+WARN studio/evidence/elyra-cycle21-a/death/s/elyra_death_s_f3_256x384.png
+     WARN feet centre x 165 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle21-a/death/se/elyra_death_se_f0_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/se/elyra_death_se_f1_256x384.png
+WARN studio/evidence/elyra-cycle21-a/death/se/elyra_death_se_f2_256x384.png
+     WARN feet centre x 109 vs 128 (>16px design target)
+WARN studio/evidence/elyra-cycle21-a/death/se/elyra_death_se_f3_256x384.png
+     WARN feet centre x 168 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle21-a/death/sw/elyra_death_sw_f0_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/sw/elyra_death_sw_f1_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/sw/elyra_death_sw_f2_256x384.png
+WARN studio/evidence/elyra-cycle21-a/death/sw/elyra_death_sw_f3_256x384.png
+     WARN feet centre x 160 vs 128 (>16px design target)
+PASS studio/evidence/elyra-cycle21-a/death/w/elyra_death_w_f0_256x384.png
+PASS studio/evidence/elyra-cycle21-a/death/w/elyra_death_w_f1_256x384.png
+WARN studio/evidence/elyra-cycle21-a/death/w/elyra_death_w_f2_256x384.png
+     WARN feet centre x 92 vs 128 (>16px design target)
+WARN studio/evidence/elyra-cycle21-a/death/w/elyra_death_w_f3_256x384.png
+     WARN feet centre x 167 vs 128 (>16px design target)
+VERDICT PASS (32 files, tier=elyra, cell=256x384)

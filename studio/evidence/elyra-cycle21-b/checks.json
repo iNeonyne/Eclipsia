@@ -1,0 +1,3433 @@
+{
+ "attack": {
+  "elyra_attack_s_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      166.0,
+      388.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 12.8,
+     "blade_dir": [
+      -0.559,
+      0.829
+     ],
+     "aim_err_deg": 34.0,
+     "grip_axis_pt": [
+      166.0,
+      388.0
+     ],
+     "tip": [
+      83.8,
+      509.9
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      350.0,
+      388.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 14.5,
+     "blade_dir": [
+      0.559,
+      0.829
+     ],
+     "aim_err_deg": 34.0,
+     "grip_axis_pt": [
+      350.0,
+      388.0
+     ],
+     "tip": [
+      432.2,
+      509.9
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4276,
+    4242
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 3586,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4475,
+   "weapon_gold_px": 1116,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1454,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_s_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      126.0,
+      187.2
+     ],
+     "fist_disp_px": 232.9,
+     "elbow_disp_px": 109.5,
+     "blade_dir": [
+      -0.53,
+      -0.848
+     ],
+     "aim_err_deg": 148.0,
+     "grip_axis_pt": [
+      126.0,
+      187.2
+     ],
+     "tip": [
+      48.1,
+      62.5
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      386.0,
+      187.2
+     ],
+     "fist_disp_px": 232.0,
+     "elbow_disp_px": 109.5,
+     "blade_dir": [
+      0.53,
+      -0.848
+     ],
+     "aim_err_deg": 148.0,
+     "grip_axis_pt": [
+      386.0,
+      187.2
+     ],
+     "tip": [
+      463.9,
+      62.5
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4248,
+    4241
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 3606,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4433,
+   "weapon_gold_px": 1052,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1528,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_s_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      166.0,
+      366.3
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 22.4,
+     "blade_dir": [
+      -0.743,
+      0.669
+     ],
+     "aim_err_deg": 48.0,
+     "grip_axis_pt": [
+      166.0,
+      366.3
+     ],
+     "tip": [
+      56.8,
+      464.6
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      352.0,
+      317.6
+     ],
+     "fist_disp_px": 106.9,
+     "elbow_disp_px": 46.7,
+     "blade_dir": [
+      0.242,
+      0.97
+     ],
+     "aim_err_deg": 14.0,
+     "grip_axis_pt": [
+      352.0,
+      317.6
+     ],
+     "tip": [
+      387.6,
+      460.2
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4248,
+    4247
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 3198,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4381,
+   "weapon_gold_px": 1112,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1533,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_s_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      160.0,
+      317.6
+     ],
+     "fist_disp_px": 107.5,
+     "elbow_disp_px": 46.7,
+     "blade_dir": [
+      -0.242,
+      0.97
+     ],
+     "aim_err_deg": 14.0,
+     "grip_axis_pt": [
+      160.0,
+      317.6
+     ],
+     "tip": [
+      124.4,
+      460.2
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      350.0,
+      366.3
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 23.4,
+     "blade_dir": [
+      0.743,
+      0.669
+     ],
+     "aim_err_deg": 48.0,
+     "grip_axis_pt": [
+      350.0,
+      366.3
+     ],
+     "tip": [
+      459.2,
+      464.6
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4261,
+    4229
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 2847,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4388,
+   "weapon_gold_px": 1111,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1555,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_s_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      242.0,
+      282.5
+     ],
+     "fist_disp_px": 156.7,
+     "elbow_disp_px": 68.5,
+     "blade_dir": [
+      0.309,
+      0.951
+     ],
+     "aim_err_deg": 18.0,
+     "grip_axis_pt": [
+      242.0,
+      282.5
+     ],
+     "tip": [
+      287.4,
+      422.3
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      270.0,
+      282.5
+     ],
+     "fist_disp_px": 158.3,
+     "elbow_disp_px": 68.5,
+     "blade_dir": [
+      -0.309,
+      0.951
+     ],
+     "aim_err_deg": 18.0,
+     "grip_axis_pt": [
+      270.0,
+      282.5
+     ],
+     "tip": [
+      224.6,
+      422.3
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 1,
+   "weapon_component_px": [
+    6662
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 3466,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3962,
+   "weapon_gold_px": 810,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1260,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_s_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      164.0,
+      379.1
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 16.6,
+     "blade_dir": [
+      -0.375,
+      0.927
+     ],
+     "aim_err_deg": 22.0,
+     "grip_axis_pt": [
+      164.0,
+      379.1
+     ],
+     "tip": [
+      108.9,
+      515.4
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      352.0,
+      379.1
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 18.1,
+     "blade_dir": [
+      0.375,
+      0.927
+     ],
+     "aim_err_deg": 22.0,
+     "grip_axis_pt": [
+      352.0,
+      379.1
+     ],
+     "tip": [
+      407.1,
+      515.4
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4248,
+    4243
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 3548,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4331,
+   "weapon_gold_px": 1063,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1554,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_se_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      190.0,
+      388.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 15.9,
+     "blade_dir": [
+      -0.559,
+      0.829
+     ],
+     "aim_err_deg": 79.0,
+     "grip_axis_pt": [
+      190.0,
+      388.0
+     ],
+     "tip": [
+      107.8,
+      509.9
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      344.0,
+      388.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 14.5,
+     "blade_dir": [
+      0.559,
+      0.829
+     ],
+     "aim_err_deg": 11.0,
+     "grip_axis_pt": [
+      344.0,
+      388.0
+     ],
+     "tip": [
+      426.2,
+      509.9
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4276,
+    4242
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 2913,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3263,
+   "weapon_gold_px": 1116,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1454,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_se_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      162.0,
+      187.2
+     ],
+     "fist_disp_px": 229.7,
+     "elbow_disp_px": 108.1,
+     "blade_dir": [
+      -0.974,
+      -0.225
+     ],
+     "aim_err_deg": 148.0,
+     "grip_axis_pt": [
+      162.0,
+      187.2
+     ],
+     "tip": [
+      18.7,
+      154.1
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      376.8,
+      187.2
+     ],
+     "fist_disp_px": 232.4,
+     "elbow_disp_px": 109.8,
+     "blade_dir": [
+      -0.225,
+      -0.974
+     ],
+     "aim_err_deg": 148.0,
+     "grip_axis_pt": [
+      376.8,
+      187.2
+     ],
+     "tip": [
+      343.7,
+      44.0
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4221,
+    4120
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 3172,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3315,
+   "weapon_gold_px": 1061,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1415,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_se_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      195.7,
+      365.0
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 24.3,
+     "blade_dir": [
+      -0.743,
+      0.669
+     ],
+     "aim_err_deg": 93.0,
+     "grip_axis_pt": [
+      195.7,
+      365.0
+     ],
+     "tip": [
+      86.5,
+      463.4
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      369.0,
+      285.8
+     ],
+     "fist_disp_px": 140.0,
+     "elbow_disp_px": 63.8,
+     "blade_dir": [
+      0.857,
+      0.515
+     ],
+     "aim_err_deg": 14.1,
+     "grip_axis_pt": [
+      369.0,
+      285.8
+     ],
+     "tip": [
+      495.0,
+      361.5
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4219,
+    4171
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 3077,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3198,
+   "weapon_gold_px": 1070,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1479,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_se_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      277.4,
+      285.8
+     ],
+     "fist_disp_px": 152.9,
+     "elbow_disp_px": 65.2,
+     "blade_dir": [
+      0.515,
+      0.857
+     ],
+     "aim_err_deg": 14.1,
+     "grip_axis_pt": [
+      277.4,
+      285.8
+     ],
+     "tip": [
+      353.1,
+      411.8
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      349.7,
+      365.0
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 23.4,
+     "blade_dir": [
+      0.743,
+      0.669
+     ],
+     "aim_err_deg": 3.2,
+     "grip_axis_pt": [
+      349.7,
+      365.0
+     ],
+     "tip": [
+      459.0,
+      463.4
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 1,
+   "weapon_component_px": [
+    8259
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 2295,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3223,
+   "weapon_gold_px": 1080,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1516,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_se_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      282.6,
+      237.4
+     ],
+     "fist_disp_px": 199.8,
+     "elbow_disp_px": 89.1,
+     "blade_dir": [
+      0.819,
+      0.573
+     ],
+     "aim_err_deg": 10.1,
+     "grip_axis_pt": [
+      282.6,
+      237.4
+     ],
+     "tip": [
+      403.0,
+      321.7
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      340.8,
+      290.0
+     ],
+     "fist_disp_px": 133.1,
+     "elbow_disp_px": 58.5,
+     "blade_dir": [
+      0.573,
+      0.819
+     ],
+     "aim_err_deg": 10.1,
+     "grip_axis_pt": [
+      340.8,
+      290.0
+     ],
+     "tip": [
+      425.1,
+      410.4
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 1,
+   "weapon_component_px": [
+    7606
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 2528,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3226,
+   "weapon_gold_px": 1102,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1179,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_se_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      189.4,
+      378.8
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 19.3,
+     "blade_dir": [
+      -0.375,
+      0.927
+     ],
+     "aim_err_deg": 67.0,
+     "grip_axis_pt": [
+      189.4,
+      378.8
+     ],
+     "tip": [
+      134.3,
+      515.1
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      347.4,
+      378.8
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 18.1,
+     "blade_dir": [
+      0.375,
+      0.927
+     ],
+     "aim_err_deg": 23.0,
+     "grip_axis_pt": [
+      347.4,
+      378.8
+     ],
+     "tip": [
+      402.4,
+      515.1
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4243,
+    4231
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 2860,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3178,
+   "weapon_gold_px": 1074,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1528,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_e_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      240.0,
+      385.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 23.6,
+     "blade_dir": [
+      -0.559,
+      0.829
+     ],
+     "aim_err_deg": 124.0,
+     "grip_axis_pt": [
+      240.0,
+      385.0
+     ],
+     "tip": [
+      157.8,
+      506.9
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      294.0,
+      390.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 23.9,
+     "blade_dir": [
+      0.559,
+      0.829
+     ],
+     "aim_err_deg": 56.0,
+     "grip_axis_pt": [
+      294.0,
+      390.0
+     ],
+     "tip": [
+      376.2,
+      511.9
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 1,
+   "weapon_component_px": [
+    5480
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3038,
+   "reconstruction_exact": true,
+   "purple_px": 4910,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3805,
+   "weapon_gold_px": 1104,
+   "weapon_purple_px": 0,
+   "crack_white_px": 718,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_e_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      186.5,
+      180.1
+     ],
+     "fist_disp_px": 238.2,
+     "elbow_disp_px": 115.6,
+     "blade_dir": [
+      -0.819,
+      -0.574
+     ],
+     "aim_err_deg": 145.0,
+     "grip_axis_pt": [
+      186.5,
+      180.1
+     ],
+     "tip": [
+      66.1,
+      95.8
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      181.7,
+      193.3
+     ],
+     "fist_disp_px": 241.6,
+     "elbow_disp_px": 111.4,
+     "blade_dir": [
+      -0.819,
+      -0.574
+     ],
+     "aim_err_deg": 145.0,
+     "grip_axis_pt": [
+      181.7,
+      193.3
+     ],
+     "tip": [
+      61.3,
+      109.0
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 1,
+   "weapon_component_px": [
+    6654
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 4874,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3803,
+   "weapon_gold_px": 830,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1133,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_e_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      248.2,
+      359.0
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 29.5,
+     "blade_dir": [
+      -0.743,
+      0.669
+     ],
+     "aim_err_deg": 138.0,
+     "grip_axis_pt": [
+      248.2,
+      359.0
+     ],
+     "tip": [
+      139.0,
+      457.4
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      349.8,
+      241.0
+     ],
+     "fist_disp_px": 187.9,
+     "elbow_disp_px": 95.7,
+     "blade_dir": [
+      0.97,
+      -0.242
+     ],
+     "aim_err_deg": 14.0,
+     "grip_axis_pt": [
+      349.8,
+      241.0
+     ],
+     "tip": [
+      492.4,
+      205.4
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4137,
+    1174
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3060,
+   "reconstruction_exact": true,
+   "purple_px": 4910,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4089,
+   "weapon_gold_px": 1094,
+   "weapon_purple_px": 0,
+   "crack_white_px": 636,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_e_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      332.7,
+      246.0
+     ],
+     "fist_disp_px": 182.9,
+     "elbow_disp_px": 77.1,
+     "blade_dir": [
+      0.97,
+      0.242
+     ],
+     "aim_err_deg": 14.0,
+     "grip_axis_pt": [
+      332.7,
+      246.0
+     ],
+     "tip": [
+      475.3,
+      281.6
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      302.1,
+      364.0
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 31.9,
+     "blade_dir": [
+      0.743,
+      0.669
+     ],
+     "aim_err_deg": 42.0,
+     "grip_axis_pt": [
+      302.1,
+      364.0
+     ],
+     "tip": [
+      411.3,
+      462.4
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4270,
+    4160
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 4910,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4152,
+   "weapon_gold_px": 1130,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1444,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_e_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      310.3,
+      208.0
+     ],
+     "fist_disp_px": 211.6,
+     "elbow_disp_px": 94.1,
+     "blade_dir": [
+      0.951,
+      -0.309
+     ],
+     "aim_err_deg": 18.0,
+     "grip_axis_pt": [
+      310.3,
+      208.0
+     ],
+     "tip": [
+      450.2,
+      162.6
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      324.7,
+      307.0
+     ],
+     "fist_disp_px": 117.2,
+     "elbow_disp_px": 60.5,
+     "blade_dir": [
+      0.951,
+      0.309
+     ],
+     "aim_err_deg": 18.0,
+     "grip_axis_pt": [
+      324.7,
+      307.0
+     ],
+     "tip": [
+      464.5,
+      352.4
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4119,
+    4097
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 4811,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4224,
+   "weapon_gold_px": 1103,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1306,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_e_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      240.0,
+      375.0
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 26.2,
+     "blade_dir": [
+      -0.375,
+      0.927
+     ],
+     "aim_err_deg": 112.0,
+     "grip_axis_pt": [
+      240.0,
+      375.0
+     ],
+     "tip": [
+      184.9,
+      511.3
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      297.9,
+      380.0
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 27.3,
+     "blade_dir": [
+      0.375,
+      0.927
+     ],
+     "aim_err_deg": 68.0,
+     "grip_axis_pt": [
+      297.9,
+      380.0
+     ],
+     "tip": [
+      353.0,
+      516.3
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4248,
+    1207
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3033,
+   "reconstruction_exact": true,
+   "purple_px": 4910,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3736,
+   "weapon_gold_px": 1063,
+   "weapon_purple_px": 0,
+   "crack_white_px": 771,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_ne_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      180.0,
+      388.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 15.9,
+     "blade_dir": [
+      -0.559,
+      0.829
+     ],
+     "aim_err_deg": 169.0,
+     "grip_axis_pt": [
+      180.0,
+      388.0
+     ],
+     "tip": [
+      97.8,
+      509.9
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      364.0,
+      390.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 15.6,
+     "blade_dir": [
+      0.559,
+      0.829
+     ],
+     "aim_err_deg": 101.0,
+     "grip_axis_pt": [
+      364.0,
+      390.0
+     ],
+     "tip": [
+      446.2,
+      511.9
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4276,
+    1204
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3038,
+   "reconstruction_exact": true,
+   "purple_px": 4223,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 5505,
+   "weapon_gold_px": 1104,
+   "weapon_purple_px": 0,
+   "crack_white_px": 718,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_ne_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      135.8,
+      187.2
+     ],
+     "fist_disp_px": 232.7,
+     "elbow_disp_px": 110.4,
+     "blade_dir": [
+      -0.225,
+      0.974
+     ],
+     "aim_err_deg": 148.0,
+     "grip_axis_pt": [
+      135.8,
+      187.2
+     ],
+     "tip": [
+      102.7,
+      330.4
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      383.8,
+      187.2
+     ],
+     "fist_disp_px": 232.0,
+     "elbow_disp_px": 112.6,
+     "blade_dir": [
+      -0.974,
+      0.225
+     ],
+     "aim_err_deg": 148.0,
+     "grip_axis_pt": [
+      383.8,
+      187.2
+     ],
+     "tip": [
+      240.5,
+      220.3
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4187,
+    4080
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 4352,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 5295,
+   "weapon_gold_px": 1115,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1457,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_ne_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      185.7,
+      359.0
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 24.3,
+     "blade_dir": [
+      -0.743,
+      0.669
+     ],
+     "aim_err_deg": 176.8,
+     "grip_axis_pt": [
+      185.7,
+      359.0
+     ],
+     "tip": [
+      76.5,
+      457.4
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      421.0,
+      160.0
+     ],
+     "fist_disp_px": 260.3,
+     "elbow_disp_px": 127.2,
+     "blade_dir": [
+      0.515,
+      -0.857
+     ],
+     "aim_err_deg": 14.1,
+     "grip_axis_pt": [
+      421.0,
+      160.0
+     ],
+     "tip": [
+      496.8,
+      34.0
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4221,
+    1183
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3036,
+   "reconstruction_exact": true,
+   "purple_px": 4170,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 5555,
+   "weapon_gold_px": 1066,
+   "weapon_purple_px": 0,
+   "crack_white_px": 753,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_ne_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      221.2,
+      160.0
+     ],
+     "fist_disp_px": 252.1,
+     "elbow_disp_px": 117.1,
+     "blade_dir": [
+      0.857,
+      -0.515
+     ],
+     "aim_err_deg": 14.1,
+     "grip_axis_pt": [
+      221.2,
+      160.0
+     ],
+     "tip": [
+      347.2,
+      84.3
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      369.7,
+      361.0
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 26.2,
+     "blade_dir": [
+      0.743,
+      0.669
+     ],
+     "aim_err_deg": 87.0,
+     "grip_axis_pt": [
+      369.7,
+      361.0
+     ],
+     "tip": [
+      479.0,
+      459.4
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4265,
+    1184
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3052,
+   "reconstruction_exact": true,
+   "purple_px": 4344,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 5625,
+   "weapon_gold_px": 1091,
+   "weapon_purple_px": 0,
+   "crack_white_px": 762,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_ne_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      229.7,
+      179.9
+     ],
+     "fist_disp_px": 232.5,
+     "elbow_disp_px": 107.1,
+     "blade_dir": [
+      0.573,
+      -0.819
+     ],
+     "aim_err_deg": 10.1,
+     "grip_axis_pt": [
+      229.7,
+      179.9
+     ],
+     "tip": [
+      314.0,
+      59.5
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      377.1,
+      234.8
+     ],
+     "fist_disp_px": 179.8,
+     "elbow_disp_px": 86.1,
+     "blade_dir": [
+      0.819,
+      -0.573
+     ],
+     "aim_err_deg": 10.1,
+     "grip_axis_pt": [
+      377.1,
+      234.8
+     ],
+     "tip": [
+      497.5,
+      150.5
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4241,
+    1159
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3057,
+   "reconstruction_exact": true,
+   "purple_px": 4227,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 5384,
+   "weapon_gold_px": 1108,
+   "weapon_purple_px": 0,
+   "crack_white_px": 681,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_ne_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      179.4,
+      377.2
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 19.3,
+     "blade_dir": [
+      -0.375,
+      0.927
+     ],
+     "aim_err_deg": 157.0,
+     "grip_axis_pt": [
+      179.4,
+      377.2
+     ],
+     "tip": [
+      124.3,
+      513.5
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      367.4,
+      379.2
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 19.9,
+     "blade_dir": [
+      0.375,
+      0.927
+     ],
+     "aim_err_deg": 113.0,
+     "grip_axis_pt": [
+      367.4,
+      379.2
+     ],
+     "tip": [
+      422.4,
+      515.5
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4258,
+    1184
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3051,
+   "reconstruction_exact": true,
+   "purple_px": 4173,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 5336,
+   "weapon_gold_px": 983,
+   "weapon_purple_px": 0,
+   "crack_white_px": 786,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_n_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      174.0,
+      388.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 12.8,
+     "blade_dir": [
+      -0.559,
+      0.829
+     ],
+     "aim_err_deg": 146.0,
+     "grip_axis_pt": [
+      174.0,
+      388.0
+     ],
+     "tip": [
+      91.8,
+      509.9
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      346.0,
+      388.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 12.8,
+     "blade_dir": [
+      0.559,
+      0.829
+     ],
+     "aim_err_deg": 146.0,
+     "grip_axis_pt": [
+      346.0,
+      388.0
+     ],
+     "tip": [
+      428.2,
+      509.9
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4276,
+    4242
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 5284,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 5498,
+   "weapon_gold_px": 1116,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1454,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_n_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      134.0,
+      187.2
+     ],
+     "fist_disp_px": 232.9,
+     "elbow_disp_px": 109.5,
+     "blade_dir": [
+      0.53,
+      0.848
+     ],
+     "aim_err_deg": 148.0,
+     "grip_axis_pt": [
+      134.0,
+      187.2
+     ],
+     "tip": [
+      211.9,
+      311.9
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      382.0,
+      187.2
+     ],
+     "fist_disp_px": 232.0,
+     "elbow_disp_px": 108.9,
+     "blade_dir": [
+      -0.53,
+      0.848
+     ],
+     "aim_err_deg": 148.0,
+     "grip_axis_pt": [
+      382.0,
+      187.2
+     ],
+     "tip": [
+      304.1,
+      311.9
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4205,
+    3469
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 780,
+   "reconstruction_exact": true,
+   "purple_px": 5462,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 5123,
+   "weapon_gold_px": 1048,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1134,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_n_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      174.0,
+      357.7
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 22.4,
+     "blade_dir": [
+      -0.743,
+      0.669
+     ],
+     "aim_err_deg": 132.0,
+     "grip_axis_pt": [
+      174.0,
+      357.7
+     ],
+     "tip": [
+      64.8,
+      456.1
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      406.0,
+      165.3
+     ],
+     "fist_disp_px": 253.8,
+     "elbow_disp_px": 120.4,
+     "blade_dir": [
+      -0.242,
+      -0.97
+     ],
+     "aim_err_deg": 14.0,
+     "grip_axis_pt": [
+      406.0,
+      165.3
+     ],
+     "tip": [
+      370.4,
+      22.7
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4272,
+    4243
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 4665,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 5586,
+   "weapon_gold_px": 1097,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1527,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_n_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      110.0,
+      165.3
+     ],
+     "fist_disp_px": 255.0,
+     "elbow_disp_px": 121.1,
+     "blade_dir": [
+      0.242,
+      -0.97
+     ],
+     "aim_err_deg": 14.0,
+     "grip_axis_pt": [
+      110.0,
+      165.3
+     ],
+     "tip": [
+      145.6,
+      22.7
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      346.0,
+      357.7
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 22.4,
+     "blade_dir": [
+      0.743,
+      0.669
+     ],
+     "aim_err_deg": 132.0,
+     "grip_axis_pt": [
+      346.0,
+      357.7
+     ],
+     "tip": [
+      455.2,
+      456.1
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4295,
+    4261
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 5611,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 5573,
+   "weapon_gold_px": 1097,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1537,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_n_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      146.0,
+      187.1
+     ],
+     "fist_disp_px": 224.6,
+     "elbow_disp_px": 105.0,
+     "blade_dir": [
+      -0.309,
+      -0.951
+     ],
+     "aim_err_deg": 18.0,
+     "grip_axis_pt": [
+      146.0,
+      187.1
+     ],
+     "tip": [
+      100.6,
+      47.3
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      370.0,
+      187.1
+     ],
+     "fist_disp_px": 223.9,
+     "elbow_disp_px": 104.6,
+     "blade_dir": [
+      0.309,
+      -0.951
+     ],
+     "aim_err_deg": 18.0,
+     "grip_axis_pt": [
+      370.0,
+      187.1
+     ],
+     "tip": [
+      415.4,
+      47.3
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4230,
+    4186
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 5651,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 5395,
+   "weapon_gold_px": 1046,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1523,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_n_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      172.0,
+      376.9
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 16.6,
+     "blade_dir": [
+      -0.375,
+      0.927
+     ],
+     "aim_err_deg": 158.0,
+     "grip_axis_pt": [
+      172.0,
+      376.9
+     ],
+     "tip": [
+      116.9,
+      513.2
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      348.0,
+      376.9
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 16.6,
+     "blade_dir": [
+      0.375,
+      0.927
+     ],
+     "aim_err_deg": 158.0,
+     "grip_axis_pt": [
+      348.0,
+      376.9
+     ],
+     "tip": [
+      403.1,
+      513.2
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4221,
+    1204
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3000,
+   "reconstruction_exact": true,
+   "purple_px": 5516,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 5438,
+   "weapon_gold_px": 1063,
+   "weapon_purple_px": 0,
+   "crack_white_px": 759,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_nw_f0": {
+   "joints": [
+    {
+     "side": 1,
+     "fist": [
+      327.0,
+      388.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 18.7,
+     "blade_dir": [
+      0.559,
+      0.829
+     ],
+     "aim_err_deg": 169.0,
+     "grip_axis_pt": [
+      327.0,
+      388.0
+     ],
+     "tip": [
+      409.2,
+      509.9
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 0,
+     "fist": [
+      170.0,
+      388.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 14.1,
+     "blade_dir": [
+      -0.559,
+      0.829
+     ],
+     "aim_err_deg": 101.0,
+     "grip_axis_pt": [
+      170.0,
+      388.0
+     ],
+     "tip": [
+      87.8,
+      509.9
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4242,
+    1227
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3049,
+   "reconstruction_exact": true,
+   "purple_px": 3596,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4287,
+   "weapon_gold_px": 1116,
+   "weapon_purple_px": 0,
+   "crack_white_px": 737,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_nw_f1": {
+   "joints": [
+    {
+     "side": 1,
+     "fist": [
+      379.2,
+      187.2
+     ],
+     "fist_disp_px": 234.5,
+     "elbow_disp_px": 112.7,
+     "blade_dir": [
+      0.225,
+      0.974
+     ],
+     "aim_err_deg": 148.0,
+     "grip_axis_pt": [
+      379.2,
+      187.2
+     ],
+     "tip": [
+      412.3,
+      330.4
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 0,
+     "fist": [
+      136.2,
+      187.2
+     ],
+     "fist_disp_px": 232.7,
+     "elbow_disp_px": 109.8,
+     "blade_dir": [
+      0.974,
+      0.225
+     ],
+     "aim_err_deg": 148.0,
+     "grip_axis_pt": [
+      136.2,
+      187.2
+     ],
+     "tip": [
+      279.5,
+      220.3
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4180,
+    4099
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 4704,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4452,
+   "weapon_gold_px": 1116,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1420,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_nw_f2": {
+   "joints": [
+    {
+     "side": 1,
+     "fist": [
+      293.8,
+      160.0
+     ],
+     "fist_disp_px": 251.5,
+     "elbow_disp_px": 117.2,
+     "blade_dir": [
+      -0.857,
+      -0.515
+     ],
+     "aim_err_deg": 14.1,
+     "grip_axis_pt": [
+      293.8,
+      160.0
+     ],
+     "tip": [
+      167.8,
+      84.3
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 0,
+     "fist": [
+      164.3,
+      359.0
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 23.2,
+     "blade_dir": [
+      -0.743,
+      0.669
+     ],
+     "aim_err_deg": 87.0,
+     "grip_axis_pt": [
+      164.3,
+      359.0
+     ],
+     "tip": [
+      55.0,
+      457.4
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4228,
+    1149
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3045,
+   "reconstruction_exact": true,
+   "purple_px": 4441,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4474,
+   "weapon_gold_px": 1056,
+   "weapon_purple_px": 0,
+   "crack_white_px": 776,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_nw_f3": {
+   "joints": [
+    {
+     "side": 1,
+     "fist": [
+      321.3,
+      359.0
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 26.2,
+     "blade_dir": [
+      0.743,
+      0.669
+     ],
+     "aim_err_deg": 176.8,
+     "grip_axis_pt": [
+      321.3,
+      359.0
+     ],
+     "tip": [
+      430.5,
+      457.4
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 0,
+     "fist": [
+      91.0,
+      160.0
+     ],
+     "fist_disp_px": 264.4,
+     "elbow_disp_px": 126.4,
+     "blade_dir": [
+      -0.515,
+      -0.857
+     ],
+     "aim_err_deg": 14.1,
+     "grip_axis_pt": [
+      91.0,
+      160.0
+     ],
+     "tip": [
+      15.2,
+      34.0
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4258,
+    1201
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3061,
+   "reconstruction_exact": true,
+   "purple_px": 5141,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4495,
+   "weapon_gold_px": 1067,
+   "weapon_purple_px": 0,
+   "crack_white_px": 759,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_nw_f4": {
+   "joints": [
+    {
+     "side": 1,
+     "fist": [
+      285.3,
+      179.9
+     ],
+     "fist_disp_px": 231.7,
+     "elbow_disp_px": 107.0,
+     "blade_dir": [
+      -0.573,
+      -0.819
+     ],
+     "aim_err_deg": 10.1,
+     "grip_axis_pt": [
+      285.3,
+      179.9
+     ],
+     "tip": [
+      201.0,
+      59.5
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 0,
+     "fist": [
+      134.9,
+      234.8
+     ],
+     "fist_disp_px": 181.1,
+     "elbow_disp_px": 84.0,
+     "blade_dir": [
+      -0.819,
+      -0.573
+     ],
+     "aim_err_deg": 10.1,
+     "grip_axis_pt": [
+      134.9,
+      234.8
+     ],
+     "tip": [
+      14.5,
+      150.5
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4269,
+    1136
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3153,
+   "reconstruction_exact": true,
+   "purple_px": 5084,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4352,
+   "weapon_gold_px": 1085,
+   "weapon_purple_px": 0,
+   "crack_white_px": 674,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_nw_f5": {
+   "joints": [
+    {
+     "side": 1,
+     "fist": [
+      327.6,
+      377.2
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 21.8,
+     "blade_dir": [
+      0.375,
+      0.927
+     ],
+     "aim_err_deg": 157.0,
+     "grip_axis_pt": [
+      327.6,
+      377.2
+     ],
+     "tip": [
+      382.7,
+      513.5
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 0,
+     "fist": [
+      166.6,
+      377.2
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 17.7,
+     "blade_dir": [
+      -0.375,
+      0.927
+     ],
+     "aim_err_deg": 113.0,
+     "grip_axis_pt": [
+      166.6,
+      377.2
+     ],
+     "tip": [
+      111.6,
+      513.5
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4206,
+    1198
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 2998,
+   "reconstruction_exact": true,
+   "purple_px": 3331,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4195,
+   "weapon_gold_px": 982,
+   "weapon_purple_px": 0,
+   "crack_white_px": 767,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_w_f0": {
+   "joints": [
+    {
+     "side": 1,
+     "fist": [
+      248.0,
+      385.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 23.6,
+     "blade_dir": [
+      -0.559,
+      0.829
+     ],
+     "aim_err_deg": 56.0,
+     "grip_axis_pt": [
+      248.0,
+      385.0
+     ],
+     "tip": [
+      165.8,
+      506.9
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 0,
+     "fist": [
+      242.0,
+      390.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 26.7,
+     "blade_dir": [
+      0.559,
+      0.829
+     ],
+     "aim_err_deg": 124.0,
+     "grip_axis_pt": [
+      242.0,
+      390.0
+     ],
+     "tip": [
+      324.2,
+      511.9
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 1,
+   "weapon_component_px": [
+    5145
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3038,
+   "reconstruction_exact": true,
+   "purple_px": 4921,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3457,
+   "weapon_gold_px": 973,
+   "weapon_purple_px": 0,
+   "crack_white_px": 718,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_w_f1": {
+   "joints": [
+    {
+     "side": 1,
+     "fist": [
+      325.5,
+      180.1
+     ],
+     "fist_disp_px": 238.2,
+     "elbow_disp_px": 106.7,
+     "blade_dir": [
+      0.819,
+      -0.574
+     ],
+     "aim_err_deg": 145.0,
+     "grip_axis_pt": [
+      325.5,
+      180.1
+     ],
+     "tip": [
+      445.9,
+      95.8
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 0,
+     "fist": [
+      330.3,
+      193.3
+     ],
+     "fist_disp_px": 241.6,
+     "elbow_disp_px": 125.2,
+     "blade_dir": [
+      0.819,
+      -0.574
+     ],
+     "aim_err_deg": 145.0,
+     "grip_axis_pt": [
+      330.3,
+      193.3
+     ],
+     "tip": [
+      450.7,
+      109.0
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 1,
+   "weapon_component_px": [
+    6645
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 4873,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3861,
+   "weapon_gold_px": 833,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1058,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_w_f2": {
+   "joints": [
+    {
+     "side": 1,
+     "fist": [
+      239.8,
+      359.0
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 29.5,
+     "blade_dir": [
+      -0.743,
+      0.669
+     ],
+     "aim_err_deg": 42.0,
+     "grip_axis_pt": [
+      239.8,
+      359.0
+     ],
+     "tip": [
+      130.6,
+      457.4
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 0,
+     "fist": [
+      162.2,
+      241.0
+     ],
+     "fist_disp_px": 187.9,
+     "elbow_disp_px": 85.6,
+     "blade_dir": [
+      -0.97,
+      0.242
+     ],
+     "aim_err_deg": 14.0,
+     "grip_axis_pt": [
+      162.2,
+      241.0
+     ],
+     "tip": [
+      19.6,
+      276.6
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4138,
+    1171
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3054,
+   "reconstruction_exact": true,
+   "purple_px": 4921,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3982,
+   "weapon_gold_px": 1078,
+   "weapon_purple_px": 0,
+   "crack_white_px": 636,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_w_f3": {
+   "joints": [
+    {
+     "side": 1,
+     "fist": [
+      179.3,
+      246.0
+     ],
+     "fist_disp_px": 182.9,
+     "elbow_disp_px": 91.3,
+     "blade_dir": [
+      -0.97,
+      -0.242
+     ],
+     "aim_err_deg": 14.0,
+     "grip_axis_pt": [
+      179.3,
+      246.0
+     ],
+     "tip": [
+      36.7,
+      210.4
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 0,
+     "fist": [
+      233.9,
+      364.0
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 33.9,
+     "blade_dir": [
+      0.743,
+      0.669
+     ],
+     "aim_err_deg": 138.0,
+     "grip_axis_pt": [
+      233.9,
+      364.0
+     ],
+     "tip": [
+      343.2,
+      462.4
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4271,
+    4159
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 4921,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3921,
+   "weapon_gold_px": 1145,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1464,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_w_f4": {
+   "joints": [
+    {
+     "side": 1,
+     "fist": [
+      204.5,
+      312.0
+     ],
+     "fist_disp_px": 112.0,
+     "elbow_disp_px": 57.3,
+     "blade_dir": [
+      -0.951,
+      0.309
+     ],
+     "aim_err_deg": 18.0,
+     "grip_axis_pt": [
+      204.5,
+      312.0
+     ],
+     "tip": [
+      64.7,
+      357.4
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 0,
+     "fist": [
+      184.5,
+      203.0
+     ],
+     "fist_disp_px": 219.2,
+     "elbow_disp_px": 104.0,
+     "blade_dir": [
+      -0.951,
+      -0.309
+     ],
+     "aim_err_deg": 18.0,
+     "grip_axis_pt": [
+      184.5,
+      203.0
+     ],
+     "tip": [
+      44.7,
+      157.6
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4127,
+    1149
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 2912,
+   "reconstruction_exact": true,
+   "purple_px": 4874,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4157,
+   "weapon_gold_px": 1073,
+   "weapon_purple_px": 0,
+   "crack_white_px": 662,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_w_f5": {
+   "joints": [
+    {
+     "side": 1,
+     "fist": [
+      244.0,
+      375.0
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 26.2,
+     "blade_dir": [
+      -0.375,
+      0.927
+     ],
+     "aim_err_deg": 68.0,
+     "grip_axis_pt": [
+      244.0,
+      375.0
+     ],
+     "tip": [
+      189.0,
+      511.3
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 0,
+     "fist": [
+      242.1,
+      380.0
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 29.8,
+     "blade_dir": [
+      0.375,
+      0.927
+     ],
+     "aim_err_deg": 112.0,
+     "grip_axis_pt": [
+      242.1,
+      380.0
+     ],
+     "tip": [
+      297.1,
+      516.3
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 1,
+   "weapon_component_px": [
+    5026
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 3009,
+   "reconstruction_exact": true,
+   "purple_px": 4921,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3386,
+   "weapon_gold_px": 906,
+   "weapon_purple_px": 0,
+   "crack_white_px": 771,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_sw_f0": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      168.0,
+      388.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 15.0,
+     "blade_dir": [
+      -0.559,
+      0.829
+     ],
+     "aim_err_deg": 11.0,
+     "grip_axis_pt": [
+      168.0,
+      388.0
+     ],
+     "tip": [
+      85.8,
+      509.9
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      330.0,
+      388.0
+     ],
+     "fist_disp_px": 32.3,
+     "elbow_disp_px": 15.4,
+     "blade_dir": [
+      0.559,
+      0.829
+     ],
+     "aim_err_deg": 79.0,
+     "grip_axis_pt": [
+      330.0,
+      388.0
+     ],
+     "tip": [
+      412.2,
+      509.9
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4276,
+    4242
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 1678,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3919,
+   "weapon_gold_px": 1116,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1454,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_sw_f1": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      136.2,
+      187.2
+     ],
+     "fist_disp_px": 232.2,
+     "elbow_disp_px": 109.8,
+     "blade_dir": [
+      0.225,
+      -0.974
+     ],
+     "aim_err_deg": 148.0,
+     "grip_axis_pt": [
+      136.2,
+      187.2
+     ],
+     "tip": [
+      169.3,
+      44.0
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      350.0,
+      187.2
+     ],
+     "fist_disp_px": 228.6,
+     "elbow_disp_px": 107.2,
+     "blade_dir": [
+      0.974,
+      -0.225
+     ],
+     "aim_err_deg": 148.0,
+     "grip_axis_pt": [
+      350.0,
+      187.2
+     ],
+     "tip": [
+      493.3,
+      154.1
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4220,
+    4125
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 1678,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4228,
+   "weapon_gold_px": 1060,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1418,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_sw_f2": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      162.3,
+      365.0
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 23.7,
+     "blade_dir": [
+      -0.743,
+      0.669
+     ],
+     "aim_err_deg": 3.2,
+     "grip_axis_pt": [
+      162.3,
+      365.0
+     ],
+     "tip": [
+      53.0,
+      463.4
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      235.6,
+      285.8
+     ],
+     "fist_disp_px": 156.2,
+     "elbow_disp_px": 66.9,
+     "blade_dir": [
+      -0.515,
+      0.857
+     ],
+     "aim_err_deg": 14.1,
+     "grip_axis_pt": [
+      235.6,
+      285.8
+     ],
+     "tip": [
+      159.9,
+      411.8
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 1,
+   "weapon_component_px": [
+    8304
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 1639,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3946,
+   "weapon_gold_px": 986,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1538,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_sw_f3": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      143.0,
+      285.8
+     ],
+     "fist_disp_px": 140.0,
+     "elbow_disp_px": 64.0,
+     "blade_dir": [
+      -0.857,
+      0.515
+     ],
+     "aim_err_deg": 14.1,
+     "grip_axis_pt": [
+      143.0,
+      285.8
+     ],
+     "tip": [
+      17.0,
+      361.5
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      324.3,
+      365.0
+     ],
+     "fist_disp_px": 57.3,
+     "elbow_disp_px": 24.0,
+     "blade_dir": [
+      0.743,
+      0.669
+     ],
+     "aim_err_deg": 93.0,
+     "grip_axis_pt": [
+      324.3,
+      365.0
+     ],
+     "tip": [
+      433.5,
+      463.4
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4263,
+    4262
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 1639,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 4034,
+   "weapon_gold_px": 1070,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1472,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_sw_f4": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      172.2,
+      290.0
+     ],
+     "fist_disp_px": 133.1,
+     "elbow_disp_px": 58.5,
+     "blade_dir": [
+      -0.573,
+      0.819
+     ],
+     "aim_err_deg": 10.1,
+     "grip_axis_pt": [
+      172.2,
+      290.0
+     ],
+     "tip": [
+      87.9,
+      410.4
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      230.4,
+      237.4
+     ],
+     "fist_disp_px": 202.4,
+     "elbow_disp_px": 90.4,
+     "blade_dir": [
+      -0.819,
+      0.573
+     ],
+     "aim_err_deg": 10.1,
+     "grip_axis_pt": [
+      230.4,
+      237.4
+     ],
+     "tip": [
+      110.0,
+      321.7
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 1,
+   "weapon_component_px": [
+    7460
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 1617,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3681,
+   "weapon_gold_px": 816,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1409,
+   "semi_alpha_px": 0
+  },
+  "elyra_attack_sw_f5": {
+   "joints": [
+    {
+     "side": 0,
+     "fist": [
+      164.6,
+      378.8
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 18.5,
+     "blade_dir": [
+      -0.375,
+      0.927
+     ],
+     "aim_err_deg": 23.0,
+     "grip_axis_pt": [
+      164.6,
+      378.8
+     ],
+     "tip": [
+      109.6,
+      515.1
+     ],
+     "blade_len": 128
+    },
+    {
+     "side": 1,
+     "fist": [
+      330.6,
+      378.8
+     ],
+     "fist_disp_px": 42.4,
+     "elbow_disp_px": 18.9,
+     "blade_dir": [
+      0.375,
+      0.927
+     ],
+     "aim_err_deg": 67.0,
+     "grip_axis_pt": [
+      330.6,
+      378.8
+     ],
+     "tip": [
+      385.7,
+      515.1
+     ],
+     "blade_len": 128
+    }
+   ],
+   "grip_err_px": 0.0,
+   "weapon_components": 2,
+   "weapon_component_px": [
+    4201,
+    4173
+   ],
+   "detached_weapon_px": 0,
+   "far_occluded_px": 0,
+   "reconstruction_exact": true,
+   "purple_px": 1678,
+   "purple_outside_scarf_px": 0,
+   "gold_px": 3833,
+   "weapon_gold_px": 1073,
+   "weapon_purple_px": 0,
+   "crack_white_px": 1543,
+   "semi_alpha_px": 0
+  }
+ },
+ "portraits": {
+  "elyra_expr01_cold-android": {
+   "stage": "H0 full",
+   "align_shift": [
+    3,
+    -33
+   ],
+   "eye_mid_before": [
+    253.4,
+    464.9
+   ],
+   "eye_mid_after": [
+    256.4,
+    431.9
+   ],
+   "halo_px_before": 13903,
+   "halo_px_after": 4774,
+   "halo_thickness_px": 12.0,
+   "gold_px_before": 17574,
+   "gold_px_after": 5182,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "purple_px": 25401,
+   "skin_saturation": 0.231,
+   "grade_saturation": 0.8,
+   "semi_alpha_px": 0
+  },
+  "elyra_expr02_curious": {
+   "stage": "H1 hairline",
+   "align_shift": [
+    1,
+    -28
+   ],
+   "eye_mid_before": [
+    254.7,
+    460.4
+   ],
+   "eye_mid_after": [
+    255.7,
+    432.4
+   ],
+   "halo_px_before": 13908,
+   "halo_px_after": 4710,
+   "halo_thickness_px": 12.0,
+   "gold_px_before": 17722,
+   "gold_px_after": 5640,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "purple_px": 25440,
+   "skin_saturation": 0.241,
+   "grade_saturation": 0.85,
+   "semi_alpha_px": 0
+  },
+  "elyra_expr03_gentle": {
+   "stage": "H2 cracked",
+   "align_shift": [
+    -8,
+    -41
+   ],
+   "eye_mid_before": [
+    263.6,
+    472.6
+   ],
+   "eye_mid_after": [
+    255.6,
+    431.6
+   ],
+   "halo_px_before": 15927,
+   "halo_px_after": 4746,
+   "halo_thickness_px": 12.0,
+   "gold_px_before": 19319,
+   "gold_px_after": 6676,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "purple_px": 25270,
+   "skin_saturation": 0.259,
+   "grade_saturation": 0.9,
+   "semi_alpha_px": 0
+  },
+  "elyra_expr04_hurt": {
+   "stage": "H2/H3 chip",
+   "align_shift": [
+    12,
+    -31
+   ],
+   "eye_mid_before": [
+    244.0,
+    462.8
+   ],
+   "eye_mid_after": [
+    256.0,
+    431.8
+   ],
+   "halo_px_before": 12457,
+   "halo_px_after": 4774,
+   "halo_thickness_px": 12.0,
+   "gold_px_before": 16798,
+   "gold_px_after": 8291,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "purple_px": 25271,
+   "skin_saturation": 0.272,
+   "grade_saturation": 0.93,
+   "semi_alpha_px": 0
+  },
+  "elyra_expr05_determined": {
+   "stage": "H3 segment missing",
+   "align_shift": [
+    1,
+    -30
+   ],
+   "eye_mid_before": [
+    255.4,
+    461.7
+   ],
+   "eye_mid_after": [
+    256.4,
+    431.7
+   ],
+   "halo_px_before": 11696,
+   "halo_px_after": 4785,
+   "halo_thickness_px": 12.0,
+   "gold_px_before": 15528,
+   "gold_px_after": 8189,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "purple_px": 25326,
+   "skin_saturation": 0.281,
+   "grade_saturation": 0.96,
+   "semi_alpha_px": 0
+  },
+  "elyra_expr06_wonder": {
+   "stage": "H3 fractured",
+   "align_shift": [
+    -1,
+    -16
+   ],
+   "eye_mid_before": [
+    257.4,
+    448.5
+   ],
+   "eye_mid_after": [
+    256.4,
+    432.5
+   ],
+   "halo_px_before": 12506,
+   "halo_px_after": 4763,
+   "halo_thickness_px": 12.0,
+   "gold_px_before": 14535,
+   "gold_px_after": 7733,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "purple_px": 25375,
+   "skin_saturation": 0.295,
+   "grade_saturation": 0.99,
+   "semi_alpha_px": 0
+  },
+  "elyra_expr07_grief": {
+   "stage": "H3/H4 half",
+   "align_shift": [
+    0,
+    -31
+   ],
+   "eye_mid_before": [
+    256.0,
+    463.0
+   ],
+   "eye_mid_after": [
+    256.0,
+    432.0
+   ],
+   "halo_px_before": 4991,
+   "halo_px_after": 3622,
+   "halo_thickness_px": 12.0,
+   "gold_px_before": 9879,
+   "gold_px_after": 8114,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "purple_px": 25529,
+   "skin_saturation": 0.316,
+   "grade_saturation": 1.01,
+   "semi_alpha_px": 0
+  },
+  "elyra_expr08_human-smile": {
+   "stage": "H4 broken/gone",
+   "align_shift": [
+    -8,
+    -20
+   ],
+   "eye_mid_before": [
+    263.6,
+    452.3
+   ],
+   "eye_mid_after": [
+    255.6,
+    432.3
+   ],
+   "halo_px_before": 2521,
+   "halo_px_after": 641,
+   "halo_thickness_px": 12.0,
+   "gold_px_before": 9104,
+   "gold_px_after": 7031,
+   "choker_gold_px": 0,
+   "purple_above_scarf_px": 0,
+   "purple_px": 25234,
+   "skin_saturation": 0.341,
+   "grade_saturation": 1.04,
+   "semi_alpha_px": 0
+  },
+  "canonical_h0_full": {
+   "halo_px_after": 4477,
+   "halo_thickness_px": 12.0
+  },
+  "canonical_h1_hairline": {
+   "halo_px_after": 4477,
+   "halo_thickness_px": 12.0
+  },
+  "canonical_h2_cracked": {
+   "halo_px_after": 4564,
+   "halo_thickness_px": 12.0
+  },
+  "canonical_h3_fractured": {
+   "halo_px_after": 4536,
+   "halo_thickness_px": 12.0
+  },
+  "canonical_h4_broken": {
+   "halo_px_after": 687,
+   "halo_thickness_px": 12.0
+  }
+ },
+ "failures": [],
+ "summary": {
+  "attack_frames": 48,
+  "max_grip_err_px": 0.0,
+  "detached_weapon_px_total": 0,
+  "weapon_components_all": [
+   1,
+   2
+  ],
+  "min_fist_disp_px": 32.3,
+  "min_elbow_disp_px": 12.8,
+  "strike_aim_err_max_deg": 14.1,
+  "cross_aim_err_max_deg": 18.0,
+  "far_occluded_px_total": 55464,
+  "blade_len_master_px": 128,
+  "purple_outside_scarf_px_total": 0,
+  "weapon_purple_px_total": 0,
+  "weapon_gold_px_max": 1145,
+  "portrait_halo_thickness_max_px": 12.0,
+  "portrait_gold_before_total": 120459,
+  "portrait_gold_after_total": 56856,
+  "portrait_eye_mid_x_range": [
+   255.6,
+   256.4
+  ],
+  "portrait_eye_mid_y_range": [
+   431.6,
+   432.5
+  ],
+  "portrait_skin_saturation": [
+   0.231,
+   0.241,
+   0.259,
+   0.272,
+   0.281,
+   0.295,
+   0.316,
+   0.341
+  ],
+  "failures": []
+ }
+}

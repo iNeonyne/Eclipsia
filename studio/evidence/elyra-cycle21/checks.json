@@ -1,0 +1,165 @@
+{
+ "failures": [],
+ "halo_interior": {
+  "halo_px_in_interior_max": 0,
+  "transparent_interior_min": 28
+ },
+ "purple_share": {
+  "max": 0.0984
+ },
+ "blue_front_side_zero": {
+  "max_front_blue": 0,
+  "min_back_blue": 930
+ },
+ "feet_736": {
+  "ymax_range": [
+   735,
+   735
+  ]
+ },
+ "rim_dark_separation": {
+  "rim_px_min": 2640,
+  "rim_px_max": 4923
+ },
+ "weapon_only_attack": {
+  "ok": true
+ },
+ "core_only_back": {
+  "ok": true
+ },
+ "scarf_layer_real": {
+  "scarf_px_min": 5575,
+  "scarf_px_max": 20591
+ },
+ "no_duplicate_frames": {
+  "duplicates": []
+ },
+ "idle_s_frame_diffs_incl_loop": [
+  60386,
+  62008,
+  58353,
+  68235
+ ],
+ "walk_s_frame_diffs_incl_loop": [
+  73126,
+  66163,
+  61249,
+  70860,
+  70688,
+  63733,
+  64261,
+  68577
+ ],
+ "walk_e_frame_diffs_incl_loop": [
+  91696,
+  74301,
+  56572,
+  79787,
+  100930,
+  82694,
+  67322,
+  99914
+ ],
+ "idle_walk_no_zero_diff": {
+  "ok": true
+ },
+ "layer_recomposite_exact": {
+  "fails": []
+ },
+ "layer_mask_overlaps_total": {
+  "scarf&halo": 0,
+  "scarf&core": 0,
+  "scarf&weapon": 11587,
+  "halo&core": 0,
+  "halo&weapon": 0,
+  "core&weapon": 0,
+  "body_underpaint_under_scarf_core": 1268710
+ },
+ "layer_occlusion_note": "non-body overlaps are occlusion, layers intact underneath",
+ "grip_contact_attack_s": {
+  "f0L": {
+   "weapon_px_near_fist": 688,
+   "body_fist_px_at_centre": 441,
+   "weapon_px_at_centre": 0
+  },
+  "f0R": {
+   "weapon_px_near_fist": 692,
+   "body_fist_px_at_centre": 441,
+   "weapon_px_at_centre": 0
+  },
+  "f1L": {
+   "weapon_px_near_fist": 726,
+   "body_fist_px_at_centre": 441,
+   "weapon_px_at_centre": 0
+  },
+  "f1R": {
+   "weapon_px_near_fist": 743,
+   "body_fist_px_at_centre": 441,
+   "weapon_px_at_centre": 0
+  },
+  "f2L": {
+   "weapon_px_near_fist": 688,
+   "body_fist_px_at_centre": 441,
+   "weapon_px_at_centre": 0
+  },
+  "f2R": {
+   "weapon_px_near_fist": 617,
+   "body_fist_px_at_centre": 441,
+   "weapon_px_at_centre": 0
+  },
+  "f3L": {
+   "weapon_px_near_fist": 596,
+   "body_fist_px_at_centre": 441,
+   "weapon_px_at_centre": 0
+  },
+  "f3R": {
+   "weapon_px_near_fist": 692,
+   "body_fist_px_at_centre": 441,
+   "weapon_px_at_centre": 0
+  },
+  "f4L": {
+   "weapon_px_near_fist": 761,
+   "body_fist_px_at_centre": 441,
+   "weapon_px_at_centre": 0
+  },
+  "f4R": {
+   "weapon_px_near_fist": 745,
+   "body_fist_px_at_centre": 441,
+   "weapon_px_at_centre": 0
+  },
+  "f5L": {
+   "weapon_px_near_fist": 653,
+   "body_fist_px_at_centre": 441,
+   "weapon_px_at_centre": 0
+  },
+  "f5R": {
+   "weapon_px_near_fist": 654,
+   "body_fist_px_at_centre": 441,
+   "weapon_px_at_centre": 0
+  }
+ },
+ "grip_contact": {
+  "ok": true
+ },
+ "hurt_readability_s": {
+  "f0": {
+   "silver_px": 5163,
+   "seam_pale_px": 496
+  },
+  "f1": {
+   "silver_px": 5050,
+   "seam_pale_px": 496
+  },
+  "f2": {
+   "silver_px": 5124,
+   "seam_pale_px": 361
+  },
+  "f3": {
+   "silver_px": 5205,
+   "seam_pale_px": 361
+  }
+ },
+ "hurt_damage_all_frames": {
+  "ok": true
+ }
+}
