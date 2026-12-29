@@ -1,0 +1,2564 @@
+{
+ "frames": {
+  "elyra_idle_s_f0": {
+   "bbox": [
+    148,
+    21,
+    412,
+    736
+   ],
+   "layer_px": {
+    "body": 96108,
+    "core": 0,
+    "scarf": 13385,
+    "halo": 1479,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_s_f1": {
+   "bbox": [
+    147,
+    16,
+    418,
+    736
+   ],
+   "layer_px": {
+    "body": 100603,
+    "core": 0,
+    "scarf": 14151,
+    "halo": 1493,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_s_f2": {
+   "bbox": [
+    144,
+    16,
+    424,
+    736
+   ],
+   "layer_px": {
+    "body": 103146,
+    "core": 0,
+    "scarf": 14577,
+    "halo": 1497,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_s_f3": {
+   "bbox": [
+    149,
+    16,
+    421,
+    736
+   ],
+   "layer_px": {
+    "body": 98562,
+    "core": 0,
+    "scarf": 13813,
+    "halo": 1492,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_s_f0": {
+   "bbox": [
+    152,
+    30,
+    400,
+    736
+   ],
+   "layer_px": {
+    "body": 94655,
+    "core": 0,
+    "scarf": 13228,
+    "halo": 1479,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_s_f1": {
+   "bbox": [
+    143,
+    13,
+    388,
+    736
+   ],
+   "layer_px": {
+    "body": 93521,
+    "core": 0,
+    "scarf": 13480,
+    "halo": 1483,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_s_f2": {
+   "bbox": [
+    131,
+    12,
+    382,
+    736
+   ],
+   "layer_px": {
+    "body": 92768,
+    "core": 0,
+    "scarf": 13604,
+    "halo": 1470,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_s_f3": {
+   "bbox": [
+    131,
+    13,
+    400,
+    736
+   ],
+   "layer_px": {
+    "body": 93056,
+    "core": 0,
+    "scarf": 13305,
+    "halo": 1483,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_s_f4": {
+   "bbox": [
+    141,
+    30,
+    423,
+    736
+   ],
+   "layer_px": {
+    "body": 94773,
+    "core": 0,
+    "scarf": 13237,
+    "halo": 1479,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_s_f5": {
+   "bbox": [
+    146,
+    13,
+    431,
+    736
+   ],
+   "layer_px": {
+    "body": 99754,
+    "core": 0,
+    "scarf": 13596,
+    "halo": 1485,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_s_f6": {
+   "bbox": [
+    151,
+    12,
+    426,
+    736
+   ],
+   "layer_px": {
+    "body": 102529,
+    "core": 0,
+    "scarf": 14869,
+    "halo": 1470,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_s_f7": {
+   "bbox": [
+    156,
+    13,
+    415,
+    736
+   ],
+   "layer_px": {
+    "body": 99539,
+    "core": 0,
+    "scarf": 13823,
+    "halo": 1485,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_hurt_s_f0": {
+   "bbox": [
+    132,
+    18,
+    399,
+    736
+   ],
+   "layer_px": {
+    "body": 96887,
+    "core": 0,
+    "scarf": 13083,
+    "halo": 1486,
+    "weapon": 0,
+    "effects": 1419
+   }
+  },
+  "elyra_hurt_s_f1": {
+   "bbox": [
+    112,
+    77,
+    374,
+    736
+   ],
+   "layer_px": {
+    "body": 90002,
+    "core": 0,
+    "scarf": 12139,
+    "halo": 1478,
+    "weapon": 0,
+    "effects": 1024
+   }
+  },
+  "elyra_hurt_s_f2": {
+   "bbox": [
+    116,
+    88,
+    373,
+    736
+   ],
+   "layer_px": {
+    "body": 88260,
+    "core": 0,
+    "scarf": 11909,
+    "halo": 1473,
+    "weapon": 0,
+    "effects": 525
+   }
+  },
+  "elyra_hurt_s_f3": {
+   "bbox": [
+    133,
+    53,
+    392,
+    736
+   ],
+   "layer_px": {
+    "body": 90713,
+    "core": 0,
+    "scarf": 12370,
+    "halo": 1464,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_death_s_f0": {
+   "bbox": [
+    128,
+    29,
+    437,
+    736
+   ],
+   "layer_px": {
+    "body": 100895,
+    "core": 0,
+    "scarf": 13373,
+    "halo": 1484,
+    "weapon": 0,
+    "effects": 3107
+   }
+  },
+  "elyra_death_s_f1": {
+   "bbox": [
+    142,
+    92,
+    451,
+    736
+   ],
+   "layer_px": {
+    "body": 89744,
+    "core": 0,
+    "scarf": 11114,
+    "halo": 1492,
+    "weapon": 0,
+    "effects": 5761
+   }
+  },
+  "elyra_death_s_f2": {
+   "bbox": [
+    58,
+    171,
+    377,
+    736
+   ],
+   "layer_px": {
+    "body": 65738,
+    "core": 0,
+    "scarf": 9422,
+    "halo": 1148,
+    "weapon": 0,
+    "effects": 6447
+   }
+  },
+  "elyra_death_s_f3": {
+   "bbox": [
+    15,
+    565,
+    457,
+    736
+   ],
+   "layer_px": {
+    "body": 36146,
+    "core": 0,
+    "scarf": 8660,
+    "halo": 966,
+    "weapon": 0,
+    "effects": 3357
+   }
+  },
+  "elyra_idle_se_f0": {
+   "bbox": [
+    139,
+    14,
+    423,
+    736
+   ],
+   "layer_px": {
+    "body": 94891,
+    "core": 0,
+    "scarf": 11750,
+    "halo": 1476,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_se_f1": {
+   "bbox": [
+    142,
+    9,
+    430,
+    736
+   ],
+   "layer_px": {
+    "body": 98542,
+    "core": 0,
+    "scarf": 12341,
+    "halo": 1492,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_se_f2": {
+   "bbox": [
+    147,
+    9,
+    439,
+    736
+   ],
+   "layer_px": {
+    "body": 100885,
+    "core": 0,
+    "scarf": 13192,
+    "halo": 1496,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_se_f3": {
+   "bbox": [
+    149,
+    9,
+    435,
+    736
+   ],
+   "layer_px": {
+    "body": 97466,
+    "core": 0,
+    "scarf": 12557,
+    "halo": 1491,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_se_f0": {
+   "bbox": [
+    151,
+    23,
+    435,
+    736
+   ],
+   "layer_px": {
+    "body": 94357,
+    "core": 0,
+    "scarf": 11626,
+    "halo": 1476,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_se_f1": {
+   "bbox": [
+    128,
+    5,
+    401,
+    736
+   ],
+   "layer_px": {
+    "body": 98624,
+    "core": 0,
+    "scarf": 11514,
+    "halo": 1481,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_se_f2": {
+   "bbox": [
+    120,
+    3,
+    394,
+    736
+   ],
+   "layer_px": {
+    "body": 98552,
+    "core": 0,
+    "scarf": 11343,
+    "halo": 1471,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_se_f3": {
+   "bbox": [
+    113,
+    5,
+    391,
+    736
+   ],
+   "layer_px": {
+    "body": 97604,
+    "core": 0,
+    "scarf": 11198,
+    "halo": 1481,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_se_f4": {
+   "bbox": [
+    127,
+    23,
+    416,
+    736
+   ],
+   "layer_px": {
+    "body": 93150,
+    "core": 0,
+    "scarf": 11604,
+    "halo": 1476,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_se_f5": {
+   "bbox": [
+    143,
+    27,
+    437,
+    736
+   ],
+   "layer_px": {
+    "body": 96508,
+    "core": 0,
+    "scarf": 12571,
+    "halo": 1482,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_se_f6": {
+   "bbox": [
+    152,
+    28,
+    451,
+    736
+   ],
+   "layer_px": {
+    "body": 95660,
+    "core": 0,
+    "scarf": 12748,
+    "halo": 1471,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_se_f7": {
+   "bbox": [
+    159,
+    27,
+    453,
+    736
+   ],
+   "layer_px": {
+    "body": 96702,
+    "core": 0,
+    "scarf": 12192,
+    "halo": 1482,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_hurt_se_f0": {
+   "bbox": [
+    150,
+    10,
+    420,
+    736
+   ],
+   "layer_px": {
+    "body": 94100,
+    "core": 0,
+    "scarf": 11575,
+    "halo": 1485,
+    "weapon": 0,
+    "effects": 1419
+   }
+  },
+  "elyra_hurt_se_f1": {
+   "bbox": [
+    149,
+    65,
+    409,
+    736
+   ],
+   "layer_px": {
+    "body": 82280,
+    "core": 0,
+    "scarf": 9791,
+    "halo": 1472,
+    "weapon": 0,
+    "effects": 1024
+   }
+  },
+  "elyra_hurt_se_f2": {
+   "bbox": [
+    148,
+    76,
+    408,
+    736
+   ],
+   "layer_px": {
+    "body": 80036,
+    "core": 0,
+    "scarf": 9518,
+    "halo": 1481,
+    "weapon": 0,
+    "effects": 525
+   }
+  },
+  "elyra_hurt_se_f3": {
+   "bbox": [
+    149,
+    44,
+    415,
+    736
+   ],
+   "layer_px": {
+    "body": 86632,
+    "core": 0,
+    "scarf": 10875,
+    "halo": 1466,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_death_se_f0": {
+   "bbox": [
+    159,
+    29,
+    459,
+    736
+   ],
+   "layer_px": {
+    "body": 97644,
+    "core": 0,
+    "scarf": 11789,
+    "halo": 1481,
+    "weapon": 0,
+    "effects": 3292
+   }
+  },
+  "elyra_death_se_f1": {
+   "bbox": [
+    161,
+    92,
+    475,
+    736
+   ],
+   "layer_px": {
+    "body": 87838,
+    "core": 0,
+    "scarf": 9571,
+    "halo": 1493,
+    "weapon": 0,
+    "effects": 5840
+   }
+  },
+  "elyra_death_se_f2": {
+   "bbox": [
+    47,
+    179,
+    416,
+    736
+   ],
+   "layer_px": {
+    "body": 60708,
+    "core": 0,
+    "scarf": 7128,
+    "halo": 1148,
+    "weapon": 0,
+    "effects": 7473
+   }
+  },
+  "elyra_death_se_f3": {
+   "bbox": [
+    15,
+    576,
+    463,
+    736
+   ],
+   "layer_px": {
+    "body": 34873,
+    "core": 0,
+    "scarf": 7332,
+    "halo": 966,
+    "weapon": 0,
+    "effects": 1235
+   }
+  },
+  "elyra_idle_e_f0": {
+   "bbox": [
+    74,
+    21,
+    323,
+    736
+   ],
+   "layer_px": {
+    "body": 71811,
+    "core": 0,
+    "scarf": 11239,
+    "halo": 1486,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_e_f1": {
+   "bbox": [
+    67,
+    16,
+    325,
+    736
+   ],
+   "layer_px": {
+    "body": 74608,
+    "core": 0,
+    "scarf": 11662,
+    "halo": 1495,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_e_f2": {
+   "bbox": [
+    65,
+    16,
+    328,
+    736
+   ],
+   "layer_px": {
+    "body": 76368,
+    "core": 0,
+    "scarf": 12151,
+    "halo": 1496,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_e_f3": {
+   "bbox": [
+    76,
+    16,
+    329,
+    736
+   ],
+   "layer_px": {
+    "body": 73447,
+    "core": 0,
+    "scarf": 11618,
+    "halo": 1490,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_e_f0": {
+   "bbox": [
+    94,
+    30,
+    334,
+    736
+   ],
+   "layer_px": {
+    "body": 71360,
+    "core": 0,
+    "scarf": 10777,
+    "halo": 1486,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_e_f1": {
+   "bbox": [
+    88,
+    16,
+    338,
+    736
+   ],
+   "layer_px": {
+    "body": 76957,
+    "core": 0,
+    "scarf": 9622,
+    "halo": 1478,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_e_f2": {
+   "bbox": [
+    77,
+    16,
+    338,
+    736
+   ],
+   "layer_px": {
+    "body": 78279,
+    "core": 0,
+    "scarf": 9232,
+    "halo": 1472,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_e_f3": {
+   "bbox": [
+    72,
+    16,
+    334,
+    736
+   ],
+   "layer_px": {
+    "body": 76522,
+    "core": 0,
+    "scarf": 9696,
+    "halo": 1478,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_e_f4": {
+   "bbox": [
+    74,
+    30,
+    321,
+    736
+   ],
+   "layer_px": {
+    "body": 70903,
+    "core": 0,
+    "scarf": 10778,
+    "halo": 1486,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_e_f5": {
+   "bbox": [
+    56,
+    21,
+    336,
+    736
+   ],
+   "layer_px": {
+    "body": 75695,
+    "core": 0,
+    "scarf": 12966,
+    "halo": 1484,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_e_f6": {
+   "bbox": [
+    58,
+    23,
+    339,
+    736
+   ],
+   "layer_px": {
+    "body": 78440,
+    "core": 0,
+    "scarf": 13847,
+    "halo": 1472,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_e_f7": {
+   "bbox": [
+    70,
+    21,
+    337,
+    736
+   ],
+   "layer_px": {
+    "body": 75967,
+    "core": 0,
+    "scarf": 13097,
+    "halo": 1484,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_hurt_e_f0": {
+   "bbox": [
+    76,
+    20,
+    332,
+    736
+   ],
+   "layer_px": {
+    "body": 69289,
+    "core": 0,
+    "scarf": 11076,
+    "halo": 1486,
+    "weapon": 0,
+    "effects": 1419
+   }
+  },
+  "elyra_hurt_e_f1": {
+   "bbox": [
+    83,
+    82,
+    308,
+    736
+   ],
+   "layer_px": {
+    "body": 52921,
+    "core": 0,
+    "scarf": 8941,
+    "halo": 1474,
+    "weapon": 0,
+    "effects": 1024
+   }
+  },
+  "elyra_hurt_e_f2": {
+   "bbox": [
+    84,
+    95,
+    316,
+    736
+   ],
+   "layer_px": {
+    "body": 52116,
+    "core": 0,
+    "scarf": 8618,
+    "halo": 1473,
+    "weapon": 0,
+    "effects": 525
+   }
+  },
+  "elyra_hurt_e_f3": {
+   "bbox": [
+    91,
+    57,
+    327,
+    736
+   ],
+   "layer_px": {
+    "body": 65034,
+    "core": 0,
+    "scarf": 9794,
+    "halo": 1464,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_death_e_f0": {
+   "bbox": [
+    72,
+    29,
+    327,
+    736
+   ],
+   "layer_px": {
+    "body": 71711,
+    "core": 0,
+    "scarf": 11862,
+    "halo": 1482,
+    "weapon": 0,
+    "effects": 3471
+   }
+  },
+  "elyra_death_e_f1": {
+   "bbox": [
+    77,
+    92,
+    349,
+    736
+   ],
+   "layer_px": {
+    "body": 66444,
+    "core": 0,
+    "scarf": 10099,
+    "halo": 1490,
+    "weapon": 0,
+    "effects": 5491
+   }
+  },
+  "elyra_death_e_f2": {
+   "bbox": [
+    0,
+    279,
+    353,
+    736
+   ],
+   "layer_px": {
+    "body": 48848,
+    "core": 0,
+    "scarf": 6552,
+    "halo": 1148,
+    "weapon": 0,
+    "effects": 7201
+   }
+  },
+  "elyra_death_e_f3": {
+   "bbox": [
+    15,
+    542,
+    457,
+    736
+   ],
+   "layer_px": {
+    "body": 27232,
+    "core": 0,
+    "scarf": 8748,
+    "halo": 966,
+    "weapon": 0,
+    "effects": 3613
+   }
+  },
+  "elyra_idle_ne_f0": {
+   "bbox": [
+    105,
+    23,
+    408,
+    736
+   ],
+   "layer_px": {
+    "body": 91652,
+    "core": 1575,
+    "scarf": 12898,
+    "halo": 1496,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_ne_f1": {
+   "bbox": [
+    108,
+    11,
+    412,
+    736
+   ],
+   "layer_px": {
+    "body": 95151,
+    "core": 1530,
+    "scarf": 12175,
+    "halo": 1472,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_ne_f2": {
+   "bbox": [
+    113,
+    9,
+    415,
+    736
+   ],
+   "layer_px": {
+    "body": 97400,
+    "core": 1511,
+    "scarf": 13538,
+    "halo": 1488,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_ne_f3": {
+   "bbox": [
+    115,
+    14,
+    410,
+    736
+   ],
+   "layer_px": {
+    "body": 93880,
+    "core": 1594,
+    "scarf": 13244,
+    "halo": 1478,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_ne_f0": {
+   "bbox": [
+    117,
+    32,
+    408,
+    736
+   ],
+   "layer_px": {
+    "body": 90847,
+    "core": 1543,
+    "scarf": 12713,
+    "halo": 1496,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_ne_f1": {
+   "bbox": [
+    113,
+    22,
+    407,
+    736
+   ],
+   "layer_px": {
+    "body": 95003,
+    "core": 1527,
+    "scarf": 12579,
+    "halo": 1484,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_ne_f2": {
+   "bbox": [
+    100,
+    15,
+    401,
+    736
+   ],
+   "layer_px": {
+    "body": 96224,
+    "core": 1515,
+    "scarf": 12490,
+    "halo": 1473,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_ne_f3": {
+   "bbox": [
+    97,
+    22,
+    397,
+    736
+   ],
+   "layer_px": {
+    "body": 94284,
+    "core": 1527,
+    "scarf": 12674,
+    "halo": 1484,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_ne_f4": {
+   "bbox": [
+    94,
+    32,
+    408,
+    736
+   ],
+   "layer_px": {
+    "body": 90292,
+    "core": 1543,
+    "scarf": 12706,
+    "halo": 1496,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_ne_f5": {
+   "bbox": [
+    94,
+    27,
+    415,
+    736
+   ],
+   "layer_px": {
+    "body": 91596,
+    "core": 1612,
+    "scarf": 13197,
+    "halo": 1485,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_ne_f6": {
+   "bbox": [
+    93,
+    18,
+    416,
+    736
+   ],
+   "layer_px": {
+    "body": 93646,
+    "core": 1586,
+    "scarf": 14278,
+    "halo": 1473,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_ne_f7": {
+   "bbox": [
+    109,
+    27,
+    414,
+    736
+   ],
+   "layer_px": {
+    "body": 91283,
+    "core": 1612,
+    "scarf": 13763,
+    "halo": 1485,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_hurt_ne_f0": {
+   "bbox": [
+    97,
+    26,
+    390,
+    736
+   ],
+   "layer_px": {
+    "body": 90957,
+    "core": 1572,
+    "scarf": 12205,
+    "halo": 1488,
+    "weapon": 0,
+    "effects": 1364
+   }
+  },
+  "elyra_hurt_ne_f1": {
+   "bbox": [
+    105,
+    86,
+    403,
+    736
+   ],
+   "layer_px": {
+    "body": 81199,
+    "core": 1453,
+    "scarf": 9561,
+    "halo": 1475,
+    "weapon": 0,
+    "effects": 990
+   }
+  },
+  "elyra_hurt_ne_f2": {
+   "bbox": [
+    102,
+    99,
+    407,
+    736
+   ],
+   "layer_px": {
+    "body": 81128,
+    "core": 1499,
+    "scarf": 10519,
+    "halo": 1471,
+    "weapon": 0,
+    "effects": 515
+   }
+  },
+  "elyra_hurt_ne_f3": {
+   "bbox": [
+    96,
+    62,
+    398,
+    736
+   ],
+   "layer_px": {
+    "body": 85985,
+    "core": 1568,
+    "scarf": 11410,
+    "halo": 1463,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_death_ne_f0": {
+   "bbox": [
+    106,
+    38,
+    398,
+    736
+   ],
+   "layer_px": {
+    "body": 95937,
+    "core": 1849,
+    "scarf": 13231,
+    "halo": 1485,
+    "weapon": 0,
+    "effects": 3233
+   }
+  },
+  "elyra_death_ne_f1": {
+   "bbox": [
+    108,
+    101,
+    409,
+    736
+   ],
+   "layer_px": {
+    "body": 84379,
+    "core": 1575,
+    "scarf": 9475,
+    "halo": 1489,
+    "weapon": 0,
+    "effects": 5908
+   }
+  },
+  "elyra_death_ne_f2": {
+   "bbox": [
+    0,
+    292,
+    385,
+    736
+   ],
+   "layer_px": {
+    "body": 60213,
+    "core": 1151,
+    "scarf": 7257,
+    "halo": 1148,
+    "weapon": 0,
+    "effects": 7819
+   }
+  },
+  "elyra_death_ne_f3": {
+   "bbox": [
+    15,
+    525,
+    463,
+    731
+   ],
+   "layer_px": {
+    "body": 33984,
+    "core": 533,
+    "scarf": 9432,
+    "halo": 966,
+    "weapon": 0,
+    "effects": 2476
+   }
+  },
+  "elyra_idle_n_f0": {
+   "bbox": [
+    86,
+    31,
+    362,
+    736
+   ],
+   "layer_px": {
+    "body": 91766,
+    "core": 1422,
+    "scarf": 21918,
+    "halo": 1502,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_n_f1": {
+   "bbox": [
+    85,
+    19,
+    366,
+    736
+   ],
+   "layer_px": {
+    "body": 96185,
+    "core": 1376,
+    "scarf": 22711,
+    "halo": 1470,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_n_f2": {
+   "bbox": [
+    87,
+    16,
+    370,
+    736
+   ],
+   "layer_px": {
+    "body": 98632,
+    "core": 1372,
+    "scarf": 23208,
+    "halo": 1489,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_n_f3": {
+   "bbox": [
+    91,
+    22,
+    367,
+    736
+   ],
+   "layer_px": {
+    "body": 94187,
+    "core": 1434,
+    "scarf": 22500,
+    "halo": 1474,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_n_f0": {
+   "bbox": [
+    77,
+    40,
+    371,
+    736
+   ],
+   "layer_px": {
+    "body": 90451,
+    "core": 1395,
+    "scarf": 21672,
+    "halo": 1502,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_n_f1": {
+   "bbox": [
+    82,
+    23,
+    376,
+    736
+   ],
+   "layer_px": {
+    "body": 91512,
+    "core": 1454,
+    "scarf": 21394,
+    "halo": 1480,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_n_f2": {
+   "bbox": [
+    88,
+    13,
+    380,
+    736
+   ],
+   "layer_px": {
+    "body": 92258,
+    "core": 1451,
+    "scarf": 19747,
+    "halo": 1472,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_n_f3": {
+   "bbox": [
+    95,
+    23,
+    382,
+    736
+   ],
+   "layer_px": {
+    "body": 90957,
+    "core": 1454,
+    "scarf": 20185,
+    "halo": 1480,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_n_f4": {
+   "bbox": [
+    96,
+    40,
+    370,
+    736
+   ],
+   "layer_px": {
+    "body": 90501,
+    "core": 1395,
+    "scarf": 21564,
+    "halo": 1502,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_n_f5": {
+   "bbox": [
+    88,
+    24,
+    378,
+    736
+   ],
+   "layer_px": {
+    "body": 96226,
+    "core": 1417,
+    "scarf": 22583,
+    "halo": 1478,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_n_f6": {
+   "bbox": [
+    77,
+    14,
+    384,
+    736
+   ],
+   "layer_px": {
+    "body": 99108,
+    "core": 1436,
+    "scarf": 24460,
+    "halo": 1472,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_n_f7": {
+   "bbox": [
+    73,
+    24,
+    379,
+    736
+   ],
+   "layer_px": {
+    "body": 96046,
+    "core": 1417,
+    "scarf": 23489,
+    "halo": 1478,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_hurt_n_f0": {
+   "bbox": [
+    96,
+    27,
+    373,
+    736
+   ],
+   "layer_px": {
+    "body": 91825,
+    "core": 1420,
+    "scarf": 21967,
+    "halo": 1485,
+    "weapon": 0,
+    "effects": 1364
+   }
+  },
+  "elyra_hurt_n_f1": {
+   "bbox": [
+    104,
+    81,
+    394,
+    736
+   ],
+   "layer_px": {
+    "body": 81867,
+    "core": 1391,
+    "scarf": 19229,
+    "halo": 1476,
+    "weapon": 0,
+    "effects": 990
+   }
+  },
+  "elyra_hurt_n_f2": {
+   "bbox": [
+    101,
+    92,
+    388,
+    736
+   ],
+   "layer_px": {
+    "body": 80925,
+    "core": 1379,
+    "scarf": 19012,
+    "halo": 1486,
+    "weapon": 0,
+    "effects": 515
+   }
+  },
+  "elyra_hurt_n_f3": {
+   "bbox": [
+    95,
+    61,
+    372,
+    736
+   ],
+   "layer_px": {
+    "body": 85832,
+    "core": 1421,
+    "scarf": 20095,
+    "halo": 1466,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_death_n_f0": {
+   "bbox": [
+    90,
+    39,
+    374,
+    736
+   ],
+   "layer_px": {
+    "body": 96578,
+    "core": 1677,
+    "scarf": 21502,
+    "halo": 1486,
+    "weapon": 0,
+    "effects": 3134
+   }
+  },
+  "elyra_death_n_f1": {
+   "bbox": [
+    90,
+    102,
+    404,
+    736
+   ],
+   "layer_px": {
+    "body": 85688,
+    "core": 1407,
+    "scarf": 18964,
+    "halo": 1495,
+    "weapon": 0,
+    "effects": 6110
+   }
+  },
+  "elyra_death_n_f2": {
+   "bbox": [
+    0,
+    286,
+    368,
+    736
+   ],
+   "layer_px": {
+    "body": 60736,
+    "core": 1046,
+    "scarf": 11636,
+    "halo": 1148,
+    "weapon": 0,
+    "effects": 7486
+   }
+  },
+  "elyra_death_n_f3": {
+   "bbox": [
+    15,
+    514,
+    457,
+    735
+   ],
+   "layer_px": {
+    "body": 34284,
+    "core": 470,
+    "scarf": 13171,
+    "halo": 966,
+    "weapon": 0,
+    "effects": 3407
+   }
+  },
+  "elyra_idle_nw_f0": {
+   "bbox": [
+    64,
+    23,
+    396,
+    736
+   ],
+   "layer_px": {
+    "body": 96663,
+    "core": 1589,
+    "scarf": 24724,
+    "halo": 1502,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_nw_f1": {
+   "bbox": [
+    58,
+    11,
+    393,
+    736
+   ],
+   "layer_px": {
+    "body": 100212,
+    "core": 1544,
+    "scarf": 24147,
+    "halo": 1472,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_nw_f2": {
+   "bbox": [
+    52,
+    9,
+    389,
+    736
+   ],
+   "layer_px": {
+    "body": 101923,
+    "core": 1536,
+    "scarf": 25689,
+    "halo": 1489,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_nw_f3": {
+   "bbox": [
+    53,
+    14,
+    387,
+    736
+   ],
+   "layer_px": {
+    "body": 98120,
+    "core": 1605,
+    "scarf": 25327,
+    "halo": 1477,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_nw_f0": {
+   "bbox": [
+    53,
+    32,
+    385,
+    736
+   ],
+   "layer_px": {
+    "body": 96435,
+    "core": 1567,
+    "scarf": 24414,
+    "halo": 1502,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_nw_f1": {
+   "bbox": [
+    45,
+    27,
+    378,
+    736
+   ],
+   "layer_px": {
+    "body": 101594,
+    "core": 1864,
+    "scarf": 24622,
+    "halo": 1484,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_nw_f2": {
+   "bbox": [
+    50,
+    18,
+    385,
+    736
+   ],
+   "layer_px": {
+    "body": 103501,
+    "core": 1945,
+    "scarf": 24757,
+    "halo": 1473,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_nw_f3": {
+   "bbox": [
+    61,
+    27,
+    394,
+    736
+   ],
+   "layer_px": {
+    "body": 101016,
+    "core": 1864,
+    "scarf": 24364,
+    "halo": 1484,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_nw_f4": {
+   "bbox": [
+    76,
+    32,
+    408,
+    736
+   ],
+   "layer_px": {
+    "body": 94551,
+    "core": 1567,
+    "scarf": 24352,
+    "halo": 1502,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_nw_f5": {
+   "bbox": [
+    74,
+    22,
+    407,
+    736
+   ],
+   "layer_px": {
+    "body": 94457,
+    "core": 1490,
+    "scarf": 25651,
+    "halo": 1484,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_nw_f6": {
+   "bbox": [
+    63,
+    15,
+    398,
+    736
+   ],
+   "layer_px": {
+    "body": 95313,
+    "core": 1504,
+    "scarf": 24762,
+    "halo": 1473,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_nw_f7": {
+   "bbox": [
+    58,
+    22,
+    391,
+    736
+   ],
+   "layer_px": {
+    "body": 96147,
+    "core": 1490,
+    "scarf": 24326,
+    "halo": 1484,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_hurt_nw_f0": {
+   "bbox": [
+    46,
+    19,
+    375,
+    736
+   ],
+   "layer_px": {
+    "body": 96605,
+    "core": 1590,
+    "scarf": 24804,
+    "halo": 1487,
+    "weapon": 0,
+    "effects": 1364
+   }
+  },
+  "elyra_hurt_nw_f1": {
+   "bbox": [
+    40,
+    73,
+    379,
+    736
+   ],
+   "layer_px": {
+    "body": 87079,
+    "core": 1533,
+    "scarf": 22588,
+    "halo": 1474,
+    "weapon": 0,
+    "effects": 990
+   }
+  },
+  "elyra_hurt_nw_f2": {
+   "bbox": [
+    43,
+    84,
+    380,
+    736
+   ],
+   "layer_px": {
+    "body": 83641,
+    "core": 1493,
+    "scarf": 21896,
+    "halo": 1472,
+    "weapon": 0,
+    "effects": 515
+   }
+  },
+  "elyra_hurt_nw_f3": {
+   "bbox": [
+    48,
+    53,
+    376,
+    736
+   ],
+   "layer_px": {
+    "body": 88866,
+    "core": 1571,
+    "scarf": 23343,
+    "halo": 1464,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_death_nw_f0": {
+   "bbox": [
+    59,
+    38,
+    398,
+    736
+   ],
+   "layer_px": {
+    "body": 98481,
+    "core": 1838,
+    "scarf": 24989,
+    "halo": 1483,
+    "weapon": 0,
+    "effects": 3308
+   }
+  },
+  "elyra_death_nw_f1": {
+   "bbox": [
+    31,
+    101,
+    419,
+    736
+   ],
+   "layer_px": {
+    "body": 87064,
+    "core": 1589,
+    "scarf": 20680,
+    "halo": 1489,
+    "weapon": 0,
+    "effects": 7435
+   }
+  },
+  "elyra_death_nw_f2": {
+   "bbox": [
+    59,
+    296,
+    461,
+    736
+   ],
+   "layer_px": {
+    "body": 63251,
+    "core": 1096,
+    "scarf": 13423,
+    "halo": 1148,
+    "weapon": 0,
+    "effects": 7889
+   }
+  },
+  "elyra_death_nw_f3": {
+   "bbox": [
+    50,
+    479,
+    498,
+    730
+   ],
+   "layer_px": {
+    "body": 36196,
+    "core": 525,
+    "scarf": 13601,
+    "halo": 966,
+    "weapon": 0,
+    "effects": 3965
+   }
+  },
+  "elyra_idle_w_f0": {
+   "bbox": [
+    190,
+    21,
+    439,
+    736
+   ],
+   "layer_px": {
+    "body": 71808,
+    "core": 0,
+    "scarf": 11244,
+    "halo": 1485,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_w_f1": {
+   "bbox": [
+    191,
+    16,
+    446,
+    736
+   ],
+   "layer_px": {
+    "body": 74501,
+    "core": 0,
+    "scarf": 11668,
+    "halo": 1493,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_w_f2": {
+   "bbox": [
+    191,
+    16,
+    448,
+    736
+   ],
+   "layer_px": {
+    "body": 76037,
+    "core": 0,
+    "scarf": 12182,
+    "halo": 1497,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_w_f3": {
+   "bbox": [
+    193,
+    16,
+    437,
+    736
+   ],
+   "layer_px": {
+    "body": 73166,
+    "core": 0,
+    "scarf": 11621,
+    "halo": 1491,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_w_f0": {
+   "bbox": [
+    179,
+    30,
+    427,
+    736
+   ],
+   "layer_px": {
+    "body": 71358,
+    "core": 0,
+    "scarf": 11106,
+    "halo": 1485,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_w_f1": {
+   "bbox": [
+    163,
+    21,
+    436,
+    736
+   ],
+   "layer_px": {
+    "body": 77116,
+    "core": 0,
+    "scarf": 11702,
+    "halo": 1482,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_w_f2": {
+   "bbox": [
+    154,
+    23,
+    446,
+    736
+   ],
+   "layer_px": {
+    "body": 79730,
+    "core": 0,
+    "scarf": 11454,
+    "halo": 1468,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_w_f3": {
+   "bbox": [
+    163,
+    21,
+    451,
+    736
+   ],
+   "layer_px": {
+    "body": 76673,
+    "core": 0,
+    "scarf": 11268,
+    "halo": 1482,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_w_f4": {
+   "bbox": [
+    192,
+    30,
+    450,
+    736
+   ],
+   "layer_px": {
+    "body": 70900,
+    "core": 0,
+    "scarf": 11107,
+    "halo": 1485,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_w_f5": {
+   "bbox": [
+    182,
+    16,
+    433,
+    736
+   ],
+   "layer_px": {
+    "body": 72230,
+    "core": 0,
+    "scarf": 11298,
+    "halo": 1481,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_w_f6": {
+   "bbox": [
+    176,
+    16,
+    438,
+    736
+   ],
+   "layer_px": {
+    "body": 74092,
+    "core": 0,
+    "scarf": 11444,
+    "halo": 1468,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_w_f7": {
+   "bbox": [
+    173,
+    16,
+    424,
+    736
+   ],
+   "layer_px": {
+    "body": 72707,
+    "core": 0,
+    "scarf": 11218,
+    "halo": 1481,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_hurt_w_f0": {
+   "bbox": [
+    179,
+    17,
+    436,
+    736
+   ],
+   "layer_px": {
+    "body": 71258,
+    "core": 0,
+    "scarf": 10984,
+    "halo": 1484,
+    "weapon": 0,
+    "effects": 1364
+   }
+  },
+  "elyra_hurt_w_f1": {
+   "bbox": [
+    176,
+    74,
+    430,
+    736
+   ],
+   "layer_px": {
+    "body": 60397,
+    "core": 0,
+    "scarf": 8890,
+    "halo": 1481,
+    "weapon": 0,
+    "effects": 990
+   }
+  },
+  "elyra_hurt_w_f2": {
+   "bbox": [
+    177,
+    85,
+    428,
+    736
+   ],
+   "layer_px": {
+    "body": 58160,
+    "core": 0,
+    "scarf": 8418,
+    "halo": 1481,
+    "weapon": 0,
+    "effects": 515
+   }
+  },
+  "elyra_hurt_w_f3": {
+   "bbox": [
+    179,
+    51,
+    430,
+    736
+   ],
+   "layer_px": {
+    "body": 66688,
+    "core": 0,
+    "scarf": 9974,
+    "halo": 1463,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_death_w_f0": {
+   "bbox": [
+    186,
+    29,
+    478,
+    736
+   ],
+   "layer_px": {
+    "body": 71708,
+    "core": 0,
+    "scarf": 11630,
+    "halo": 1483,
+    "weapon": 0,
+    "effects": 3744
+   }
+  },
+  "elyra_death_w_f1": {
+   "bbox": [
+    175,
+    92,
+    475,
+    736
+   ],
+   "layer_px": {
+    "body": 66059,
+    "core": 0,
+    "scarf": 9747,
+    "halo": 1493,
+    "weapon": 0,
+    "effects": 5748
+   }
+  },
+  "elyra_death_w_f2": {
+   "bbox": [
+    160,
+    279,
+    512,
+    736
+   ],
+   "layer_px": {
+    "body": 48849,
+    "core": 0,
+    "scarf": 6544,
+    "halo": 1148,
+    "weapon": 0,
+    "effects": 7180
+   }
+  },
+  "elyra_death_w_f3": {
+   "bbox": [
+    56,
+    575,
+    498,
+    736
+   ],
+   "layer_px": {
+    "body": 27160,
+    "core": 0,
+    "scarf": 8017,
+    "halo": 966,
+    "weapon": 0,
+    "effects": 3437
+   }
+  },
+  "elyra_idle_sw_f0": {
+   "bbox": [
+    97,
+    14,
+    392,
+    736
+   ],
+   "layer_px": {
+    "body": 100175,
+    "core": 0,
+    "scarf": 9510,
+    "halo": 1500,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_sw_f1": {
+   "bbox": [
+    93,
+    9,
+    389,
+    736
+   ],
+   "layer_px": {
+    "body": 104041,
+    "core": 0,
+    "scarf": 9778,
+    "halo": 1490,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_sw_f2": {
+   "bbox": [
+    90,
+    9,
+    384,
+    736
+   ],
+   "layer_px": {
+    "body": 106063,
+    "core": 0,
+    "scarf": 10260,
+    "halo": 1490,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_idle_sw_f3": {
+   "bbox": [
+    95,
+    9,
+    382,
+    736
+   ],
+   "layer_px": {
+    "body": 101888,
+    "core": 0,
+    "scarf": 9828,
+    "halo": 1490,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_sw_f0": {
+   "bbox": [
+    97,
+    23,
+    380,
+    736
+   ],
+   "layer_px": {
+    "body": 99798,
+    "core": 0,
+    "scarf": 9429,
+    "halo": 1500,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_sw_f1": {
+   "bbox": [
+    67,
+    27,
+    368,
+    734
+   ],
+   "layer_px": {
+    "body": 107589,
+    "core": 0,
+    "scarf": 10407,
+    "halo": 1479,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_sw_f2": {
+   "bbox": [
+    61,
+    22,
+    377,
+    730
+   ],
+   "layer_px": {
+    "body": 109397,
+    "core": 0,
+    "scarf": 10887,
+    "halo": 1474,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_sw_f3": {
+   "bbox": [
+    67,
+    20,
+    383,
+    727
+   ],
+   "layer_px": {
+    "body": 106498,
+    "core": 0,
+    "scarf": 10444,
+    "halo": 1479,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_sw_f4": {
+   "bbox": [
+    97,
+    23,
+    403,
+    736
+   ],
+   "layer_px": {
+    "body": 98058,
+    "core": 0,
+    "scarf": 9403,
+    "halo": 1500,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_sw_f5": {
+   "bbox": [
+    116,
+    5,
+    408,
+    736
+   ],
+   "layer_px": {
+    "body": 98170,
+    "core": 0,
+    "scarf": 8965,
+    "halo": 1479,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_sw_f6": {
+   "bbox": [
+    105,
+    3,
+    396,
+    736
+   ],
+   "layer_px": {
+    "body": 98659,
+    "core": 0,
+    "scarf": 8941,
+    "halo": 1474,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_walk_sw_f7": {
+   "bbox": [
+    105,
+    5,
+    392,
+    736
+   ],
+   "layer_px": {
+    "body": 99319,
+    "core": 0,
+    "scarf": 9040,
+    "halo": 1479,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_hurt_sw_f0": {
+   "bbox": [
+    89,
+    20,
+    374,
+    736
+   ],
+   "layer_px": {
+    "body": 99868,
+    "core": 0,
+    "scarf": 9774,
+    "halo": 1485,
+    "weapon": 0,
+    "effects": 1419
+   }
+  },
+  "elyra_hurt_sw_f1": {
+   "bbox": [
+    76,
+    80,
+    365,
+    736
+   ],
+   "layer_px": {
+    "body": 88854,
+    "core": 0,
+    "scarf": 9489,
+    "halo": 1482,
+    "weapon": 0,
+    "effects": 1024
+   }
+  },
+  "elyra_hurt_sw_f2": {
+   "bbox": [
+    71,
+    94,
+    369,
+    736
+   ],
+   "layer_px": {
+    "body": 88034,
+    "core": 0,
+    "scarf": 9109,
+    "halo": 1471,
+    "weapon": 0,
+    "effects": 525
+   }
+  },
+  "elyra_hurt_sw_f3": {
+   "bbox": [
+    81,
+    57,
+    375,
+    736
+   ],
+   "layer_px": {
+    "body": 94301,
+    "core": 0,
+    "scarf": 9531,
+    "halo": 1467,
+    "weapon": 0,
+    "effects": 0
+   }
+  },
+  "elyra_death_sw_f0": {
+   "bbox": [
+    81,
+    29,
+    405,
+    736
+   ],
+   "layer_px": {
+    "body": 104205,
+    "core": 0,
+    "scarf": 9315,
+    "halo": 1481,
+    "weapon": 0,
+    "effects": 3213
+   }
+  },
+  "elyra_death_sw_f1": {
+   "bbox": [
+    82,
+    92,
+    427,
+    736
+   ],
+   "layer_px": {
+    "body": 91811,
+    "core": 0,
+    "scarf": 7672,
+    "halo": 1488,
+    "weapon": 0,
+    "effects": 6367
+   }
+  },
+  "elyra_death_sw_f2": {
+   "bbox": [
+    97,
+    179,
+    481,
+    736
+   ],
+   "layer_px": {
+    "body": 63053,
+    "core": 0,
+    "scarf": 6277,
+    "halo": 1148,
+    "weapon": 0,
+    "effects": 7796
+   }
+  },
+  "elyra_death_sw_f3": {
+   "bbox": [
+    50,
+    524,
+    498,
+    736
+   ],
+   "layer_px": {
+    "body": 37127,
+    "core": 0,
+    "scarf": 7736,
+    "halo": 966,
+    "weapon": 0,
+    "effects": 3679
+   }
+  }
+ }
+}

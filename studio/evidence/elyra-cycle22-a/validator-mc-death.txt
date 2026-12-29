@@ -1,0 +1,261 @@
+WARN death/e/elyra_death_e_f0_512x768.png
+     WARN feet centre x 215 vs 256 (>32px design target)
+PASS death/e/elyra_death_e_f1_512x768.png
+WARN death/e/elyra_death_e_f2_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 279, 353, 736)
+     WARN feet centre x 211 vs 256 (>32px design target)
+WARN death/e/elyra_death_e_f3_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 542, 457, 736)
+PASS death/n/elyra_death_n_f0_512x768.png
+PASS death/n/elyra_death_n_f1_512x768.png
+WARN death/n/elyra_death_n_f2_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 286, 368, 736)
+     WARN feet centre x 211 vs 256 (>32px design target)
+PASS death/n/elyra_death_n_f3_512x768.png
+PASS death/ne/elyra_death_ne_f0_512x768.png
+PASS death/ne/elyra_death_ne_f1_512x768.png
+WARN death/ne/elyra_death_ne_f2_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 292, 385, 736)
+     WARN feet centre x 219 vs 256 (>32px design target)
+PASS death/ne/elyra_death_ne_f3_512x768.png
+WARN death/nw/elyra_death_nw_f0_512x768.png
+     WARN feet centre x 223 vs 256 (>32px design target)
+WARN death/nw/elyra_death_nw_f1_512x768.png
+     WARN feet centre x 223 vs 256 (>32px design target)
+PASS death/nw/elyra_death_nw_f2_512x768.png
+WARN death/nw/elyra_death_nw_f3_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(50, 479, 506, 734)
+PASS death/s/elyra_death_s_f0_512x768.png
+PASS death/s/elyra_death_s_f1_512x768.png
+PASS death/s/elyra_death_s_f2_512x768.png
+WARN death/s/elyra_death_s_f3_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 565, 457, 736)
+WARN death/se/elyra_death_se_f0_512x768.png
+     WARN feet centre x 289 vs 256 (>32px design target)
+WARN death/se/elyra_death_se_f1_512x768.png
+     WARN feet centre x 297 vs 256 (>32px design target)
+PASS death/se/elyra_death_se_f2_512x768.png
+WARN death/se/elyra_death_se_f3_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 576, 463, 736)
+PASS death/sw/elyra_death_sw_f0_512x768.png
+PASS death/sw/elyra_death_sw_f1_512x768.png
+PASS death/sw/elyra_death_sw_f2_512x768.png
+WARN death/sw/elyra_death_sw_f3_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(50, 524, 506, 736)
+WARN death/w/elyra_death_w_f0_512x768.png
+     WARN feet centre x 307 vs 256 (>32px design target)
+WARN death/w/elyra_death_w_f1_512x768.png
+     WARN feet centre x 294 vs 256 (>32px design target)
+WARN death/w/elyra_death_w_f2_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(160, 279, 506, 736)
+     WARN feet centre x 302 vs 256 (>32px design target)
+WARN death/w/elyra_death_w_f3_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(56, 575, 506, 736)
+PASS death/e/layers/elyra_death_e_f0_body_512x768.png
+PASS death/e/layers/elyra_death_e_f0_core_512x768.png
+PASS death/e/layers/elyra_death_e_f0_effects_512x768.png
+PASS death/e/layers/elyra_death_e_f0_halo_512x768.png
+PASS death/e/layers/elyra_death_e_f0_scarf_512x768.png
+PASS death/e/layers/elyra_death_e_f0_weapon_512x768.png
+PASS death/e/layers/elyra_death_e_f1_body_512x768.png
+PASS death/e/layers/elyra_death_e_f1_core_512x768.png
+PASS death/e/layers/elyra_death_e_f1_effects_512x768.png
+PASS death/e/layers/elyra_death_e_f1_halo_512x768.png
+PASS death/e/layers/elyra_death_e_f1_scarf_512x768.png
+PASS death/e/layers/elyra_death_e_f1_weapon_512x768.png
+PASS death/e/layers/elyra_death_e_f2_body_512x768.png
+PASS death/e/layers/elyra_death_e_f2_core_512x768.png
+WARN death/e/layers/elyra_death_e_f2_effects_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 711, 353, 736)
+PASS death/e/layers/elyra_death_e_f2_halo_512x768.png
+WARN death/e/layers/elyra_death_e_f2_scarf_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 374, 240, 645)
+PASS death/e/layers/elyra_death_e_f2_weapon_512x768.png
+PASS death/e/layers/elyra_death_e_f3_body_512x768.png
+PASS death/e/layers/elyra_death_e_f3_core_512x768.png
+PASS death/e/layers/elyra_death_e_f3_effects_512x768.png
+WARN death/e/layers/elyra_death_e_f3_halo_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 696, 114, 727)
+PASS death/e/layers/elyra_death_e_f3_scarf_512x768.png
+PASS death/e/layers/elyra_death_e_f3_weapon_512x768.png
+PASS death/n/layers/elyra_death_n_f0_body_512x768.png
+PASS death/n/layers/elyra_death_n_f0_core_512x768.png
+PASS death/n/layers/elyra_death_n_f0_effects_512x768.png
+PASS death/n/layers/elyra_death_n_f0_halo_512x768.png
+PASS death/n/layers/elyra_death_n_f0_scarf_512x768.png
+PASS death/n/layers/elyra_death_n_f0_weapon_512x768.png
+PASS death/n/layers/elyra_death_n_f1_body_512x768.png
+PASS death/n/layers/elyra_death_n_f1_core_512x768.png
+PASS death/n/layers/elyra_death_n_f1_effects_512x768.png
+PASS death/n/layers/elyra_death_n_f1_halo_512x768.png
+PASS death/n/layers/elyra_death_n_f1_scarf_512x768.png
+PASS death/n/layers/elyra_death_n_f1_weapon_512x768.png
+PASS death/n/layers/elyra_death_n_f2_body_512x768.png
+PASS death/n/layers/elyra_death_n_f2_core_512x768.png
+WARN death/n/layers/elyra_death_n_f2_effects_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 711, 368, 736)
+PASS death/n/layers/elyra_death_n_f2_halo_512x768.png
+WARN death/n/layers/elyra_death_n_f2_scarf_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 381, 339, 644)
+PASS death/n/layers/elyra_death_n_f2_weapon_512x768.png
+PASS death/n/layers/elyra_death_n_f3_body_512x768.png
+PASS death/n/layers/elyra_death_n_f3_core_512x768.png
+PASS death/n/layers/elyra_death_n_f3_effects_512x768.png
+PASS death/n/layers/elyra_death_n_f3_halo_512x768.png
+PASS death/n/layers/elyra_death_n_f3_scarf_512x768.png
+PASS death/n/layers/elyra_death_n_f3_weapon_512x768.png
+PASS death/ne/layers/elyra_death_ne_f0_body_512x768.png
+PASS death/ne/layers/elyra_death_ne_f0_core_512x768.png
+PASS death/ne/layers/elyra_death_ne_f0_effects_512x768.png
+PASS death/ne/layers/elyra_death_ne_f0_halo_512x768.png
+PASS death/ne/layers/elyra_death_ne_f0_scarf_512x768.png
+PASS death/ne/layers/elyra_death_ne_f0_weapon_512x768.png
+PASS death/ne/layers/elyra_death_ne_f1_body_512x768.png
+PASS death/ne/layers/elyra_death_ne_f1_core_512x768.png
+PASS death/ne/layers/elyra_death_ne_f1_effects_512x768.png
+PASS death/ne/layers/elyra_death_ne_f1_halo_512x768.png
+PASS death/ne/layers/elyra_death_ne_f1_scarf_512x768.png
+PASS death/ne/layers/elyra_death_ne_f1_weapon_512x768.png
+PASS death/ne/layers/elyra_death_ne_f2_body_512x768.png
+PASS death/ne/layers/elyra_death_ne_f2_core_512x768.png
+WARN death/ne/layers/elyra_death_ne_f2_effects_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 711, 385, 736)
+PASS death/ne/layers/elyra_death_ne_f2_halo_512x768.png
+WARN death/ne/layers/elyra_death_ne_f2_scarf_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 387, 323, 623)
+PASS death/ne/layers/elyra_death_ne_f2_weapon_512x768.png
+PASS death/ne/layers/elyra_death_ne_f3_body_512x768.png
+PASS death/ne/layers/elyra_death_ne_f3_core_512x768.png
+PASS death/ne/layers/elyra_death_ne_f3_effects_512x768.png
+PASS death/ne/layers/elyra_death_ne_f3_halo_512x768.png
+PASS death/ne/layers/elyra_death_ne_f3_scarf_512x768.png
+PASS death/ne/layers/elyra_death_ne_f3_weapon_512x768.png
+PASS death/nw/layers/elyra_death_nw_f0_body_512x768.png
+PASS death/nw/layers/elyra_death_nw_f0_core_512x768.png
+PASS death/nw/layers/elyra_death_nw_f0_effects_512x768.png
+PASS death/nw/layers/elyra_death_nw_f0_halo_512x768.png
+PASS death/nw/layers/elyra_death_nw_f0_scarf_512x768.png
+PASS death/nw/layers/elyra_death_nw_f0_weapon_512x768.png
+PASS death/nw/layers/elyra_death_nw_f1_body_512x768.png
+PASS death/nw/layers/elyra_death_nw_f1_core_512x768.png
+PASS death/nw/layers/elyra_death_nw_f1_effects_512x768.png
+PASS death/nw/layers/elyra_death_nw_f1_halo_512x768.png
+PASS death/nw/layers/elyra_death_nw_f1_scarf_512x768.png
+PASS death/nw/layers/elyra_death_nw_f1_weapon_512x768.png
+PASS death/nw/layers/elyra_death_nw_f2_body_512x768.png
+PASS death/nw/layers/elyra_death_nw_f2_core_512x768.png
+PASS death/nw/layers/elyra_death_nw_f2_effects_512x768.png
+PASS death/nw/layers/elyra_death_nw_f2_halo_512x768.png
+PASS death/nw/layers/elyra_death_nw_f2_scarf_512x768.png
+PASS death/nw/layers/elyra_death_nw_f2_weapon_512x768.png
+PASS death/nw/layers/elyra_death_nw_f3_body_512x768.png
+PASS death/nw/layers/elyra_death_nw_f3_core_512x768.png
+PASS death/nw/layers/elyra_death_nw_f3_effects_512x768.png
+WARN death/nw/layers/elyra_death_nw_f3_halo_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(405, 671, 506, 702)
+PASS death/nw/layers/elyra_death_nw_f3_scarf_512x768.png
+PASS death/nw/layers/elyra_death_nw_f3_weapon_512x768.png
+PASS death/s/layers/elyra_death_s_f0_body_512x768.png
+PASS death/s/layers/elyra_death_s_f0_core_512x768.png
+PASS death/s/layers/elyra_death_s_f0_effects_512x768.png
+PASS death/s/layers/elyra_death_s_f0_halo_512x768.png
+PASS death/s/layers/elyra_death_s_f0_scarf_512x768.png
+PASS death/s/layers/elyra_death_s_f0_weapon_512x768.png
+PASS death/s/layers/elyra_death_s_f1_body_512x768.png
+PASS death/s/layers/elyra_death_s_f1_core_512x768.png
+PASS death/s/layers/elyra_death_s_f1_effects_512x768.png
+PASS death/s/layers/elyra_death_s_f1_halo_512x768.png
+PASS death/s/layers/elyra_death_s_f1_scarf_512x768.png
+PASS death/s/layers/elyra_death_s_f1_weapon_512x768.png
+PASS death/s/layers/elyra_death_s_f2_body_512x768.png
+PASS death/s/layers/elyra_death_s_f2_core_512x768.png
+PASS death/s/layers/elyra_death_s_f2_effects_512x768.png
+PASS death/s/layers/elyra_death_s_f2_halo_512x768.png
+PASS death/s/layers/elyra_death_s_f2_scarf_512x768.png
+PASS death/s/layers/elyra_death_s_f2_weapon_512x768.png
+PASS death/s/layers/elyra_death_s_f3_body_512x768.png
+PASS death/s/layers/elyra_death_s_f3_core_512x768.png
+PASS death/s/layers/elyra_death_s_f3_effects_512x768.png
+WARN death/s/layers/elyra_death_s_f3_halo_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 659, 78, 690)
+PASS death/s/layers/elyra_death_s_f3_scarf_512x768.png
+PASS death/s/layers/elyra_death_s_f3_weapon_512x768.png
+PASS death/se/layers/elyra_death_se_f0_body_512x768.png
+PASS death/se/layers/elyra_death_se_f0_core_512x768.png
+PASS death/se/layers/elyra_death_se_f0_effects_512x768.png
+PASS death/se/layers/elyra_death_se_f0_halo_512x768.png
+PASS death/se/layers/elyra_death_se_f0_scarf_512x768.png
+PASS death/se/layers/elyra_death_se_f0_weapon_512x768.png
+PASS death/se/layers/elyra_death_se_f1_body_512x768.png
+PASS death/se/layers/elyra_death_se_f1_core_512x768.png
+PASS death/se/layers/elyra_death_se_f1_effects_512x768.png
+PASS death/se/layers/elyra_death_se_f1_halo_512x768.png
+PASS death/se/layers/elyra_death_se_f1_scarf_512x768.png
+PASS death/se/layers/elyra_death_se_f1_weapon_512x768.png
+PASS death/se/layers/elyra_death_se_f2_body_512x768.png
+PASS death/se/layers/elyra_death_se_f2_core_512x768.png
+PASS death/se/layers/elyra_death_se_f2_effects_512x768.png
+PASS death/se/layers/elyra_death_se_f2_halo_512x768.png
+PASS death/se/layers/elyra_death_se_f2_scarf_512x768.png
+PASS death/se/layers/elyra_death_se_f2_weapon_512x768.png
+PASS death/se/layers/elyra_death_se_f3_body_512x768.png
+PASS death/se/layers/elyra_death_se_f3_core_512x768.png
+PASS death/se/layers/elyra_death_se_f3_effects_512x768.png
+WARN death/se/layers/elyra_death_se_f3_halo_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(6, 665, 96, 696)
+PASS death/se/layers/elyra_death_se_f3_scarf_512x768.png
+PASS death/se/layers/elyra_death_se_f3_weapon_512x768.png
+PASS death/sw/layers/elyra_death_sw_f0_body_512x768.png
+PASS death/sw/layers/elyra_death_sw_f0_core_512x768.png
+PASS death/sw/layers/elyra_death_sw_f0_effects_512x768.png
+PASS death/sw/layers/elyra_death_sw_f0_halo_512x768.png
+PASS death/sw/layers/elyra_death_sw_f0_scarf_512x768.png
+PASS death/sw/layers/elyra_death_sw_f0_weapon_512x768.png
+PASS death/sw/layers/elyra_death_sw_f1_body_512x768.png
+PASS death/sw/layers/elyra_death_sw_f1_core_512x768.png
+PASS death/sw/layers/elyra_death_sw_f1_effects_512x768.png
+PASS death/sw/layers/elyra_death_sw_f1_halo_512x768.png
+PASS death/sw/layers/elyra_death_sw_f1_scarf_512x768.png
+PASS death/sw/layers/elyra_death_sw_f1_weapon_512x768.png
+PASS death/sw/layers/elyra_death_sw_f2_body_512x768.png
+PASS death/sw/layers/elyra_death_sw_f2_core_512x768.png
+PASS death/sw/layers/elyra_death_sw_f2_effects_512x768.png
+PASS death/sw/layers/elyra_death_sw_f2_halo_512x768.png
+PASS death/sw/layers/elyra_death_sw_f2_scarf_512x768.png
+PASS death/sw/layers/elyra_death_sw_f2_weapon_512x768.png
+PASS death/sw/layers/elyra_death_sw_f3_body_512x768.png
+PASS death/sw/layers/elyra_death_sw_f3_core_512x768.png
+PASS death/sw/layers/elyra_death_sw_f3_effects_512x768.png
+WARN death/sw/layers/elyra_death_sw_f3_halo_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(441, 666, 506, 696)
+PASS death/sw/layers/elyra_death_sw_f3_scarf_512x768.png
+PASS death/sw/layers/elyra_death_sw_f3_weapon_512x768.png
+PASS death/w/layers/elyra_death_w_f0_body_512x768.png
+PASS death/w/layers/elyra_death_w_f0_core_512x768.png
+PASS death/w/layers/elyra_death_w_f0_effects_512x768.png
+PASS death/w/layers/elyra_death_w_f0_halo_512x768.png
+PASS death/w/layers/elyra_death_w_f0_scarf_512x768.png
+PASS death/w/layers/elyra_death_w_f0_weapon_512x768.png
+PASS death/w/layers/elyra_death_w_f1_body_512x768.png
+PASS death/w/layers/elyra_death_w_f1_core_512x768.png
+PASS death/w/layers/elyra_death_w_f1_effects_512x768.png
+PASS death/w/layers/elyra_death_w_f1_halo_512x768.png
+PASS death/w/layers/elyra_death_w_f1_scarf_512x768.png
+PASS death/w/layers/elyra_death_w_f1_weapon_512x768.png
+PASS death/w/layers/elyra_death_w_f2_body_512x768.png
+PASS death/w/layers/elyra_death_w_f2_core_512x768.png
+WARN death/w/layers/elyra_death_w_f2_effects_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(160, 711, 506, 736)
+PASS death/w/layers/elyra_death_w_f2_halo_512x768.png
+WARN death/w/layers/elyra_death_w_f2_scarf_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(273, 374, 506, 645)
+PASS death/w/layers/elyra_death_w_f2_weapon_512x768.png
+WARN death/w/layers/elyra_death_w_f3_body_512x768.png
+     WARN feet centre x 191 vs 256 (>32px design target)
+PASS death/w/layers/elyra_death_w_f3_core_512x768.png
+PASS death/w/layers/elyra_death_w_f3_effects_512x768.png
+WARN death/w/layers/elyra_death_w_f3_halo_512x768.png
+     WARN padding 4-7px (design >=8px, 121 §1) bbox=(423, 659, 506, 690)
+PASS death/w/layers/elyra_death_w_f3_scarf_512x768.png
+PASS death/w/layers/elyra_death_w_f3_weapon_512x768.png
+VERDICT PASS (224 files, tier=elyra, cell=512x768 master D23 mc-ready)
