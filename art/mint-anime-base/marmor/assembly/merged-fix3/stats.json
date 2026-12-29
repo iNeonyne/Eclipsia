@@ -1,0 +1,28 @@
+{
+ "parts": 190,
+ "polys": 117132,
+ "bbox_m": [
+  0.701,
+  0.478,
+  1.812
+ ],
+ "z_min": 0.0,
+ "z_max": 1.812,
+ "weapons": 0,
+ "bodice_scarf_parts": 17,
+ "boot_new_parts": 48,
+ "boot_removed": [
+  "boot_l_chevron_trim",
+  "boot_l_heel",
+  "boot_l_knee_armor",
+  "boot_l_shin_armor",
+  "boot_r_chevron_trim",
+  "boot_r_heel",
+  "boot_r_knee_armor",
+  "boot_r_shin_armor"
+ ],
+ "hair_parts": 65,
+ "face_parts": 12,
+ "scarf_parts": 6,
+ "dup_names": 0
+}
