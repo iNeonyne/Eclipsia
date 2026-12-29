@@ -1,0 +1,737 @@
+{
+  "pack": "Village Inn Homes",
+  "version": "1.0",
+  "asset_type": "static 2D raster props (pixel-art style)",
+  "count": 24,
+  "atlas_size": [
+    836,
+    1230
+  ],
+  "coordinate_note": "atlas_rect is [x, y, width, height] in pixels, top-left origin. pivot_pixels is local to each sprite.",
+  "pivot_note": "Suggested bottom-center anchor (width/2, height-8), not a measured ground contact point; wall decor, rugs and items placed on tables need adjustment.",
+  "license": "CC0-1.0",
+  "ai_generated": true,
+  "credit": "Designed by PtDesigns, Packaged with AI tools",
+  "assets": [
+    {
+      "id": 1,
+      "name": "wooden_bed",
+      "file": "sprites/01_wooden_bed.png",
+      "width": 190,
+      "height": 176,
+      "pivot_pixels": [
+        95,
+        168
+      ],
+      "source_cell": [
+        0,
+        0,
+        287,
+        293
+      ],
+      "source_trim": [
+        66,
+        105,
+        240,
+        265
+      ],
+      "sha256": "3c844e70fc6584c1336938b4ef8faaea016d2e2715d34a3d0183c207d89956d9",
+      "atlas_rect": [
+        9,
+        14,
+        190,
+        176
+      ]
+    },
+    {
+      "id": 2,
+      "name": "oak_wardrobe",
+      "file": "sprites/02_oak_wardrobe.png",
+      "width": 130,
+      "height": 199,
+      "pivot_pixels": [
+        65,
+        191
+      ],
+      "source_cell": [
+        287,
+        0,
+        506,
+        311
+      ],
+      "source_trim": [
+        47,
+        75,
+        161,
+        258
+      ],
+      "sha256": "53c55b306295b9284dc4a419ef4e7709e20c3bd4aec734d2260b9e606d94aa1a",
+      "atlas_rect": [
+        248,
+        3,
+        130,
+        199
+      ]
+    },
+    {
+      "id": 3,
+      "name": "washstand",
+      "file": "sprites/03_washstand.png",
+      "width": 152,
+      "height": 169,
+      "pivot_pixels": [
+        76,
+        161
+      ],
+      "source_cell": [
+        506,
+        0,
+        752,
+        308
+      ],
+      "source_trim": [
+        58,
+        107,
+        194,
+        260
+      ],
+      "sha256": "ad4c686c149f917353e749fd18c3bda66af80e72e54abac38c77d416265bf72c",
+      "atlas_rect": [
+        446,
+        18,
+        152,
+        169
+      ]
+    },
+    {
+      "id": 4,
+      "name": "writing_desk",
+      "file": "sprites/04_writing_desk.png",
+      "width": 169,
+      "height": 171,
+      "pivot_pixels": [
+        84,
+        163
+      ],
+      "source_cell": [
+        752,
+        0,
+        1024,
+        321
+      ],
+      "source_trim": [
+        54,
+        106,
+        207,
+        261
+      ],
+      "sha256": "19e712c6fd9bf9062200ff2981cb47e13ff16b982a0946ff825dd904f8396345",
+      "atlas_rect": [
+        647,
+        17,
+        169,
+        171
+      ]
+    },
+    {
+      "id": 5,
+      "name": "dining_chair",
+      "file": "sprites/05_dining_chair.png",
+      "width": 126,
+      "height": 205,
+      "pivot_pixels": [
+        63,
+        197
+      ],
+      "source_cell": [
+        0,
+        293,
+        262,
+        562
+      ],
+      "source_trim": [
+        94,
+        28,
+        204,
+        217
+      ],
+      "sha256": "9c97e80a198006d892e127fa6521f8e1b01c30eb3f09016da663a8b80e2eb552",
+      "atlas_rect": [
+        41,
+        205,
+        126,
+        205
+      ]
+    },
+    {
+      "id": 6,
+      "name": "linen_chest",
+      "file": "sprites/06_linen_chest.png",
+      "width": 164,
+      "height": 152,
+      "pivot_pixels": [
+        82,
+        144
+      ],
+      "source_cell": [
+        262,
+        311,
+        524,
+        551
+      ],
+      "source_trim": [
+        59,
+        52,
+        207,
+        188
+      ],
+      "sha256": "0289f715b74d283f744ded27138e380c51026147a4cd2b751c3ebc484ca1837b",
+      "atlas_rect": [
+        231,
+        231,
+        164,
+        152
+      ]
+    },
+    {
+      "id": 7,
+      "name": "bedside_table",
+      "file": "sprites/07_bedside_table.png",
+      "width": 133,
+      "height": 157,
+      "pivot_pixels": [
+        66,
+        149
+      ],
+      "source_cell": [
+        524,
+        308,
+        757,
+        552
+      ],
+      "source_trim": [
+        55,
+        47,
+        172,
+        188
+      ],
+      "sha256": "2594aa0d43cc0649ee48a245bf4dad08e80567dfee6164e1e13121af48f94def",
+      "atlas_rect": [
+        456,
+        229,
+        133,
+        157
+      ]
+    },
+    {
+      "id": 8,
+      "name": "ceramic_washbasin",
+      "file": "sprites/08_ceramic_washbasin.png",
+      "width": 155,
+      "height": 114,
+      "pivot_pixels": [
+        77,
+        106
+      ],
+      "source_cell": [
+        757,
+        321,
+        1024,
+        530
+      ],
+      "source_trim": [
+        61,
+        61,
+        200,
+        159
+      ],
+      "sha256": "f50e49f557ccf74be8233576bfad3fbd1d44a741c46c552b0ff9a6e240d1daa4",
+      "atlas_rect": [
+        654,
+        250,
+        155,
+        114
+      ]
+    },
+    {
+      "id": 9,
+      "name": "copper_bed_warmer",
+      "file": "sprites/09_copper_bed_warmer.png",
+      "width": 145,
+      "height": 120,
+      "pivot_pixels": [
+        72,
+        112
+      ],
+      "source_cell": [
+        0,
+        562,
+        258,
+        757
+      ],
+      "source_trim": [
+        78,
+        53,
+        207,
+        157
+      ],
+      "sha256": "4c81e15579d8fcf7d011c86998475f4ec6c20a391258e9f6baa1d4c262b2195c",
+      "atlas_rect": [
+        32,
+        452,
+        145,
+        120
+      ]
+    },
+    {
+      "id": 10,
+      "name": "patchwork_blanket",
+      "file": "sprites/10_patchwork_blanket.png",
+      "width": 187,
+      "height": 140,
+      "pivot_pixels": [
+        93,
+        132
+      ],
+      "source_cell": [
+        258,
+        551,
+        520,
+        780
+      ],
+      "source_trim": [
+        49,
+        52,
+        220,
+        176
+      ],
+      "sha256": "05e5ecfaf382e98468785abc2cfb5d28e5b9a38fe9a9f42295499c9ac337d802",
+      "atlas_rect": [
+        220,
+        442,
+        187,
+        140
+      ]
+    },
+    {
+      "id": 11,
+      "name": "straw_mattress_roll",
+      "file": "sprites/11_straw_mattress_roll.png",
+      "width": 172,
+      "height": 128,
+      "pivot_pixels": [
+        86,
+        120
+      ],
+      "source_cell": [
+        520,
+        552,
+        777,
+        765
+      ],
+      "source_trim": [
+        43,
+        57,
+        199,
+        169
+      ],
+      "sha256": "b967f2d418a87f94a6a2b846bd42f01b8c6d5f0f229f70f0cc6548f633abdd6e",
+      "atlas_rect": [
+        436,
+        448,
+        172,
+        128
+      ]
+    },
+    {
+      "id": 12,
+      "name": "chamber_candle",
+      "file": "sprites/12_chamber_candle.png",
+      "width": 124,
+      "height": 161,
+      "pivot_pixels": [
+        62,
+        153
+      ],
+      "source_cell": [
+        777,
+        530,
+        1024,
+        786
+      ],
+      "source_trim": [
+        57,
+        50,
+        165,
+        195
+      ],
+      "sha256": "e6dc64c494ba655ef71878069d9512ce80cde95f006fb689c73dbbabe311629c",
+      "atlas_rect": [
+        669,
+        432,
+        124,
+        161
+      ]
+    },
+    {
+      "id": 13,
+      "name": "wall_mirror",
+      "file": "sprites/13_wall_mirror.png",
+      "width": 122,
+      "height": 201,
+      "pivot_pixels": [
+        61,
+        193
+      ],
+      "source_cell": [
+        0,
+        757,
+        257,
+        1031
+      ],
+      "source_trim": [
+        90,
+        38,
+        196,
+        223
+      ],
+      "sha256": "11822ebf2dbdfdf2d5474f34d685e9a9dd57e67af292ab052fb9b0f963b79323",
+      "atlas_rect": [
+        43,
+        617,
+        122,
+        201
+      ]
+    },
+    {
+      "id": 14,
+      "name": "travel_trunk",
+      "file": "sprites/14_travel_trunk.png",
+      "width": 176,
+      "height": 159,
+      "pivot_pixels": [
+        88,
+        151
+      ],
+      "source_cell": [
+        257,
+        780,
+        528,
+        1029
+      ],
+      "source_trim": [
+        60,
+        54,
+        220,
+        197
+      ],
+      "sha256": "af8beab044d0201bf63a77628f892b2f4e69ccc8d19507ac8985a2a43eef2f1e",
+      "atlas_rect": [
+        225,
+        638,
+        176,
+        159
+      ]
+    },
+    {
+      "id": 15,
+      "name": "hanging_coat_rack",
+      "file": "sprites/15_hanging_coat_rack.png",
+      "width": 162,
+      "height": 189,
+      "pivot_pixels": [
+        81,
+        181
+      ],
+      "source_cell": [
+        528,
+        765,
+        779,
+        1028
+      ],
+      "source_trim": [
+        52,
+        43,
+        198,
+        216
+      ],
+      "sha256": "accdef46fb85a09ccecc7fa3b07e0ae77e1bd6760b858438149eba17f26b442a",
+      "atlas_rect": [
+        441,
+        623,
+        162,
+        189
+      ]
+    },
+    {
+      "id": 16,
+      "name": "boot_pair",
+      "file": "sprites/16_boot_pair.png",
+      "width": 136,
+      "height": 132,
+      "pivot_pixels": [
+        68,
+        124
+      ],
+      "source_cell": [
+        779,
+        786,
+        1024,
+        1016
+      ],
+      "source_trim": [
+        54,
+        62,
+        174,
+        178
+      ],
+      "sha256": "c003d0b45c33c66a416e940d46d61bd4872aa144ea4acccd75bc0fd3d6d9d442",
+      "atlas_rect": [
+        663,
+        651,
+        136,
+        132
+      ]
+    },
+    {
+      "id": 17,
+      "name": "wool_cushion",
+      "file": "sprites/17_wool_cushion.png",
+      "width": 189,
+      "height": 134,
+      "pivot_pixels": [
+        94,
+        126
+      ],
+      "source_cell": [
+        0,
+        1031,
+        265,
+        1234
+      ],
+      "source_trim": [
+        62,
+        51,
+        235,
+        169
+      ],
+      "sha256": "743b84b0fd3aab517f3b8ab63f98ebafb2867282b9bef7702c22801f5765a256",
+      "atlas_rect": [
+        10,
+        855,
+        189,
+        134
+      ]
+    },
+    {
+      "id": 18,
+      "name": "woven_floor_mat",
+      "file": "sprites/18_woven_floor_mat.png",
+      "width": 209,
+      "height": 128,
+      "pivot_pixels": [
+        104,
+        120
+      ],
+      "source_cell": [
+        265,
+        1029,
+        542,
+        1247
+      ],
+      "source_trim": [
+        31,
+        53,
+        224,
+        165
+      ],
+      "sha256": "83d7fd806558863b550b2d0f7d743aeb098c329659399a61475c2417cd49970d",
+      "atlas_rect": [
+        209,
+        858,
+        209,
+        128
+      ]
+    },
+    {
+      "id": 19,
+      "name": "ceramic_water_jug",
+      "file": "sprites/19_ceramic_water_jug.png",
+      "width": 117,
+      "height": 140,
+      "pivot_pixels": [
+        58,
+        132
+      ],
+      "source_cell": [
+        542,
+        1028,
+        756,
+        1246
+      ],
+      "source_trim": [
+        52,
+        47,
+        153,
+        171
+      ],
+      "sha256": "27812d475a11b241061bd7cc81dcdec0b0296d210dc1487b141191dda4587469",
+      "atlas_rect": [
+        464,
+        852,
+        117,
+        140
+      ]
+    },
+    {
+      "id": 20,
+      "name": "laundry_basket",
+      "file": "sprites/20_laundry_basket.png",
+      "width": 164,
+      "height": 143,
+      "pivot_pixels": [
+        82,
+        135
+      ],
+      "source_cell": [
+        756,
+        1016,
+        1024,
+        1233
+      ],
+      "source_trim": [
+        61,
+        50,
+        209,
+        177
+      ],
+      "sha256": "553c60a20177cb68bff65929777b116f90f7c15bff83255bd4bd3c8aa3f23668",
+      "atlas_rect": [
+        649,
+        851,
+        164,
+        143
+      ]
+    },
+    {
+      "id": 21,
+      "name": "spinning_wheel",
+      "file": "sprites/21_spinning_wheel.png",
+      "width": 170,
+      "height": 196,
+      "pivot_pixels": [
+        85,
+        188
+      ],
+      "source_cell": [
+        0,
+        1234,
+        274,
+        1536
+      ],
+      "source_trim": [
+        77,
+        33,
+        231,
+        213
+      ],
+      "sha256": "ec9318efe60fb96c4f08ea941e099166c60afc11d161ba532bd543735cdf6ed0",
+      "atlas_rect": [
+        19,
+        1029,
+        170,
+        196
+      ]
+    },
+    {
+      "id": 22,
+      "name": "book_stack",
+      "file": "sprites/22_book_stack.png",
+      "width": 169,
+      "height": 144,
+      "pivot_pixels": [
+        84,
+        136
+      ],
+      "source_cell": [
+        274,
+        1247,
+        523,
+        1536
+      ],
+      "source_trim": [
+        44,
+        54,
+        197,
+        182
+      ],
+      "sha256": "9e4d91af14c5db5dfc145b77c1b27bbc2ec86b82fc45b26e8380558c880c871c",
+      "atlas_rect": [
+        229,
+        1055,
+        169,
+        144
+      ]
+    },
+    {
+      "id": 23,
+      "name": "bedside_clock",
+      "file": "sprites/23_bedside_clock.png",
+      "width": 143,
+      "height": 164,
+      "pivot_pixels": [
+        71,
+        156
+      ],
+      "source_cell": [
+        523,
+        1246,
+        755,
+        1536
+      ],
+      "source_trim": [
+        53,
+        48,
+        180,
+        196
+      ],
+      "sha256": "9a8b194088a8c49d3efa5c8011c9f55ccfa9ffc5d63f16df7b3da11acf22a515",
+      "atlas_rect": [
+        451,
+        1045,
+        143,
+        164
+      ]
+    },
+    {
+      "id": 24,
+      "name": "potted_fern",
+      "file": "sprites/24_potted_fern.png",
+      "width": 180,
+      "height": 179,
+      "pivot_pixels": [
+        90,
+        171
+      ],
+      "source_cell": [
+        755,
+        1233,
+        1024,
+        1536
+      ],
+      "source_trim": [
+        51,
+        42,
+        215,
+        205
+      ],
+      "sha256": "12a1d04995bbd500dcc2ff7da59bf3372633b26a58823f162b964e387c80ac6d",
+      "atlas_rect": [
+        641,
+        1038,
+        180,
+        179
+      ]
+    }
+  ]
+}

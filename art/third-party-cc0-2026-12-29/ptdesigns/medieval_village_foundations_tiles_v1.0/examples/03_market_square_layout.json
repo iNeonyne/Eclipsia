@@ -1,0 +1,455 @@
+{
+  "grid": {
+    "tile_width": 128,
+    "tile_height": 64,
+    "wall_height": 128
+  },
+  "projection": "x=64*(u-v), y=32*(u+v)",
+  "canvas_origin": [
+    470,
+    208
+  ],
+  "canvas_size": [
+    960,
+    760
+  ],
+  "floor": [
+    {
+      "tile": "floor_grass_clean",
+      "u": 0,
+      "v": 0
+    },
+    {
+      "tile": "floor_grass_stained",
+      "u": 0,
+      "v": 1
+    },
+    {
+      "tile": "floor_grass_stained",
+      "u": 1,
+      "v": 0
+    },
+    {
+      "tile": "floor_grass_clean",
+      "u": 0,
+      "v": 2
+    },
+    {
+      "tile": "floor_grass_clean",
+      "u": 1,
+      "v": 1
+    },
+    {
+      "tile": "floor_paving_clean",
+      "u": 2,
+      "v": 0
+    },
+    {
+      "tile": "floor_paving_aged",
+      "u": 0,
+      "v": 3
+    },
+    {
+      "tile": "floor_grass_aged",
+      "u": 1,
+      "v": 2
+    },
+    {
+      "tile": "floor_paving_aged",
+      "u": 2,
+      "v": 1
+    },
+    {
+      "tile": "floor_paving_aged",
+      "u": 3,
+      "v": 0
+    },
+    {
+      "tile": "floor_grass_clean",
+      "u": 0,
+      "v": 4
+    },
+    {
+      "tile": "floor_paving_clean",
+      "u": 1,
+      "v": 3
+    },
+    {
+      "tile": "floor_paving_clean",
+      "u": 2,
+      "v": 2
+    },
+    {
+      "tile": "floor_paving_clean",
+      "u": 3,
+      "v": 1
+    },
+    {
+      "tile": "floor_grass_clean",
+      "u": 4,
+      "v": 0
+    },
+    {
+      "tile": "floor_grass_stained",
+      "u": 0,
+      "v": 5
+    },
+    {
+      "tile": "floor_grass_stained",
+      "u": 1,
+      "v": 4
+    },
+    {
+      "tile": "floor_paving_stained",
+      "u": 2,
+      "v": 3
+    },
+    {
+      "tile": "floor_paving_stained",
+      "u": 3,
+      "v": 2
+    },
+    {
+      "tile": "floor_grass_stained",
+      "u": 4,
+      "v": 1
+    },
+    {
+      "tile": "floor_grass_stained",
+      "u": 5,
+      "v": 0
+    },
+    {
+      "tile": "floor_grass_clean",
+      "u": 1,
+      "v": 5
+    },
+    {
+      "tile": "floor_paving_clean",
+      "u": 2,
+      "v": 4
+    },
+    {
+      "tile": "floor_paving_clean",
+      "u": 3,
+      "v": 3
+    },
+    {
+      "tile": "floor_grass_clean",
+      "u": 4,
+      "v": 2
+    },
+    {
+      "tile": "floor_grass_clean",
+      "u": 5,
+      "v": 1
+    },
+    {
+      "tile": "floor_paving_aged",
+      "u": 2,
+      "v": 5
+    },
+    {
+      "tile": "floor_paving_aged",
+      "u": 3,
+      "v": 4
+    },
+    {
+      "tile": "floor_paving_aged",
+      "u": 4,
+      "v": 3
+    },
+    {
+      "tile": "floor_grass_aged",
+      "u": 5,
+      "v": 2
+    },
+    {
+      "tile": "floor_paving_clean",
+      "u": 3,
+      "v": 5
+    },
+    {
+      "tile": "floor_grass_clean",
+      "u": 4,
+      "v": 4
+    },
+    {
+      "tile": "floor_paving_clean",
+      "u": 5,
+      "v": 3
+    },
+    {
+      "tile": "floor_grass_stained",
+      "u": 4,
+      "v": 5
+    },
+    {
+      "tile": "floor_grass_stained",
+      "u": 5,
+      "v": 4
+    },
+    {
+      "tile": "floor_grass_clean",
+      "u": 5,
+      "v": 5
+    }
+  ],
+  "walls": [],
+  "fixtures": [
+    {
+      "tile": "garden_fence_u",
+      "u": 0,
+      "v": 0
+    },
+    {
+      "tile": "garden_fence_v",
+      "u": 0,
+      "v": 0
+    },
+    {
+      "tile": "garden_fence_u",
+      "u": 1,
+      "v": 0
+    },
+    {
+      "tile": "garden_fence_v",
+      "u": 0,
+      "v": 1
+    },
+    {
+      "tile": "garden_fence_u",
+      "u": 2,
+      "v": 0
+    },
+    {
+      "tile": "garden_fence_v",
+      "u": 0,
+      "v": 2
+    },
+    {
+      "tile": "garden_gate_u",
+      "u": 3,
+      "v": 0
+    },
+    {
+      "tile": "garden_gate_v",
+      "u": 0,
+      "v": 3
+    },
+    {
+      "tile": "garden_fence_u",
+      "u": 4,
+      "v": 0
+    },
+    {
+      "tile": "garden_fence_v",
+      "u": 0,
+      "v": 4
+    },
+    {
+      "tile": "garden_fence_u",
+      "u": 5,
+      "v": 0
+    },
+    {
+      "tile": "garden_fence_v",
+      "u": 0,
+      "v": 5
+    },
+    {
+      "tile": "foundation_edge_u",
+      "u": 0,
+      "v": 6
+    },
+    {
+      "tile": "foundation_edge_v",
+      "u": 6,
+      "v": 0
+    },
+    {
+      "tile": "foundation_edge_u",
+      "u": 1,
+      "v": 6
+    },
+    {
+      "tile": "foundation_edge_v",
+      "u": 6,
+      "v": 1
+    },
+    {
+      "tile": "foundation_edge_u",
+      "u": 2,
+      "v": 6
+    },
+    {
+      "tile": "foundation_edge_v",
+      "u": 6,
+      "v": 2
+    },
+    {
+      "tile": "foundation_edge_u",
+      "u": 3,
+      "v": 6
+    },
+    {
+      "tile": "foundation_edge_v",
+      "u": 6,
+      "v": 3
+    },
+    {
+      "tile": "foundation_edge_u",
+      "u": 4,
+      "v": 6
+    },
+    {
+      "tile": "foundation_edge_v",
+      "u": 6,
+      "v": 4
+    },
+    {
+      "tile": "foundation_edge_u",
+      "u": 5,
+      "v": 6
+    },
+    {
+      "tile": "foundation_edge_v",
+      "u": 6,
+      "v": 5
+    }
+  ],
+  "props": [
+    {
+      "file": "sprites/01_canvas_market_stall.png",
+      "u": 0.95,
+      "v": 0.8,
+      "display_width": 120,
+      "layer": 1,
+      "lift": 0,
+      "scale": 0.524017,
+      "screen_anchor": [
+        480,
+        264
+      ]
+    },
+    {
+      "file": "sprites/03_merchant_counter.png",
+      "u": 1.8,
+      "v": 2.5,
+      "display_width": 125,
+      "layer": 1,
+      "lift": 0,
+      "scale": 0.523013,
+      "screen_anchor": [
+        425,
+        346
+      ]
+    },
+    {
+      "file": "sprites/02_produce_cart.png",
+      "u": 3.8,
+      "v": 0.85,
+      "display_width": 110,
+      "layer": 1,
+      "lift": 0,
+      "scale": 0.466102,
+      "screen_anchor": [
+        659,
+        357
+      ]
+    },
+    {
+      "file": "sprites/05_apple_basket.png",
+      "u": 0.85,
+      "v": 3.8,
+      "display_width": 52,
+      "layer": 1,
+      "lift": 0,
+      "scale": 0.297143,
+      "screen_anchor": [
+        281,
+        357
+      ]
+    },
+    {
+      "file": "sprites/09_cloth_bolt_rack.png",
+      "u": 2.8,
+      "v": 3.8,
+      "display_width": 52,
+      "layer": 1,
+      "lift": 0,
+      "scale": 0.246445,
+      "screen_anchor": [
+        406,
+        419
+      ]
+    },
+    {
+      "file": "sprites/11_fish_basket.png",
+      "u": 1.9,
+      "v": 4.7,
+      "display_width": 52,
+      "layer": 1,
+      "lift": 0,
+      "scale": 0.24186,
+      "screen_anchor": [
+        291,
+        419
+      ]
+    },
+    {
+      "file": "sprites/14_wooden_signpost.png",
+      "u": 4.8,
+      "v": 1.9,
+      "display_width": 52,
+      "layer": 1,
+      "lift": 0,
+      "scale": 0.304094,
+      "screen_anchor": [
+        656,
+        422
+      ]
+    },
+    {
+      "file": "sprites/21_merchant_stool.png",
+      "u": 3.5,
+      "v": 4.8,
+      "display_width": 62,
+      "layer": 1,
+      "lift": 0,
+      "scale": 0.375758,
+      "screen_anchor": [
+        387,
+        474
+      ]
+    },
+    {
+      "file": "sprites/06_cabbage_crate.png",
+      "u": 4.8,
+      "v": 4.1,
+      "display_width": 52,
+      "layer": 1,
+      "lift": 0,
+      "scale": 0.232143,
+      "screen_anchor": [
+        515,
+        493
+      ]
+    },
+    {
+      "file": "sprites/04_weighing_scale.png",
+      "u": 1.58,
+      "v": 2.58,
+      "display_width": 31,
+      "layer": 2,
+      "lift": 71,
+      "scale": 0.172222,
+      "screen_anchor": [
+        406,
+        270
+      ]
+    }
+  ],
+  "prop_pack": "medieval_village_market_square_sprites_v1.0",
+  "prop_note": "Prop \"file\" values refer to sprites/<file> in the separate free PtDesigns sprite pack named in prop_pack (the cleaned v1.0 sprites). Props are not included in this download."
+}

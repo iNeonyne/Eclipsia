@@ -1,0 +1,737 @@
+{
+  "pack": "Village Tavern",
+  "version": "1.0",
+  "asset_type": "static 2D raster props (pixel-art style)",
+  "count": 24,
+  "atlas_size": [
+    1088,
+    1668
+  ],
+  "coordinate_note": "atlas_rect is [x, y, width, height] in pixels, top-left origin. pivot_pixels is local to each sprite.",
+  "pivot_note": "Suggested bottom-center anchor (width/2, height-8), not a measured ground contact point; wall decor, rugs and items placed on tables need adjustment.",
+  "license": "CC0-1.0",
+  "ai_generated": true,
+  "credit": "Designed by PtDesigns, Packaged with AI tools",
+  "assets": [
+    {
+      "id": 1,
+      "name": "oak_tavern_table",
+      "file": "sprites/01_oak_tavern_table.png",
+      "width": 256,
+      "height": 218,
+      "pivot_pixels": [
+        128,
+        210
+      ],
+      "source_cell": [
+        0,
+        0,
+        278,
+        271
+      ],
+      "source_trim": [
+        26,
+        57,
+        266,
+        259
+      ],
+      "sha256": "4be64d9e8addf4b12fd2027121bdd32725125628fad047c36cd78582eee7b8ac",
+      "atlas_rect": [
+        8,
+        30,
+        256,
+        218
+      ]
+    },
+    {
+      "id": 2,
+      "name": "wooden_bench",
+      "file": "sprites/02_wooden_bench.png",
+      "width": 223,
+      "height": 185,
+      "pivot_pixels": [
+        111,
+        177
+      ],
+      "source_cell": [
+        278,
+        0,
+        512,
+        293
+      ],
+      "source_trim": [
+        12,
+        80,
+        219,
+        249
+      ],
+      "sha256": "54c4dec8bb97fa4138df8b3caf836a906d1b3398b9d8ded88e2bff2775fa3693",
+      "atlas_rect": [
+        296,
+        46,
+        223,
+        185
+      ]
+    },
+    {
+      "id": 3,
+      "name": "barrel_bar_counter",
+      "file": "sprites/03_barrel_bar_counter.png",
+      "width": 252,
+      "height": 230,
+      "pivot_pixels": [
+        126,
+        222
+      ],
+      "source_cell": [
+        512,
+        0,
+        777,
+        303
+      ],
+      "source_trim": [
+        15,
+        56,
+        251,
+        270
+      ],
+      "sha256": "da9477e5b0605bf492ebffae287cf2ee3329d3f0902c85aa0d86f90ebc4efb88",
+      "atlas_rect": [
+        554,
+        24,
+        252,
+        230
+      ]
+    },
+    {
+      "id": 4,
+      "name": "keg_rack",
+      "file": "sprites/04_keg_rack.png",
+      "width": 221,
+      "height": 247,
+      "pivot_pixels": [
+        110,
+        239
+      ],
+      "source_cell": [
+        777,
+        0,
+        1024,
+        295
+      ],
+      "source_trim": [
+        15,
+        39,
+        220,
+        270
+      ],
+      "sha256": "1d5612fb6f426215f42cb2b11772d3e6560609723ae1a56049f41d028d3d0a67",
+      "atlas_rect": [
+        841,
+        15,
+        221,
+        247
+      ]
+    },
+    {
+      "id": 5,
+      "name": "stone_hearth",
+      "file": "sprites/05_stone_hearth.png",
+      "width": 226,
+      "height": 274,
+      "pivot_pixels": [
+        113,
+        266
+      ],
+      "source_cell": [
+        0,
+        271,
+        283,
+        560
+      ],
+      "source_trim": [
+        39,
+        13,
+        249,
+        271
+      ],
+      "sha256": "ea21d46ddd7ea8a53eadd79078ca1baa6bf1a227b05971f85d790139061ab33f",
+      "atlas_rect": [
+        23,
+        280,
+        226,
+        274
+      ]
+    },
+    {
+      "id": 6,
+      "name": "round_stool",
+      "file": "sprites/06_round_stool.png",
+      "width": 159,
+      "height": 199,
+      "pivot_pixels": [
+        79,
+        191
+      ],
+      "source_cell": [
+        283,
+        293,
+        518,
+        560
+      ],
+      "source_trim": [
+        35,
+        44,
+        178,
+        227
+      ],
+      "sha256": "6b9890a7c286005e2c0bea43475a24dbca33a8eb0ed9f74bac312f2ae9f0da26",
+      "atlas_rect": [
+        328,
+        317,
+        159,
+        199
+      ]
+    },
+    {
+      "id": 7,
+      "name": "ale_tankard",
+      "file": "sprites/07_ale_tankard.png",
+      "width": 168,
+      "height": 190,
+      "pivot_pixels": [
+        84,
+        182
+      ],
+      "source_cell": [
+        518,
+        303,
+        781,
+        556
+      ],
+      "source_trim": [
+        58,
+        34,
+        210,
+        208
+      ],
+      "sha256": "afdf6604775c8cb506e051037434c66cdb4b9bbdc1b1120758643177ac0fe9d2",
+      "atlas_rect": [
+        596,
+        322,
+        168,
+        190
+      ]
+    },
+    {
+      "id": 8,
+      "name": "ceramic_jug",
+      "file": "sprites/08_ceramic_jug.png",
+      "width": 154,
+      "height": 204,
+      "pivot_pixels": [
+        77,
+        196
+      ],
+      "source_cell": [
+        781,
+        295,
+        1024,
+        544
+      ],
+      "source_trim": [
+        54,
+        26,
+        192,
+        214
+      ],
+      "sha256": "979bc458b5d54f931b34cfcf1c3ba2d1ef8e39b333bb3c74c5da14d9f88d1d02",
+      "atlas_rect": [
+        875,
+        315,
+        154,
+        204
+      ]
+    },
+    {
+      "id": 9,
+      "name": "stew_pot",
+      "file": "sprites/09_stew_pot.png",
+      "width": 220,
+      "height": 182,
+      "pivot_pixels": [
+        110,
+        174
+      ],
+      "source_cell": [
+        0,
+        560,
+        254,
+        768
+      ],
+      "source_trim": [
+        34,
+        18,
+        238,
+        184
+      ],
+      "sha256": "ca84ea567501eaa5d262dfbd5c398b8322ed13e5ff6820f85a7c53af75535586",
+      "atlas_rect": [
+        26,
+        604,
+        220,
+        182
+      ]
+    },
+    {
+      "id": 10,
+      "name": "bread_board",
+      "file": "sprites/10_bread_board.png",
+      "width": 241,
+      "height": 158,
+      "pivot_pixels": [
+        120,
+        150
+      ],
+      "source_cell": [
+        254,
+        560,
+        524,
+        762
+      ],
+      "source_trim": [
+        16,
+        41,
+        241,
+        183
+      ],
+      "sha256": "8be16d9d51d64a5680be36c48a09d996bd7ee36ec775dae4bf5b3d08ea0717d4",
+      "atlas_rect": [
+        287,
+        616,
+        241,
+        158
+      ]
+    },
+    {
+      "id": 11,
+      "name": "cheese_wheel",
+      "file": "sprites/11_cheese_wheel.png",
+      "width": 203,
+      "height": 159,
+      "pivot_pixels": [
+        101,
+        151
+      ],
+      "source_cell": [
+        524,
+        556,
+        757,
+        762
+      ],
+      "source_trim": [
+        28,
+        45,
+        215,
+        188
+      ],
+      "sha256": "fcd2f6ffcde7b6dd449ed6a248d0ae29bf571e297a9be37af854afdafbf63834",
+      "atlas_rect": [
+        578,
+        615,
+        203,
+        159
+      ]
+    },
+    {
+      "id": 12,
+      "name": "roast_platter",
+      "file": "sprites/12_roast_platter.png",
+      "width": 245,
+      "height": 169,
+      "pivot_pixels": [
+        122,
+        161
+      ],
+      "source_cell": [
+        757,
+        544,
+        1024,
+        759
+      ],
+      "source_trim": [
+        19,
+        38,
+        248,
+        191
+      ],
+      "sha256": "05f863d9968390865fb49139805f7eb8954ed293fbde4b4e4c4af018eab78d11",
+      "atlas_rect": [
+        829,
+        610,
+        245,
+        169
+      ]
+    },
+    {
+      "id": 13,
+      "name": "candleholder",
+      "file": "sprites/13_candleholder.png",
+      "width": 157,
+      "height": 214,
+      "pivot_pixels": [
+        78,
+        206
+      ],
+      "source_cell": [
+        0,
+        768,
+        255,
+        1030
+      ],
+      "source_trim": [
+        60,
+        23,
+        201,
+        221
+      ],
+      "sha256": "627c9c45d7878c41d2b5d40570f3e107fa2be308bce346adacf1ce22951241cf",
+      "atlas_rect": [
+        57,
+        866,
+        157,
+        214
+      ]
+    },
+    {
+      "id": 14,
+      "name": "wall_lantern",
+      "file": "sprites/14_wall_lantern.png",
+      "width": 141,
+      "height": 232,
+      "pivot_pixels": [
+        70,
+        224
+      ],
+      "source_cell": [
+        255,
+        762,
+        495,
+        1023
+      ],
+      "source_trim": [
+        55,
+        19,
+        180,
+        235
+      ],
+      "sha256": "59be9ee8e935c6c59fbb284e689b600f96988a1328ab52b855154165820d05e8",
+      "atlas_rect": [
+        337,
+        857,
+        141,
+        232
+      ]
+    },
+    {
+      "id": 15,
+      "name": "lute",
+      "file": "sprites/15_lute.png",
+      "width": 189,
+      "height": 235,
+      "pivot_pixels": [
+        94,
+        227
+      ],
+      "source_cell": [
+        495,
+        762,
+        774,
+        1004
+      ],
+      "source_trim": [
+        61,
+        18,
+        234,
+        237
+      ],
+      "sha256": "ff1f11180c3365a51333cd9b40cdf116b490a6ddcb1006fdc6c92010a776eeb3",
+      "atlas_rect": [
+        585,
+        855,
+        189,
+        235
+      ]
+    },
+    {
+      "id": 16,
+      "name": "dartboard",
+      "file": "sprites/16_dartboard.png",
+      "width": 200,
+      "height": 217,
+      "pivot_pixels": [
+        100,
+        209
+      ],
+      "source_cell": [
+        774,
+        759,
+        1024,
+        993
+      ],
+      "source_trim": [
+        44,
+        25,
+        228,
+        226
+      ],
+      "sha256": "c6c6ac80e294da9acfe0b0519bdd14aeb4d81905d30ce5057346cd7521279544",
+      "atlas_rect": [
+        852,
+        864,
+        200,
+        217
+      ]
+    },
+    {
+      "id": 17,
+      "name": "coin_bowl",
+      "file": "sprites/17_coin_bowl.png",
+      "width": 195,
+      "height": 146,
+      "pivot_pixels": [
+        97,
+        138
+      ],
+      "source_cell": [
+        0,
+        1030,
+        264,
+        1234
+      ],
+      "source_trim": [
+        47,
+        41,
+        226,
+        171
+      ],
+      "sha256": "1383b98043a1fd75a3c0c4d8555009152e4fd2ca14f9bec9ca51730a760daef0",
+      "atlas_rect": [
+        38,
+        1178,
+        195,
+        146
+      ]
+    },
+    {
+      "id": 18,
+      "name": "dice_cup",
+      "file": "sprites/18_dice_cup.png",
+      "width": 190,
+      "height": 180,
+      "pivot_pixels": [
+        95,
+        172
+      ],
+      "source_cell": [
+        264,
+        1023,
+        514,
+        1226
+      ],
+      "source_trim": [
+        39,
+        25,
+        213,
+        189
+      ],
+      "sha256": "9aac841fd6e1ba6d1eac41e83dbd7f38ce1be2517420c3ad71b37297ef19dd93",
+      "atlas_rect": [
+        313,
+        1161,
+        190,
+        180
+      ]
+    },
+    {
+      "id": 19,
+      "name": "cloak_rack",
+      "file": "sprites/19_cloak_rack.png",
+      "width": 190,
+      "height": 251,
+      "pivot_pixels": [
+        95,
+        243
+      ],
+      "source_cell": [
+        514,
+        1004,
+        772,
+        1269
+      ],
+      "source_trim": [
+        36,
+        7,
+        210,
+        242
+      ],
+      "sha256": "ea9ec987a020854e08597a2ff09478f8006edacefd34bc578346d211ff388b9f",
+      "atlas_rect": [
+        585,
+        1125,
+        190,
+        251
+      ]
+    },
+    {
+      "id": 20,
+      "name": "tavern_signboard",
+      "file": "sprites/20_tavern_signboard.png",
+      "width": 185,
+      "height": 255,
+      "pivot_pixels": [
+        92,
+        247
+      ],
+      "source_cell": [
+        772,
+        993,
+        1024,
+        1270
+      ],
+      "source_trim": [
+        49,
+        9,
+        218,
+        248
+      ],
+      "sha256": "c6e0cc8040b77316bf0557cb7f13142cb34edee1472514857629cde254f33bd4",
+      "atlas_rect": [
+        859,
+        1123,
+        185,
+        255
+      ]
+    },
+    {
+      "id": 21,
+      "name": "storage_barrel",
+      "file": "sprites/21_storage_barrel.png",
+      "width": 184,
+      "height": 239,
+      "pivot_pixels": [
+        92,
+        231
+      ],
+      "source_cell": [
+        0,
+        1234,
+        256,
+        1536
+      ],
+      "source_trim": [
+        51,
+        32,
+        219,
+        255
+      ],
+      "sha256": "d614883426f0e927e04823b7a4057617174d52d9439fbe4e346f9683c13bb0bf",
+      "atlas_rect": [
+        44,
+        1409,
+        184,
+        239
+      ]
+    },
+    {
+      "id": 22,
+      "name": "broom",
+      "file": "sprites/22_broom.png",
+      "width": 185,
+      "height": 278,
+      "pivot_pixels": [
+        92,
+        270
+      ],
+      "source_cell": [
+        256,
+        1226,
+        498,
+        1536
+      ],
+      "source_trim": [
+        40,
+        15,
+        209,
+        277
+      ],
+      "sha256": "aea40407a0c77e784eb332da51e7f791ba9d776b27544ed41741f2fb520784fd",
+      "atlas_rect": [
+        315,
+        1390,
+        185,
+        278
+      ]
+    },
+    {
+      "id": 23,
+      "name": "firewood_basket",
+      "file": "sprites/23_firewood_basket.png",
+      "width": 224,
+      "height": 211,
+      "pivot_pixels": [
+        112,
+        203
+      ],
+      "source_cell": [
+        498,
+        1269,
+        747,
+        1536
+      ],
+      "source_trim": [
+        32,
+        23,
+        240,
+        218
+      ],
+      "sha256": "3366ac1a34da8f39843a62018bff17238dd5e3003b02cf70871c67178f774894",
+      "atlas_rect": [
+        568,
+        1423,
+        224,
+        211
+      ]
+    },
+    {
+      "id": 24,
+      "name": "woven_rug",
+      "file": "sprites/24_woven_rug.png",
+      "width": 272,
+      "height": 204,
+      "pivot_pixels": [
+        136,
+        196
+      ],
+      "source_cell": [
+        747,
+        1270,
+        1024,
+        1536
+      ],
+      "source_trim": [
+        10,
+        29,
+        266,
+        217
+      ],
+      "sha256": "b9b19dce30be558d545a0a3692e4c4214f2597c735407b8ada2fc6b11b43b1d1",
+      "atlas_rect": [
+        816,
+        1427,
+        272,
+        204
+      ]
+    }
+  ]
+}
