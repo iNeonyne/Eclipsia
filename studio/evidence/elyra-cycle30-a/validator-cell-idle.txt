@@ -1,0 +1,37 @@
+PASS idle/e/elyra_idle_e_f0_256x384.png
+PASS idle/e/elyra_idle_e_f1_256x384.png
+PASS idle/e/elyra_idle_e_f2_256x384.png
+PASS idle/e/elyra_idle_e_f3_256x384.png
+PASS idle/n/elyra_idle_n_f0_256x384.png
+PASS idle/n/elyra_idle_n_f1_256x384.png
+PASS idle/n/elyra_idle_n_f2_256x384.png
+PASS idle/n/elyra_idle_n_f3_256x384.png
+PASS idle/ne/elyra_idle_ne_f0_256x384.png
+PASS idle/ne/elyra_idle_ne_f1_256x384.png
+PASS idle/ne/elyra_idle_ne_f2_256x384.png
+PASS idle/ne/elyra_idle_ne_f3_256x384.png
+PASS idle/nw/elyra_idle_nw_f0_256x384.png
+PASS idle/nw/elyra_idle_nw_f1_256x384.png
+PASS idle/nw/elyra_idle_nw_f2_256x384.png
+PASS idle/nw/elyra_idle_nw_f3_256x384.png
+PASS idle/s/elyra_idle_s_f0_256x384.png
+PASS idle/s/elyra_idle_s_f1_256x384.png
+PASS idle/s/elyra_idle_s_f2_256x384.png
+PASS idle/s/elyra_idle_s_f3_256x384.png
+PASS idle/se/elyra_idle_se_f0_256x384.png
+PASS idle/se/elyra_idle_se_f1_256x384.png
+WARN idle/se/elyra_idle_se_f2_256x384.png
+     WARN padding 2-3px (design >=4px, 121 §1) bbox=(86, 3, 216, 368)
+     WARN Elyra body height 365px outside 300-364 (121 §1)
+PASS idle/se/elyra_idle_se_f3_256x384.png
+PASS idle/sw/elyra_idle_sw_f0_256x384.png
+PASS idle/sw/elyra_idle_sw_f1_256x384.png
+WARN idle/sw/elyra_idle_sw_f2_256x384.png
+     WARN padding 2-3px (design >=4px, 121 §1) bbox=(48, 3, 182, 368)
+     WARN Elyra body height 365px outside 300-364 (121 §1)
+PASS idle/sw/elyra_idle_sw_f3_256x384.png
+PASS idle/w/elyra_idle_w_f0_256x384.png
+PASS idle/w/elyra_idle_w_f1_256x384.png
+PASS idle/w/elyra_idle_w_f2_256x384.png
+PASS idle/w/elyra_idle_w_f3_256x384.png
+VERDICT PASS (32 files, tier=elyra, cell=256x384)

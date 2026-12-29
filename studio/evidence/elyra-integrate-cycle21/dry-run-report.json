@@ -1,0 +1,778 @@
+{
+ "lane": "elyra-integrate-cycle21",
+ "candidate": "studio/evidence/elyra-cycle21",
+ "candidate_is_proxy_cycle20": false,
+ "candidate_states": [
+  "attack",
+  "hurt",
+  "idle",
+  "walk"
+ ],
+ "candidate_complete_8dir_all_states": true,
+ "wiring_audit": {
+  "entry": "game/scripts/main_3d.gd _hook_elyra_hd2d -> scripts/hd2d/elyra_hd2d_controller.gd (dynamic load)",
+  "body_layer": "one AnimatedSprite3D billboard, code-built SpriteFrames merged from split dir-half .tres",
+  "shard_layer": "12 per-crystal Sprite3D (default) posed from elyra_shard_forms.json; baked shard sheet is flag-off/dev fallback, export-excluded",
+  "legacy_2d": "scripts/elyra.gd pixellab .tres path is NOT the main-scene visual; its PNGs are export-excluded",
+  "dirs8_row_order": [
+   "s",
+   "se",
+   "e",
+   "ne",
+   "n",
+   "nw",
+   "w",
+   "sw"
+  ],
+  "dirs8_matches_controller": true,
+  "resident_actions": [
+   "idle",
+   "walk",
+   "run",
+   "dash",
+   "hurt",
+   "talk",
+   "kneel"
+  ],
+  "streamed_actions": [
+   "attack_dual",
+   "attack_sword",
+   "attack_scythe",
+   "ultimate",
+   "death"
+  ],
+  "page_alias": {
+   "shards:talk": "idle",
+   "body:attack_sword": "attack_dual",
+   "body:attack_scythe": "attack_dual"
+  },
+  "export_excluded_elyra": [
+   "*assets/characters/elyra/*_normal.png",
+   "*assets/characters/elyra/*_emissive.png",
+   "*assets/characters/elyra/elyra_atlas0.png",
+   "*assets/characters/elyra/elyra_16dir_base.png",
+   "*assets/characters/elyra/elyra_engine_capture.png",
+   "*assets/characters/elyra/*.png",
+   "*assets/world/west/cast/char_elyra_*.png",
+   "*assets/models/elyra/build_elyra_hq.py",
+   "*assets/characters/elyra/elyra_test.*",
+   "*assets/characters/elyra_ch1/elyra_ch1_preview.png",
+   "*assets/characters/elyra_ch1/elyra_ch1_engine_capture.png",
+   "*assets/characters/elyra_hd2d_volume/*",
+   "*assets/characters/elyra_lane3_256/*",
+   "*assets/characters/elyra_hd2d_16dir/*",
+   "*assets/characters/elyra_hd2d_8dir/elyra_*.png",
+   "*assets/characters/elyra_ch1/emissive/*",
+   "*assets/characters/elyra_ch1/shadow/*",
+   "*assets/characters/elyra_ch1/rig_layers/*",
+   "*assets/characters/elyra_ch1/atlas/elyra_*_body.png",
+   "*assets/characters/elyra_ch1/shards/elyra_*_shards.png",
+   "*assets/characters/elyra_ch1/elyra_body_spriteframes.tres",
+   "*assets/characters/elyra_ch1/elyra_shards_spriteframes.tres"
+  ],
+  "shard_metadata": {
+   "frames_per_action": {
+    "idle": 4,
+    "walk": 4,
+    "run": 4,
+    "dash": 3,
+    "hurt": 3,
+    "talk": 4,
+    "attack_dual": 4,
+    "attack_sword": 4,
+    "attack_scythe": 4,
+    "ultimate": 6,
+    "kneel": 3,
+    "death": 4
+   },
+   "entries": 376,
+   "shards_per_entry": [
+    12
+   ]
+  }
+ },
+ "checks": [
+  {
+   "check": "attack: 8 dirs present",
+   "verdict": "PASS",
+   "detail": "dirs=['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']"
+  },
+  {
+   "check": "attack: uniform contiguous frames/dir",
+   "verdict": "PASS",
+   "detail": "frames/dir={'s': 6, 'se': 6, 'e': 6, 'ne': 6, 'n': 6, 'nw': 6, 'w': 6, 'sw': 6}"
+  },
+  {
+   "check": "attack: cell dims 256x384",
+   "verdict": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "check": "attack: master 512x768 present per frame",
+   "verdict": "PASS",
+   "detail": "missing/bad=[] (masters never ship resident)"
+  },
+  {
+   "check": "attack: feet bbox bottom within 368+/-4 (121 band)",
+   "verdict": "PASS",
+   "detail": "bottoms=[368]"
+  },
+  {
+   "check": "attack: no duplicate frames within a dir",
+   "verdict": "PASS",
+   "detail": "dupes=[]"
+  },
+  {
+   "check": "attack: 5 layers per frame (body/scarf/halo/core/weapon)",
+   "verdict": "PASS",
+   "detail": "frames_with_layer_gaps=0"
+  },
+  {
+   "check": "attack: layer recomposite == composite (master, exact)",
+   "verdict": "PASS",
+   "detail": "mismatch=[]"
+  },
+  {
+   "check": "attack: core layer empty on front/side dirs",
+   "verdict": "PASS",
+   "detail": "core_front_px=0"
+  },
+  {
+   "check": "attack: dir-half page <= 2048px both dims",
+   "verdict": "PASS",
+   "detail": "half=1536x1536 whole=1536x3072 (whole page is export-excluded; halves ship)"
+  },
+  {
+   "check": "hurt: 8 dirs present",
+   "verdict": "PASS",
+   "detail": "dirs=['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']"
+  },
+  {
+   "check": "hurt: uniform contiguous frames/dir",
+   "verdict": "PASS",
+   "detail": "frames/dir={'s': 4, 'se': 4, 'e': 4, 'ne': 4, 'n': 4, 'nw': 4, 'w': 4, 'sw': 4}"
+  },
+  {
+   "check": "hurt: cell dims 256x384",
+   "verdict": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "check": "hurt: master 512x768 present per frame",
+   "verdict": "PASS",
+   "detail": "missing/bad=[] (masters never ship resident)"
+  },
+  {
+   "check": "hurt: feet bbox bottom within 368+/-4 (121 band)",
+   "verdict": "PASS",
+   "detail": "bottoms=[368]"
+  },
+  {
+   "check": "hurt: no duplicate frames within a dir",
+   "verdict": "PASS",
+   "detail": "dupes=[]"
+  },
+  {
+   "check": "hurt: 5 layers per frame (body/scarf/halo/core/weapon)",
+   "verdict": "PASS",
+   "detail": "frames_with_layer_gaps=0"
+  },
+  {
+   "check": "hurt: layer recomposite == composite (master, exact)",
+   "verdict": "PASS",
+   "detail": "mismatch=[]"
+  },
+  {
+   "check": "hurt: weapon layer empty outside attack (D26)",
+   "verdict": "PASS",
+   "detail": "weapon_px=0"
+  },
+  {
+   "check": "hurt: core layer empty on front/side dirs",
+   "verdict": "PASS",
+   "detail": "core_front_px=0"
+  },
+  {
+   "check": "hurt: dir-half page <= 2048px both dims",
+   "verdict": "PASS",
+   "detail": "half=1024x1536 whole=1024x3072 (whole page is export-excluded; halves ship)"
+  },
+  {
+   "check": "idle: 8 dirs present",
+   "verdict": "PASS",
+   "detail": "dirs=['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']"
+  },
+  {
+   "check": "idle: uniform contiguous frames/dir",
+   "verdict": "PASS",
+   "detail": "frames/dir={'s': 4, 'se': 4, 'e': 4, 'ne': 4, 'n': 4, 'nw': 4, 'w': 4, 'sw': 4}"
+  },
+  {
+   "check": "idle: cell dims 256x384",
+   "verdict": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "check": "idle: master 512x768 present per frame",
+   "verdict": "PASS",
+   "detail": "missing/bad=[] (masters never ship resident)"
+  },
+  {
+   "check": "idle: feet bbox bottom within 368+/-4 (121 band)",
+   "verdict": "PASS",
+   "detail": "bottoms=[368]"
+  },
+  {
+   "check": "idle: no duplicate frames within a dir",
+   "verdict": "PASS",
+   "detail": "dupes=[]"
+  },
+  {
+   "check": "idle: 5 layers per frame (body/scarf/halo/core/weapon)",
+   "verdict": "PASS",
+   "detail": "frames_with_layer_gaps=0"
+  },
+  {
+   "check": "idle: layer recomposite == composite (master, exact)",
+   "verdict": "PASS",
+   "detail": "mismatch=[]"
+  },
+  {
+   "check": "idle: weapon layer empty outside attack (D26)",
+   "verdict": "PASS",
+   "detail": "weapon_px=0"
+  },
+  {
+   "check": "idle: core layer empty on front/side dirs",
+   "verdict": "PASS",
+   "detail": "core_front_px=0"
+  },
+  {
+   "check": "idle: dir-half page <= 2048px both dims",
+   "verdict": "PASS",
+   "detail": "half=1024x1536 whole=1024x3072 (whole page is export-excluded; halves ship)"
+  },
+  {
+   "check": "walk: 8 dirs present",
+   "verdict": "PASS",
+   "detail": "dirs=['s', 'se', 'e', 'ne', 'n', 'nw', 'w', 'sw']"
+  },
+  {
+   "check": "walk: uniform contiguous frames/dir",
+   "verdict": "PASS",
+   "detail": "frames/dir={'s': 8, 'se': 8, 'e': 8, 'ne': 8, 'n': 8, 'nw': 8, 'w': 8, 'sw': 8}"
+  },
+  {
+   "check": "walk: cell dims 256x384",
+   "verdict": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "check": "walk: master 512x768 present per frame",
+   "verdict": "PASS",
+   "detail": "missing/bad=[] (masters never ship resident)"
+  },
+  {
+   "check": "walk: feet bbox bottom within 368+/-4 (121 band)",
+   "verdict": "PASS",
+   "detail": "bottoms=[367, 368]"
+  },
+  {
+   "check": "walk: no duplicate frames within a dir",
+   "verdict": "PASS",
+   "detail": "dupes=[]"
+  },
+  {
+   "check": "walk: 5 layers per frame (body/scarf/halo/core/weapon)",
+   "verdict": "PASS",
+   "detail": "frames_with_layer_gaps=0"
+  },
+  {
+   "check": "walk: layer recomposite == composite (master, exact)",
+   "verdict": "PASS",
+   "detail": "mismatch=[]"
+  },
+  {
+   "check": "walk: weapon layer empty outside attack (D26)",
+   "verdict": "PASS",
+   "detail": "weapon_px=0"
+  },
+  {
+   "check": "walk: core layer empty on front/side dirs",
+   "verdict": "PASS",
+   "detail": "core_front_px=0"
+  },
+  {
+   "check": "walk: dir-half page <= 2048px both dims",
+   "verdict": "PASS",
+   "detail": "half=2048x1536 whole=2048x3072 (whole page is export-excluded; halves ship)"
+  }
+ ],
+ "candidate_summary": {
+  "attack_dual": {
+   "state": "attack",
+   "frames_per_dir": 6,
+   "dirs": 8,
+   "cells": 48,
+   "whole_page_px": [
+    1536,
+    3072
+   ],
+   "half_page_px": [
+    1536,
+    1536
+   ],
+   "group_rgba_mib": 18.0
+  },
+  "hurt": {
+   "state": "hurt",
+   "frames_per_dir": 4,
+   "dirs": 8,
+   "cells": 32,
+   "whole_page_px": [
+    1024,
+    3072
+   ],
+   "half_page_px": [
+    1024,
+    1536
+   ],
+   "group_rgba_mib": 12.0
+  },
+  "idle": {
+   "state": "idle",
+   "frames_per_dir": 4,
+   "dirs": 8,
+   "cells": 32,
+   "whole_page_px": [
+    1024,
+    3072
+   ],
+   "half_page_px": [
+    1024,
+    1536
+   ],
+   "group_rgba_mib": 12.0
+  },
+  "walk": {
+   "state": "walk",
+   "frames_per_dir": 8,
+   "dirs": 8,
+   "cells": 64,
+   "whole_page_px": [
+    2048,
+    3072
+   ],
+   "half_page_px": [
+    2048,
+    1536
+   ],
+   "group_rgba_mib": 24.0
+  }
+ },
+ "deltas": {
+  "attack_dual": {
+   "frames_now": 4,
+   "frames_candidate": 6,
+   "fps_now_kept": 14.0,
+   "loop_now_kept": false,
+   "duration_s_now": 0.286,
+   "duration_s_candidate_at_same_fps": 0.429,
+   "planner_mib_now": 12.0,
+   "planner_mib_candidate": 18.0,
+   "residency_class": "streamed",
+   "shard_metadata_frames_now": 4,
+   "fps_duration_preserving": 21.0
+  },
+  "hurt": {
+   "frames_now": 3,
+   "frames_candidate": 4,
+   "fps_now_kept": 10.0,
+   "loop_now_kept": false,
+   "duration_s_now": 0.3,
+   "duration_s_candidate_at_same_fps": 0.4,
+   "planner_mib_now": 9.0,
+   "planner_mib_candidate": 12.0,
+   "residency_class": "resident",
+   "shard_metadata_frames_now": 3,
+   "fps_duration_preserving": 13.3
+  },
+  "idle": {
+   "frames_now": 4,
+   "frames_candidate": 4,
+   "fps_now_kept": 6.0,
+   "loop_now_kept": true,
+   "duration_s_now": 0.667,
+   "duration_s_candidate_at_same_fps": 0.667,
+   "planner_mib_now": 12.0,
+   "planner_mib_candidate": 12.0,
+   "residency_class": "resident",
+   "shard_metadata_frames_now": 4,
+   "fps_duration_preserving": 6.0
+  },
+  "walk": {
+   "frames_now": 4,
+   "frames_candidate": 8,
+   "fps_now_kept": 8.0,
+   "loop_now_kept": true,
+   "duration_s_now": 0.5,
+   "duration_s_candidate_at_same_fps": 1.0,
+   "planner_mib_now": 12.0,
+   "planner_mib_candidate": 24.0,
+   "residency_class": "resident",
+   "shard_metadata_frames_now": 4,
+   "fps_duration_preserving": 16.0
+  }
+ },
+ "remap_qc": {
+  "frame_counts": {
+   "idle": {
+    "runtime": 4,
+    "candidate": 4,
+    "workflow121_proposal": 4
+   },
+   "walk": {
+    "runtime": 4,
+    "candidate": 8,
+    "workflow121_proposal": 6
+   },
+   "hurt": {
+    "runtime": 3,
+    "candidate": 4,
+    "workflow121_proposal": 2
+   },
+   "attack_dual": {
+    "runtime": 4,
+    "candidate": 6,
+    "workflow121_proposal": "5 light/6 heavy"
+   },
+   "death": {
+    "runtime": 4,
+    "candidate": null,
+    "workflow121_proposal": "4, s only + fade"
+   }
+  },
+  "options": {
+   "A_adopt_candidate_counts": "recommended; ACTION_SPEC/planner/shard-metadata/test changes in code_edits_owed_at_apply; fps per action is an artist+integrator decision (duration-preserving fps in deltas)",
+   "B_downsample_to_runtime": {
+    "walk": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "hurt": [
+     0,
+     2,
+     3
+    ],
+    "attack_dual": [
+     0,
+     2,
+     4,
+     5
+    ],
+    "idle": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "C_remap_to_workflow121": {
+    "walk": [
+     0,
+     1,
+     3,
+     4,
+     6,
+     7
+    ],
+    "hurt": [
+     0,
+     3
+    ],
+    "attack_light": [
+     0,
+     1,
+     2,
+     4,
+     5
+    ]
+   }
+  },
+  "death_conflict": {
+   "workflow121": "death/down 4 frames, s only + fade (121 S3 subset exception; 120 S6.2)",
+   "runtime": "death [4, 6fps] x 8 dirs, streamed, holds last frame, no fade; split pages 12 MiB; shard metadata 32 death entries; sprite_validator cycle19: death is NOT an exception",
+   "candidate": "no death state; current 8dir art stays",
+   "integrator_remap_required": "choose keep-8dir (waiver/workflow-sync owed) OR s-only+fade code remap (force dir s + fade + planner 12->1.5 MiB + shard 32->4 + validator exception) OR authored 8dir; never drop s-only death in unremapped",
+   "verdict": "CONFLICT UNRESOLVED - decision owed, excluded from replace list"
+  },
+  "detail_file": "REMAP.md"
+ },
+ "residency_mib": {
+  "resident_body_now": 75.0,
+  "resident_body_candidate": 90.0,
+  "streamed_delta": 6.0,
+  "loco_idle_walk_run_candidate": 48.0,
+  "elyra_cap_now": 54.0,
+  "loco_plus_ultimate_candidate": 66.0,
+  "note": "RGBA8 decoded, mips excluded (import mipmaps/generate=false today); planner guide is D27 ~512 MiB, cap is design accounting, not a hard gate"
+ },
+ "current_pages": {
+  "attack_dual": {
+   "whole": {
+    "path": "game/assets/characters/elyra_ch1/atlas/elyra_attack_dual_body.png",
+    "exists": true,
+    "size": [
+     1024,
+     3072
+    ]
+   },
+   "halves": [
+    {
+     "path": "game/assets/characters/split/elyra_attack_dual_body_dirhalf0.png",
+     "exists": true,
+     "size": [
+      1024,
+      1536
+     ],
+     "sha256": "8a86cad91d2399883b8ef282e4cd99bd8066c42fe1f5863d54ef3b9ff6ceab77"
+    },
+    {
+     "path": "game/assets/characters/split/elyra_attack_dual_body_dirhalf1.png",
+     "exists": true,
+     "size": [
+      1024,
+      1536
+     ],
+     "sha256": "77455ea5caa3ace5b9e624840ca02240fe22f7e43d6ea7d0e9b86fa0da165078"
+    }
+   ],
+   "split_tres": {
+    "path": "game/assets/characters/split/elyra_attack_dual_body_dirhalf_spriteframes.tres",
+    "exists": true
+   }
+  },
+  "hurt": {
+   "whole": {
+    "path": "game/assets/characters/elyra_ch1/atlas/elyra_hurt_body.png",
+    "exists": true,
+    "size": [
+     768,
+     3072
+    ]
+   },
+   "halves": [
+    {
+     "path": "game/assets/characters/split/elyra_hurt_body_dirhalf0.png",
+     "exists": true,
+     "size": [
+      768,
+      1536
+     ],
+     "sha256": "2bcbd86db60859eb77a47a3a833aa0366ff8940b7e36ed99ad7af2de3805caf6"
+    },
+    {
+     "path": "game/assets/characters/split/elyra_hurt_body_dirhalf1.png",
+     "exists": true,
+     "size": [
+      768,
+      1536
+     ],
+     "sha256": "cd832c0cf054555904ce4a9618c38c08030ebd8a509b0745814daac89facc8f3"
+    }
+   ],
+   "split_tres": {
+    "path": "game/assets/characters/split/elyra_hurt_body_dirhalf_spriteframes.tres",
+    "exists": true
+   }
+  },
+  "idle": {
+   "whole": {
+    "path": "game/assets/characters/elyra_ch1/atlas/elyra_idle_body.png",
+    "exists": true,
+    "size": [
+     1024,
+     3072
+    ]
+   },
+   "halves": [
+    {
+     "path": "game/assets/characters/split/elyra_idle_body_dirhalf0.png",
+     "exists": true,
+     "size": [
+      1024,
+      1536
+     ],
+     "sha256": "ac4774f25e0af1d61bcbb7902d6e4983cc7d3533e1ef46511c75d9690c8739e2"
+    },
+    {
+     "path": "game/assets/characters/split/elyra_idle_body_dirhalf1.png",
+     "exists": true,
+     "size": [
+      1024,
+      1536
+     ],
+     "sha256": "2bd454c1a65a6acaed7dcf98279dbc740345f23c7ef3d197cad4451418783226"
+    }
+   ],
+   "split_tres": {
+    "path": "game/assets/characters/split/elyra_idle_body_dirhalf_spriteframes.tres",
+    "exists": true
+   }
+  },
+  "walk": {
+   "whole": {
+    "path": "game/assets/characters/elyra_ch1/atlas/elyra_walk_body.png",
+    "exists": true,
+    "size": [
+     1024,
+     3072
+    ]
+   },
+   "halves": [
+    {
+     "path": "game/assets/characters/split/elyra_walk_body_dirhalf0.png",
+     "exists": true,
+     "size": [
+      1024,
+      1536
+     ],
+     "sha256": "93cdaf1ada2bbdf1f19030cee3d3c9bc74d5389f25a1d69d1b624a7d2bff8f52"
+    },
+    {
+     "path": "game/assets/characters/split/elyra_walk_body_dirhalf1.png",
+     "exists": true,
+     "size": [
+      1024,
+      1536
+     ],
+     "sha256": "e7d593e2a5778f2628396c4bbfa3d603b32e7c5cbc99f04ab584f2cb7a229800"
+    }
+   ],
+   "split_tres": {
+    "path": "game/assets/characters/split/elyra_walk_body_dirhalf_spriteframes.tres",
+    "exists": true
+   }
+  }
+ },
+ "replace_files": [
+  "game/assets/characters/split/elyra_attack_dual_body_dirhalf0.png",
+  "game/assets/characters/split/elyra_attack_dual_body_dirhalf1.png",
+  "game/assets/characters/split/elyra_attack_dual_body_dirhalf_spriteframes.tres",
+  "game/assets/characters/elyra_ch1/atlas/elyra_attack_dual_body.png  (whole page: export-excluded, kept for flag-off rollback + damage-variant page route)",
+  "game/assets/characters/split/elyra_hurt_body_dirhalf0.png",
+  "game/assets/characters/split/elyra_hurt_body_dirhalf1.png",
+  "game/assets/characters/split/elyra_hurt_body_dirhalf_spriteframes.tres",
+  "game/assets/characters/elyra_ch1/atlas/elyra_hurt_body.png  (whole page: export-excluded, kept for flag-off rollback + damage-variant page route)",
+  "game/assets/characters/split/elyra_idle_body_dirhalf0.png",
+  "game/assets/characters/split/elyra_idle_body_dirhalf1.png",
+  "game/assets/characters/split/elyra_idle_body_dirhalf_spriteframes.tres",
+  "game/assets/characters/elyra_ch1/atlas/elyra_idle_body.png  (whole page: export-excluded, kept for flag-off rollback + damage-variant page route)",
+  "game/assets/characters/split/elyra_walk_body_dirhalf0.png",
+  "game/assets/characters/split/elyra_walk_body_dirhalf1.png",
+  "game/assets/characters/split/elyra_walk_body_dirhalf_spriteframes.tres",
+  "game/assets/characters/elyra_ch1/atlas/elyra_walk_body.png  (whole page: export-excluded, kept for flag-off rollback + damage-variant page route)",
+  "game/assets/characters/split/elyra_attack_sword_body_dirhalf_spriteframes.tres  (alias .tres only; no own PNGs, re-pointed at new dual halves, speed kept)",
+  "game/assets/characters/split/elyra_attack_scythe_body_dirhalf_spriteframes.tres  (alias .tres only; no own PNGs, re-pointed at new dual halves, speed kept)"
+ ],
+ "regenerate_files": [
+  "game/assets/characters/split/elyra_attack_dual_body_dirhalf0.png.import  (engine re-import; do not hand-forge uid/ctex)",
+  "game/assets/characters/split/elyra_attack_dual_body_dirhalf1.png.import",
+  "game/assets/characters/elyra_ch1/atlas/elyra_attack_dual_body.png.import",
+  "game/assets/characters/split/elyra_hurt_body_dirhalf0.png.import  (engine re-import; do not hand-forge uid/ctex)",
+  "game/assets/characters/split/elyra_hurt_body_dirhalf1.png.import",
+  "game/assets/characters/elyra_ch1/atlas/elyra_hurt_body.png.import",
+  "game/assets/characters/split/elyra_idle_body_dirhalf0.png.import  (engine re-import; do not hand-forge uid/ctex)",
+  "game/assets/characters/split/elyra_idle_body_dirhalf1.png.import",
+  "game/assets/characters/elyra_ch1/atlas/elyra_idle_body.png.import",
+  "game/assets/characters/split/elyra_walk_body_dirhalf0.png.import  (engine re-import; do not hand-forge uid/ctex)",
+  "game/assets/characters/split/elyra_walk_body_dirhalf1.png.import",
+  "game/assets/characters/elyra_ch1/atlas/elyra_walk_body.png.import"
+ ],
+ "keep_untouched": [
+  "run: no candidate state -> current split pages/.tres stay (mixed look until that set exists)",
+  "dash: no candidate state -> current split pages/.tres stay (mixed look until that set exists)",
+  "talk: no candidate state -> current split pages/.tres stay (mixed look until that set exists)",
+  "attack_sword: no candidate state -> current split pages/.tres stay (mixed look until that set exists)",
+  "attack_scythe: no candidate state -> current split pages/.tres stay (mixed look until that set exists)",
+  "ultimate: no candidate state -> current split pages/.tres stay (mixed look until that set exists)",
+  "kneel: no candidate state -> current split pages/.tres stay (mixed look until that set exists)",
+  "death: no candidate state -> current split pages/.tres stay (mixed look until that set exists)"
+ ],
+ "code_edits_owed_at_apply": [
+  "REMAP decision recorded before apply (REMAP.md): frame-count option A/B/C + per-action fps + death option 1/2/3; packer currently packs option A (all candidate frames), B/C need a --remap frame-list argument (owed code, independent QC)",
+  "game/scripts/hd2d/elyra_hd2d_controller.gd ACTION_SPEC frame counts for: attack_dual 4->6, hurt 3->4, walk 4->8 (fps/loop kept unless artist+integrator decide otherwise; duration deltas in report)",
+  "game/scripts/world/cast_residency.gd ELYRA_ACTION_RGBA_MIB: attack_dual 12.0->18.0, hurt 9.0->12.0, walk 12.0->24.0; ELYRA_CAP_RGBA_MIB 54.0 vs loco+ult 48.0+18.0=66.0 (cap/S2 decision owed)",
+  "game/scripts/hd2d/shard_metadata.gd FRAMES_PER_ACTION + game/assets/characters/elyra_ch1/elyra_shard_forms.json: pose entries for changed frame counts (walk/attack/hurt) -- re-author or explicitly clamp; per-crystal layer clamps idx to spec, so un-updated metadata silently reuses early poses",
+  "game/assets/characters/elyra_ch1/manifest.json anim frame counts + elyra_body_spriteframes.tres (export-excluded spec mirror; update or retire, do not leave stale)",
+  "tests pinning old counts/MiB: test_elyra_residency_cycle3 (138/246 MiB), test_cast8_05_per_crystal_shards (75.0148 MiB, 376 entries), test_hd2d_character_cycle2 (376), test_residency_adopt_cycle18 (alias speeds)",
+  "DECISION (not code): D24 idle crystals=0 vs runtime 12 per-crystal nodes in idle; weapon daggers baked in attack composite vs 12-crystal assembly poses (double weapon?); halo baked H0 in composite vs future H0-H4 overlay (double-draw). Integrator must not silently decide these."
+ ],
+ "verdicts": {
+  "dry_run_checks": "NOT RUN (candidate not frozen; see candidate_frozen_window)",
+  "validator_tier_elyra": "NOT RUN by this lane (criteria in CRITERIA.md; cycle20 proxy logs exist in elyra-cycle20/validator-*.txt)",
+  "artist_look_identity": "NOT RUN (Neonyne verdict owed; no independent art-QC gate per AGENTS.md)",
+  "integrated_engine": "NOT RUN (no game/ edits in prep lane)",
+  "device_playtest_listening": "NOT RUN",
+  "independent_code_qc": "NOT RUN (owed; maker != QC)",
+  "stage_pack_pixel_verify": "FAIL"
+ },
+ "staged_files": [
+  "assets/characters/elyra_ch1/atlas/elyra_attack_dual_body.png",
+  "assets/characters/elyra_ch1/atlas/elyra_hurt_body.png",
+  "assets/characters/elyra_ch1/atlas/elyra_idle_body.png",
+  "assets/characters/elyra_ch1/atlas/elyra_walk_body.png",
+  "assets/characters/split/elyra_attack_dual_body_dirhalf0.png",
+  "assets/characters/split/elyra_attack_dual_body_dirhalf1.png",
+  "assets/characters/split/elyra_attack_dual_body_dirhalf_spriteframes.tres",
+  "assets/characters/split/elyra_attack_scythe_body_dirhalf_spriteframes.tres",
+  "assets/characters/split/elyra_attack_sword_body_dirhalf_spriteframes.tres",
+  "assets/characters/split/elyra_hurt_body_dirhalf0.png",
+  "assets/characters/split/elyra_hurt_body_dirhalf1.png",
+  "assets/characters/split/elyra_hurt_body_dirhalf_spriteframes.tres",
+  "assets/characters/split/elyra_idle_body_dirhalf0.png",
+  "assets/characters/split/elyra_idle_body_dirhalf1.png",
+  "assets/characters/split/elyra_idle_body_dirhalf_spriteframes.tres",
+  "assets/characters/split/elyra_walk_body_dirhalf0.png",
+  "assets/characters/split/elyra_walk_body_dirhalf1.png",
+  "assets/characters/split/elyra_walk_body_dirhalf_spriteframes.tres"
+ ],
+ "stage_pixel_verify_errors": [
+  "walk s/f4 half0",
+  "walk s/f5 half0",
+  "walk se/f3 half0",
+  "walk se/f4 half0",
+  "walk e/f3 half0",
+  "walk e/f4 half0",
+  "walk ne/f1 half0"
+ ],
+ "candidate_frozen_window": {
+  "png_files": 2136,
+  "changed_during_run": [
+   "idle/e/elyra_idle_e_f0_256x384.png",
+   "idle/e/elyra_idle_e_f0_512x768.png",
+   "idle/e/elyra_idle_e_f1_256x384.png",
+   "idle/e/elyra_idle_e_f1_512x768.png",
+   "idle/e/elyra_idle_e_f2_256x384.png",
+   "idle/e/elyra_idle_e_f2_512x768.png",
+   "idle/e/elyra_idle_e_f3_256x384.png",
+   "idle/e/elyra_idle_e_f3_512x768.png",
+   "idle/e/layers/elyra_idle_e_f0_body_256x384.png",
+   "idle/e/layers/elyra_idle_e_f0_body_512x768.png",
+   "idle/e/layers/elyra_idle_e_f0_halo_256x384.png",
+   "idle/e/layers/elyra_idle_e_f0_halo_512x768.png",
+   "idle/e/layers/elyra_idle_e_f0_scarf_256x384.png",
+   "idle/e/layers/elyra_idle_e_f0_scarf_512x768.png",
+   "idle/e/layers/elyra_idle_e_f1_body_256x384.png",
+   "idle/e/layers/elyra_idle_e_f1_body_512x768.png",
+   "idle/e/layers/elyra_idle_e_f1_halo_256x384.png",
+   "idle/e/layers/elyra_idle_e_f1_halo_512x768.png",
+   "idle/e/layers/elyra_idle_e_f1_scarf_256x384.png",
+   "idle/e/layers/elyra_idle_e_f1_scarf_512x768.png"
+  ],
+  "changed_count": 348,
+  "verdict": "FAIL: candidate changed during run, re-run on settled tree"
+ }
+}

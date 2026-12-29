@@ -1,0 +1,98 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd
+Running Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd
+	- test_archetype_map_covers_every_archetype
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_archetype_map_covers_every_archetype[0m
+	- test_all_eight_sets_validate_and_report_missing
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_all_eight_sets_validate_and_report_missing[0m
+	- test_full_set_frame_counts_and_cell
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_full_set_frame_counts_and_cell[0m
+	- test_sector_selection_and_hysteresis
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_sector_selection_and_hysteresis[0m
+	- test_state_int_parity_with_dummy
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_state_int_parity_with_dummy[0m
+	- test_visual_state_and_anim_selection
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_visual_state_and_anim_selection[0m
+	- test_partial_core_set_rejected_whole
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_partial_core_set_rejected_whole[0m
+	- test_bind_hides_capsule_shared_scale_feet_pivot
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_bind_hides_capsule_shared_scale_feet_pivot[0m
+	- test_live_drive_sectors_walk_attack_hurt_death
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_live_drive_sectors_walk_attack_hurt_death[0m
+	- test_former_partial_archetype_full_no_capsule_pop
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_former_partial_archetype_full_no_capsule_pop[0m
+	- test_capsule_fallback_and_override
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_capsule_fallback_and_override[0m
+WARNING: EnemySpriteLayer: capsule stays (unmapped:frontline/no_such_sprite).
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _fallback (res://scripts/combat3d/enemy_sprite_layer.gd:595)
+         [1] bind (res://scripts/combat3d/enemy_sprite_layer.gd:429)
+         [2] _bind_sprite (res://scripts/combat3d/remnant_dummy.gd:288)
+         [3] _build_presentation (res://scripts/combat3d/remnant_dummy.gd:276)
+         [4] _build (res://scripts/combat3d/remnant_dummy.gd:155)
+         [5] configure (res://scripts/combat3d/remnant_dummy.gd:126)
+         [6] _spawn (res://tests/gdscript/test_cast8_01_enemy_sprite.gd:44)
+         [7] test_capsule_fallback_and_override (res://tests/gdscript/test_cast8_01_enemy_sprite.gd:336)
+         [8] __run_tests__ (gdscript://-9223371976406464482.gd:69)
+WARNING: EnemySpriteLayer: capsule stays (unmapped:frontline/no_such_sprite).
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _fallback (res://scripts/combat3d/enemy_sprite_layer.gd:595)
+         [1] bind (res://scripts/combat3d/enemy_sprite_layer.gd:429)
+         [2] _bind_sprite (res://scripts/combat3d/remnant_dummy.gd:288)
+         [3] _build_presentation (res://scripts/combat3d/remnant_dummy.gd:276)
+         [4] configure (res://scripts/combat3d/remnant_dummy.gd:138)
+         [5] _spawn (res://tests/gdscript/test_cast8_01_enemy_sprite.gd:44)
+         [6] test_capsule_fallback_and_override (res://tests/gdscript/test_cast8_01_enemy_sprite.gd:336)
+         [7] __run_tests__ (gdscript://-9223371976406464482.gd:69)
+	- test_boss_phase_recorded_no_fake_swap
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_boss_phase_recorded_no_fake_swap[0m
+		[FAIL] phase 2 keeps core8dir set (no fake swap) (Expected: (res://assets/characters/split/corrupted_remnant_boss_idle_dirhalf_spriteframes.tres):<SpriteFrames#-9223371921578522045>, Got: (res://assets/characters/split/corrupted_remnant_boss_attack_dirhalf_spriteframes.tres):<SpriteFrames#-9223371901043209085>)
+		[FAIL] phase 3 keeps core8dir set (no fake swap) (Expected: (res://assets/characters/split/corrupted_remnant_boss_idle_dirhalf_spriteframes.tres):<SpriteFrames#-9223371921578522045>, Got: (res://assets/characters/split/corrupted_remnant_boss_attack_dirhalf_spriteframes.tres):<SpriteFrames#-9223371901043209085>)
+	- test_archetype_swap_rebinds_sprite
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_archetype_swap_rebinds_sprite[0m
+	- test_contact_blob_iso_aligned_at_every_facing
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_contact_blob_iso_aligned_at_every_facing[0m
+	- test_main_stationary_enemy_tracks_circling_player
+
+[1m=== Script: res://tests/gdscript/test_cast8_01_enemy_sprite.gd ===[0m
+  [1mtest_main_stationary_enemy_tracks_circling_player[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 15
+Passing Asserts: 459
+Failing Asserts: 2
+Orphaned Objects: 359
+=================================
+

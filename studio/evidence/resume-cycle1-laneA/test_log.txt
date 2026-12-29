@@ -1,0 +1,12 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+PASS scene_loads — briarford_cainos_proof.tscn
+PASS style_assets_local — missing=[]
+PASS ground_tilemap — cells=920
+PASS houses_built — houses=6
+PASS walk — x 1100 -> 1370 in 1s
+PASS camera_follow — cam=(1370.0, 1050.0) player=(1370.0, 1100.0)
+PASS collision_house — blocked at y=669, inn base y=640
+PASS collision_tree — blocked at y=1099, tree base y=1060
+PASS ysort_walk_behind — ysort on, shared parent, order key flips N/S of inn base
+RESULT PASS

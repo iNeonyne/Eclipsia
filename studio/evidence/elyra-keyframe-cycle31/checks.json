@@ -1,0 +1,15 @@
+{
+  "composite_bbox": [
+    93,
+    21,
+    427,
+    736
+  ],
+  "purple_frac_master": 0.0366,
+  "opaque_px_master": 104290,
+  "core_px": 0,
+  "effects_px": 0,
+  "weapon_px": 8161,
+  "scarf_px": 19409,
+  "recomposite_exact_master": true
+}

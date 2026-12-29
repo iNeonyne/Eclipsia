@@ -1,0 +1,334 @@
+{
+  "README.md": {
+    "sha256": "d62c8208250ac057ba047f5cbc688817b31b63c45063372d68b4315fe4252619",
+    "bytes": 3601
+  },
+  "build_keyframe_cycle32.py": {
+    "sha256": "8feb6db9050cea56e85f521b2f01bff5ed9535c9d059baa94f288778dafe52aa",
+    "bytes": 15655
+  },
+  "checks.json": {
+    "sha256": "233be2c0e577e722670f05b2e8fdfbe3b66e60865685c65cc13a2cf756a51318",
+    "bytes": 608
+  },
+  "palette_cycle21.json": {
+    "sha256": "ba8ccfbe6ce4106cb67800997ea6adff19b249475865fa56d340237e06471f00",
+    "bytes": 5685
+  },
+  "preview_before_cycle31_after_cycle32AB_dark.png": {
+    "sha256": "c611fea98e1c7b367cb394115e2e85b4624c375b4e7adb3cc4ebd3a7b06610f7",
+    "bytes": 57967,
+    "size": [
+      768,
+      384
+    ]
+  },
+  "preview_idleA_dark_256x384.png": {
+    "sha256": "76e25b0e0a993ea10549dc5898a2ac6e1b3288821572a49de70141802c9ea96c",
+    "bytes": 33406,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "preview_idleA_idleB_dark_light_town_cell.png": {
+    "sha256": "e63f6ec302ec55394b9ebb8bf9e693bb10a429f9352afd97e4c35b588b225cb4",
+    "bytes": 292191,
+    "size": [
+      768,
+      768
+    ]
+  },
+  "preview_idleA_light_256x384.png": {
+    "sha256": "d8c4ae03c81834180fb4623212ea5bab05cd02b0cd6e4136326ec060c44b4428",
+    "bytes": 33455,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "preview_idleA_town_256x384.png": {
+    "sha256": "bfdbccf11b4570de0cbdbdb3ad33bd634cb8adee811fce94fb30ae967c106049",
+    "bytes": 125548,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "preview_idleB_dark_256x384.png": {
+    "sha256": "6a3b4f91137a58cd37ec40d964d0abb0dc94dcf6837f5c603dadb1da5246e197",
+    "bytes": 36322,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "preview_idleB_light_256x384.png": {
+    "sha256": "15662f29b7ccb0f0f48fae9bf94c6b654f576a24582ef663c1650c76fef29454",
+    "bytes": 36352,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "preview_idleB_town_256x384.png": {
+    "sha256": "0fd20ecc1c71174c63435762269631cdd2a9809f83f6e71b205d5ab0ee9a256c",
+    "bytes": 128025,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "preview_layers_idleA_dark.png": {
+    "sha256": "58f0669ba2417dd79b3ab5bd18359c7de6871020c7f8b2c3b7c36d5a2a107d89",
+    "bytes": 123576,
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "preview_layers_idleB_dark.png": {
+    "sha256": "b000a8a75ef6547a51827238922a4d17046f256dacf41a8c46744b158554b890",
+    "bytes": 134097,
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "validator-cell.txt": {
+    "sha256": "6ea844cf24026ae4fd1b778746e902a2e567c4f94a6c0291a03dafc85c61e387",
+    "bytes": 151
+  },
+  "validator-idleA-mc-ready.txt": {
+    "sha256": "e3f6fa0a2ed88777c9827c41cfb7521acfde65801f4d616a690933e03af23585",
+    "bytes": 483
+  },
+  "validator-idleB-ready-mc-ready.txt": {
+    "sha256": "0c9f83c93fefd50512dcdc344eec1810e2f3102a05b789169c2fa7ee1d31f984",
+    "bytes": 490
+  },
+  "idle-a/elyra_idleA_s_keyframe_256x384.png": {
+    "sha256": "72f12510ae8d9bbb54e1f442bb37ea980841061d83d01ce7ed11e29e314b4ef3",
+    "bytes": 33451,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-a/elyra_idleA_s_keyframe_512x768.png": {
+    "sha256": "28dbb1b66991ceb44a93deeac75942fe006ff8ec91159dac1314485ca832f753",
+    "bytes": 65644,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-a/layers/elyra_idleA_s_keyframe_body_256x384.png": {
+    "sha256": "3b2bbce81c27db409a9920e9567594272a3a92198e057ae1793712e2a9223231",
+    "bytes": 37369,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-a/layers/elyra_idleA_s_keyframe_body_512x768.png": {
+    "sha256": "c4dbce0e63cb65d67be08535389e0b753ca829e227595ffdeb826ee8fd1d58e8",
+    "bytes": 74276,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-a/layers/elyra_idleA_s_keyframe_core_256x384.png": {
+    "sha256": "8f3b17878362550055d9212003316cbcdd4086a84389aa7a374a323fde65e2ed",
+    "bytes": 461,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-a/layers/elyra_idleA_s_keyframe_core_512x768.png": {
+    "sha256": "7138ad669a23013b7bc6215dc1bdd69844cf30f2dfff8b5e7fa7de8f12158f8e",
+    "bytes": 1605,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-a/layers/elyra_idleA_s_keyframe_effects_256x384.png": {
+    "sha256": "8f3b17878362550055d9212003316cbcdd4086a84389aa7a374a323fde65e2ed",
+    "bytes": 461,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-a/layers/elyra_idleA_s_keyframe_effects_512x768.png": {
+    "sha256": "7138ad669a23013b7bc6215dc1bdd69844cf30f2dfff8b5e7fa7de8f12158f8e",
+    "bytes": 1605,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-a/layers/elyra_idleA_s_keyframe_halo_256x384.png": {
+    "sha256": "c69f5735105df07d6528c6f39ad5431861e7b44b0b63e5c55ec2c4f6c3319f65",
+    "bytes": 917,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-a/layers/elyra_idleA_s_keyframe_halo_512x768.png": {
+    "sha256": "8a02a57cbb5bbcf94bd9c9ec538884aa69129b806a386eff0704d9f639289199",
+    "bytes": 2107,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-a/layers/elyra_idleA_s_keyframe_scarf_256x384.png": {
+    "sha256": "0531c978a4c464c9fe7dbf520cdea06a04526763a9106b555f6b4fe8beaa34b6",
+    "bytes": 5587,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-a/layers/elyra_idleA_s_keyframe_scarf_512x768.png": {
+    "sha256": "15b7336de02cfb9b9d22714466d20d6c56159f212258da0d3c53d12e6dab4af3",
+    "bytes": 6323,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-a/layers/elyra_idleA_s_keyframe_weapon_256x384.png": {
+    "sha256": "8f3b17878362550055d9212003316cbcdd4086a84389aa7a374a323fde65e2ed",
+    "bytes": 461,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-a/layers/elyra_idleA_s_keyframe_weapon_512x768.png": {
+    "sha256": "7138ad669a23013b7bc6215dc1bdd69844cf30f2dfff8b5e7fa7de8f12158f8e",
+    "bytes": 1605,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-b/elyra_readyB_s_keyframe_256x384.png": {
+    "sha256": "2520c268d07a9a1508691d8da5312c214a5e8d99e8323a36dbce866ca3616d28",
+    "bytes": 36398,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-b/elyra_readyB_s_keyframe_512x768.png": {
+    "sha256": "1c69c83c6bcbe687b0ce72058c907f249ba9ba5366a19cc7ae351e43b303024d",
+    "bytes": 67576,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-b/layers/elyra_readyB_s_keyframe_body_256x384.png": {
+    "sha256": "f46b1d8b51bff0df03d6b117ae7c4e672999e9d6cda3780192d05d0513dbffbc",
+    "bytes": 37817,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-b/layers/elyra_readyB_s_keyframe_body_512x768.png": {
+    "sha256": "d580bf99a7a20876fec6069e4fc150e189db2be7601dad767e2ad223ac98974c",
+    "bytes": 74569,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-b/layers/elyra_readyB_s_keyframe_core_256x384.png": {
+    "sha256": "8f3b17878362550055d9212003316cbcdd4086a84389aa7a374a323fde65e2ed",
+    "bytes": 461,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-b/layers/elyra_readyB_s_keyframe_core_512x768.png": {
+    "sha256": "7138ad669a23013b7bc6215dc1bdd69844cf30f2dfff8b5e7fa7de8f12158f8e",
+    "bytes": 1605,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-b/layers/elyra_readyB_s_keyframe_effects_256x384.png": {
+    "sha256": "8f3b17878362550055d9212003316cbcdd4086a84389aa7a374a323fde65e2ed",
+    "bytes": 461,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-b/layers/elyra_readyB_s_keyframe_effects_512x768.png": {
+    "sha256": "7138ad669a23013b7bc6215dc1bdd69844cf30f2dfff8b5e7fa7de8f12158f8e",
+    "bytes": 1605,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-b/layers/elyra_readyB_s_keyframe_halo_256x384.png": {
+    "sha256": "c69f5735105df07d6528c6f39ad5431861e7b44b0b63e5c55ec2c4f6c3319f65",
+    "bytes": 917,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-b/layers/elyra_readyB_s_keyframe_halo_512x768.png": {
+    "sha256": "8a02a57cbb5bbcf94bd9c9ec538884aa69129b806a386eff0704d9f639289199",
+    "bytes": 2107,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-b/layers/elyra_readyB_s_keyframe_scarf_256x384.png": {
+    "sha256": "0531c978a4c464c9fe7dbf520cdea06a04526763a9106b555f6b4fe8beaa34b6",
+    "bytes": 5587,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-b/layers/elyra_readyB_s_keyframe_scarf_512x768.png": {
+    "sha256": "15b7336de02cfb9b9d22714466d20d6c56159f212258da0d3c53d12e6dab4af3",
+    "bytes": 6323,
+    "size": [
+      512,
+      768
+    ]
+  },
+  "idle-b/layers/elyra_readyB_s_keyframe_weapon_256x384.png": {
+    "sha256": "4b84804d593c7915913f1be02e962bca5ba9d54187157fbd0bbeb35dc077c73e",
+    "bytes": 3489,
+    "size": [
+      256,
+      384
+    ]
+  },
+  "idle-b/layers/elyra_readyB_s_keyframe_weapon_512x768.png": {
+    "sha256": "50fb118d8ae7f1b7aaad1ee146d83c31f6f5e1b425b96a162b59bd45a30ff90d",
+    "bytes": 4164,
+    "size": [
+      512,
+      768
+    ]
+  }
+}

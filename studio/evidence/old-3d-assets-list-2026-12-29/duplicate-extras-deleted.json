@@ -1,0 +1,38 @@
+{
+  "deleted": [
+    {
+      "path": "art/vroid-elyra-base/elyra_dialogue.glb",
+      "sha256": "ff61f65d763f05119ce767527958ab4451189c8b62acfb4cef06cc622f5c279f",
+      "size_bytes": 10489928,
+      "kept_path": "art/vroid-elyra-base/elyra_v4.glb"
+    },
+    {
+      "path": "art/elyra-anim-cycle2/elyra_anim_cycle2.blend",
+      "sha256": "e3ad0ceee3ebff17df2841e06a7ad04eee132fcd5208bb1b3ade83688003e059",
+      "size_bytes": 6551018,
+      "kept_path": "art/elyra-anim-cycle1/elyra_anim_cycle1.blend"
+    },
+    {
+      "path": "art/vroid-elyra-base/elyra_dialogue.blend",
+      "sha256": "fb232196b5996a7d60ee48694d535d2060566b43b34c59a7cde807a3e84f3faf",
+      "size_bytes": 6094384,
+      "kept_path": "art/vroid-elyra-base/elyra_v4.blend"
+    },
+    {
+      "path": "art/vroid-elyra-base/elyra_gameplay.blend1",
+      "sha256": "0840d82a817bdb40592366135cd4fffb60e520461c72f4950db68c6869376e99",
+      "size_bytes": 6069798,
+      "kept_path": "art/vroid-elyra-base/elyra_gameplay.blend"
+    },
+    {
+      "path": "art/elyra-halo-test/marmor/thick/detailed/blender-mats/halo_blender_mats.glb",
+      "sha256": "21fa6fb8c29ca62cf97a4b12d6b55772f7fa9a4f21cc7a89dabae720a82f8ed8",
+      "size_bytes": 525176,
+      "kept_path": "art/elyra-halo-test/marmor/thick/detailed/halo_detailed.glb"
+    }
+  ],
+  "deleted_count": 5,
+  "deleted_bytes": 29730304,
+  "deleted_mib": 28.353,
+  "kept_count": 5
+}
