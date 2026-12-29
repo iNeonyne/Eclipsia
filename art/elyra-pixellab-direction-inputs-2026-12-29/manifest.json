@@ -1,0 +1,188 @@
+{
+  "canvas": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    122
+  ],
+  "directions": [
+    {
+      "n": 1,
+      "label": "S",
+      "pixellab_direction": "south",
+      "file": "south.png",
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        122
+      ],
+      "bbox": [
+        41,
+        2,
+        89,
+        123
+      ],
+      "provenance": "authored",
+      "sha256": "c69bb0d8101dd0cb9f59769c1fce21bf6edd04b96d9feed3c37360d25146ece2"
+    },
+    {
+      "n": 2,
+      "label": "SE",
+      "pixellab_direction": "south-east",
+      "file": "south-east.png",
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        122
+      ],
+      "bbox": [
+        42,
+        2,
+        86,
+        123
+      ],
+      "provenance": "authored",
+      "sha256": "c51d88344270f42093d840c4b9b1b8b960f51cbc5f8c2f08b6ca63bffd03a4bd"
+    },
+    {
+      "n": 3,
+      "label": "E",
+      "pixellab_direction": "east",
+      "file": "east.png",
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        122
+      ],
+      "bbox": [
+        46,
+        2,
+        83,
+        123
+      ],
+      "provenance": "authored",
+      "sha256": "e8b97cc9e78c76962e25a40e9f53048208da3fddcbd39f681b580c2caf9566b7"
+    },
+    {
+      "n": 4,
+      "label": "NE",
+      "pixellab_direction": "north-east",
+      "file": "north-east.png",
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        122
+      ],
+      "bbox": [
+        43,
+        2,
+        86,
+        123
+      ],
+      "provenance": "authored",
+      "sha256": "838a08ec034074917782452b66a9fbad9a253a1f185def562791536a11c04820"
+    },
+    {
+      "n": 5,
+      "label": "N",
+      "pixellab_direction": "north",
+      "file": "north.png",
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        122
+      ],
+      "bbox": [
+        43,
+        2,
+        86,
+        123
+      ],
+      "provenance": "authored",
+      "sha256": "ae4f9e52c17c74f6ad6f742f1481928b9d2a5f2a3370de62f5348f1009ced196"
+    },
+    {
+      "n": 6,
+      "label": "NW",
+      "pixellab_direction": "north-west",
+      "file": "north-west.png",
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        122
+      ],
+      "bbox": [
+        43,
+        2,
+        86,
+        123
+      ],
+      "provenance": "mirror of NE",
+      "sha256": "1031aefdabc2acb1bfef5407f988b985433d8e69c93b3401f2eeafe31f2f7c7c"
+    },
+    {
+      "n": 7,
+      "label": "W",
+      "pixellab_direction": "west",
+      "file": "west.png",
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        122
+      ],
+      "bbox": [
+        46,
+        2,
+        83,
+        123
+      ],
+      "provenance": "mirror of E",
+      "sha256": "ed43805bb78d9582217f5b17187cb862879f72572ca21c1333ccc0c6be60b3c3"
+    },
+    {
+      "n": 8,
+      "label": "SW",
+      "pixellab_direction": "south-west",
+      "file": "south-west.png",
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        122
+      ],
+      "bbox": [
+        43,
+        2,
+        87,
+        123
+      ],
+      "provenance": "mirror of SE",
+      "sha256": "db5dfbf27216471be5570a63dd978486049af84c9a5c0e8e3921f2847021eaf6"
+    }
+  ]
+}

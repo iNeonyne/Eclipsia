@@ -1,0 +1,122 @@
+[
+  {
+    "direction": "south",
+    "file": "fixed/rotations/south.png",
+    "size": [
+      128,
+      128
+    ],
+    "bbox": [
+      42,
+      2,
+      87,
+      121
+    ],
+    "sha256": "a9fbde7a4af59575e7eb9182736cf77745e750b69e7113db3ae7e9fce0e5a180"
+  },
+  {
+    "direction": "south-east",
+    "file": "fixed/rotations/south-east.png",
+    "size": [
+      128,
+      128
+    ],
+    "bbox": [
+      41,
+      2,
+      85,
+      121
+    ],
+    "sha256": "7ac83ca98d4ed0b50ae02a30266acf908664a216274afda87b22d497f73c117b"
+  },
+  {
+    "direction": "east",
+    "file": "fixed/rotations/east.png",
+    "size": [
+      128,
+      128
+    ],
+    "bbox": [
+      43,
+      2,
+      77,
+      120
+    ],
+    "sha256": "d6f821c584cc37eebd6c37714b7fd721ba1d33f99941730d3b427a32e4d08c0b"
+  },
+  {
+    "direction": "north-east",
+    "file": "fixed/rotations/north-east.png",
+    "size": [
+      128,
+      128
+    ],
+    "bbox": [
+      42,
+      2,
+      87,
+      121
+    ],
+    "sha256": "8857426666fe4ee58be2bd161257bf1452d2644f71151ceae8b24adb5ef9eb43"
+  },
+  {
+    "direction": "north",
+    "file": "fixed/rotations/north.png",
+    "size": [
+      128,
+      128
+    ],
+    "bbox": [
+      42,
+      2,
+      87,
+      121
+    ],
+    "sha256": "a842ee6944453ba50dbf683de2b0acb28dd9040b31857c12349c494b940fed8f"
+  },
+  {
+    "direction": "north-west",
+    "file": "fixed/rotations/north-west.png",
+    "size": [
+      128,
+      128
+    ],
+    "bbox": [
+      42,
+      2,
+      87,
+      121
+    ],
+    "sha256": "a60c2d6e87886f28d8995fe89695318b1d3559bd20af20e2191b24202856ce1d"
+  },
+  {
+    "direction": "west",
+    "file": "fixed/rotations/west.png",
+    "size": [
+      128,
+      128
+    ],
+    "bbox": [
+      51,
+      2,
+      87,
+      120
+    ],
+    "sha256": "20196a354bf88e1aecb64920a1257d06279f851e66dbe62cfec9fab87770cdc1"
+  },
+  {
+    "direction": "south-west",
+    "file": "fixed/rotations/south-west.png",
+    "size": [
+      128,
+      128
+    ],
+    "bbox": [
+      44,
+      2,
+      87,
+      121
+    ],
+    "sha256": "244c0a37292989187872cc598c526af6f729904ca1324b70af381c2597d04ce0"
+  }
+]

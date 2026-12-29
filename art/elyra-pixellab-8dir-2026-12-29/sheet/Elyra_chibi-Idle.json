@@ -1,0 +1,45 @@
+{
+  "character": {
+    "id": "5ce0d8a8-c439-4d81-9991-e40a0d2bf97f",
+    "name": "Idle",
+    "prompt": "chibi pixel Elyra, short white bob, crimson eyes, thin gold halo with diamond top, purple scarf, black dress and split cape panels with vivid purple flame lining, bare upper arms, long black gloves, thigh boots, one purple waist gem, arms visible, no weapon, no floating crystals",
+    "size": {
+      "width": 128,
+      "height": 128
+    },
+    "directions": 8,
+    "view": "high top-down"
+  },
+  "spritesheet": {
+    "path": "Elyra_chibi-Idle.png",
+    "cell_size": {
+      "width": 128,
+      "height": 128
+    },
+    "sheet_size": {
+      "width": 1024,
+      "height": 128
+    },
+    "columns": 8,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-29T16:26:16.449310+00:00"
+}
