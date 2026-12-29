@@ -1,0 +1,65 @@
+{
+ "before_tris": 104382,
+ "after_tris": 36359,
+ "parts": 111,
+ "categories": {
+  "base": {
+   "before": 19120,
+   "after": 5736,
+   "ratio": 0.3,
+   "parts": 1
+  },
+  "halo": {
+   "before": 7920,
+   "after": 3960,
+   "ratio": 0.5,
+   "parts": 4
+  },
+  "boots": {
+   "before": 6304,
+   "after": 3819,
+   "ratio": 0.6,
+   "parts": 22
+  },
+  "gloves": {
+   "before": 4848,
+   "after": 3392,
+   "ratio": 0.7,
+   "parts": 4
+  },
+  "spine": {
+   "before": 8304,
+   "after": 3319,
+   "ratio": 0.4,
+   "parts": 3
+  },
+  "dress": {
+   "before": 39194,
+   "after": 7043,
+   "ratio": 0.18,
+   "parts": 15
+  },
+  "scarf": {
+   "before": 10072,
+   "after": 3520,
+   "ratio": 0.35,
+   "parts": 6
+  },
+  "hair": {
+   "before": 8620,
+   "after": 5570,
+   "ratio": 0.65,
+   "parts": 56
+  }
+ },
+ "bbox_m": [
+  0.696,
+  0.433,
+  1.813
+ ],
+ "min_z": -0.001,
+ "nonmanifold_edges": 22966,
+ "boundary_edges": 21235,
+ "target_lod0": "30-36k",
+ "note": "decimate proof only, not rig retopo"
+}

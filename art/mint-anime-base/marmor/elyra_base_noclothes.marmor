@@ -1,0 +1,5 @@
+# Elyra base, fused tee/shorts shell removed. Candidate only.
+# Step 1: remove_clothes.py (elyra_face.glb -> elyra_base_noclothes.glb):
+#   sleeve/hem/shorts radial shrink + crease diffusion + Taubin smoothing.
+# Step 2 (here): sculpt-smooth the remaining pelvis groove + sleeve hems.
+base = load("elyra_base_noclothes.glb") | sculpt([[(-0.10,-0.085,0.935),(-0.05,-0.095,0.935),(0,-0.098,0.935),(0.05,-0.095,0.935),(0.10,-0.085,0.935)],[(-0.10,0.10,0.96),(0,0.115,0.96),(0.10,0.10,0.96)],[(0.16,-0.045,1.27),(0.195,-0.02,1.27),(0.20,0.03,1.27),(0.17,0.055,1.27)],[(-0.16,-0.045,1.27),(-0.195,-0.02,1.27),(-0.20,0.03,1.27),(-0.17,0.055,1.27)]], brush="smooth", radius=0.07, strength=1.0) | mat("clay_grey", color=(0.62,0.62,0.64), roughness=0.85)

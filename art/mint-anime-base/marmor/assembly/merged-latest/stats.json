@@ -1,0 +1,33 @@
+{
+ "parts": 150,
+ "polys": 112828,
+ "bbox_m": [
+  0.701,
+  0.466,
+  1.812
+ ],
+ "z_min": 0.0,
+ "z_max": 1.812,
+ "weapons": 0,
+ "hair_parts": 65,
+ "hair_polys": 5970,
+ "face_parts": [
+  "face_brow_l",
+  "face_brow_r",
+  "face_eye_l",
+  "face_eye_r",
+  "face_iris_l",
+  "face_iris_r",
+  "face_lash_l",
+  "face_lash_r",
+  "face_mouth",
+  "face_nose",
+  "face_pupil_l",
+  "face_pupil_r"
+ ],
+ "hip_panels": [
+  "dress_hip_front_panel_l",
+  "dress_hip_front_panel_r"
+ ],
+ "hair_dz": 0.0
+}

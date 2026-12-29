@@ -1,0 +1,2 @@
+# Elyra base fixed face/waist/arms (see fix_face_waist_arms.py). Candidate only.
+base = load("elyra_base_fixed.glb") | mat("clay_grey", color=(0.62,0.62,0.64), roughness=0.85)
