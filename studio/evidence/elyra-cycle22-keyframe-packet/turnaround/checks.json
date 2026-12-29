@@ -1,0 +1,284 @@
+{
+ "palette_colours": 128,
+ "rim_px_recoloured": {
+  "n": 3836,
+  "e": 2682,
+  "w": 2677
+ },
+ "bridge_px": {
+  "n": 1084,
+  "e": 475,
+  "w": 475
+ },
+ "orb_centres_north": [
+  [
+   275.0,
+   188.0
+  ],
+  [
+   275.0,
+   203.7
+  ],
+  [
+   273.4,
+   219.4
+  ],
+  [
+   270.8,
+   235.1
+  ],
+  [
+   267.1,
+   250.8
+  ],
+  [
+   262.9,
+   266.5
+  ],
+  [
+   262.0,
+   282.2
+  ],
+  [
+   262.0,
+   297.9
+  ]
+ ],
+ "dirs": {
+  "n": {
+   "master": {
+    "bbox": [
+     85,
+     18,
+     361,
+     736
+    ],
+    "feet_bottom": 736,
+    "colours": 68,
+    "purple_pct": 13.75,
+    "blue_px": 1043,
+    "edge_lum_lt40_pct": 0.19,
+    "edge_median_lum": 98,
+    "halo_bbox": [
+     210,
+     18,
+     331,
+     51
+    ],
+    "halo_px": 1048,
+    "halo_components": 1,
+    "halo_interior_dark_px": 0,
+    "core_px": 1827,
+    "core_blue_components": 8,
+    "core_blue_sizes": [
+     143,
+     142,
+     141,
+     141,
+     141,
+     140,
+     136,
+     134
+    ],
+    "body_purple_leak_px": 0,
+    "scarf_px": 18501,
+    "weapon_px": 0,
+    "effects_px": 0,
+    "recomposite_exact": true
+   },
+   "cell": {
+    "bbox": [
+     42,
+     9,
+     180,
+     368
+    ],
+    "feet_bottom": 368,
+    "colours": 68,
+    "purple_pct": 13.83,
+    "blue_px": 261,
+    "edge_lum_lt40_pct": 7.34,
+    "edge_median_lum": 98,
+    "halo_bbox": [
+     105,
+     9,
+     165,
+     25
+    ],
+    "halo_px": 256,
+    "halo_components": 1,
+    "halo_interior_dark_px": 0,
+    "core_px": 459,
+    "core_blue_components": 8,
+    "core_blue_sizes": [
+     40,
+     38,
+     35,
+     35,
+     33,
+     33,
+     33,
+     33
+    ],
+    "body_purple_leak_px": 0,
+    "scarf_px": 4645,
+    "weapon_px": 0,
+    "effects_px": 0,
+    "recomposite_exact": true
+   },
+   "quant_mean_abs_err": {
+    "body": 0.55,
+    "core": 0.0,
+    "scarf": 0.64,
+    "halo": 0.0,
+    "weapon": 0.0,
+    "effects": 0.0
+   }
+  },
+  "e": {
+   "master": {
+    "bbox": [
+     82,
+     18,
+     334,
+     736
+    ],
+    "feet_bottom": 736,
+    "colours": 81,
+    "purple_pct": 11.79,
+    "blue_px": 0,
+    "edge_lum_lt40_pct": 0.02,
+    "edge_median_lum": 98,
+    "halo_bbox": [
+     205,
+     18,
+     326,
+     51
+    ],
+    "halo_px": 1048,
+    "halo_components": 1,
+    "halo_interior_dark_px": 0,
+    "core_px": 0,
+    "core_blue_components": 0,
+    "core_blue_sizes": [],
+    "body_purple_leak_px": 0,
+    "scarf_px": 9337,
+    "weapon_px": 0,
+    "effects_px": 0,
+    "recomposite_exact": true
+   },
+   "cell": {
+    "bbox": [
+     42,
+     9,
+     167,
+     368
+    ],
+    "feet_bottom": 368,
+    "colours": 74,
+    "purple_pct": 11.77,
+    "blue_px": 0,
+    "edge_lum_lt40_pct": 2.03,
+    "edge_median_lum": 98,
+    "halo_bbox": [
+     102,
+     9,
+     163,
+     25
+    ],
+    "halo_px": 254,
+    "halo_components": 1,
+    "halo_interior_dark_px": 0,
+    "core_px": 0,
+    "core_blue_components": 0,
+    "core_blue_sizes": [],
+    "body_purple_leak_px": 0,
+    "scarf_px": 2341,
+    "weapon_px": 0,
+    "effects_px": 0,
+    "recomposite_exact": true
+   },
+   "quant_mean_abs_err": {
+    "body": 0.28,
+    "core": 0.0,
+    "scarf": 1.11,
+    "halo": 0.0,
+    "weapon": 0.0,
+    "effects": 0.0
+   }
+  },
+  "w": {
+   "master": {
+    "bbox": [
+     179,
+     18,
+     431,
+     736
+    ],
+    "feet_bottom": 736,
+    "colours": 81,
+    "purple_pct": 11.84,
+    "blue_px": 0,
+    "edge_lum_lt40_pct": 0.0,
+    "edge_median_lum": 98,
+    "halo_bbox": [
+     187,
+     18,
+     308,
+     51
+    ],
+    "halo_px": 1048,
+    "halo_components": 1,
+    "halo_interior_dark_px": 0,
+    "core_px": 0,
+    "core_blue_components": 0,
+    "core_blue_sizes": [],
+    "body_purple_leak_px": 0,
+    "scarf_px": 9367,
+    "weapon_px": 0,
+    "effects_px": 0,
+    "recomposite_exact": true
+   },
+   "cell": {
+    "bbox": [
+     89,
+     9,
+     214,
+     368
+    ],
+    "feet_bottom": 368,
+    "colours": 74,
+    "purple_pct": 11.81,
+    "blue_px": 0,
+    "edge_lum_lt40_pct": 2.2,
+    "edge_median_lum": 98,
+    "halo_bbox": [
+     93,
+     9,
+     154,
+     25
+    ],
+    "halo_px": 254,
+    "halo_components": 1,
+    "halo_interior_dark_px": 0,
+    "core_px": 0,
+    "core_blue_components": 0,
+    "core_blue_sizes": [],
+    "body_purple_leak_px": 0,
+    "scarf_px": 2353,
+    "weapon_px": 0,
+    "effects_px": 0,
+    "recomposite_exact": true
+   },
+   "quant_mean_abs_err": {
+    "body": 0.28,
+    "core": 0.0,
+    "scarf": 1.11,
+    "halo": 0.0,
+    "weapon": 0.0,
+    "effects": 0.0
+   }
+  }
+ },
+ "union_colours_all_dirs": 92
+}

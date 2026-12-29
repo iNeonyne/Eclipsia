@@ -1,0 +1,22 @@
+PASS elyra_idle_n_f0_512x768.png
+PASS elyra_idle_e_f0_512x768.png
+PASS elyra_idle_w_f0_512x768.png
+PASS layers/elyra_idle_e_f0_body_512x768.png
+PASS layers/elyra_idle_e_f0_core_512x768.png
+PASS layers/elyra_idle_e_f0_effects_512x768.png
+PASS layers/elyra_idle_e_f0_halo_512x768.png
+PASS layers/elyra_idle_e_f0_scarf_512x768.png
+PASS layers/elyra_idle_e_f0_weapon_512x768.png
+PASS layers/elyra_idle_n_f0_body_512x768.png
+PASS layers/elyra_idle_n_f0_core_512x768.png
+PASS layers/elyra_idle_n_f0_effects_512x768.png
+PASS layers/elyra_idle_n_f0_halo_512x768.png
+PASS layers/elyra_idle_n_f0_scarf_512x768.png
+PASS layers/elyra_idle_n_f0_weapon_512x768.png
+PASS layers/elyra_idle_w_f0_body_512x768.png
+PASS layers/elyra_idle_w_f0_core_512x768.png
+PASS layers/elyra_idle_w_f0_effects_512x768.png
+PASS layers/elyra_idle_w_f0_halo_512x768.png
+PASS layers/elyra_idle_w_f0_scarf_512x768.png
+PASS layers/elyra_idle_w_f0_weapon_512x768.png
+VERDICT PASS (21 files, tier=elyra, cell=512x768 master D23 mc-ready)
