@@ -1,0 +1,16 @@
+def blk(sx,sy,sz,x,y,z,rx=0,ry=0,rz=0) = box(sx=sx,sy=sy,sz=sz) | bevel(vertical,w=0.015) | rot(rx,ry,rz) | move(x,y,z+sz/2)
+def cylz(r,h,x,y,z,segs=12) = cyl(r=r,h=h,segs=segs) | move(x,y,z+h/2)
+
+_a = blk(0.78,0.78,0.20,0,0,0)
+_b = blk(0.62,0.62,0.18,0,0,0.18)
+_c = cylz(0.30,0.16,0,0,0.34,segs=16)
+_d = cylz(0.245,1.72,0,0,0.46,segs=16)
+_e = cylz(0.30,0.14,0,0,2.14,segs=16)
+_f = blk(0.64,0.64,0.20,0,0,2.26)
+_g = blk(0.80,0.80,0.18,0,0,2.44)
+_h = cylz(0.265,0.10,0,0,0.92,segs=16)
+_i = cylz(0.265,0.10,0,0,1.62,segs=16)
+_j = blk(0.34,0.26,0.20,0.44,-0.36,0,rz=30)
+west_prop_pillar = _a | add(_b) | add(_c) | add(_d) | add(_e) | add(_f) | add(_g) | add(_h) | add(_i) | add(_j) | smooth(35) | mat("grey",color=(0.62,0.62,0.62),roughness=0.95)
+
+west_prop_pillar_COL = cyl(r=0.36,h=2.58,segs=12) | align_z0(0.01)

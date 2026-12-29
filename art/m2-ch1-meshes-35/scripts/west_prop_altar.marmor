@@ -1,0 +1,17 @@
+def blk(sx,sy,sz,x,y,z,rx=0,ry=0,rz=0) = box(sx=sx,sy=sy,sz=sz) | bevel(vertical,w=0.015) | rot(rx,ry,rz) | move(x,y,z+sz/2)
+def cylz(r,h,x,y,z,segs=12) = cyl(r=r,h=h,segs=segs) | move(x,y,z+h/2)
+
+_a = blk(1.7,1.15,0.18,0,0,0)
+_b = blk(1.45,0.95,0.16,0,0,0.16)
+_c = blk(1.15,0.72,0.58,0,0.02,0.30)
+_d = blk(1.5,0.95,0.16,0,0,0.86)
+_e = blk(0.78,0.08,0.40,0,-0.36,0.40)
+_f = blk(0.16,0.16,0.34,-0.58,0.28,1.00)
+_g = blk(0.16,0.16,0.26,0.58,0.28,1.00)
+_h = cylz(0.24,0.16,0,0,1.00,segs=14) | cut(cylz(0.18,0.14,0,0,1.09,segs=14))
+_i = blk(0.22,0.22,0.18,-0.72,-0.55,0,rz=20)
+_j = blk(0.18,0.18,0.14,0.78,-0.50,0,rz=-30)
+_k = blk(1.28,0.82,0.10,0,0,0.76)
+west_prop_altar = _a | add(_b) | add(_c) | add(_d) | add(_e) | add(_f) | add(_g) | add(_h) | add(_i) | add(_j) | add(_k) | mat("grey",color=(0.62,0.62,0.62),roughness=0.95)
+
+west_prop_altar_COL = box(sx=1.62,sy=1.07,sz=1.30) | align_z0(0.01)

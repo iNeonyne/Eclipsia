@@ -1,0 +1,146 @@
+{
+ "ok": true,
+ "elapsed_ms": 1466.69,
+ "parts": {
+  "west_prop_vine": {
+   "verts": 401,
+   "edges": 635,
+   "faces": 222,
+   "tris": 826,
+   "euler": -12,
+   "genus": 7,
+   "watertight": true,
+   "consistent_winding": true,
+   "non_manifold_edges": 0,
+   "non_manifold_verts": 0,
+   "boundary_edges": 0,
+   "degenerate_faces": 0,
+   "nan_verts": 0,
+   "components": 1,
+   "signed_volume": 0.09986008423483843,
+   "volume": 0.09986008423483843,
+   "surface_area": 3.4701775906929804,
+   "bbox_min": [
+    -0.36893131725227707,
+    -0.38722884180847655,
+    0
+   ],
+   "bbox_max": [
+    0.41445147669269805,
+    0.38722884180847655,
+    2.048063252759371
+   ],
+   "size": [
+    0.7833827939449751,
+    0.7744576836169531,
+    2.048063252759371
+   ],
+   "tags": {
+    "bottom": 15,
+    "cap_end": 3,
+    "side": 93,
+    "top": 13,
+    "tube": 98
+   },
+   "surface": false,
+   "boundary_loops": 0
+  },
+  "west_prop_vine_COL": {
+   "verts": 16,
+   "edges": 24,
+   "faces": 10,
+   "tris": 28,
+   "euler": 2,
+   "genus": 0,
+   "watertight": true,
+   "consistent_winding": true,
+   "non_manifold_edges": 0,
+   "non_manifold_verts": 0,
+   "boundary_edges": 0,
+   "degenerate_faces": 0,
+   "nan_verts": 0,
+   "components": 1,
+   "signed_volume": 0.024946727240261382,
+   "volume": 0.024946727240261382,
+   "surface_area": 0.5766933511993342,
+   "bbox_min": [
+    -0.105,
+    -0.105,
+    0.010000000000000009
+   ],
+   "bbox_max": [
+    0.105,
+    0.105,
+    0.81
+   ],
+   "size": [
+    0.21,
+    0.21,
+    0.8
+   ],
+   "tags": {
+    "bottom": 1,
+    "side": 8,
+    "top": 1
+   },
+   "surface": false,
+   "boundary_loops": 0
+  }
+ },
+ "diff": "+west_prop_vine (vol=0.100); +west_prop_vine_COL (vol=0.025)",
+ "warnings": [],
+ "text": "OK [1466.69ms] parts=2\n- west_prop_vine: V=401 F=222 WT=ok NM=0 B=0 g=7 vol=0.100 bbox=[-0.37,-0.39,0.00]..[0.41,0.39,2.05] size=[0.78,0.77,2.05]\n  tags: bottom(15) cap_end(3) side(93) top(13) tube(98)\n- west_prop_vine_COL: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=0.025 bbox=[-0.10,-0.10,0.01]..[0.10,0.10,0.81] size=[0.21,0.21,0.80]\n  tags: bottom(1) side(8) top(1)\ndiff: +west_prop_vine (vol=0.100); +west_prop_vine_COL (vol=0.025)",
+ "lint": {
+  "clean": false,
+  "contacts": [
+   {
+    "a": "west_prop_vine",
+    "b": "west_prop_vine_COL",
+    "kind": "Intersecting",
+    "min_distance": 0
+   }
+  ],
+  "critique": "lint[WARN|PART_INTERSECTION]: west_prop_vine<->west_prop_vine_COL: parts volumetrically interpenetrate (add clearance or boolean-union)",
+  "findings": [
+   {
+    "code": "PART_INTERSECTION",
+    "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+    "part": "west_prop_vine<->west_prop_vine_COL",
+    "severity": "warn"
+   }
+  ],
+  "text": "LINT: 1 finding(s)\n- [WARN|PART_INTERSECTION] west_prop_vine<->west_prop_vine_COL: parts volumetrically interpenetrate (add clearance or boolean-union)\ncontacts: west_prop_vine<->west_prop_vine_COL=INTERSECTING"
+ },
+ "qc": {
+  "batch": "vegetation",
+  "checks": {
+   "script_saved": true,
+   "strict_watertight": true,
+   "non_manifold_0": true,
+   "single_component_visual": true,
+   "base_z0": true,
+   "tris_100_900_total": true,
+   "col_present": true,
+   "no_textures_glb": true,
+   "grey_and_wire_renders": true,
+   "critique_no_floating_only_col_intersection": true,
+   "silhouette_reviewed_grey_iso": true
+  },
+  "qc_percent": 100.0,
+  "visual_tris": 826,
+  "col_tris": 28,
+  "total_tris": 854,
+  "size_m": [
+   0.783,
+   0.774,
+   2.048
+  ],
+  "glb_bytes": 44412,
+  "glb_images": 0,
+  "glb_nodes": [
+   "west_prop_vine",
+   "west_prop_vine_COL"
+  ],
+  "note": "candidate mesh only, no textures; COL intersection warn expected (same as existing props)"
+ }
+}

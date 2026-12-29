@@ -1,0 +1,144 @@
+{
+ "ok": true,
+ "elapsed_ms": 1295.73,
+ "parts": {
+  "west_prop_column_fallen": {
+   "verts": 223,
+   "edges": 339,
+   "faces": 118,
+   "tris": 442,
+   "euler": 2,
+   "genus": 0,
+   "watertight": true,
+   "consistent_winding": true,
+   "non_manifold_edges": 0,
+   "non_manifold_verts": 0,
+   "boundary_edges": 0,
+   "degenerate_faces": 0,
+   "nan_verts": 0,
+   "components": 1,
+   "signed_volume": 0.9846613842920195,
+   "volume": 0.9846613842920195,
+   "surface_area": 9.319464069594947,
+   "bbox_min": [
+    -1.7073259393071663,
+    -0.6224038105676658,
+    0
+   ],
+   "bbox_max": [
+    1.5455022743567626,
+    0.4014462586227691,
+    0.72
+   ],
+   "size": [
+    3.252828213663929,
+    1.0238500691904349,
+    0.72
+   ],
+   "tags": {
+    "back": 4,
+    "bevel": 17,
+    "bottom": 9,
+    "front": 4,
+    "left": 4,
+    "right": 4,
+    "side": 66,
+    "top": 10
+   },
+   "surface": false,
+   "boundary_loops": 0
+  },
+  "west_prop_column_fallen_COL": {
+   "verts": 20,
+   "edges": 30,
+   "faces": 12,
+   "tris": 36,
+   "euler": 2,
+   "genus": 0,
+   "watertight": true,
+   "consistent_winding": true,
+   "non_manifold_edges": 0,
+   "non_manifold_verts": 0,
+   "boundary_edges": 0,
+   "degenerate_faces": 0,
+   "nan_verts": 0,
+   "components": 1,
+   "signed_volume": 0.6213184009357592,
+   "volume": 0.6213184009357592,
+   "surface_area": 5.267701580832889,
+   "bbox_min": [
+    -1.45,
+    -0.27,
+    0.04321474060030839
+   ],
+   "bbox_max": [
+    1.45,
+    0.27,
+    0.5567852593996916
+   ],
+   "size": [
+    2.9,
+    0.54,
+    0.5135705187993832
+   ],
+   "tags": {
+    "bottom": 1,
+    "side": 10,
+    "top": 1
+   },
+   "surface": false,
+   "boundary_loops": 0
+  }
+ },
+ "diff": "+west_prop_column_fallen (vol=0.985); +west_prop_column_fallen_COL (vol=0.621)",
+ "warnings": [],
+ "text": "OK [1295.73ms] parts=2\n- west_prop_column_fallen: V=223 F=118 WT=ok NM=0 B=0 g=0 vol=0.985 bbox=[-1.71,-0.62,0.00]..[1.55,0.40,0.72] size=[3.25,1.02,0.72]\n  tags: back(4) bevel(17) bottom(9) front(4) left(4) right(4) side(66) top(10)\n- west_prop_column_fallen_COL: V=20 F=12 WT=ok NM=0 B=0 g=0 vol=0.621 bbox=[-1.45,-0.27,0.04]..[1.45,0.27,0.56] size=[2.90,0.54,0.51]\n  tags: bottom(1) side(10) top(1)\ndiff: +west_prop_column_fallen (vol=0.985); +west_prop_column_fallen_COL (vol=0.621)",
+ "lint": {
+  "clean": false,
+  "contacts": [
+   {
+    "a": "west_prop_column_fallen",
+    "b": "west_prop_column_fallen_COL",
+    "kind": "Intersecting",
+    "min_distance": 0
+   }
+  ],
+  "critique": "lint[WARN|PART_INTERSECTION]: west_prop_column_fallen<->west_prop_column_fallen_COL: parts volumetrically interpenetrate (add clearance or boolean-union)",
+  "findings": [
+   {
+    "code": "PART_INTERSECTION",
+    "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+    "part": "west_prop_column_fallen<->west_prop_column_fallen_COL",
+    "severity": "warn"
+   }
+  ],
+  "text": "LINT: 1 finding(s)\n- [WARN|PART_INTERSECTION] west_prop_column_fallen<->west_prop_column_fallen_COL: parts volumetrically interpenetrate (add clearance or boolean-union)\ncontacts: west_prop_column_fallen<->west_prop_column_fallen_COL=INTERSECTING"
+ },
+ "qc_checklist": {
+  "strict_ok": true,
+  "visible_watertight": true,
+  "col_present_watertight": true,
+  "tris_100_900": true,
+  "total_tris_le_900": true,
+  "base_at_zero": true,
+  "col_base_near_zero": true,
+  "single_visible_shell": true,
+  "no_textures": true,
+  "one_grey_material": true,
+  "glb_nodes_visible_plus_col": true,
+  "grey_and_wire_renders": true,
+  "script_saved": true,
+  "no_degenerate_or_nan": true,
+  "critique_no_blocker": true
+ },
+ "qc_pass_pct": 100.0,
+ "visible_tris": 442,
+ "col_tris": 36,
+ "glb_sha256": "843a8df8ea822612607559b2c20af08652e0879c9bae38d8cfc842d00a19bb93",
+ "size_m": [
+  3.253,
+  1.024,
+  0.72
+ ],
+ "note": "COL shells may be >1 by design (segmented collision); PART_INTERSECTION vs COL expected (collision inside mesh, existing convention). Candidate, mesh only, no textures, Blazium/device NOT RUN."
+}

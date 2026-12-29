@@ -1,0 +1,4 @@
+# west_prop_table batch2 furniture mesh-only no textures; metres Z-up base z=0 front +Y (=GLB -Z); COL=_convcolonly
+def bx(sx,sy,sz,x,y,z)=box(sx=sx,sy=sy,sz=sz,at=(x,y,z))
+west_prop_table = (bx(1.4,0.27,0.06,0,-0.285,0.73) | bevel(vertical, w=0.015)) | add((bx(1.4,0.27,0.06,0,0,0.73) | bevel(vertical, w=0.015))) | add((bx(1.4,0.27,0.06,0,0.285,0.73) | bevel(vertical, w=0.015))) | add(bx(1.16,0.05,0.14,0,-0.32,0.64)) | add(bx(1.16,0.05,0.14,0,0.32,0.64)) | add(bx(0.05,0.59,0.14,-0.58,0,0.64)) | add(bx(0.05,0.59,0.14,0.58,0,0.64) | add(bx(0.08,0.8,0.04,-0.45,0,0.685)) | add(bx(0.08,0.8,0.04,0.45,0,0.685))) | add(bx(0.1,0.1,0.71,-0.6,-0.33,0.355)) | add(bx(0.1,0.1,0.71,-0.6,0.33,0.355)) | add(bx(0.1,0.1,0.71,0.6,-0.33,0.355)) | add(bx(0.1,0.1,0.71,0.6,0.33,0.355)) | add(bx(0.05,0.62,0.06,-0.6,0,0.18)) | add(bx(0.05,0.62,0.06,0.6,0,0.18)) | add(bx(1.24,0.05,0.06,0,0,0.18))
+west_prop_table_convcolonly = bx(1.32,0.77,0.74,0,0,0.375)

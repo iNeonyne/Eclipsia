@@ -1,0 +1,145 @@
+{
+ "ok": true,
+ "elapsed_ms": 1229.07,
+ "parts": {
+  "west_prop_flowers": {
+   "verts": 384,
+   "edges": 647,
+   "faces": 261,
+   "tris": 772,
+   "euler": -2,
+   "genus": 2,
+   "watertight": true,
+   "consistent_winding": true,
+   "non_manifold_edges": 0,
+   "non_manifold_verts": 0,
+   "boundary_edges": 0,
+   "degenerate_faces": 0,
+   "nan_verts": 0,
+   "components": 1,
+   "signed_volume": 0.045564293077159944,
+   "volume": 0.045564293077159944,
+   "surface_area": 2.003710658723707,
+   "bbox_min": [
+    -0.43331541132537155,
+    -0.4134647531457997,
+    0
+   ],
+   "bbox_max": [
+    0.4333154113253716,
+    0.44,
+    0.625
+   ],
+   "size": [
+    0.8666308226507431,
+    0.8534647531457997,
+    0.625
+   ],
+   "tags": {
+    "bottom": 11,
+    "side": 120,
+    "top": 45,
+    "tube": 85
+   },
+   "surface": false,
+   "boundary_loops": 0
+  },
+  "west_prop_flowers_COL": {
+   "verts": 20,
+   "edges": 30,
+   "faces": 12,
+   "tris": 36,
+   "euler": 2,
+   "genus": 0,
+   "watertight": true,
+   "consistent_winding": true,
+   "non_manifold_edges": 0,
+   "non_manifold_verts": 0,
+   "boundary_edges": 0,
+   "degenerate_faces": 0,
+   "nan_verts": 0,
+   "components": 1,
+   "signed_volume": 0.02285309060913136,
+   "volume": 0.02285309060913136,
+   "surface_area": 0.8952650285410223,
+   "bbox_min": [
+    -0.3423803458662553,
+    -0.36,
+    0.010000000000000002
+   ],
+   "bbox_max": [
+    0.3423803458662553,
+    0.36,
+    0.07
+   ],
+   "size": [
+    0.6847606917325106,
+    0.72,
+    0.060000000000000005
+   ],
+   "tags": {
+    "bottom": 1,
+    "side": 10,
+    "top": 1
+   },
+   "surface": false,
+   "boundary_loops": 0
+  }
+ },
+ "diff": "+west_prop_flowers (vol=0.046); +west_prop_flowers_COL (vol=0.023)",
+ "warnings": [],
+ "text": "OK [1229.07ms] parts=2\n- west_prop_flowers: V=384 F=261 WT=ok NM=0 B=0 g=2 vol=0.046 bbox=[-0.43,-0.41,0.00]..[0.43,0.44,0.62] size=[0.87,0.85,0.62]\n  tags: bottom(11) side(120) top(45) tube(85)\n- west_prop_flowers_COL: V=20 F=12 WT=ok NM=0 B=0 g=0 vol=0.023 bbox=[-0.34,-0.36,0.01]..[0.34,0.36,0.07] size=[0.68,0.72,0.06]\n  tags: bottom(1) side(10) top(1)\ndiff: +west_prop_flowers (vol=0.046); +west_prop_flowers_COL (vol=0.023)",
+ "lint": {
+  "clean": false,
+  "contacts": [
+   {
+    "a": "west_prop_flowers",
+    "b": "west_prop_flowers_COL",
+    "kind": "Intersecting",
+    "min_distance": 0
+   }
+  ],
+  "critique": "lint[WARN|PART_INTERSECTION]: west_prop_flowers<->west_prop_flowers_COL: parts volumetrically interpenetrate (add clearance or boolean-union)",
+  "findings": [
+   {
+    "code": "PART_INTERSECTION",
+    "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+    "part": "west_prop_flowers<->west_prop_flowers_COL",
+    "severity": "warn"
+   }
+  ],
+  "text": "LINT: 1 finding(s)\n- [WARN|PART_INTERSECTION] west_prop_flowers<->west_prop_flowers_COL: parts volumetrically interpenetrate (add clearance or boolean-union)\ncontacts: west_prop_flowers<->west_prop_flowers_COL=INTERSECTING"
+ },
+ "qc": {
+  "batch": "vegetation",
+  "checks": {
+   "script_saved": true,
+   "strict_watertight": true,
+   "non_manifold_0": true,
+   "single_component_visual": true,
+   "base_z0": true,
+   "tris_100_900_total": true,
+   "col_present": true,
+   "no_textures_glb": true,
+   "grey_and_wire_renders": true,
+   "critique_no_floating_only_col_intersection": true,
+   "silhouette_reviewed_grey_iso": true
+  },
+  "qc_percent": 100.0,
+  "visual_tris": 772,
+  "col_tris": 36,
+  "total_tris": 808,
+  "size_m": [
+   0.867,
+   0.853,
+   0.625
+  ],
+  "glb_bytes": 44456,
+  "glb_images": 0,
+  "glb_nodes": [
+   "west_prop_flowers",
+   "west_prop_flowers_COL"
+  ],
+  "note": "candidate mesh only, no textures; COL intersection warn expected (same as existing props)"
+ }
+}

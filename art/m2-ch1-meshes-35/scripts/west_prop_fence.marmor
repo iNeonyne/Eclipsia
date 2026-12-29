@@ -1,0 +1,8 @@
+west_prop_fence_COL = box(sx=1.80, sy=0.08, sz=0.92) | align_z0(0.01)
+def post(x) = box(sx=0.17, sy=0.17, sz=1.12, at=(x,0,0.56)) | bevel(vertical, w=0.02)
+def cap(x) = cone(r0=0.15, r1=0.0, h=0.16, segs=4) | rot(0,0,45) | move(x,0,1.18)
+def picket(x,h) = box(sx=0.13, sy=0.05, sz=h, at=(x,0,h/2))
+def tip(x,h) = cone(r0=0.085, r1=0.0, h=0.13, segs=4) | rot(0,0,45) | move(x,0,h+0.04)
+_rail1 = box(sx=1.95, sy=0.06, sz=0.15, at=(0,0.04,0.82))
+_rail2 = box(sx=1.95, sy=0.06, sz=0.15, at=(0,0.04,0.34))
+west_prop_fence = post(-0.92) | add(post(0.92)) | add(cap(-0.92)) | add(cap(0.92)) | add(_rail1) | add(_rail2) | add(picket(-0.62,0.98)) | add(tip(-0.62,0.98)) | add(picket(-0.31,1.02)) | add(tip(-0.31,1.02)) | add(picket(0,0.96)) | add(tip(0,0.96)) | add(picket(0.31,1.02)) | add(tip(0.31,1.02)) | add(picket(0.62,0.98)) | add(tip(0.62,0.98)) | mat("grey", color=(0.55,0.55,0.55), roughness=0.9)

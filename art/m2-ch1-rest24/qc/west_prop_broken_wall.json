@@ -1,0 +1,152 @@
+{
+ "ok": true,
+ "elapsed_ms": 1479.22,
+ "parts": {
+  "west_prop_broken_wall": {
+   "verts": 308,
+   "edges": 486,
+   "faces": 174,
+   "tris": 624,
+   "euler": -4,
+   "genus": 3,
+   "watertight": true,
+   "consistent_winding": true,
+   "non_manifold_edges": 0,
+   "non_manifold_verts": 0,
+   "boundary_edges": 0,
+   "degenerate_faces": 0,
+   "nan_verts": 0,
+   "components": 1,
+   "signed_volume": 1.1891077466052644,
+   "volume": 1.1891077466052644,
+   "surface_area": 12.646326441999767,
+   "bbox_min": [
+    -1.8,
+    -0.4958406635912709,
+    0
+   ],
+   "bbox_max": [
+    1.8,
+    0.444815223363318,
+    1.32
+   ],
+   "size": [
+    3.6,
+    0.9406558869545889,
+    1.32
+   ],
+   "tags": {
+    "back": 21,
+    "bevel": 58,
+    "bottom": 23,
+    "front": 20,
+    "left": 16,
+    "right": 15,
+    "top": 21
+   },
+   "surface": false,
+   "boundary_loops": 0
+  },
+  "west_prop_broken_wall_COL": {
+   "verts": 16,
+   "edges": 24,
+   "faces": 12,
+   "tris": 24,
+   "euler": 4,
+   "genus": 0,
+   "watertight": true,
+   "consistent_winding": true,
+   "non_manifold_edges": 0,
+   "non_manifold_verts": 0,
+   "boundary_edges": 0,
+   "degenerate_faces": 0,
+   "nan_verts": 0,
+   "components": 2,
+   "signed_volume": 0.48575999999999997,
+   "volume": 0.48575999999999997,
+   "surface_area": 6.281599999999999,
+   "bbox_min": [
+    -1.65,
+    -0.11,
+    0.030000000000000027
+   ],
+   "bbox_max": [
+    1.65,
+    0.11,
+    1.0350000000000001
+   ],
+   "size": [
+    3.3,
+    0.22,
+    1.0050000000000001
+   ],
+   "tags": {
+    "back": 2,
+    "bottom": 2,
+    "front": 2,
+    "left": 2,
+    "right": 2,
+    "top": 2
+   },
+   "surface": false,
+   "boundary_loops": 0
+  }
+ },
+ "diff": "+west_prop_broken_wall (vol=1.189); +west_prop_broken_wall_COL (vol=0.486)",
+ "warnings": [],
+ "text": "OK [1479.22ms] parts=2\n- west_prop_broken_wall: V=308 F=174 WT=ok NM=0 B=0 g=3 vol=1.189 bbox=[-1.80,-0.50,0.00]..[1.80,0.44,1.32] size=[3.60,0.94,1.32]\n  tags: back(21) bevel(58) bottom(23) front(20) left(16) right(15) top(21)\n- west_prop_broken_wall_COL: V=16 F=12 WT=ok NM=0 B=0 g=0 vol=0.486 bbox=[-1.65,-0.11,0.03]..[1.65,0.11,1.04] size=[3.30,0.22,1.01]\n  tags: back(2) bottom(2) front(2) left(2) right(2) top(2)\ndiff: +west_prop_broken_wall (vol=1.189); +west_prop_broken_wall_COL (vol=0.486)",
+ "lint": {
+  "clean": false,
+  "contacts": [
+   {
+    "a": "west_prop_broken_wall",
+    "b": "west_prop_broken_wall_COL",
+    "kind": "Intersecting",
+    "min_distance": 0
+   }
+  ],
+  "critique": "lint[WARN|FLOATING_SHELL]: west_prop_broken_wall_COL: 2 disconnected shells in one part (overlap/union or split into named parts)\nlint[WARN|PART_INTERSECTION]: west_prop_broken_wall<->west_prop_broken_wall_COL: parts volumetrically interpenetrate (add clearance or boolean-union)",
+  "findings": [
+   {
+    "code": "FLOATING_SHELL",
+    "message": "2 disconnected shells in one part (overlap/union or split into named parts)",
+    "part": "west_prop_broken_wall_COL",
+    "severity": "warn"
+   },
+   {
+    "code": "PART_INTERSECTION",
+    "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+    "part": "west_prop_broken_wall<->west_prop_broken_wall_COL",
+    "severity": "warn"
+   }
+  ],
+  "text": "LINT: 2 finding(s)\n- [WARN|FLOATING_SHELL] west_prop_broken_wall_COL: 2 disconnected shells in one part (overlap/union or split into named parts)\n- [WARN|PART_INTERSECTION] west_prop_broken_wall<->west_prop_broken_wall_COL: parts volumetrically interpenetrate (add clearance or boolean-union)\ncontacts: west_prop_broken_wall<->west_prop_broken_wall_COL=INTERSECTING"
+ },
+ "qc_checklist": {
+  "strict_ok": true,
+  "visible_watertight": true,
+  "col_present_watertight": true,
+  "tris_100_900": true,
+  "total_tris_le_900": true,
+  "base_at_zero": true,
+  "col_base_near_zero": true,
+  "single_visible_shell": true,
+  "no_textures": true,
+  "one_grey_material": true,
+  "glb_nodes_visible_plus_col": true,
+  "grey_and_wire_renders": true,
+  "script_saved": true,
+  "no_degenerate_or_nan": true,
+  "critique_no_blocker": true
+ },
+ "qc_pass_pct": 100.0,
+ "visible_tris": 624,
+ "col_tris": 24,
+ "glb_sha256": "4b5be4ac6f0a9341cc897412be6e6cc89afcee8f1c4175d4ad2b95b687d5b889",
+ "size_m": [
+  3.6,
+  0.941,
+  1.32
+ ],
+ "note": "COL shells may be >1 by design (segmented collision); PART_INTERSECTION vs COL expected (collision inside mesh, existing convention). Candidate, mesh only, no textures, Blazium/device NOT RUN."
+}

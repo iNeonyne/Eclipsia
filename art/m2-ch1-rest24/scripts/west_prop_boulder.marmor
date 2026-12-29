@@ -1,0 +1,10 @@
+def blk(sx,sy,sz,x,y,z,rx=0,ry=0,rz=0) = box(sx=sx,sy=sy,sz=sz) | bevel(vertical,w=0.015) | rot(rx,ry,rz) | move(x,y,z+sz/2)
+def cylz(r,h,x,y,z,segs=12) = cyl(r=r,h=h,segs=segs) | move(x,y,z+h/2)
+
+_a = icosphere(r=0.72,subdivs=2) | scale(1.12,0.92,0.88) | displace(0.055,"marmor_noise",scale=2.6,seed=41) | rot(10,14,24) | move(0,0,0.58)
+_b = icosphere(r=0.30,subdivs=1) | scale(1.1,0.85,0.7) | displace(0.04,"marmor_noise",scale=3.2,seed=43) | rot(-16,20,-30) | move(0.58,-0.32,0.20)
+_c = icosphere(r=0.22,subdivs=1) | scale(1.05,0.9,0.65) | displace(0.035,"marmor_noise",scale=3.6,seed=47) | rot(24,-12,40) | move(-0.58,-0.28,0.14)
+_d = blk(0.36,0.26,0.14,0.34,-0.46,0,rz=34)
+_ground = box(sx=4,sy=4,sz=4) | move(0,0,2.0)
+west_prop_boulder = _a | add(_b) | add(_c) | add(_d) | intersect(_ground) | flat() | mat("grey",color=(0.62,0.62,0.62),roughness=0.95)
+west_prop_boulder_COL = cyl(r=0.44,h=0.82,segs=12) | align_z0(0.01)

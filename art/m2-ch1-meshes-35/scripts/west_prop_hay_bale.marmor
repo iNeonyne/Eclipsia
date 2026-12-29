@@ -1,0 +1,6 @@
+west_prop_hay_bale_COL = box(sx=1.0, sy=0.85, sz=0.85) | align_z0(0.01)
+_body = cyl(r=0.56, h=1.12, segs=14) | rot(0,90,0) | move(0,0,0.575)
+_band1 = cyl(r=0.575, h=0.07, segs=14) | rot(0,90,0) | move(-0.34,0,0.575)
+_band2 = cyl(r=0.575, h=0.07, segs=14) | rot(0,90,0) | move(0.34,0,0.575)
+def disc(x,r) = cyl(r=r, h=0.035, segs=14) | rot(0,90,0) | move(x,0,0.575)
+west_prop_hay_bale = _body | add(_band1) | add(_band2) | add(disc(0.565,0.44)) | add(disc(0.585,0.31)) | add(disc(0.605,0.18)) | add(disc(-0.565,0.44)) | add(disc(-0.585,0.31)) | add(disc(-0.605,0.18)) | align_z0(0) | mat("grey", color=(0.55,0.55,0.55), roughness=0.9)

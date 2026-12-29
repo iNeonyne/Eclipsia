@@ -1,0 +1,4 @@
+blade = cone(0.035,0.001,0.340,segs=6) | move(0,0,0.300) | mat("grey",color=(0.6,0.6,0.6))
+guard = box(0.110,0.025,0.025) | move(0,0,0.125) | mat("grey",color=(0.6,0.6,0.6))
+grip = cyl(0.016,0.110,segs=12) | move(0,0,0.060) | mat("grey",color=(0.6,0.6,0.6))
+pommel = sphere(0.025,segs=16) | move(0,0,0.000) | mat("grey",color=(0.6,0.6,0.6))

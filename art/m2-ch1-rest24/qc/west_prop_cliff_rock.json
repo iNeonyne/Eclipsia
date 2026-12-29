@@ -1,0 +1,148 @@
+{
+ "ok": true,
+ "elapsed_ms": 1691.5,
+ "parts": {
+  "west_prop_cliff_rock": {
+   "verts": 172,
+   "edges": 304,
+   "faces": 134,
+   "tris": 340,
+   "euler": 2,
+   "genus": 0,
+   "watertight": true,
+   "consistent_winding": true,
+   "non_manifold_edges": 0,
+   "non_manifold_verts": 0,
+   "boundary_edges": 0,
+   "degenerate_faces": 0,
+   "nan_verts": 0,
+   "components": 1,
+   "signed_volume": 2.948224204357413,
+   "volume": 2.948224204357413,
+   "surface_area": 15.0426961855163,
+   "bbox_min": [
+    -1.2984858813551718,
+    -0.5359710142669524,
+    0
+   ],
+   "bbox_max": [
+    1.1847135821393278,
+    0.7491661186728277,
+    2.804689280949936
+   ],
+   "size": [
+    2.4831994634944996,
+    1.28513713293978,
+    2.804689280949936
+   ],
+   "tags": {
+    "back": 2,
+    "bevel": 8,
+    "bool:intersect": 1,
+    "bottom": 4,
+    "front": 3,
+    "left": 3,
+    "right": 3,
+    "surface": 108,
+    "top": 3
+   },
+   "surface": false,
+   "boundary_loops": 0
+  },
+  "west_prop_cliff_rock_COL": {
+   "verts": 8,
+   "edges": 12,
+   "faces": 6,
+   "tris": 12,
+   "euler": 2,
+   "genus": 0,
+   "watertight": true,
+   "consistent_winding": true,
+   "non_manifold_edges": 0,
+   "non_manifold_verts": 0,
+   "boundary_edges": 0,
+   "degenerate_faces": 0,
+   "nan_verts": 0,
+   "components": 1,
+   "signed_volume": 0.8360000000000002,
+   "volume": 0.8360000000000002,
+   "surface_area": 6.755999999999999,
+   "bbox_min": [
+    -0.55,
+    0.04999999999999999,
+    0.010000000000000009
+   ],
+   "bbox_max": [
+    0.55,
+    0.43,
+    2.01
+   ],
+   "size": [
+    1.1,
+    0.38,
+    1.9999999999999998
+   ],
+   "tags": {
+    "back": 1,
+    "bottom": 1,
+    "front": 1,
+    "left": 1,
+    "right": 1,
+    "top": 1
+   },
+   "surface": false,
+   "boundary_loops": 0
+  }
+ },
+ "diff": "+west_prop_cliff_rock (vol=2.948); +west_prop_cliff_rock_COL (vol=0.836)",
+ "warnings": [],
+ "text": "OK [1691.50ms] parts=2\n- west_prop_cliff_rock: V=172 F=134 WT=ok NM=0 B=0 g=0 vol=2.948 bbox=[-1.30,-0.54,0.00]..[1.18,0.75,2.80] size=[2.48,1.29,2.80]\n  tags: back(2) bevel(8) bool:intersect(1) bottom(4) front(3) left(3) right(3) surface(108) +1 more\n- west_prop_cliff_rock_COL: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.836 bbox=[-0.55,0.05,0.01]..[0.55,0.43,2.01] size=[1.10,0.38,2.00]\n  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)\ndiff: +west_prop_cliff_rock (vol=2.948); +west_prop_cliff_rock_COL (vol=0.836)",
+ "lint": {
+  "clean": false,
+  "contacts": [
+   {
+    "a": "west_prop_cliff_rock",
+    "b": "west_prop_cliff_rock_COL",
+    "kind": "Intersecting",
+    "min_distance": 0
+   }
+  ],
+  "critique": "lint[WARN|PART_INTERSECTION]: west_prop_cliff_rock<->west_prop_cliff_rock_COL: parts volumetrically interpenetrate (add clearance or boolean-union)",
+  "findings": [
+   {
+    "code": "PART_INTERSECTION",
+    "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+    "part": "west_prop_cliff_rock<->west_prop_cliff_rock_COL",
+    "severity": "warn"
+   }
+  ],
+  "text": "LINT: 1 finding(s)\n- [WARN|PART_INTERSECTION] west_prop_cliff_rock<->west_prop_cliff_rock_COL: parts volumetrically interpenetrate (add clearance or boolean-union)\ncontacts: west_prop_cliff_rock<->west_prop_cliff_rock_COL=INTERSECTING"
+ },
+ "qc_checklist": {
+  "strict_ok": true,
+  "visible_watertight": true,
+  "col_present_watertight": true,
+  "tris_100_900": true,
+  "total_tris_le_900": true,
+  "base_at_zero": true,
+  "col_base_near_zero": true,
+  "single_visible_shell": true,
+  "no_textures": true,
+  "one_grey_material": true,
+  "glb_nodes_visible_plus_col": true,
+  "grey_and_wire_renders": true,
+  "script_saved": true,
+  "no_degenerate_or_nan": true,
+  "critique_no_blocker": true
+ },
+ "qc_pass_pct": 100.0,
+ "visible_tris": 340,
+ "col_tris": 12,
+ "glb_sha256": "a58db4c7d263e75675a70869c02f3f6ce3ec758e01464d904a325cef8659a79f",
+ "size_m": [
+  2.483,
+  1.285,
+  2.805
+ ],
+ "note": "COL shells may be >1 by design (segmented collision); PART_INTERSECTION vs COL expected (collision inside mesh, existing convention). Candidate, mesh only, no textures, Blazium/device NOT RUN."
+}

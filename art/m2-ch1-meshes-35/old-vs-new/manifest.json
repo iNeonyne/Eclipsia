@@ -1,0 +1,310 @@
+[
+ {
+  "n": 8,
+  "name": "cart",
+  "old": "registry/west_prop_trader_cart.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/08_cart.png",
+  "size": [
+   5.631420135498047,
+   3.2527782917022705,
+   3.184800148010254
+  ]
+ },
+ {
+  "n": 9,
+  "name": "chair",
+  "old": null,
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/09_chair.png",
+  "size": [
+   0.47999998927116394,
+   0.4699999988079071,
+   0.949999988079071
+  ]
+ },
+ {
+  "n": 10,
+  "name": "chest",
+  "old": null,
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/10_chest.png",
+  "size": [
+   1.0,
+   0.6000000238418579,
+   0.5899999737739563
+  ]
+ },
+ {
+  "n": 11,
+  "name": "counter",
+  "old": null,
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/11_counter.png",
+  "size": [
+   1.899999976158142,
+   0.8199999928474426,
+   1.4900000095367432
+  ]
+ },
+ {
+  "n": 12,
+  "name": "crate_variant",
+  "old": "props/west_prop_crates_barrels.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/12_crate_variant.png",
+  "size": [
+   3.1011757850646973,
+   1.659999966621399,
+   1.0500000715255737
+  ]
+ },
+ {
+  "n": 13,
+  "name": "crystal_cluster",
+  "old": "registry/west_battle_corruption_spike_p9.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/13_crystal_cluster.png",
+  "size": [
+   5.380664825439453,
+   3.354691505432129,
+   2.771517038345337
+  ]
+ },
+ {
+  "n": 14,
+  "name": "door",
+  "old": null,
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/14_door.png",
+  "size": [
+   0.9800000190734863,
+   0.25,
+   2.119999885559082
+  ]
+ },
+ {
+  "n": 15,
+  "name": "fence",
+  "old": "props/west_prop_fence_straight.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/15_fence.png",
+  "size": [
+   5.010935306549072,
+   0.543657124042511,
+   1.2599999904632568
+  ]
+ },
+ {
+  "n": 16,
+  "name": "gate",
+  "old": "props/west_prop_fence_gate.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/16_gate.png",
+  "size": [
+   4.960416316986084,
+   0.7149813175201416,
+   1.4800000190734863
+  ]
+ },
+ {
+  "n": 17,
+  "name": "hay_bale",
+  "old": "registry/west_prop_haystack.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/17_hay_bale.png",
+  "size": [
+   4.243086814880371,
+   2.5,
+   3.450000047683716
+  ]
+ },
+ {
+  "n": 18,
+  "name": "lamp_post",
+  "old": "props/west_prop_lamp_post.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/18_lamp_post.png",
+  "size": [
+   2.375884532928467,
+   0.8200000524520874,
+   3.4000000953674316
+  ]
+ },
+ {
+  "n": 19,
+  "name": "market_stall",
+  "old": "props/west_prop_market_stall.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/19_market_stall.png",
+  "size": [
+   5.971471786499023,
+   1.9484450817108154,
+   2.740000009536743
+  ]
+ },
+ {
+  "n": 20,
+  "name": "pillar",
+  "old": "registry/west_battle_column_intact_p2.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/20_pillar.png",
+  "size": [
+   1.2223621606826782,
+   1.4750416278839111,
+   2.619999885559082
+  ]
+ },
+ {
+  "n": 21,
+  "name": "rock",
+  "old": "registry/west_battle_rock_p11.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/21_rock.png",
+  "size": [
+   5.826314926147461,
+   3.7331488132476807,
+   2.3488008975982666
+  ]
+ },
+ {
+  "n": 22,
+  "name": "rope_coil",
+  "old": null,
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/22_rope_coil.png",
+  "size": [
+   1.0576978921890259,
+   0.656000018119812,
+   0.3189581036567688
+  ]
+ },
+ {
+  "n": 23,
+  "name": "ruin_wall",
+  "old": "registry/west_battle_broken_wall_b9.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/23_ruin_wall.png",
+  "size": [
+   9.342174530029297,
+   3.0862178802490234,
+   3.1615493297576904
+  ]
+ },
+ {
+  "n": 24,
+  "name": "scarecrow_post",
+  "old": null,
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/24_scarecrow_post.png",
+  "size": [
+   2.0189151763916016,
+   0.6800000071525574,
+   2.3499999046325684
+  ]
+ },
+ {
+  "n": 25,
+  "name": "shelf",
+  "old": null,
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/25_shelf.png",
+  "size": [
+   1.0399999618530273,
+   0.38999998569488525,
+   1.7999999523162842
+  ]
+ },
+ {
+  "n": 26,
+  "name": "shrine_stone",
+  "old": "registry/briar_grave_stone_p22.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/26_shrine_stone.png",
+  "size": [
+   3.3871426582336426,
+   1.6357910633087158,
+   1.7200000286102295
+  ]
+ },
+ {
+  "n": 27,
+  "name": "signpost_variant",
+  "old": "registry/briar_signpost_p19.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/27_signpost_variant.png",
+  "size": [
+   4.390768051147461,
+   1.283272385597229,
+   2.7699997425079346
+  ]
+ },
+ {
+  "n": 28,
+  "name": "stool",
+  "old": null,
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/28_stool.png",
+  "size": [
+   0.41999998688697815,
+   0.41999998688697815,
+   0.47999998927116394
+  ]
+ },
+ {
+  "n": 29,
+  "name": "stump",
+  "old": null,
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/29_stump.png",
+  "size": [
+   1.0376505851745605,
+   1.058950662612915,
+   0.6150000095367432
+  ]
+ },
+ {
+  "n": 30,
+  "name": "table",
+  "old": "props/west_prop_shared_table.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/30_table.png",
+  "size": [
+   4.199999809265137,
+   1.8599998950958252,
+   1.2699999809265137
+  ]
+ },
+ {
+  "n": 31,
+  "name": "tree",
+  "old": "registry/west_veg_tree_pine_LOD0.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/31_tree.png",
+  "size": [
+   6.159720420837402,
+   3.233163356781006,
+   5.675000190734863
+  ]
+ },
+ {
+  "n": 32,
+  "name": "trough",
+  "old": null,
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/32_trough.png",
+  "size": [
+   1.7000000476837158,
+   0.6399999856948853,
+   0.5899999737739563
+  ]
+ },
+ {
+  "n": 33,
+  "name": "well_accessories",
+  "old": "props/west_prop_well.glb",
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/33_well_accessories.png",
+  "size": [
+   3.927128314971924,
+   1.959999918937683,
+   2.7699999809265137
+  ]
+ },
+ {
+  "n": 34,
+  "name": "window_frame",
+  "old": null,
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/34_window_frame.png",
+  "size": [
+   1.100000023841858,
+   0.2199999988079071,
+   1.25
+  ]
+ },
+ {
+  "n": 35,
+  "name": "wood_pile_variant",
+  "old": null,
+  "image": "/home/hatch/workspace/Eclipsia/art/m2-ch1-meshes-35/old-vs-new/pairs/35_wood_pile_variant.png",
+  "size": [
+   1.0199999809265137,
+   1.105247974395752,
+   0.671659529209137
+  ]
+ }
+]
