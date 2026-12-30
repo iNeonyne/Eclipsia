@@ -15,6 +15,8 @@ const CAM := preload("res://iso_candidate/iso_camera.gd")
 const OCC := preload("res://iso_candidate/iso_occlusion.gd")
 const SLOT := preload("res://iso_candidate/iso_art_slot.gd")
 const HUD := preload("res://iso_candidate/iso_hud.gd")
+const WL := preload("res://weather_candidate/weather_layer.gd")
+const WS := preload("res://weather_candidate/weather_system.gd")
 
 const ASSETS := "res://iso_candidate/assets/"
 const OUTLINE := Color("#4F2913")
@@ -45,13 +47,18 @@ var world_node: Node2D
 var telegraph_node: Node2D
 var modulate_node: CanvasModulate
 var hud: Control
+var weather_layer: Node2D # weather v2 candidate (zero extra real lights)
 var elyra_sprite: Sprite2D
 var elyra_shadow: Polygon2D
 var elyra_textures: Dictionary = {}
 var house_slots: Array = []
 var house_sprites: Dictionary = {}
 var light_nodes: Dictionary = {}
-var occluders: Array = [] # {spr, footprint, tint}
+var occluders: Array = [] # {spr, footprint, tint, kind, on} houses+trees+props+lamps
+var elyra_silhouette: Sprite2D # gold-outline silhouette while occluded (never disappears)
+var elyra_ring: Polygon2D # gold feet diamond while occluded
+var elyra_occluded := false
+var _silhouette_a := 0.0
 var window_glows: Array = [] # Polygon2D, alpha = night
 var pool_sprites: Array = [] # fake light pools (additive ellipses)
 var halo_sprites: Array = []
@@ -122,8 +129,17 @@ func _ready() -> void:
 	telegraph_node.draw.connect(_draw_telegraph)
 	world_node.add_child(telegraph_node)
 	_make_lights()
+	weather_layer = WL.new()
+	add_child(weather_layer)
+	weather_layer.setup(self)
 	var layer := CanvasLayer.new(); layer.layer = 10; add_child(layer)
 	hud = HUD.new(); layer.add_child(hud)
+	_update_night(true)
+
+
+## Weather v2 candidate API: kind WS.Kind CLEAR/RAIN/SNOW, intensity 0..1.
+func set_weather(kind: int, intensity: float, instant: bool = false) -> void:
+	weather_layer.set_weather(kind, intensity, instant)
 	_update_night(true)
 
 
@@ -395,6 +411,7 @@ func _make_bridge_stairs() -> void:
 		fs.modulate = Color(0.78, 0.82, 0.72)
 		fs.z_index = M.depth_key(fp[0], 1.0)
 		world_node.add_child(fs)
+		occluders.append({"spr": fs, "footprint": Rect2(fp[0] - Vector2(0.5, 0.5), Vector2(1, 1)), "tint": fs.modulate, "kind": "tree", "on": false})
 	# Bridge sprite: 4-tile deck on SE axis, rails/posts/abutments baked in.
 	var bridge := Sprite2D.new()
 	bridge.texture = _tex(ASSETS + "height/bridge.png")
@@ -455,7 +472,7 @@ func _make_houses() -> void:
 		spr.z_index = M.depth_key(s.anchor_grid(), s.level)
 		world_node.add_child(spr)
 		house_sprites[s.id] = spr
-		occluders.append({"spr": spr, "footprint": s.footprint, "tint": s.tint})
+		occluders.append({"spr": spr, "footprint": s.footprint, "tint": s.tint, "kind": "house", "on": false})
 		var tex_size := spr.texture.get_size()
 		# Contact shadow under footprint.
 		var shadow := _ellipse(spr.position + Vector2(-6, -8), Vector2(104, 40),
@@ -477,7 +494,7 @@ func _make_houses() -> void:
 			quad.material = _glow_mat
 			quad.z_index = spr.z_index + 2
 			world_node.add_child(quad)
-			window_glows.append(quad)
+			window_glows.append({"quad": quad, "house": spr})
 		var door: Vector2 = s.anchor_screen("door", tex_size, spr.position)
 		_pool(door + Vector2(6, 52), Vector2(0.62, 0.30), spr.z_index - 2)
 		var lantern: Vector2 = s.anchor_screen("lantern", tex_size, spr.position)
@@ -512,7 +529,7 @@ func _make_trees_people() -> void:
 		spr.position = p
 		spr.z_index = M.depth_key(Vector2(c) + Vector2(0.5, 0.5), lvl)
 		world_node.add_child(spr)
-		occluders.append({"spr": spr, "footprint": Rect2(c, Vector2(1, 1)), "tint": Color.WHITE})
+		occluders.append({"spr": spr, "footprint": Rect2(c, Vector2(1, 1)), "tint": Color.WHITE, "kind": "tree", "on": false})
 	for pd in people_defs:
 		var p2 := M.grid_to_screen(pd[1], pd[2])
 		var shadow2 := _ellipse(p2 + Vector2(0, 2), Vector2(20, 8), Color(0.16, 0.08, 0.04, 0.32))
@@ -546,6 +563,7 @@ func _make_props() -> void:
 		spr.position = p
 		spr.z_index = M.depth_key(pd[1], pd[2]) + 1
 		world_node.add_child(spr)
+		occluders.append({"spr": spr, "footprint": Rect2(pd[1] - Vector2(0.5, 0.5), Vector2(1, 1)), "tint": Color.WHITE, "kind": "prop", "on": false})
 
 
 func _make_lamps() -> void:
@@ -564,6 +582,7 @@ func _make_lamps() -> void:
 		lamp.position = p
 		lamp.z_index = z + 2
 		world_node.add_child(lamp)
+		occluders.append({"spr": lamp, "footprint": Rect2(Vector2(c), Vector2(1, 1)), "tint": Color.WHITE, "kind": "prop", "on": false})
 		var halo := _pool(p + Vector2(0, -48), Vector2(0.30, 0.30), z + 3)
 		halo_sprites.append(halo)
 		pool_sprites.erase(halo)
@@ -581,6 +600,37 @@ func _make_elyra() -> void:
 	elyra_sprite.flip_h = false # all 8 dirs authored, no mirroring
 	elyra_sprite.scale = Vector2.ONE * ELYRA_SCALE
 	world_node.add_child(elyra_sprite)
+	# Never-disappears layer: gold-outlined dark silhouette (same pose/texture)
+	# + gold feet diamond, drawn above world, below HUD, ONLY while occluded.
+	elyra_ring = Polygon2D.new()
+	elyra_ring.polygon = PackedVector2Array([Vector2(0, -11), Vector2(22, 0),
+		Vector2(0, 11), Vector2(-22, 0)])
+	elyra_ring.color = Color(1.0, 0.77, 0.42, 0.0)
+	elyra_ring.z_index = 3499
+	world_node.add_child(elyra_ring)
+	elyra_silhouette = Sprite2D.new()
+	elyra_silhouette.centered = false
+	elyra_silhouette.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	elyra_silhouette.scale = Vector2.ONE * ELYRA_SCALE
+	elyra_silhouette.z_index = 3500
+	elyra_silhouette.modulate.a = 0.0
+	var sh := Shader.new()
+	sh.code = "shader_type canvas_item;\nrender_mode unshaded;\n" \
+		+ "void fragment() {\n" \
+		+ " vec2 px = TEXTURE_PIXEL_SIZE * 2.0;\n" \
+		+ " float a = texture(TEXTURE, UV).a;\n" \
+		+ " float n = 0.0;\n" \
+		+ " n = max(n, texture(TEXTURE, UV + vec2(px.x, 0.0)).a);\n" \
+		+ " n = max(n, texture(TEXTURE, UV - vec2(px.x, 0.0)).a);\n" \
+		+ " n = max(n, texture(TEXTURE, UV + vec2(0.0, px.y)).a);\n" \
+		+ " n = max(n, texture(TEXTURE, UV - vec2(0.0, px.y)).a);\n" \
+		+ " float outline = clamp(n - a, 0.0, 1.0);\n" \
+		+ " vec4 fill = vec4(0.16, 0.08, 0.19, 0.72 * step(0.05, a));\n" \
+		+ " vec4 edge = vec4(1.0, 0.77, 0.42, outline);\n" \
+		+ " COLOR = mix(fill, edge, outline);\n}\n"
+	var sm := ShaderMaterial.new(); sm.shader = sh
+	elyra_silhouette.material = sm
+	world_node.add_child(elyra_silhouette)
 
 
 func _make_arc() -> void:
@@ -720,7 +770,17 @@ func _process(delta: float) -> void:
 	var target := M.grid_to_screen(player, player_z)
 	var cam_pos: Vector2 = cam.update(delta, target, vel_screen)
 	world_node.position = camera_center(get_viewport_rect().size) - cam_pos
-	modulate_node.color = dn.modulate()
+	weather_layer.advance(delta)
+	var combined: Color = weather_layer.system.combined_grade(dn.modulate())
+	modulate_node.color = combined
+	# Elyra readability floor in weather (v1 defect: washed at rain-night):
+	# counter-boost her modulate toward 0.60 luminance, capped, weather only.
+	if weather_layer.system.kind != WS.Kind.CLEAR:
+		var lum := (combined.r + combined.g + combined.b) / 3.0
+		var boost := clampf(0.60 / maxf(lum, 0.05), 1.0, 1.9)
+		elyra_sprite.modulate = Color(boost, boost, boost)
+	else:
+		elyra_sprite.modulate = Color.WHITE
 	# Elyra: authored dir texture, feet anchored, walk bob, contact shadow.
 	elyra_sprite.texture = elyra_textures[facing]
 	var tex_size := elyra_sprite.texture.get_size()
@@ -730,13 +790,39 @@ func _process(delta: float) -> void:
 	elyra_sprite.z_index = M.depth_key(player, player_z) + 5
 	elyra_shadow.position = target + Vector2(0, 2)
 	elyra_shadow.z_index = elyra_sprite.z_index - 3
-	# Occlusion fade (houses + trees).
+	# Occlusion guarantee: houses + trees + props + lamps. Footprint test OR
+	# screen-rect depth test -> occluder fades (hysteresis, fast in) AND
+	# Elyra silhouette/ring shows while anything blocks her. Never hidden.
+	# Body-core rect (texture has transparent margins; full rect false-fires
+	# on side houses whose roof corner clips her bounding box).
+	var actor_rect := Rect2(target + Vector2(-16, -58) * ELYRA_SCALE,
+		Vector2(32, 60) * ELYRA_SCALE)
+	var actor_depth := M.depth_key(player, player_z)
+	var any_occluded := false
 	for o in occluders:
 		var spr: Sprite2D = o["spr"]
-		var want: float = OCC.target_alpha(o["footprint"], player)
-		var a := OCC.approach(spr.modulate.a, want, delta)
+		var fp_hit: bool = OCC.occludes(o["footprint"], player, 2.2, bool(o["on"]))
+		var cover := 0.0
+		if spr.texture:
+			cover = _opaque_cover(o, spr, actor_rect, actor_depth)
+		var blocked: bool = OCC.blocked(fp_hit, cover) if spr.texture else fp_hit
+		o["on"] = blocked
+		any_occluded = any_occluded or blocked
+		var want: float = OCC.faded_alpha(o["kind"]) if blocked else OCC.SOLID_ALPHA
+		var a := OCC.approach_occluder(spr.modulate.a, want, delta)
 		var tint: Color = o["tint"]
 		spr.modulate = Color(tint.r, tint.g, tint.b, a)
+	elyra_occluded = any_occluded
+	_silhouette_a = OCC.approach(_silhouette_a,
+		OCC.silhouette_target(any_occluded), delta, OCC.SILHOUETTE_RATE)
+	elyra_silhouette.texture = elyra_sprite.texture
+	elyra_silhouette.offset = elyra_sprite.offset
+	elyra_silhouette.position = elyra_sprite.position
+	elyra_silhouette.modulate.a = _silhouette_a
+	elyra_silhouette.visible = _silhouette_a > 0.02
+	elyra_ring.position = target + Vector2(0, 2)
+	elyra_ring.color.a = 0.55 * _silhouette_a
+	elyra_ring.visible = _silhouette_a > 0.02
 	# Attack arc effect (transform/alpha only, no redraw).
 	if arc_t >= 0.0:
 		arc_t += delta
@@ -780,8 +866,45 @@ func _process(delta: float) -> void:
 	_update_night(false, cam_pos)
 	if hud:
 		var hh := int(dn.hour); var mm := int((dn.hour - hh) * 60.0)
-		hud.set_clock("%s %02d:%02d" % [dn.phase_name().capitalize(), hh, mm])
+		hud.set_clock("%s %02d:%02d%s" % [dn.phase_name().capitalize(), hh, mm,
+			"" if weather_layer.system.kind == WS.Kind.CLEAR else " · " + weather_layer.kind_name()])
 		hud.set_cooldowns(atk_cd / ATK_CD, dash_cd / DASH_CD)
+
+
+## True depth test: fraction of Elyra body samples covered by OPAQUE
+## occluder pixels (rect tests false-fire on transparent roof corners).
+## Image cached per occluder; only sampled when rects overlap in front.
+func _opaque_cover(o: Dictionary, spr: Sprite2D, actor_rect: Rect2, actor_depth: int) -> float:
+	if spr.z_index <= actor_depth:
+		return 0.0
+	var occ_rect := Rect2(spr.position + spr.offset * spr.scale,
+		spr.texture.get_size() * spr.scale)
+	if not occ_rect.intersects(actor_rect):
+		return 0.0
+	if not o.has("img"):
+		var tex: Texture2D = spr.texture
+		if tex is CanvasTexture:
+			tex = (tex as CanvasTexture).diffuse_texture
+		o["img"] = tex.get_image() if tex else null
+	var img: Image = o["img"]
+	if img == null:
+		return OCC.screen_cover(OCC.core_rect(occ_rect), spr.z_index, actor_rect, actor_depth)
+	var covered := 0
+	var total := 0
+	for ix in 8:
+		for iy in 12:
+			var pt := actor_rect.position + Vector2(
+				actor_rect.size.x * (float(ix) + 0.5) / 8.0,
+				actor_rect.size.y * (float(iy) + 0.5) / 12.0)
+			total += 1
+			if not occ_rect.has_point(pt):
+				continue
+			var uv := (pt - occ_rect.position) / occ_rect.size
+			var px := Vector2i(clampi(int(uv.x * img.get_width()), 0, img.get_width() - 1),
+				clampi(int(uv.y * img.get_height()), 0, img.get_height() - 1))
+			if img.get_pixel(px.x, px.y).a > 0.5:
+				covered += 1
+	return float(covered) / float(total)
 
 
 func _update_night(force: bool, cam_pos: Vector2 = Vector2.ZERO) -> void:
@@ -790,10 +913,15 @@ func _update_night(force: bool, cam_pos: Vector2 = Vector2.ZERO) -> void:
 		return
 	_last_night = night
 	_last_cam = cam_pos
-	for quad in window_glows:
-		quad.color.a = 0.52 * night
-	for pool in pool_sprites:
-		pool.modulate.a = 0.13 * night
+	var w_int: float = weather_layer.system.intensity if weather_layer else 0.0
+	var w_rain: float = w_int if weather_layer and weather_layer.system.kind == WS.Kind.RAIN else 0.0
+	var w_snow: float = w_int if weather_layer and weather_layer.system.kind == WS.Kind.SNOW else 0.0
+	for wg in window_glows: # lit windows stay lit in all weather (v1 defect)
+		var quad: Polygon2D = wg["quad"]
+		quad.color.a = minf(0.52 * night * (1.0 + 0.3 * w_rain - 0.25 * w_snow), 0.68) * (wg["house"] as Sprite2D).modulate.a
+	for pool in pool_sprites: # rain halos larger/softer; snow: capped so pools
+		# never blow to white over bright snow ground (FIX2)
+		pool.modulate.a = minf(0.13 * night * (1.0 + 0.55 * w_rain) * (1.0 - 0.55 * w_snow), 0.20)
 	for halo in halo_sprites:
 		if halo is Sprite2D:
 			halo.modulate.a = 0.20 * night
@@ -804,13 +932,14 @@ func _update_night(force: bool, cam_pos: Vector2 = Vector2.ZERO) -> void:
 	for l in lights_reg.lights:
 		var pl: PointLight2D = light_nodes[l["id"]]
 		pl.enabled = (l["id"] in real) and night > 0.02
-		pl.energy = lights_reg.energy_for(l, night, time_t) * 0.22
+		pl.energy = lights_reg.energy_for(l, night, time_t) * 0.22 * (1.0 - 0.35 * w_snow)
 
 
 func _draw_telegraph() -> void:
 	telegraph_draw_count += 1
 	var tel := T.diamond_polygon(Vector2(8.5, 8.5), 1.4, 1.0)
 	var pulse: float = T.pulse(telegraph_t)
-	telegraph_node.draw_colored_polygon(tel, Color(T.RED, 0.16 + 0.30 * pulse))
+	var w_boost := 0.26 if weather_layer and weather_layer.system.kind != WS.Kind.CLEAR else 0.0
+	telegraph_node.draw_colored_polygon(tel, Color(T.RED, 0.16 + 0.30 * pulse + w_boost))
 	telegraph_node.draw_polyline(PackedVector2Array([tel[0], tel[1], tel[2], tel[3], tel[0]]),
-		T.RED, 3.0)
+		T.RED, 3.0 + (1.5 if w_boost > 0.0 else 0.0))

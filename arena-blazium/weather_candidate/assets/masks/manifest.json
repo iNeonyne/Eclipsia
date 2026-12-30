@@ -1,0 +1,704 @@
+{
+ "atlas": "weather_atlas.png",
+ "rects": {
+  "puddle_diamond": [
+   2,
+   2,
+   128,
+   64
+  ],
+  "snow_cap_texture": [
+   132,
+   2,
+   128,
+   64
+  ],
+  "rain_streak": [
+   262,
+   2,
+   14,
+   40
+  ],
+  "wet_cobble_tile": [
+   2,
+   68,
+   64,
+   32
+  ],
+  "footprint_pair": [
+   68,
+   68,
+   52,
+   28
+  ],
+  "ripple_ring": [
+   122,
+   68,
+   52,
+   26
+  ],
+  "eave_drip": [
+   176,
+   68,
+   14,
+   26
+  ],
+  "snowflake_l": [
+   192,
+   68,
+   26,
+   26
+  ],
+  "splash_crown": [
+   220,
+   68,
+   36,
+   20
+  ],
+  "breath_puff": [
+   258,
+   68,
+   40,
+   20
+  ],
+  "snowflake_m": [
+   300,
+   68,
+   16,
+   16
+  ],
+  "snowflake_s": [
+   2,
+   102,
+   10,
+   10
+  ]
+ },
+ "outline": "#4F2913",
+ "snow": "#E8E4D8",
+ "assets": {
+  "house_inn": {
+   "roof_cap_mask": "masks/house_inn_roof_cap_mask.png",
+   "wet_spec_mask": "masks/house_inn_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/house_inn_snow_cap_overlay.png",
+   "wet_spec_overlay": "masks/house_inn_wet_spec_overlay.png",
+   "eave_drip_points": [
+    [
+     0.1,
+     0.4
+    ],
+    [
+     0.4,
+     0.59
+    ],
+    [
+     0.58,
+     0.52
+    ],
+    [
+     0.76,
+     0.45
+    ],
+    [
+     0.92,
+     0.39
+    ]
+   ],
+   "snow_ledge_lines": [
+    [
+     [
+      0.14,
+      0.45
+     ],
+     [
+      0.44,
+      0.62
+     ]
+    ],
+    [
+     [
+      0.44,
+      0.62
+     ],
+     [
+      0.86,
+      0.39
+     ]
+    ]
+   ],
+   "window_anchors": {
+    "window_sw": [
+     0.28,
+     0.64
+    ],
+    "window_se": [
+     0.57,
+     0.7
+    ]
+   },
+   "chimney_smoke": [
+    0.68,
+    0.06
+   ],
+   "size": [
+    272,
+    275
+   ],
+   "eave_authored": true
+  },
+  "house_cottage_a": {
+   "roof_cap_mask": "masks/house_cottage_a_roof_cap_mask.png",
+   "wet_spec_mask": "masks/house_cottage_a_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/house_cottage_a_snow_cap_overlay.png",
+   "wet_spec_overlay": "masks/house_cottage_a_wet_spec_overlay.png",
+   "eave_drip_points": [
+    [
+     0.08,
+     0.39
+    ],
+    [
+     0.24,
+     0.45
+    ],
+    [
+     0.42,
+     0.52
+    ],
+    [
+     0.6,
+     0.59
+    ],
+    [
+     0.9,
+     0.4
+    ]
+   ],
+   "snow_ledge_lines": [
+    [
+     [
+      0.14,
+      0.45
+     ],
+     [
+      0.44,
+      0.62
+     ]
+    ],
+    [
+     [
+      0.44,
+      0.62
+     ],
+     [
+      0.86,
+      0.39
+     ]
+    ]
+   ],
+   "window_anchors": {
+    "window_sw": [
+     0.28,
+     0.64
+    ],
+    "window_se": [
+     0.57,
+     0.7
+    ]
+   },
+   "chimney_smoke": [
+    0.68,
+    0.06
+   ],
+   "size": [
+    272,
+    275
+   ],
+   "eave_authored": true
+  },
+  "house_cottage_b": {
+   "roof_cap_mask": "masks/house_cottage_b_roof_cap_mask.png",
+   "wet_spec_mask": "masks/house_cottage_b_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/house_cottage_b_snow_cap_overlay.png",
+   "wet_spec_overlay": "masks/house_cottage_b_wet_spec_overlay.png",
+   "eave_drip_points": [
+    [
+     0.12,
+     0.41
+    ],
+    [
+     0.38,
+     0.58
+    ],
+    [
+     0.55,
+     0.51
+    ],
+    [
+     0.73,
+     0.44
+    ],
+    [
+     0.9,
+     0.38
+    ]
+   ],
+   "snow_ledge_lines": [
+    [
+     [
+      0.14,
+      0.45
+     ],
+     [
+      0.44,
+      0.62
+     ]
+    ],
+    [
+     [
+      0.44,
+      0.62
+     ],
+     [
+      0.86,
+      0.39
+     ]
+    ]
+   ],
+   "window_anchors": {
+    "window_sw": [
+     0.28,
+     0.64
+    ],
+    "window_se": [
+     0.57,
+     0.7
+    ]
+   },
+   "chimney_smoke": [
+    0.68,
+    0.06
+   ],
+   "size": [
+    272,
+    275
+   ],
+   "eave_authored": true
+  },
+  "house_terrace": {
+   "roof_cap_mask": "masks/house_terrace_roof_cap_mask.png",
+   "wet_spec_mask": "masks/house_terrace_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/house_terrace_snow_cap_overlay.png",
+   "wet_spec_overlay": "masks/house_terrace_wet_spec_overlay.png",
+   "eave_drip_points": [
+    [
+     0.1,
+     0.38
+    ],
+    [
+     0.27,
+     0.44
+    ],
+    [
+     0.45,
+     0.51
+    ],
+    [
+     0.62,
+     0.58
+    ],
+    [
+     0.88,
+     0.41
+    ]
+   ],
+   "snow_ledge_lines": [
+    [
+     [
+      0.14,
+      0.45
+     ],
+     [
+      0.44,
+      0.62
+     ]
+    ],
+    [
+     [
+      0.44,
+      0.62
+     ],
+     [
+      0.86,
+      0.39
+     ]
+    ]
+   ],
+   "window_anchors": {
+    "window_sw": [
+     0.28,
+     0.64
+    ],
+    "window_se": [
+     0.57,
+     0.7
+    ]
+   },
+   "chimney_smoke": [
+    0.68,
+    0.06
+   ],
+   "size": [
+    272,
+    275
+   ],
+   "eave_authored": true
+  },
+  "props/stall": {
+   "snow_ledge_mask": "masks/prop_stall_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_stall_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_stall_snow_cap_overlay.png",
+   "eave_drip_points": [
+    [
+     0.2,
+     0.42
+    ],
+    [
+     0.8,
+     0.42
+    ]
+   ],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    70,
+    86
+   ]
+  },
+  "props/well": {
+   "snow_ledge_mask": "masks/prop_well_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_well_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_well_snow_cap_overlay.png",
+   "eave_drip_points": [
+    [
+     0.2,
+     0.42
+    ],
+    [
+     0.8,
+     0.42
+    ]
+   ],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    56,
+    84
+   ]
+  },
+  "props/crates": {
+   "snow_ledge_mask": "masks/prop_crates_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_crates_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_crates_snow_cap_overlay.png",
+   "eave_drip_points": [],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    44,
+    42
+   ]
+  },
+  "props/barrels": {
+   "snow_ledge_mask": "masks/prop_barrels_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_barrels_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_barrels_snow_cap_overlay.png",
+   "eave_drip_points": [],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    41,
+    38
+   ]
+  },
+  "props/woodpile": {
+   "snow_ledge_mask": "masks/prop_woodpile_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_woodpile_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_woodpile_snow_cap_overlay.png",
+   "eave_drip_points": [],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    43,
+    40
+   ]
+  },
+  "props/fence_ne": {
+   "snow_ledge_mask": "masks/prop_fence_ne_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_fence_ne_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_fence_ne_snow_cap_overlay.png",
+   "eave_drip_points": [],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    37,
+    40
+   ]
+  },
+  "props/fence_nw": {
+   "snow_ledge_mask": "masks/prop_fence_nw_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_fence_nw_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_fence_nw_snow_cap_overlay.png",
+   "eave_drip_points": [],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    37,
+    40
+   ]
+  },
+  "props/tree_large": {
+   "snow_ledge_mask": "masks/prop_tree_large_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_tree_large_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_tree_large_snow_cap_overlay.png",
+   "eave_drip_points": [],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    108,
+    120
+   ]
+  },
+  "props/tree_orchard": {
+   "snow_ledge_mask": "masks/prop_tree_orchard_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_tree_orchard_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_tree_orchard_snow_cap_overlay.png",
+   "eave_drip_points": [],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    94,
+    102
+   ]
+  },
+  "props/signpost": {
+   "snow_ledge_mask": "masks/prop_signpost_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_signpost_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_signpost_snow_cap_overlay.png",
+   "eave_drip_points": [],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    38,
+    58
+   ]
+  },
+  "props/sacks_basket": {
+   "snow_ledge_mask": "masks/prop_sacks_basket_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_sacks_basket_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_sacks_basket_snow_cap_overlay.png",
+   "eave_drip_points": [],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    49,
+    40
+   ]
+  },
+  "props/bush": {
+   "snow_ledge_mask": "masks/prop_bush_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_bush_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_bush_snow_cap_overlay.png",
+   "eave_drip_points": [],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    36,
+    34
+   ]
+  },
+  "props/bush_flower": {
+   "snow_ledge_mask": "masks/prop_bush_flower_snow_ledge_mask.png",
+   "wet_spec_mask": "masks/prop_bush_flower_wet_spec_mask.png",
+   "snow_cap_overlay": "masks/prop_bush_flower_snow_cap_overlay.png",
+   "eave_drip_points": [],
+   "snow_ledge_lines": [
+    [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ]
+   ],
+   "size": [
+    40,
+    36
+   ]
+  },
+  "lantern": {
+   "snow_cap_overlay": "masks/lantern_snow_cap_overlay.png",
+   "size": [
+    22,
+    72
+   ]
+  },
+  "bridge": {
+   "snow_cap_overlay": "masks/bridge_snow_cap_overlay.png",
+   "size": [
+    256,
+    144
+   ]
+  },
+  "stairs_ne": {
+   "snow_cap_overlay": "masks/stairs_ne_snow_cap_overlay.png",
+   "size": [
+    160,
+    128
+   ]
+  }
+ },
+ "snow_variants": [
+  "snow_var_0.png",
+  "snow_var_1.png",
+  "snow_var_2.png",
+  "snow_var_3.png",
+  "snow_var_4.png",
+  "snow_var_5.png",
+  "snow_var_6.png",
+  "snow_var_7.png"
+ ],
+ "fix_round": "QC76/style70: multi-variant soft-edge snow, green wash, roof edge accumulation, bridge/stairs/lantern caps, soft puddle, authored eave anchors",
+ "ice_plates": [
+  "ice_plate_0.png",
+  "ice_plate_1.png",
+  "ice_plate_2.png"
+ ],
+ "wet_patches": [
+  "wet_patch_0.png",
+  "wet_patch_1.png",
+  "wet_patch_2.png"
+ ],
+ "fix2_round": "reQC78/style73: large irregular image-gen ice plates crossing cells (desat teal, no diamond grid), stronger snow-wash flowerboxes/vines/base bushes/lower canopy + muted apples, trodden path value step + less bright snow ground, shrunk/faded drip, snow-night pool cap, irregular wet cobble patches instead of per-cell checker tiles"
+}

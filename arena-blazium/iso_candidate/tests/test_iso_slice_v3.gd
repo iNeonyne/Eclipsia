@@ -55,7 +55,7 @@ func _init() -> void:
 	inst._update_night(true)
 	await process_frame
 	var win_a := 0.0
-	for q in inst.window_glows: win_a = maxf(win_a, q.color.a)
+	for q in inst.window_glows: win_a = maxf(win_a, q["quad"].color.a)
 	check("night windows lit soft", win_a > 0.3 and win_a <= 0.55)
 	var pool_a := 0.0
 	for p in inst.pool_sprites: pool_a = maxf(pool_a, p.modulate.a)
