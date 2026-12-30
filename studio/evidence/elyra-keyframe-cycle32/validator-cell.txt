@@ -1,4 +1,0 @@
-PASS idle-a/elyra_idleA_s_keyframe_256x384.png
-PASS idle-b/elyra_readyB_s_keyframe_256x384.png
-VERDICT PASS (2 files, tier=elyra, cell=256x384)
-exit=0

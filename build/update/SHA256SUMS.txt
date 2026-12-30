@@ -1,3 +1,0 @@
-c3a5aab90f937b142bed6e420c6b7cced52c7bde7ae7ddd1dd192f0f527124ec  Eclipsia-v0.1.0-android-debug.apk
-974406b245f6b8e9cdc077033c43c9d6e77d0a0edc47daf2cb416ba27483f3ff  patch_v1.pck
-80733ac21e59bdaa83bba2a00b69656f52a1b3ac60dd5038adc3f1a481ce0121  update_manifest.json

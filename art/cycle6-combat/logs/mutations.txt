@@ -1,7 +1,0 @@
-parity-revert exit 1 RED ['FAIL parity_decorrelated_formula (x+(y>>1))&1', "FAILURES: ['parity_decorrelated_formula']"]
-signature-hue-coral exit 1 RED ['FAIL signature_hue_in_core magenta in TelegraphPalette', 'FAIL signature_vs_standard_grayscale ratio=1.242', 'FAIL signature_vs_standard_deutan ratio=1.195']
-signature-view-always-coral exit 1 RED ['FAIL signature_hue_drawn_by_tier view selects hue by tier', "FAILURES: ['signature_hue_drawn_by_tier']"]
-signature-selftest-pin-removed exit 1 RED ['FAIL signature_selftest_pin C# self-test pins separation', "FAILURES: ['signature_selftest_pin']"]
-dark-scale-1.0 exit 1 RED ['FAIL fill_area_Light>=1.4 worst=1.251', 'FAIL fill_area_Light_cvd>=1.4 worst_cvd=1.084', 'FAIL fill_area_Standard>=1.4 worst=1.251']
-pool-cs-ult-wing-removed exit 1 RED ['FAIL pool_match_ult_dual_twin_seraphim cs=[(0, 0, 0), (0, 0, 0), (0, 1, 1), (0, 2, 0), (1, 1, 1), (1, 1, 1)] json=[(0, 1, 1), (0, 2, 0), (1, 0, 0), (1, 0, 0), (1, 1, 1), (1, 1, 1)]', "FAILURES: ['pool_match_ult_dual_twin_seraphim']"]
-pool-json-dual-orbit-extra exit 1 RED ['FAIL pool_dual_rest L/M/S=[5, 5, 3] total=13', 'FAIL pool_match_dual_rest cs=[(1, 2, 1), (1, 2, 1), (2, 1, 1)] json=[(1, 2, 1), (1, 2, 1), (3, 1, 1)]', "FAILURES: ['pool_dual_rest', 'pool_match_dual_rest']"]

@@ -1,0 +1,7 @@
+asset_id,class,role,route,source_path,output_path,seed,variant_of,status,qc_score,qc_reviewer,style_fit,proof_path,integrated,device_proof,user_verdict,budget_tris,budget_draw_calls,notes
+house_cottage_a_v3,building,cottage,blender,project/generators/(v3 build_models.py, external),project/assets/models/house.glb,,t3ssel8r-test-v3,candidate,,,,proof/proof_480x270_to_1280x720.png,no,NOT RUN,pending,9676,,copied from v3; decimate/LOD+merge before many houses
+elyra_keyframe_v3,character,hero,blender,project/generators/(v3 build_models.py, external),project/assets/models/elyra.glb,,t3ssel8r-test-v3,candidate,,,,proof/proof_480x270_to_1280x720.png,no,NOT RUN,pending,2424,,silhouette keyframe candidate; no cast scale-up before verdict
+tree_oak_a_v3,prop,tree,blender,project/generators/(v3 build_models.py, external),project/assets/models/tree.glb,,t3ssel8r-test-v3,candidate,,,,proof/proof_480x270_to_1280x720.png,no,NOT RUN,pending,636,,canopy* nodes sway stepped
+tree_marmor_a_v1,prop,tree,marmor,,project/assets/models/marmor_tree.glb,,t3ssel8r-test-v3,candidate,,,,proof/proof_480x270_to_1280x720.png,no,NOT RUN,pending,,,route proof only
+tree_python_a_v1,prop,tree,python,,project/assets/models/python_tree.glb,,t3ssel8r-test-v3,candidate,,,,proof/proof_480x270_to_1280x720.png,no,NOT RUN,pending,,,seeded-family route proof only
+well_marmor_a_v1,prop,well,marmor,,project/assets/models/marmor_well.glb,,t3ssel8r-test-v3,candidate,,,,proof/proof_480x270_to_1280x720.png,no,NOT RUN,pending,,,route proof only

@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://eclipsia_vfx_sparks"]
-
-[ext_resource type="Script" path="res://scripts/vfx/hit_sparks_3d.gd" id="1"]
-
-[node name="HitSparks3D" type="Node3D"]
-script = ExtResource("1")

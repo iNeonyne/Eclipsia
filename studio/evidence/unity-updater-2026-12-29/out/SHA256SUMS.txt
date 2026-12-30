@@ -1,2 +1,0 @@
-9eae40c67f0b7b109a309c604ce0dfca2dcaf76a0c4dd162cec559fc17915e8a  catalog_0.1.0.bin
-df14c9f8647173b8b3c9b4004cc2dc39e921bccd6dd1613328bd5121aaf218b5  catalog_0.1.0.hash

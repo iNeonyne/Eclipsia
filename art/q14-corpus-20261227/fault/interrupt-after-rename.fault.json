@@ -1,7 +1,0 @@
-{
-  "fault": "Kill during/after primary rename; plus storage-full on temp write; plus mid-load kill (incl. interrupted quarantine).",
-  "setup": "new primary renamed in, old backup, leftover temp",
-  "assertLoads": "new primary; leftover .tmp ignored",
-  "storageFull": "IO error on temp write: previous save intact, plain error, retry next boundary, combat/quit never blocked",
-  "midLoad": "relaunch loads cleanly; interrupted quarantine must not lose backup"
-}

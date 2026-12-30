@@ -1,7 +1,0 @@
-$ git rev-parse HEAD; git status --porcelain | wc -l; git status --porcelain -- game/scripts/world/cast_residency.gd game/tools/cast_residency_model.py game/tests/gdscript/test_cast_residency_cycle11.gd studio/evidence/residency-cycle11
-6dff073a0a612b55d4e4bc957342e6c9b0c0ee6a
-566
-?? game/scripts/world/cast_residency.gd
-?? game/tests/gdscript/test_cast_residency_cycle11.gd
-?? game/tools/cast_residency_model.py
-?? studio/evidence/residency-cycle11/

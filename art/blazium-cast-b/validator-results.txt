@@ -1,8 +1,0 @@
-PASS portraits manifest: 3 candidate portraits, gaps null+documented, Elyra palette within budget
-mutation status-final: CAUGHT ['FAIL status-not-candidate']
-mutation elyra-hash: CAUGHT ['FAIL elyra-hash']
-mutation nia-removed: CAUGHT ['FAIL missing-nia']
-mutation elyra-purple: CAUGHT ['FAIL elyra-purple-over-budget']
-mutation remnant-fabricated: CAUGHT ['FAIL remnant-must-be-null-gap']
-mutation alba-gap-undocumented: CAUGHT ['FAIL alba-gap-undocumented']
-self-test 6/6 mutations caught

@@ -1,9 +1,0 @@
-# Style 3 mix examples 2026-12-29
-Reference only, copyrighted game screenshots, do not ship/copy designs/assets. Style study only.
-1 Guilty Gear Strive — source https://finsightdaily.ru/pulse/video-nazvana-tochnaya-data-vyhoda-faitinga-guilty-gear-strive/ image https://3dnews.ru/assets/external/illustrations/2020/10/11/1022681/00.jpg (reused from 3d-looks-2d-examples; darkzero webp fetch returned 415)
-2 Granblue Fantasy Versus Rising — page https://techrdr.pages.dev/posts/the-techradar-gaming-teams-christmas-games-2023/ image https://cdn.mos.cms.futurecdn.net/2eQhRWzTeBJr4b2GALFmeC.jpg
-3 Dragon Ball FighterZ — page https://www.denofgeek.com/games/games-based-on-movies-tv-books-you-need-to-play/ image https://www.denofgeek.com/wp-content/uploads/2018/11/dragon-ball-fighterz.jpg
-4 Tales of Arise — page https://gameinformer.com/review/tales-of-arise/tales-of-arise-review-a-work-of-astral-art image https://gameinformer.com/sites/default/files/styles/no_compression/public/2021/06/16/438a66c6/location_5-26001260814d3b8d3d86.14261601.jpg.webp
-5 Ni no Kuni — page https://stopgame.ru/show/98401/ni_no_kuni_wrath_of_the_white_witch_review image https://images.stopgame.ru/screenshots/12950/r847x474/i4XioUST_zaMhm9773kmuQ/ni_no_kuni_wrath_of_the_white_witch-8.jpg
-6 Persona 5 — page https://www.gamerevolution.com/guides/13963-funny-persona-5-glitch-replaces-japanese-voiceovers-with-constantly-rotating-music image https://www.gamerevolution.com/wp-content/uploads/sites/2/2017/04/file_13963_Persona52.jpg
-Isometric/game-size: fighters 1-3 are close-camera (detail in silhouette/clothes/hair, hard shadow shapes, outline); towns 4-6 prove cel/painterly reads at distance. For Eclipsia iso phone: bolder shapes, thicker outline, fewer tiny details, painted texture, RED telegraphs must stay readable. Proof = same character at game size, user verdict.

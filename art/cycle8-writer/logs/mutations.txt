@@ -1,5 +1,0 @@
-PASS mutation[drop trigger] detected by ['trigger registry covers every sequence exactly once']
-PASS mutation[forbidden reveal] detected by ['no forbidden reveal terms in Ch.1 player text']
-PASS mutation[alba leak line] detected by ['Alba leak guard: no shard/weapon/origin knowledge in Alba lines']
-PASS mutation[quest never completes] detected by ['quest complete reachable; abandon->reaccept loop present', 'complete scene staging: both NPCs physically at Briarford (no teleport speakers)']
-PASS mutation[early solo ungated] detected by ['early solo forbids found (nameless), escort requires found + forbids meal']

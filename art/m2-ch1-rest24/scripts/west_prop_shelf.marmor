@@ -1,4 +1,0 @@
-# west_prop_shelf batch2 furniture mesh-only no textures; metres Z-up base z=0 front +Y (=GLB -Z); COL=_convcolonly
-def bx(sx,sy,sz,x,y,z)=box(sx=sx,sy=sy,sz=sz,at=(x,y,z))
-west_prop_shelf = bx(0.05,0.35,1.8,-0.475,0,0.9) | add(bx(0.05,0.35,1.8,0.475,0,0.9)) | add(bx(0.92,0.04,1.72,0,-0.145,0.9)) | add(bx(0.92,0.31,0.045,0,0.01,0.12)) | add(bx(0.92,0.31,0.045,0,0.01,0.58)) | add(bx(0.92,0.31,0.045,0,0.01,1.04)) | add(bx(0.92,0.31,0.045,0,0.01,1.5)) | add((bx(1.04,0.39,0.06,0,0,1.77) | bevel(vertical, w=0.015))) | add(bx(0.96,0.33,0.1,0,0,0.05)) | add(bx(0.04,0.3,1.38,0,0.01,0.81)) | add(bx(1.0,0.04,0.09,0,0.165,1.68))
-west_prop_shelf_convcolonly = bx(0.92,0.28,1.72,0,0,0.87)

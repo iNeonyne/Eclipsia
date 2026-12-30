@@ -1,9 +1,0 @@
-PASS idle-a/elyra_idleA_s_keyframe_512x768.png
-PASS idle-a/layers/elyra_idleA_s_keyframe_body_512x768.png
-PASS idle-a/layers/elyra_idleA_s_keyframe_core_512x768.png
-PASS idle-a/layers/elyra_idleA_s_keyframe_effects_512x768.png
-PASS idle-a/layers/elyra_idleA_s_keyframe_halo_512x768.png
-PASS idle-a/layers/elyra_idleA_s_keyframe_scarf_512x768.png
-PASS idle-a/layers/elyra_idleA_s_keyframe_weapon_512x768.png
-VERDICT PASS (7 files, tier=elyra, cell=512x768 master D23 mc-ready)
-exit=0

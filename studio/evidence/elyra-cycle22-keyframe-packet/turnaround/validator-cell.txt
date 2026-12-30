@@ -1,4 +1,0 @@
-PASS elyra_idle_n_f0_256x384.png
-PASS elyra_idle_e_f0_256x384.png
-PASS elyra_idle_w_f0_256x384.png
-VERDICT PASS (3 files, tier=elyra, cell=256x384)

@@ -28,3 +28,13 @@ studio/evidence/**/numbered_briarford_cainos_proof.png
 unity/
 studio/evidence/unity-plugins-2026-12-29/cache/
 build/update/*.pck
+
+# Rebuild additions (2026-12-30)
+assets-library/
+**/raw-store/
+**/.godot/
+*.blend1
+vendor/
+*.so
+*.dylib
+archive-pre-rebuild-2026-12-30/

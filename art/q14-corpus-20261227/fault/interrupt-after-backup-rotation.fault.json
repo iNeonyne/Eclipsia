@@ -1,6 +1,0 @@
-{
-  "fault": "Kill after backup rotation, before primary rename. Variant: primary already corrupt before save (design s6.1) - backup must still hold last-good; current code rotates unvalidated primary, so variant is expected to EXPOSE the bug until fixed.",
-  "setup": "old primary copied to .bak, new temp present, rename not done",
-  "assertLoads": "old primary or backup, never torn",
-  "corruptPrimaryVariant": "backup remains last-good c1-mid; FAIL against current WriteAtomic is the pinned defect"
-}

@@ -1,9 +1,0 @@
-PASS control exit=0 (expect 0)
-PASS MUT travel_reserve_360_to_280 exit=1 expect FAIL ui.travel.message_no_pager_overlap
-PASS MUT journal_scroll_removed exit=1 expect FAIL ui.journal.scroll_present
-PASS MUT toggle_width_160_to_40 exit=1 expect FAIL ui.pause.toggle_w
-PASS MUT main_content_1460_to_900 exit=1 expect FAIL ui.main.scroll_covers_extent
-PASS MUT journal_per_entry_96_to_40 exit=1 expect FAIL ui.journal.content_covers
-PASS MUT audio_view_gap_16_to_neg exit=1 expect FAIL ui.audio.view_gap
-PASS MUT qc_close_width_112_to_40 exit=1 expect FAIL ui.pause.close_w
-RESULT PASS 7 mutations + control, survivors/errors=0

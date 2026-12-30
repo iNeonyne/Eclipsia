@@ -1,2 +1,0 @@
-PASS elyra_idle_s_keyframe_256x384.png
-VERDICT PASS (1 files, tier=elyra, cell=256x384)

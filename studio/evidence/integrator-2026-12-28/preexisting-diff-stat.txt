@@ -1,3 +1,0 @@
- game/scripts/corrupted_remnant.gd | 29 ++++++++++++++++++++----
- game/scripts/main_3d.gd           | 46 ++++++++++++++++++++++++++++-----------
- 2 files changed, 58 insertions(+), 17 deletions(-)

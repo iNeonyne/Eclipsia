@@ -1,9 +1,0 @@
-# Mint anime base (CC0) remodelled to Elyra proportions, Marmor. Candidate only.
-# Source: 1.901 m, origin centre (feet z=-0.951), faces -Y, bald, fused tee/shorts shell.
-# Remodel (per-vertex, t = normalised height 0=feet..1=head):
-#   height 1.901 -> 1.70 m, feet to origin z=0
-#   hips lifted +4 cm (longer legs, shorter torso), head/feet fixed
-#   gaussian width shaping: slimmer legs/waist/shoulders/head, hips kept,
-#   chest depth kept - adult slender Elyra silhouette vs the stock base.
-# Halo/clothes/hair are separate parts later; this is body proportions only.
-base = load("../anime-girl-base-mesh.glb") | set_position("(x*(0.96 - 0.05*exp(-(( (z+0.951)/1.901 - 0.30)/0.20)**2) + 0.03*exp(-(( (z+0.951)/1.901 - 0.55)/0.045)**2) - 0.05*exp(-(( (z+0.951)/1.901 - 0.65)/0.05)**2) - 0.03*exp(-(( (z+0.951)/1.901 - 0.74)/0.06)**2) - 0.06*exp(-(( (z+0.951)/1.901 - 0.83)/0.045)**2) - 0.05*exp(-(( (z+0.951)/1.901 - 0.94)/0.05)**2)), y*(0.97 - 0.04*exp(-(( (z+0.951)/1.901 - 0.30)/0.20)**2) + 0.03*exp(-(( (z+0.951)/1.901 - 0.55)/0.05)**2) - 0.04*exp(-(( (z+0.951)/1.901 - 0.65)/0.05)**2) + 0.02*exp(-(( (z+0.951)/1.901 - 0.74)/0.06)**2) - 0.04*exp(-(( (z+0.951)/1.901 - 0.94)/0.05)**2)), 1.70*((z+0.951)/1.901) + 0.04*sin(3.14159*((z+0.951)/1.901)))") | mat("clay_grey", color=(0.62,0.62,0.64), roughness=0.85)

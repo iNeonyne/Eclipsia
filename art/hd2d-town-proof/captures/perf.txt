@@ -1,7 +1,0 @@
-SHOT 01_plaza_ortho9 ortho=9.0 draws=237 prims=45524 objects=237 elyra_pos=(1.4, 0.0, 2.714286) dir=se
-SHOT 02_plaza_ortho12 ortho=12.0 draws=254 prims=43744 objects=254 elyra_pos=(1.7, 0.0, 2.945714) dir=se
-SHOT 03_stairs_ortho9 ortho=9.0 draws=222 prims=42888 objects=222 elyra_pos=(-1.4, 0.8, -4.333333) dir=n
-SHOT 04_door_terrace_ortho9 ortho=9.0 draws=221 prims=42600 objects=221 elyra_pos=(-1.4, 0.9, -5.183333) dir=n
-SHOT 05_roof_occlusion_ortho9 ortho=9.0 draws=206 prims=35288 objects=206 elyra_pos=(6.4, 0.0, 3.8) dir=se
-SHOT 06_street_ortho9 ortho=9.0 draws=210 prims=39836 objects=210 elyra_pos=(3.2, 0.0, 5.6) dir=se
-renderer=Compatibility llvmpipe Xvfb (VM, NOT device)

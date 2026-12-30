@@ -1,1 +1,0 @@
-stack proof: live base -> cycle3 -> cycle4 -> cycle5 git apply chain in /tmp copy, byte-identical to each cycle copy/ (hashes in manifest.json)

@@ -1,1 +1,0 @@
-crate = box(sx=0.6, sy=0.6, sz=0.6) | align_z0(0) | bevel(vertical, w=0.02)

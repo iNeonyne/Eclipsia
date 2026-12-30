@@ -1,4 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://hd2dcaststagingcap"]
-[ext_resource type="Script" path="res://capture_main.gd" id="1"]
-[node name="Capture" type="Node3D"]
-script = ExtResource("1")

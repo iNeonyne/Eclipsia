@@ -1,1 +1,0 @@
-Cycle5 Perf/Docs: licence BLOCKED exit198 fresh; Q10 66/66, Q11 PASS-WARN synthetic, Q12 22/22 FAIL4/16 stands, Q14 16/16 D4 owed; doc06=mirror identical; Docs Space not applied (artifact.restore only in subagent); device NOT RUN.

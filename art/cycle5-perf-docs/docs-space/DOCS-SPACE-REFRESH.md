@@ -1,4 +1,0 @@
-# Docs Space refresh prep — eclipsia-docs (Cycle5, NOT applied)
-Artifact attempt: namespace loaded in this subagent exposes ONLY `artifact.restore` (needs version id from artifact.status, which is not available; restore would revert, not refresh — not attempted). No status/list/edit/invoke-action function available to depth-2 lead. Coordinator/parent with full artifact tools must apply.
-Apply: re-hash sources at apply time (parallel edits), regenerate seed verbatim, bump SEED_VERSION (prior pack: 28→29, re-verify), keep slugs/tabs, verify byte round-trip. Prior content pack: ~/workspace/your_files/eclipsia-docs-refresh/ (19 changed/6 match/1 generated at its snapshot — stale, re-hash).
-Status card truth: open world §30, 256PPU pure 2D, Gate1A 0/2, final10, Q-1 RED, Q-10/Q-11/Q-14 CONDITIONAL prep, Q-12 FAIL 4/16, Q-13 blocked, Unity headless licence BLOCKED exit198 (fresh Cycle5), device NOT RUN≠PASS. Doc06=mirror SHA 57efec6c1b5bf9e3… 97462 B.

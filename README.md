@@ -1,33 +1,30 @@
 # Eclipsia
 
-Story-driven dark-fantasy action RPG for Android. **Final game: 2D
-Cainos-style isometric 2:1 (ISO LOCK 2026-12-30, day/night +
-static lights, world height), Cainos Pixel Art Top Down – Basic
-style anchor adapted to iso, Blazium (Godot fork) + GDScript.
-High top-down wording in older docs is history where it conflicts.**
+Story-driven dark-fantasy action RPG for Android, Blazium (Godot
+fork) + GDScript. **Mue Studio rebuild v1 (2026-12-30): story/world/
+Elyra identity kept, old locks revoked, new 3D-pixel direction is a
+candidate pending the user look verdict (Robert-K environment look
+target) — not adopted/frozen yet.**
 
-**Chapter 1 NOT READY · Gate 1A 0/18 · strictly-final art 0.**
-Device/FPS/touch/playtest NOT RUN yet.
+**Chapter 1 NOT READY · Gate 1A 0/18 · Slice Proof NOT PASSED ·
+strictly-final art 0.** Device/FPS/touch/playtest NOT RUN yet.
 
 ## New Muse / new developer start here
 
-1. [`studio/HANDOFF-NEW-MUSE.md`](studio/HANDOFF-NEW-MUSE.md) — full
-   swap-ready handoff: state, locks, Cainos exact hexes, Elyra,
-   A-114, assets/licences/re-download, skills, tools, build/test,
-   releases, boundaries, decisions owed.
-2. [`studio/WORKFLOW-2026-12-29.md`](studio/WORKFLOW-2026-12-29.md)
+1. [`studio/TRUTH.md`](studio/TRUTH.md) — single current authority.
+2. [`studio/HANDOFF-NEW-MUSE.md`](studio/HANDOFF-NEW-MUSE.md)
 3. [`studio/CURRENT.md`](studio/CURRENT.md)
 
 ## Layout
 
-- `arena-blazium/` — playable arena/home/updater proof (see its README)
-- `game/` — main Chapter 1 Blazium project
-- `studio/` — workflow, status, evidence, `skills/` (skill docs copy)
-- `story/` — canon and design
-- `art/` — candidates incl. `art/elyra-cainos-handoff/`
-- `archive/playbooks-2026-12-29/` — historical playbooks, not authority
-- `unity/` — Unity proof/variant only (Unity APK work stopped)
+- `story/` — canon and design (kept untouched through the rebuild)
+- `game3d/` — new one-project pipeline skeleton (candidate)
+- `studio/` — TRUTH, handoff, rebuild lanes, research, `skills/`
+  mirror (28 operative skills), workflow copy
+- Pre-rebuild iso/Unity/art/studio material: GitHub history before
+  the rebuild commit + local recoverable archive (see handoff);
+  history only, not active direction. Unity excluded from uploads.
 
-Raw store asset PNGs are not in this repo (licences forbid
-redistribution); re-download free packs per handoff §7. No secrets
-in this repo. GitHub only for APK/updates; small-download updates.
+Raw store asset PNGs and secrets are not in this repo (licences /
+safety). No APK/release is published from here without explicit
+approval.

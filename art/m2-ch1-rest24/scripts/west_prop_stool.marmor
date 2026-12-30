@@ -1,4 +1,0 @@
-# west_prop_stool batch2 furniture mesh-only no textures; metres Z-up base z=0 front +Y (=GLB -Z); COL=_convcolonly
-def bx(sx,sy,sz,x,y,z)=box(sx=sx,sy=sy,sz=sz,at=(x,y,z))
-west_prop_stool = cyl(r=0.21,h=0.06,segs=16,at=(0,0,0.45)) | add(cyl(r=0.165,h=0.06,segs=16,at=(0,0,0.4))) | add(cyl(r=0.035,h=0.44,segs=10,at=(-0.14,-0.14,0.22))) | add(cyl(r=0.035,h=0.44,segs=10,at=(-0.14,0.14,0.22))) | add(cyl(r=0.035,h=0.44,segs=10,at=(0.14,-0.14,0.22))) | add(cyl(r=0.035,h=0.44,segs=10,at=(0.14,0.14,0.22))) | add(bx(0.3,0.035,0.04,0,-0.14,0.15)) | add(bx(0.3,0.035,0.04,0,0.14,0.15)) | add(bx(0.035,0.3,0.04,-0.14,0,0.15)) | add(bx(0.035,0.3,0.04,0.14,0,0.15))
-west_prop_stool_convcolonly = cyl(r=0.2,h=0.46,segs=12,at=(0,0,0.235))

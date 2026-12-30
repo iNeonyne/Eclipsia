@@ -1,1 +1,0 @@
-SNAPSHOT /home/hatch/workspace/studio/ch1-2h/lane-c/logs/snapshot_before.json files=361 tree_hash=7b6ce96a6f9a5229

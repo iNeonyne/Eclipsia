@@ -1,4 +1,0 @@
-PASS studio/evidence/elyra-pixel-candidate-cycle10/elyra_idleA_candidate_256x384.png
-PASS studio/evidence/elyra-pixel-candidate-cycle10/elyra_idleA_body_256x384.png
-VERDICT PASS (2 frames, 1 sets, tier=elyra, cell=256x384)
-exit=0
