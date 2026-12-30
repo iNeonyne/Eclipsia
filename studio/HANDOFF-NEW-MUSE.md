@@ -1,5 +1,13 @@
 # Eclipsia — Handoff for a New Muse (swap-ready)
 
+> **UPDATE 2026-12-30 07:18 Asia/Damascus (hourly upload stale-audit):**
+> No repo work changed since the 04:18 upload except the updated
+> `game_sprite_production` skill, mirrored to `studio/skills/`.
+> `.github/workflows/studio-workflow.yml` remains local-only (token lacks
+> workflow scope). Chapter 1 NOT READY, Gate 1A 0/18, strictly-final art 0,
+> nothing 100% done; device/FPS/touch/playtest/look NOT RUN. Locks below
+> unchanged.
+
 > **UPDATE 2026-12-30 03:25–04:18 Asia/Damascus (hourly upload stale-audit):**
 > Iso house base = old QC74 style-first house, candidate not final (user
 > 03:25). Art method: always use image generation for art; scripts only
