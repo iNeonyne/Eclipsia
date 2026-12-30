@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="eclipsia-3d-pixel-lane2-pipeline"
 config/description="Lane2 pipeline core proof: texel camera, toon, inverted-hull outline, fake godrays, stepped animation. Candidate only."
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/boot_loader.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [display]

@@ -1,9 +1,15 @@
 # Eclipsia — Signed PCK Updater Spec
 
-> Status: **spec + local prototype only. Nothing published, no key generated,
-> no device run.** Owner adopted 2026-12-30 (workflow research item 11,
-> `your_files/workflow-research-2026-12-30/README.md`). Publish still needs
-> explicit owner go per release.
+> Status: **client built + local tests PASS + preview release published
+> 2026-12-30 on owner go; device run NOT RUN.** GDScript client
+> `game3d/scripts/updater/` (verify/rollback/manager/boot loader, boot
+> loader is main scene), RSA-3072 key `eclipsia-update-2026-1` generated
+> outside repo, public key pinned in client, private-key owner backup
+> still owed (§9). Local: `studio/updater/test_local.py` 30 PASS
+> (Python 9 + GDScript cross-verify/rollback/real-PCK mount + HTTP).
+> Release: GitHub pre-release tag `updater-preview`, signed
+> `manifest-preview.json` + `eclipsia-preview-3.pck` (version_code 3).
+> No APK published. POCO install/download/rollback drill still NOT RUN.
 >
 > Why this exists: a PCK is not data, it is **code execution** — GDScript
 > inside a loaded pack runs with the game's full permissions. The
