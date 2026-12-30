@@ -80,9 +80,9 @@ func _build_world() -> void:
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.size = 9.0
 	cam.position = Vector3(8, 8, 8)
-	cam.look_at(Vector3(0, 0, 0))
 	cam.current = true
 	add_child(cam)
+	cam.look_at(Vector3(-2.2, 0, -2.2))  # shift world down-right, clear of HUD
 
 	_box(Vector3(0, -0.26, 0), Vector3(14, 0.5, 10), Color("#5c6626"))  # ground
 	_box(Vector3(0, 0.02, 0.6), Vector3(11, 0.06, 1.4), Color("#9a7f56"))  # path
@@ -121,7 +121,7 @@ func _build_hud() -> void:
 	panel.add_theme_stylebox_override("panel", style)
 	layer.add_child(panel)
 	status_label = Label.new()
-	status_label.add_theme_font_size_override("font_size", 14)
+	status_label.add_theme_font_size_override("font_size", 13)
 	status_label.add_theme_color_override("font_color", Color("#f2ead8"))
 	panel.add_child(status_label)
 
@@ -188,20 +188,20 @@ func _run_proof() -> void:
 	marker.rotation.y = SAVE_YAW
 	flags = {"gate_open": true, "shrine_lit": true, "bridge_crossed": false}
 	r = _do_save()
-	_log("2 saved pos=%s flags=%s ok=%s" % [SAVE_POS, flags, r["ok"]])
+	_log("2 saved pos=%s gate+shrine ok=%s" % [SAVE_POS, r["ok"]])
 	failures += 0 if r["ok"] else 1
 
 	marker.position = SCRAMBLE_POS + Vector3(0, 0.55, 0)
 	marker.rotation.y = -2.0
 	flags = {"gate_open": false, "shrine_lit": false, "bridge_crossed": true}
-	_log("3 scrambled pos=%s flags=%s" % [SCRAMBLE_POS, flags])
+	_log("3 scrambled pos=%s bridge-only" % SCRAMBLE_POS)
 	_refresh()
 	for i in 10:
 		await get_tree().process_frame
 
 	r = _do_load()
 	var restored_pos := marker.position - Vector3(0, 0.55, 0)
-	var restored := r["ok"] and restored_pos.is_equal_approx(SAVE_POS) \
+	var restored: bool = r["ok"] and restored_pos.is_equal_approx(SAVE_POS) \
 			and is_equal_approx(marker.rotation.y, SAVE_YAW) \
 			and flags["gate_open"] == true and flags["shrine_lit"] == true \
 			and flags["bridge_crossed"] == false

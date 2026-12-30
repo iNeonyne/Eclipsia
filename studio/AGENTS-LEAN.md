@@ -12,7 +12,9 @@ or the owner's latest word, they win — stop, record, escalate.
 2. `studio/CURRENT.md` — latest state, verdicts, blockers.
 3. `studio/HANDOFF-NEW-MUSE.md` — where things are, upload rules.
 4. `studio/WORKFLOW-ADAPTS.md` — brief/report contract, paid-job
-   receipts, routing table. Plus `studio/DELEGATION-CONTRACT.md`
+   receipts, routing table. Plus `studio/GAME-STUDIO-BLAZIUM.md`
+   (studio bootstrap prompt + demo-first loop, owner 2026-12-30),
+   `studio/DELEGATION-CONTRACT.md`
    (READ/DECIDE/WRITE), `studio/QC-CALIBRATION.md`,
    `studio/DELTA-SPECS.md`, `studio/PLAYTEST-PROTOCOL.md`.
 

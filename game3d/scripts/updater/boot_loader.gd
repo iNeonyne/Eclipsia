@@ -4,7 +4,7 @@ extends Node
 ## hands over to the game main scene and marks boot-ok. With no pinned
 ## trusted key (dev builds) no downloaded pack can load: bundled only.
 
-const GAME_SCENE := "res://scenes/main.tscn"
+const GAME_SCENE := "res://scenes/demo.tscn"
 
 var _manager: UpdateManager
 

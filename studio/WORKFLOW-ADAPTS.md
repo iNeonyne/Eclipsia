@@ -173,3 +173,15 @@ identical redo cycles, then escalate): a 3rd round is allowed only
 with a changed approach or measured score gain. Quality > tokens
 still stands — the breaker stops *no-progress* spend, not quality
 work that is measurably improving.
+
+## 7. Game-studio prompt, Blazium version (owner adopted 2026-12-30 19:18)
+
+The r/ClaudeGameDev "prompt turns your PC into a game studio" idea,
+adapted in own words for Blazium/Eclipsia — no Unreal, no Windows/
+RTX/150 GB setup, no unshown-demo claims. Full doc + paste-ready
+bootstrap prompt: `studio/GAME-STUDIO-BLAZIUM.md`; skill mirror:
+`studio/skills/blazium-game-studio/` (source
+`~/workspace/custom-skills/blazium-game-studio/`). It restates
+standing machinery (roles §3, brief/report §1, paid receipts §2,
+temporal §5, breaker §6) as one demo-first loop; TRUTH/CURRENT/
+owner word outrank the prompt. Moves no gate by itself.
