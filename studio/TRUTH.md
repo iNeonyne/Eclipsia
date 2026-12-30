@@ -1,4 +1,4 @@
-# Eclipsia — TRUTH DRAFT (2026-12-30 ~12:01 +03, Mue Studio rebuild v1)
+# Eclipsia — TRUTH DRAFT (2026-12-30 ~12:18 +03, Mue Studio rebuild v1)
 
 **DRAFT — not frozen/adopted without the user look verdict.**
 
@@ -92,9 +92,10 @@ No force-push / history rewrite (GitHub history is the backup).
 No APK/release publish or paid spend/credit use without explicit
 approval for that item. Hourly GitHub upload of active work including
 skills/studio/workflow/handoff so a new Muse can swap in from GitHub;
-Git LFS for large binaries (>50 MB class: pck/tgz/zip/blend/fbx);
-small GLBs ride plain git (≤10 MB each) — check LFS budget before any
-large binary, it was exceeded once on 2026-12-30. Never stage
+Git LFS for large binaries (>50 MB class: pck/tgz/zip/blend/fbx).
+Candidate GLBs held local/gitignored (user 2026-12-30 12:11; LFS budget
+exceeded, verified 12:09 HTTP 403) — upload only QC-pass packs later,
+never plain-git large candidate GLBs. Never stage
 `.github/workflows/**` (push token lacks workflow scope; mirror copy
 lives at `studio/github-workflows/`). At 10M tokens left: stop
 everything, upload everything, then report.

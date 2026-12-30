@@ -1,4 +1,4 @@
-# HANDOFF — new Muse start here (2026-12-30 ~12:01 +03, rebuild v1)
+# HANDOFF — new Muse start here (2026-12-30 ~12:18 +03, rebuild v1)
 
 Read `studio/TRUTH.md` first (DRAFT — not frozen without user verdict;
 Blazium 0.9.149, 4.8-based, confirmed) — it replaces every older truth/handoff
@@ -56,7 +56,10 @@ block. Then `studio/CURRENT.md`, then `studio/rebuild-v1/README.md`.
 Merge `origin/main` first, no force-push. Include skills, studio,
 workflow copy and this handoff. Exclude Unity, raw store PNGs,
 secrets/keys/.env/keystores, `.github/workflows/**`, vendor checkouts,
-`.godot/` caches. Git LFS for large binaries (>50 MB class); small
-GLBs plain. Verify staged exclusions, push, verify remote SHA.
+`.godot/` caches. Git LFS for large binaries (>50 MB class).
+Candidate GLBs held local/gitignored (user 2026-12-30 12:11; LFS budget
+exceeded, verified 12:09 HTTP 403) — upload only QC-pass packs later,
+never plain-git large candidate GLBs. Verify staged exclusions, push,
+verify remote SHA.
 No APK/release without explicit approval. Hard rule: at 10M tokens
 left, stop everything and upload everything.

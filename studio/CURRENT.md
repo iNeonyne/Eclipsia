@@ -1,4 +1,12 @@
-# CURRENT — 2026-12-30 ~12:01 +03 (Asia/Damascus)
+# CURRENT — 2026-12-30 ~12:18 +03 (Asia/Damascus)
+
+Hourly upload 12:18: no new repo work since the 12:12 lean upload
+(`d54427a1`) other than this stale-audit/handoff refresh; skills mirror
+verified exact (28 skills), workflow copy verified identical to the
+local `.github/workflows/` copy (which stays unstaged, token scope).
+Candidate GLBs remain held local/gitignored per user 2026-12-30 12:11 —
+upload only QC-pass packs later, never plain-git large candidate GLBs;
+LFS budget still exceeded (verified 12:09, HTTP 403).
 
 Mue Studio rebuild v1: story/world/Elyra identity kept, old locks
 revoked, 3D-pixel direction candidate pending user look verdict.
