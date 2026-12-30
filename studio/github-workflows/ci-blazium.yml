@@ -1,0 +1,259 @@
+# Eclipsia CI — Blazium shape (owner-adopted 2026-12-30, workflow research
+# item 5). Shape copied from godot-ci / setup-godot (MIT) — those are
+# VANILLA Godot templates, NOT drop-ins: this workflow fetches pinned
+# Blazium instead. Never silently test upstream Godot.
+#
+# STATUS: NOT RUN on GitHub Actions. This file lives in
+# studio/github-workflows/ because the hourly-upload token lacks the
+# `workflow` scope and cannot write .github/workflows/ (that path is
+# local-only; do not edit/commit .github/workflows/studio-workflow.yml
+# from automation). Activation = owner decision, see studio/CI-BLAZIUM.md
+# (paste via GitHub web UI, or grant a workflow-scoped token).
+#
+# BLOCKERS before first green run (all fail loudly, by design):
+#  1. vars.BLAZIUM_EDITOR_URL / vars.BLAZIUM_TEMPLATES_URL unset.
+#     Distribution pattern (checked 2026-12-30): blazium.app/download,
+#     CDN cdn.blazium.app/{channel}/{version}/, templates pack named
+#     Blazium_v{version}_export_templates.tpz (~1.55 GB — cache matters).
+#     Exact 0.9.149 URLs are UNVERIFIED — set the repo variables to the
+#     real pinned URLs, do not guess them here. A first-party
+#     setup-blazium-engine action reportedly exists (blazium-games org);
+#     UNVERIFIED pin/inputs — evaluate before replacing the fetch steps.
+#  2. game3d/addons/gdUnit4/ + game3d/tests/ not merged yet (selftest
+#     lane3, gdUnit4 v6.2.3). Test job fails at the guard setup check.
+#  3. game3d/export_presets.cfg not merged yet (selftest lane4) and
+#     project.godot needs textures/vram_compression/import_etc2_astc=true.
+#     Android job fails loudly until then.
+#  4. Golden job is INFORMATIONAL (continue-on-error): 640 re-baseline
+#     owed (old golden was 480), lavapipe rendering may differ from local
+#     llvmpipe. Promote to hard gate only after a stable baseline exists.
+#
+# Local equivalent that IS run: studio/CI-BLAZIUM.md (import + guard).
+name: Eclipsia CI (Blazium 0.9.149)
+"on":
+  pull_request:
+    paths: ["game3d/**", "studio/tools/**", "studio/github-workflows/ci-blazium.yml"]
+  push:
+    paths: ["game3d/**", "studio/tools/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-blazium-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  BLAZIUM_VERSION: "0.9.149"
+  # SHA-256 of the locally used editor zip
+  # (BlaziumEditor_v0.9.149_linux.x86_64.zip). UNVERIFIED that the CDN
+  # serves byte-identical packaging — if the check fails on first run,
+  # verify the download source, then update this pin deliberately.
+  BLAZIUM_EDITOR_SHA256: "bbdf94932ebb3d6ecf7f303a980ab891e8772711380a2d9d1d192914f2374fb1"
+  PROJECT_DIR: game3d
+
+jobs:
+  import:
+    name: Headless import
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blazium editor
+        id: cache-blazium
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blazium
+          key: blazium-editor-${{ env.BLAZIUM_VERSION }}-linux-x86_64
+      - name: Fetch pinned Blazium editor (UNVERIFIED URL — repo variable)
+        if: steps.cache-blazium.outputs.cache-hit != 'true'
+        env:
+          BLAZIUM_EDITOR_URL: ${{ vars.BLAZIUM_EDITOR_URL }}
+        run: |
+          test -n "$BLAZIUM_EDITOR_URL" || { echo "::error::vars.BLAZIUM_EDITOR_URL unset — set the pinned Blazium $BLAZIUM_VERSION Linux editor URL (see studio/CI-BLAZIUM.md). Refusing to substitute upstream Godot."; exit 1; }
+          mkdir -p "$RUNNER_TEMP/blazium" && cd "$RUNNER_TEMP/blazium"
+          curl -fsSL -o editor.zip "$BLAZIUM_EDITOR_URL"
+          echo "$BLAZIUM_EDITOR_SHA256  editor.zip" | sha256sum -c -
+          unzip -q editor.zip && rm editor.zip
+          chmod +x BlaziumEditor_v${BLAZIUM_VERSION}_linux.x86_64
+      - name: Cache imported project (.godot)
+        uses: actions/cache@v4
+        with:
+          path: game3d/.godot
+          key: godot-import-${{ env.BLAZIUM_VERSION }}-${{ hashFiles('game3d/project.godot', 'game3d/**/*.import') }}
+          restore-keys: godot-import-${{ env.BLAZIUM_VERSION }}-
+      - name: Headless import
+        run: |
+          GODOT_BIN="$RUNNER_TEMP/blazium/BlaziumEditor_v${BLAZIUM_VERSION}_linux.x86_64"
+          "$GODOT_BIN" --version
+          timeout 600 "$GODOT_BIN" --headless --path "$PROJECT_DIR" --import
+
+  test:
+    name: gdUnit4 + zero-test guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: import
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blazium editor
+        id: cache-blazium
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blazium
+          key: blazium-editor-${{ env.BLAZIUM_VERSION }}-linux-x86_64
+      - name: Fetch pinned Blazium editor (UNVERIFIED URL — repo variable)
+        if: steps.cache-blazium.outputs.cache-hit != 'true'
+        env:
+          BLAZIUM_EDITOR_URL: ${{ vars.BLAZIUM_EDITOR_URL }}
+        run: |
+          test -n "$BLAZIUM_EDITOR_URL" || { echo "::error::vars.BLAZIUM_EDITOR_URL unset (see studio/CI-BLAZIUM.md)"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/blazium" && cd "$RUNNER_TEMP/blazium"
+          curl -fsSL -o editor.zip "$BLAZIUM_EDITOR_URL"
+          echo "$BLAZIUM_EDITOR_SHA256  editor.zip" | sha256sum -c -
+          unzip -q editor.zip && rm editor.zip
+          chmod +x BlaziumEditor_v${BLAZIUM_VERSION}_linux.x86_64
+      - name: Import (builds class cache gdUnit4 needs)
+        run: |
+          GODOT_BIN="$RUNNER_TEMP/blazium/BlaziumEditor_v${BLAZIUM_VERSION}_linux.x86_64"
+          timeout 600 "$GODOT_BIN" --headless --path "$PROJECT_DIR" --import
+      - name: gdUnit4 tests via zero-test guard
+        # Guard fails on 0 tests executed (gdUnit4 exits 0 on zero),
+        # missing summary, errors/failures, non-zero exit, no results.xml.
+        run: |
+          GODOT_BIN="$RUNNER_TEMP/blazium/BlaziumEditor_v${BLAZIUM_VERSION}_linux.x86_64" \
+          PROJECT_DIR="$PROJECT_DIR" \
+          REPORT_DIR="$PROJECT_DIR/ci-out/reports" \
+          LOG_FILE="$PROJECT_DIR/ci-out/tests.log" \
+            bash studio/tools/gdunit4_zero_test_guard.sh
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gdunit4-evidence
+          path: |
+            game3d/ci-out/tests.log
+            game3d/ci-out/reports/**/results.xml
+          if-no-files-found: warn
+
+  golden:
+    name: Xvfb golden render (informational)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: import
+    # Informational until 640 baseline + lavapipe stability proven.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Xvfb + lavapipe
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-vulkan-drivers
+      - name: Cache Blazium editor
+        id: cache-blazium
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blazium
+          key: blazium-editor-${{ env.BLAZIUM_VERSION }}-linux-x86_64
+      - name: Fetch pinned Blazium editor (UNVERIFIED URL — repo variable)
+        if: steps.cache-blazium.outputs.cache-hit != 'true'
+        env:
+          BLAZIUM_EDITOR_URL: ${{ vars.BLAZIUM_EDITOR_URL }}
+        run: |
+          test -n "$BLAZIUM_EDITOR_URL" || { echo "::error::vars.BLAZIUM_EDITOR_URL unset (see studio/CI-BLAZIUM.md)"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/blazium" && cd "$RUNNER_TEMP/blazium"
+          curl -fsSL -o editor.zip "$BLAZIUM_EDITOR_URL"
+          echo "$BLAZIUM_EDITOR_SHA256  editor.zip" | sha256sum -c -
+          unzip -q editor.zip && rm editor.zip
+          chmod +x BlaziumEditor_v${BLAZIUM_VERSION}_linux.x86_64
+      - name: Render smoke under Xvfb (640)
+        # TODO: point at the merged selftest lane1 harness
+        # (game3d/tests/run_lane1.sh + golden_compare.py, re-baselined at
+        # 640) once merged; until then this only proves a frame renders.
+        run: |
+          GODOT_BIN="$RUNNER_TEMP/blazium/BlaziumEditor_v${BLAZIUM_VERSION}_linux.x86_64"
+          timeout 600 "$GODOT_BIN" --headless --path "$PROJECT_DIR" --import
+          mkdir -p "$PROJECT_DIR/ci-out"
+          timeout 180 xvfb-run -a "$GODOT_BIN" --path "$PROJECT_DIR" \
+            --resolution 640x360 --quit-after 120 \
+            > "$PROJECT_DIR/ci-out/golden.log" 2>&1 || true
+          tail -n 20 "$PROJECT_DIR/ci-out/golden.log"
+      - name: Upload golden evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-evidence
+          path: game3d/ci-out/
+          if-no-files-found: warn
+
+  android-debug:
+    name: Android debug export (artifact)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check export preset merged
+        run: |
+          test -f "$PROJECT_DIR/export_presets.cfg" || { echo "::error::game3d/export_presets.cfg missing — merge selftest lane4 preset + etc2_astc project setting first (see studio/CI-BLAZIUM.md)"; exit 1; }
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Cache Blazium editor + export templates
+        id: cache-blazium
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/blazium
+            ~/.local/share/blazium/export_templates
+          key: blazium-editor-templates-${{ env.BLAZIUM_VERSION }}-linux-x86_64
+      - name: Fetch pinned Blazium editor + templates (UNVERIFIED URLs)
+        if: steps.cache-blazium.outputs.cache-hit != 'true'
+        env:
+          BLAZIUM_EDITOR_URL: ${{ vars.BLAZIUM_EDITOR_URL }}
+          BLAZIUM_TEMPLATES_URL: ${{ vars.BLAZIUM_TEMPLATES_URL }}
+        run: |
+          test -n "$BLAZIUM_EDITOR_URL" || { echo "::error::vars.BLAZIUM_EDITOR_URL unset (see studio/CI-BLAZIUM.md)"; exit 1; }
+          test -n "$BLAZIUM_TEMPLATES_URL" || { echo "::error::vars.BLAZIUM_TEMPLATES_URL unset — pinned Blazium_v${BLAZIUM_VERSION}_export_templates.tpz URL (see studio/CI-BLAZIUM.md)"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/blazium" && cd "$RUNNER_TEMP/blazium"
+          curl -fsSL -o editor.zip "$BLAZIUM_EDITOR_URL"
+          echo "$BLAZIUM_EDITOR_SHA256  editor.zip" | sha256sum -c -
+          unzip -q editor.zip && rm editor.zip
+          chmod +x BlaziumEditor_v${BLAZIUM_VERSION}_linux.x86_64
+          # .tpz is a zip with templates/ inside; editor expects
+          # ~/.local/share/blazium/export_templates/<version>.release/
+          # (path verified locally; UNVERIFIED on a fresh runner).
+          curl -fsSL -o templates.tpz "$BLAZIUM_TEMPLATES_URL"
+          mkdir -p "$HOME/.local/share/blazium/export_templates/${BLAZIUM_VERSION}.release"
+          unzip -q -j templates.tpz 'templates/*' \
+            -d "$HOME/.local/share/blazium/export_templates/${BLAZIUM_VERSION}.release" \
+            || unzip -q templates.tpz -d "$RUNNER_TEMP/tpz"
+          rm templates.tpz
+          ls "$HOME/.local/share/blazium/export_templates/${BLAZIUM_VERSION}.release"
+      - name: Throwaway debug keystore (CI only, never a release key)
+        run: |
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/debug.keystore" \
+            -storepass android -keypass android -alias androiddebugkey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+          # Editor-settings path for Blazium 0.9.149 is UNVERIFIED on a
+          # runner; if export cannot find the debug keystore, set
+          # export/android/debug_keystore in the preset or fix this path
+          # from a real first run — do not commit any real keystore.
+          mkdir -p "$HOME/.config/blazium"
+          printf '[export]\nandroid/debug_keystore = "%s"\nandroid/debug_keystore_user = "androiddebugkey"\nandroid/debug_keystore_pass = "android"\n' \
+            "$RUNNER_TEMP/debug.keystore" > "$HOME/.config/blazium/editor_settings-4.8.tres"
+      - name: Import + export debug APK
+        env:
+          # ubuntu-latest ships an Android SDK; exact path via ANDROID_HOME.
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
+        run: |
+          GODOT_BIN="$RUNNER_TEMP/blazium/BlaziumEditor_v${BLAZIUM_VERSION}_linux.x86_64"
+          timeout 600 "$GODOT_BIN" --headless --path "$PROJECT_DIR" --import
+          mkdir -p "$PROJECT_DIR/ci-out"
+          timeout 900 "$GODOT_BIN" --headless --path "$PROJECT_DIR" \
+            --export-debug "Android" "$GITHUB_WORKSPACE/$PROJECT_DIR/ci-out/eclipsia-game3d-debug.apk"
+          ls -lh "$PROJECT_DIR/ci-out/eclipsia-game3d-debug.apk"
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eclipsia-game3d-debug-apk
+          path: game3d/ci-out/eclipsia-game3d-debug.apk
+          if-no-files-found: error
+          retention-days: 14

@@ -6,7 +6,7 @@ Elyra identity kept, old locks revoked, new 3D-pixel direction is a
 candidate pending the user look verdict (Robert-K environment look
 target) — not adopted/frozen yet.**
 
-**Chapter 1 NOT READY · Gate 1A 0/18 · Slice Proof NOT PASSED ·
+**Chapter 1 NOT READY · Slice Proof NOT PASSED ·
 strictly-final art 0.** Device/FPS/touch/playtest NOT RUN yet.
 
 ## New Muse / new developer start here

@@ -1,10 +1,13 @@
+> **New/swapped-in Muse: start at `studio/AGENTS-LEAN.md` (<150 lines), then `studio/TRUTH.md`.** Everything below is preserved history; where it conflicts with AGENTS-LEAN/TRUTH, history loses.
+
 > **REBUILD v1 (updated 2026-12-30 ~13:18 +03): read `studio/TRUTH.md` (DRAFT,
 > not frozen without user verdict; Blazium 0.9.149 4.8-based), then
 > `studio/HANDOFF-NEW-MUSE.md`, then `studio/CURRENT.md`.** User kept
 > the story only and revoked old locks; iso Cainos / top-down / HD-2D /
 > Unity material below is history, not authority, where it conflicts.
-> Chapter 1 NOT READY, Gate 1A 0/18, Slice Proof NOT PASSED, final
-> art 0, device/playtest NOT RUN, user look verdict owed. Mue1
+> Chapter 1 NOT READY, Slice Proof NOT PASSED (only gate; Gate 1A
+> deleted owner 2026-12-30 14:15), final art 0, device/playtest NOT
+> RUN, user look verdict owed. Elyra concept5 frozen sha58051871. Mue1
 > orchestrator/code/pipeline, Mue2 art/environment incl. Elyra
 > (Ch1 candidates in `candidates/` + ledger, candidate only), Mue3
 > research/QC/acquisition (`studio/m3/`); max parallel, none idle,

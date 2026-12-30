@@ -1,6 +1,6 @@
 # Candidates Ledger — M2 packs (Lane 2 + 2b + 2c integration, 2026-12-30 Asia/Damascus)
 
-**Candidate != done. Final art: 0. Chapter 1 NOT READY. Gate 0/18.**
+**Candidate != done. Final art: 0. Chapter 1 NOT READY. Slice Proof NOT PASSED (only gate; Gate 1A deleted owner 2026-12-30).**
 Every pack below is candidate only: maker QC is M2's own claim (maker != QC),
 independent QC is PENDING except the FAILs recorded in the table/notes below
 (daynight1, elyrawalk1, ch1shrine1, briarbridge2, elyrakey2, briarstreet2,

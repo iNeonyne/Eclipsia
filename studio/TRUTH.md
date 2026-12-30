@@ -2,7 +2,7 @@
 
 **DRAFT — not frozen/adopted without the user look verdict.**
 
-Status: **Chapter 1 NOT READY · Gate 1A 0/18 · Slice Proof NOT PASSED ·
+Status: **Chapter 1 NOT READY · Slice Proof NOT PASSED ·
 strictly-final art 0 · device/FPS/touch/playtest NOT RUN.**
 User 2026-12-30 11:10–11:12: ground-up automatic studio, "Just keep the
 story", old locks revoked. This file is the only authority under the
@@ -32,7 +32,9 @@ Proof + device proof. Freeze direction only after the user verdict.
 
 `story/` (74 files) survived the rebuild untouched. Elyra: adult woman,
 short white bob, crimson eyes, detailed broken segmented gold halo,
-purple scarf/inner lining, petal skirt, black gloves with gold trim,
+purple scarf/inner lining, black gloves with gold trim
+(petal skirt superseded 14:10 by concept5 bodysuit + long flame
+cape, no petal dress — see Update below),
 subtle robo cues, blue allowed, no idle floating crystals. Fine detail
 locks (spine cores, centre panel, exact palette/scale) revoked —
 re-decide on the 3D model at game size, user look verdict final.
@@ -54,13 +56,13 @@ integrated in `game3d/` + user verdict. Honest PASS / FAIL / NOT RUN;
 headless PASS = logic only, never "playable". Models proved in situ
 at game size in context.
 
-## Slice Proof gate (before Gate 1A)
+## Slice Proof gate (only gate; Gate 1A deleted by owner 2026-12-30 14:15, history in git)
 
 Elyra moves in one 3D-pixel area (entry → objective → one RED-telegraph
 fight, A-114 blade) on POCO: install, FPS, touch, thermal,
 screenshot/video at game size, independent QC ≥75, user look/feel
 verdict. FAIL/NOT RUN = fix the slice; do not build towns/chapters/
-asset mass. Gate 1A (0/18) re-scoped only after Slice Proof passes.
+asset mass. No successor gate invented; define next gate only after Slice Proof passes.
 Playtest bugs outrank new candidates.
 
 ## Roles (max parallel, none idle, disjoint write scopes)
@@ -77,10 +79,12 @@ Playtest bugs outrank new candidates.
 - **Mue3** (Bot Muse) — research, independent QC, acquisition;
   specs/validators/evidence + trial designs in `studio/m3/`.
 Subagents run lanes in parallel under Mue1; none idle.
-Blockers: user look verdict -> freeze this TRUTH; Elyra keyframe
-verdict; POCO proof; LFS budget. Decision Space only for genuine
-user decisions (look, direction, spend, publish). Blockers reported immediately; full report on
-cadence, no spam between.
+Blockers: user look verdict -> freeze this TRUTH; Elyra concept5
+model verdict (concept4/model2 owner-rejected, history); POCO
+proof; LFS budget. Decision Space only for genuine user decisions
+(look, direction, spend, publish). Blockers immediate; NO 3h
+report — routine in Space, ping owner only when a ready
+Needs-you item pops.
 
 ## Exclusions & safety floor
 
@@ -100,14 +104,19 @@ never plain-git large candidate GLBs. Never stage
 lives at `studio/github-workflows/`). At 10M tokens left: stop
 everything, upload everything, then report.
 
-## Update 2026-12-30 13:18 (user verdicts 12:20-12:44, still DRAFT/unfrozen)
+## Update 2026-12-30 13:18–14:15 (verdicts 12:20-14:15, still DRAFT/unfrozen)
 
 Look: still wrong, do not freeze, rethink with higher-quality pics.
 Elyra: not yet, rethink before set work. Detail: lacks details —
 raise density (textures/trim/props/ground/light-life) without
 noise/cramped; big maps neither empty nor cramped, natural.
 Concept art before character/mob models; user picks in Space
-Needs-you; model must match concept. Elyra inspiration adapted not
+Needs-you; model must match concept. Elyra concept4 was frozen
+by owner 2026-12-30 14:05, then SUPERSEDED 14:10: owner chose
+ref-based concept5 incl. head/hair (`studio/concepts/
+elyra-concept5-refbased-FROZEN.webp`, sha256 58051871…6d9) — bodysuit,
+long flame cape, no petal dress, head/hair as shown. Concept5 is
+identity target; model must match it. TRUTH overall still unfrozen. Elyra inspiration adapted not
 copied (see CURRENT.md). Provisional picks: cast MIX BY ROLE,
 resolution 640. QC PASS >=75 + style >=75 lock; 70-74 usable
 integration/device only; <70 redo; maker never self-QC.

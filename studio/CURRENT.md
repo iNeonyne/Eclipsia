@@ -18,7 +18,11 @@ in Space Needs-you, model must match concept. Elyra inspiration sheet
 (12:44, held local `~/workspace/your_files/elyra-concept/owner-inspiration.png`,
 not in public repo): adapt white bob/crimson eyes/purple scarf/
 black-purple palette/flame cape/thigh boots/gems, not 1:1; adult
-proportions + broken segmented gold halo + petal skirt kept.
+proportions + broken segmented gold halo kept (petal skirt
+then kept, SUPERSEDED 14:10: concept5 frozen sha256 58051871…,
+bodysuit + long flame cape, no petal dress; concept4/model2
+owner-rejected history). Gate 1A deleted owner 14:15 — Slice
+Proof only gate. No 3h report; ping only ready Needs-you.
 New concept/detail proofs in `studio/concepts/` (candidate only).
 Provisional picks to unblock: cast MIX BY ROLE, Elyra new from owner
 reference, resolution 640. QC bar Muse-controlled: PASS >=75 +
@@ -28,7 +32,7 @@ without user, Needs-you batched genuine locks, ready pics only, no
 placeholders; anti-sprawl: lanes serve slice/decisions only.
 Space "Eclipsia" (slug eclipsia-roadmap) is hub, hourly refresh.
 
-Chapter 1 NOT READY · Gate 1A 0/18 · Slice Proof NOT PASSED ·
+Chapter 1 NOT READY · Slice Proof NOT PASSED ·
 strictly-final art 0 · POCO/playtest NOT RUN · TRUTH unfrozen.
 
 ---
@@ -61,7 +65,7 @@ corroborated; candidate != done. Mue3 specs/validators/evidence
 + trial designs
 in `studio/m3/`. Candidate != done.
 
-Chapter 1 NOT READY · Gate 1A 0/18 · Slice Proof NOT PASSED ·
+Chapter 1 NOT READY · Slice Proof NOT PASSED ·
 strictly-final art 0 · QC >=75, style-fit failure is a blocker ·
 POCO/playtest/CI NOT RUN.
 
@@ -71,7 +75,8 @@ defect (daynight2 fix running, fix-pending, not a clean pass).
 Do not promote any of these as-is.
 
 Blockers / decisions owed: user look verdict -> freeze TRUTH;
-Elyra keyframe verdict; POCO device proof; Git LFS budget check
+Elyra keyframe verdict [HISTORY 12:18; now concept5 model verdict];
+POCO device proof; Git LFS budget check
 before large binaries. Next: verdicts -> Slice Proof on POCO
 before any scale-up.
 

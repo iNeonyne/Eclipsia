@@ -20,6 +20,9 @@ block. Then `studio/CURRENT.md`, then `studio/rebuild-v1/README.md`.
 - `studio/rebuild-v1/` — rebuild audit/pipeline/research/code/GitHub
   lanes + cleanup manifest. `studio/research/` — 3D-pixel research,
   workflow-rewrite brief.
+- `studio/WORKFLOW-ADAPTS.md` — mr-pak adapts adopted 2026-12-30:
+  stage-brief/report contract, paid-job receipt rule, routing table,
+  Space revision-conflict guard spec/gap.
 - `studio/github-workflows/studio-workflow.yml` — workflow copy.
   **Never stage `.github/workflows/**`** (token lacks workflow scope;
   GitHub rejects the whole push). Activate via web UI / scoped token.
@@ -32,7 +35,7 @@ block. Then `studio/CURRENT.md`, then `studio/rebuild-v1/README.md`.
 
 ## State (honest)
 
-- Chapter 1 NOT READY · Gate 1A 0/18 · Slice Proof NOT PASSED ·
+- Chapter 1 NOT READY · Slice Proof NOT PASSED ·
   strictly-final art 0. Candidate ≠ done; QC ≥75, style blocker,
   makers never self-QC, user look verdict final.
 - PASS: rebuild audit, pipeline skeleton + proof render (480×270 →
@@ -48,7 +51,8 @@ block. Then `studio/CURRENT.md`, then `studio/rebuild-v1/README.md`.
 ## Decisions owed (Decision Space)
 
 1. User look verdict on v3 / pipeline proof → freeze TRUTH.md (DRAFT).
-2. Elyra keyframe verdict (Mue2 candidate packs, `candidates/` ledger).
+2. Elyra concept5 model verdict (concept5 frozen sha256
+   58051871…; concept4/model2 owner-rejected, history).
 3. POCO device proof; Git LFS budget before large binaries.
 
 ## Upload rules (hourly, always go through)
@@ -75,5 +79,14 @@ adapt not copy. Concept/detail proofs: `studio/concepts/` (candidate
 only). Provisional: cast MIX BY ROLE, resolution 640. QC >=75 +
 style >=75 lock, 70-74 usable only, <70 redo. Keep moving without
 user; Needs-you batched genuine locks, ready pics only. Space
-"Eclipsia" (eclipsia-roadmap) hub. Chapter 1 NOT READY, Gate 1A 0/18,
+"Eclipsia" (eclipsia-roadmap) hub. Chapter 1 NOT READY, Slice Proof NOT PASSED,
 final art 0, POCO/playtest NOT RUN.
+
+## Update 14:15 (supersedes conflicts above)
+
+Gate 1A DELETED by owner — Slice Proof is the only gate.
+Elyra concept5 frozen (sha256 58051871…), model must match;
+concept4/model2/petal = superseded history. Quality > tokens/
+caps (guardrails). No 3h report; routine in Space, ping owner
+only when a ready Needs-you pops. Chapter 1 NOT READY, Slice
+Proof NOT PASSED, strictly-final art 0, POCO/playtest NOT RUN.
