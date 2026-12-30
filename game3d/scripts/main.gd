@@ -4,13 +4,16 @@ extends Node3D
 ## camera + display sub-pixel shift, Flexible Toon, inverted-hull outline
 ## #4F2913 (Mobile-safe), FAKE godray quads (labelled fake, not
 ## volumetric), stepped animation helper (12 fps pose/sway).
-## Internal render 480x270 (+2px padding each axis for the display shift,
+## Internal render 640x360 (+2px padding each axis for the display shift,
 ## Robert-K convention) upscaled to 1280x720 window, MSAA off, Nearest.
 ## Models copied from t3ssel8r-test-v3 (house/Elyra/tree/Marmor well).
 ## CLI: --out=/abs/path.png  (omit = interactive, no capture/quit)
+##      --mode=day|dusk|night  --street=/abs/dir (briar placements+GLBs,
+##      reversed-winding hull; omit = demo scene, Elyra hull unchanged)
 
-const INTERNAL := Vector2i(480, 270)
+const INTERNAL := Vector2i(640, 360)  # owner resolution pick (was 480x270)
 const OUTLINE_WIDTH := 0.014
+const STREET_OUTLINE_WIDTH := 0.02
 
 var PAL := {
 	"grass": Color("#72751b"), "grass_dark": Color("#565a14"),
@@ -20,8 +23,12 @@ var PAL := {
 	"cream": Color("#e6d7b4"), "red": Color("#9c4034"),
 }
 var out_path := ""
+var mode := "day"
+var street_dir := ""
+var dn: Node
 var mats := {}
 var hull_mat: ShaderMaterial
+var hull_mat_street: ShaderMaterial # reversed-winding hull, street only
 var world: Node3D
 var rig: Node3D
 var elyra: Node3D
@@ -34,11 +41,17 @@ func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--out="):
 			out_path = arg.trim_prefix("--out=")
+		elif arg.begins_with("--mode="):
+			mode = arg.trim_prefix("--mode=")
+		elif arg.begins_with("--street="):
+			street_dir = arg.trim_prefix("--street=")
 	world = Node3D.new()
 	add_child(world)
 	_build_environment()
 	_build_scene()
-	_build_fake_godrays()
+	if street_dir == "":
+		_build_fake_godrays()
+	_build_lut()
 	# --- low-res SubViewport (the pixel look lives here, not in models)
 	var viewport := SubViewport.new()
 	viewport.size = INTERNAL + Vector2i(2, 2)  # +2 padding for sub-pixel shift
@@ -53,13 +66,17 @@ func _ready() -> void:
 	viewport.world_3d = get_world_3d()
 	rig = Node3D.new()
 	rig.name = "CameraRig"
-	rig.position = Vector3(-0.3, 0.9, 0.3)
-	rig.rotation_degrees = Vector3(-30, 45, 0)  # dimetric 30 (state, never mix)
+	if street_dir != "":
+		rig.position = Vector3(0, 0.9, -0.4)
+		rig.rotation_degrees = Vector3(-30, -135, 0)  # street front (houses +z)
+	else:
+		rig.position = Vector3(-0.3, 0.9, 0.3)
+		rig.rotation_degrees = Vector3(-30, 45, 0)  # dimetric 30 (state, never mix)
 	viewport.add_child(rig)
 	var cam := Camera3D.new()
 	cam.set_script(load("res://scripts/rendering/camera_3d_texel_snapped.gd"))
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
-	cam.size = 10.5
+	cam.size = 5.2 if street_dir != "" else 10.5
 	cam.position = Vector3(0, 0, 40)
 	cam.far = 120.0
 	cam.current = true
@@ -90,25 +107,36 @@ func _ready() -> void:
 func mat(color_name: String, outline := false) -> Material:
 	return mat_color(PAL[color_name], outline)
 
-func mat_color(color: Color, outline := false) -> Material:
-	var key := color.to_html() + ("_o" if outline else "")
+func mat_color(color: Color, outline := false, reversed_winding := false, boost := 1.0) -> Material:
+	var key := color.to_html() + ("_o" if outline else "") + ("_r" if reversed_winding else "") + "_b" + str(boost)
 	if mats.has(key):
 		return mats[key]
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/flexible_toon.gdshader")
 	m.set_shader_parameter("albedo", color)
+	m.set_shader_parameter("albedo_boost", boost)
 	m.set_shader_parameter("cuts", 3)
 	m.set_shader_parameter("wrap", 0.0)
 	m.set_shader_parameter("steepness", 1.0)
 	m.set_shader_parameter("use_specular", false)
 	m.set_shader_parameter("use_rim", false)
 	if outline:
-		if hull_mat == null:
-			hull_mat = ShaderMaterial.new()
-			hull_mat.shader = load("res://shaders/inverted_hull_outline.gdshader")
-			hull_mat.set_shader_parameter("outline_width", OUTLINE_WIDTH)
-			hull_mat.set_shader_parameter("outline_color", Color("#4f2913"))
-		m.next_pass = hull_mat
+		if reversed_winding:
+			# Briar street GLBs: reversed triangle winding, hull culls back.
+			if hull_mat_street == null:
+				hull_mat_street = ShaderMaterial.new()
+				hull_mat_street.shader = load("res://shaders/inverted_hull_outline_rev.gdshader")
+				hull_mat_street.set_shader_parameter("outline_width", STREET_OUTLINE_WIDTH)
+				hull_mat_street.set_shader_parameter("outline_color", Color("#4f2913"))
+			m.next_pass = hull_mat_street
+		else:
+			# Character/Elyra + demo GLBs: original cull_front hull, unchanged.
+			if hull_mat == null:
+				hull_mat = ShaderMaterial.new()
+				hull_mat.shader = load("res://shaders/inverted_hull_outline.gdshader")
+				hull_mat.set_shader_parameter("outline_width", OUTLINE_WIDTH)
+				hull_mat.set_shader_parameter("outline_color", Color("#4f2913"))
+			m.next_pass = hull_mat
 	mats[key] = m
 	return m
 
@@ -149,27 +177,29 @@ func add_box(parent: Node3D, pos: Vector3, size: Vector3, color_name: String,
 	return mi
 
 func _build_environment() -> void:
+	dn = load("res://scripts/rendering/env_daynight.gd").new()
+	add_child(dn)
+	if street_dir == "":
+		dn.noon_yaw = 55.0  # demo rig yaw 45: camera-side equivalent of -125
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
-	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color("#5d7484")
-	sky_mat.sky_horizon_color = Color("#b6bfa4")
-	sky_mat.ground_bottom_color = Color("#4c5638")
-	sky_mat.ground_horizon_color = Color("#8a9474")
-	sky_mat.sun_curve = 0.00001
+	var sky_mat := ShaderMaterial.new()
+	sky_mat.shader = load("res://shaders/sky_daynight.gdshader")
 	var sky := Sky.new()
 	sky.sky_material = sky_mat
+	dn.sky_material = sky_mat
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.58, 0.596, 0.682)
 	env.ambient_light_energy = 0.62
-	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	env.fog_enabled = true
 	env.fog_light_color = Color("#a8b394")
 	env.fog_density = 0.0035
 	we.environment = env
 	add_child(we)
+	dn.world_env = we
 	var sun := DirectionalLight3D.new()
 	sun.name = "Sun"
 	sun.set_script(load("res://scripts/sun.gd"))
@@ -181,9 +211,9 @@ func _build_environment() -> void:
 	sun.directional_shadow_max_distance = 50.0
 	sun.shadow_bias = 0.1
 	sun.shadow_normal_bias = 0.25
-	sun.position = Vector3(11, 17, 5)
+	sun.position = Vector3(-11, 17, -5) if street_dir != "" else Vector3(11, 17, 5)
 	add_child(sun)
-	sun.look_at(Vector3(0, 0, -1), Vector3.UP)
+	dn.sun = sun  # rotation/energy/colour driven by set_day_factor in _build_lut
 
 func _build_fake_godrays() -> void:
 	# FAKE godrays: additive quads, not volumetric. Labelled fake.
@@ -207,7 +237,7 @@ func _build_fake_godrays() -> void:
 	add_child(rays)
 	rays.set("sun", get_node("Sun"))
 
-func load_glb(path: String, pos: Vector3, sc: float, rot_y := 0.0) -> Node3D:
+func load_glb(path: String, pos: Vector3, sc: float, rot_y := 0.0, parent: Node3D = null, reversed_winding := false) -> Node3D:
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
 	if doc.append_from_file(path, state) != OK:
@@ -217,13 +247,16 @@ func load_glb(path: String, pos: Vector3, sc: float, rot_y := 0.0) -> Node3D:
 	node.position = pos
 	node.scale = Vector3.ONE * sc
 	node.rotation.y = rot_y
-	world.add_child(node)
+	(parent if parent != null else world).add_child(node)
 	var stack: Array = [node]
 	while not stack.is_empty():
 		var n: Node = stack.pop_back()
 		stack.append_array(n.get_children())
 		if n is MeshInstance3D:
 			var mi := n as MeshInstance3D
+			if "COL" in mi.name or "_LOD1" in mi.name or "LODmid" in mi.name:
+				mi.visible = false  # collision/LOD proxy: never double-draw over hero
+				continue
 			if mi.name.begins_with("canopy"):
 				sway_nodes.append(mi)
 			for i in range(mi.mesh.get_surface_count()):
@@ -232,10 +265,24 @@ func load_glb(path: String, pos: Vector3, sc: float, rot_y := 0.0) -> Node3D:
 					m = mi.mesh.surface_get_material(i)
 				if m is StandardMaterial3D:
 					mi.set_surface_override_material(i,
-						mat_color((m as StandardMaterial3D).albedo_color, true))
+						mat_color((m as StandardMaterial3D).albedo_color, true, reversed_winding))
 	return node
 
 func _build_scene() -> void:
+	if street_dir != "":
+		# Briar street candidate from placements (GLBs stay in candidates/,
+		# gitignored large files; no copies into game3d). Reversed winding.
+		var street := Node3D.new()
+		street.name = "StreetStatic"
+		world.add_child(street)
+		var f := FileAccess.open(street_dir + "/scene_placements.json", FileAccess.READ)
+		var placements: Array = JSON.parse_string(f.get_as_text())
+		for pl in placements:
+			load_glb(street_dir + "/" + pl["item"] + ".glb",
+				Vector3(pl["x"], 0, pl["z"]), float(pl["scale"]), float(pl["ry"]),
+				street, true)
+		print("STREET placements=", placements.size(), " dir=", street_dir)
+		return
 	add_box(world, Vector3(0, -0.26, 0), Vector3(60, 0.5, 60), "grass")
 	add_box(world, Vector3(0, 0.7, -13), Vector3(40, 1.4, 7), "grass_dark")
 	for i in range(22):  # dirt path
@@ -297,5 +344,30 @@ func _capture() -> void:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
+	# Draws: median of settled frames (shadow pass included; Xvfb, NOT POCO).
+	var draws: Array = []
+	var prims: Array = []
+	for i in range(10):
+		await RenderingServer.frame_post_draw
+		draws.append(int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
+		prims.append(int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)))
+	draws.sort(); prims.sort()
+	print("METRICS mode=", mode, " street=", int(street_dir != ""),
+		" draws_median=", draws[5], " draws_max=", draws[-1],
+		" prims_median=", prims[5],
+		" nodes=", int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)))
+	# Root capture so daynight LUT (CanvasLayer) is in the still; downscale 640.
 	var img := get_viewport().get_texture().get_image()
+	img.resize(INTERNAL.x, INTERNAL.y, Image.INTERPOLATE_NEAREST)
 	print("STILL size=", img.get_size(), " err=", img.save_png(out_path), " out=", out_path)
+
+func _build_lut() -> void:
+	var layer := CanvasLayer.new(); layer.layer = 5
+	var rect := ColorRect.new()
+	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var lut := ShaderMaterial.new()
+	lut.shader = load("res://shaders/daynight_lut.gdshader")
+	rect.material = lut
+	layer.add_child(rect); add_child(layer)
+	dn.lut_material = lut
+	dn.set_day_factor({"day": 1.0, "dusk": 0.5, "night": 0.0}[mode])

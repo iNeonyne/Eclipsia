@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bc7ulrfxt8mc7"
+path="res://.godot/imported/signpost.dialogue-2e384be8bbbff87f05e1c3a4dd3e952c.tres"
+
+[deps]
+
+source_file="res://signpost.dialogue"
+dest_files=["res://.godot/imported/signpost.dialogue-2e384be8bbbff87f05e1c3a4dd3e952c.tres"]
+
+[params]
+
+defaults=true

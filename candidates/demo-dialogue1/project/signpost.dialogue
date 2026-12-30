@@ -1,0 +1,12 @@
+~ start
+do GameState.visits += 1
+if GameState.read_sign:
+	Signpost: The carved names are familiar now. Briarford, west. The ford, east.
+else:
+	Signpost: Weathered carvings point two ways: Briarford to the west, the ford to the east.
+- Read the smaller carving underneath
+	Signpost: "Traveller, the river remembers every crossing." Someone added a tiny flower.
+	do GameState.read_sign = true
+- Step back
+	Signpost: The sign creaks in the wind and says nothing more.
+=> END

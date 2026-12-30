@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode cull_disabled; // briar street GLBs have reversed winding: cull_back hid lit faces under hull
 
 //render_mode ambient_light_disabled;
 
@@ -10,6 +11,7 @@ uniform sampler2D albedo_texture : source_color;
 // colour array get COLOR = white, so this is a no-op for them. Turn off only
 // for a mesh whose vertex colours are data (masks/weights), not colour.
 uniform bool use_vertex_color = true;
+uniform float albedo_boost = 1.0; // street day exposure (vertex browns vs standard mats)
 uniform bool clamp_diffuse_to_max = false;
 
 uniform int cuts : hint_range(1, 8) = 3;
@@ -48,7 +50,7 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = albedo.rgb * texture(albedo_texture, UV).rgb;
+	ALBEDO = albedo.rgb * texture(albedo_texture, UV).rgb * albedo_boost;
 	if (use_vertex_color) {
 		ALBEDO *= vcolor.rgb;
 	}
@@ -78,7 +80,7 @@ void light() {
 	}
 	
 	// Apply diffuse result to different styles.
-	vec3 diffuse = ALBEDO.rgb * LIGHT_COLOR / PI;
+	vec3 diffuse = ALBEDO.rgb * LIGHT_COLOR; // no /PI: that made day street ~3x too dark (washed brown)
 	if (use_ramp) {
 		diffuse *= texture(ramp, vec2(diffuse_stepped * (1.0f - border), 0.0f)).rgb;
 	} else {
