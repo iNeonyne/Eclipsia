@@ -1,4 +1,38 @@
-# CURRENT — 2026-12-30 ~12:18 +03 (Asia/Damascus)
+# CURRENT — 2026-12-30 ~13:18 +03 (Asia/Damascus)
+
+Hourly upload 13:18 stale-audit: no new repo code since 12:18
+(`730093e4`) except the docs/concepts in this upload; skills mirror
+verified exact (28 skills, diff clean), workflow copy verified
+identical to local `.github/workflows/` copy (unstaged, token scope).
+Candidate GLBs held local/gitignored (user 12:11, LFS budget exceeded
+403 verified 12:09) — QC-pass packs only later, never plain-git.
+
+User verdicts since 12:18 (Space, ~12:20-12:44): look "Still wrong —
+do not freeze, rethink the look" (include higher-quality pics);
+Elyra "Not Elyra yet — rethink before any set work"; game lacks
+details — raise detail density (micro-props/trim/material variation/
+storytelling clutter, all 5 layers) without noise/cramped; big maps
+neither empty nor cramped, natural (idea, suggestion only).
+Concept art BEFORE character/mob models (12:32): user picks concept
+in Space Needs-you, model must match concept. Elyra inspiration sheet
+(12:44, held local `~/workspace/your_files/elyra-concept/owner-inspiration.png`,
+not in public repo): adapt white bob/crimson eyes/purple scarf/
+black-purple palette/flame cape/thigh boots/gems, not 1:1; adult
+proportions + broken segmented gold halo + petal skirt kept.
+New concept/detail proofs in `studio/concepts/` (candidate only).
+Provisional picks to unblock: cast MIX BY ROLE, Elyra new from owner
+reference, resolution 640. QC bar Muse-controlled: PASS >=75 +
+style >=75 lock, 70-74 usable integration/device only, <70 redo,
+maker never self-QC, user verdict final. Autonomy: keep moving
+without user, Needs-you batched genuine locks, ready pics only, no
+placeholders; anti-sprawl: lanes serve slice/decisions only.
+Space "Eclipsia" (slug eclipsia-roadmap) is hub, hourly refresh.
+
+Chapter 1 NOT READY · Gate 1A 0/18 · Slice Proof NOT PASSED ·
+strictly-final art 0 · POCO/playtest NOT RUN · TRUTH unfrozen.
+
+---
+## Previous (12:18)
 
 Hourly upload 12:18: no new repo work since the 12:12 lean upload
 (`d54427a1`) other than this stale-audit/handoff refresh; skills mirror

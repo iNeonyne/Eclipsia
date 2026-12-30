@@ -1,4 +1,4 @@
-# Eclipsia — TRUTH DRAFT (2026-12-30 ~12:18 +03, Mue Studio rebuild v1)
+# Eclipsia — TRUTH DRAFT (2026-12-30 ~13:18 +03, Mue Studio rebuild v1)
 
 **DRAFT — not frozen/adopted without the user look verdict.**
 
@@ -99,3 +99,15 @@ never plain-git large candidate GLBs. Never stage
 `.github/workflows/**` (push token lacks workflow scope; mirror copy
 lives at `studio/github-workflows/`). At 10M tokens left: stop
 everything, upload everything, then report.
+
+## Update 2026-12-30 13:18 (user verdicts 12:20-12:44, still DRAFT/unfrozen)
+
+Look: still wrong, do not freeze, rethink with higher-quality pics.
+Elyra: not yet, rethink before set work. Detail: lacks details —
+raise density (textures/trim/props/ground/light-life) without
+noise/cramped; big maps neither empty nor cramped, natural.
+Concept art before character/mob models; user picks in Space
+Needs-you; model must match concept. Elyra inspiration adapted not
+copied (see CURRENT.md). Provisional picks: cast MIX BY ROLE,
+resolution 640. QC PASS >=75 + style >=75 lock; 70-74 usable
+integration/device only; <70 redo; maker never self-QC.

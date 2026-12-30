@@ -1,4 +1,4 @@
-> **REBUILD v1 (2026-12-30 ~12:01 +03): read `studio/TRUTH.md` (DRAFT,
+> **REBUILD v1 (updated 2026-12-30 ~13:18 +03): read `studio/TRUTH.md` (DRAFT,
 > not frozen without user verdict; Blazium 0.9.149 4.8-based), then
 > `studio/HANDOFF-NEW-MUSE.md`, then `studio/CURRENT.md`.** User kept
 > the story only and revoked old locks; iso Cainos / top-down / HD-2D /
@@ -8,7 +8,7 @@
 > orchestrator/code/pipeline, Mue2 art/environment incl. Elyra
 > (Ch1 candidates in `candidates/` + ledger, candidate only), Mue3
 > research/QC/acquisition (`studio/m3/`); max parallel, none idle,
-> hourly GitHub upload. Everything below the next banner is history.
+> hourly GitHub upload. User 12:20-12:44: look still wrong/do not freeze, Elyra not yet, raise detail density, concept art before models. Everything below the next banner is history.
 
 > **SUPERSEDED HISTORY — NEW MUSE START HERE (2026-12-29 23:50, iso lock revoked 2026-12-30, do not follow):** read `studio/HANDOFF-NEW-MUSE.md` then `studio/WORKFLOW-2026-12-29.md` then `studio/CURRENT.md`. Final game 2D Cainos-style isometric 2:1 (ISO LOCK 2026-12-30, day/night+static lights, `studio/evidence/iso-lock-2026-12-30/`), Blazium; top-down/Unity/3D/HD-2D below is history where it conflicts. Chapter 1 NOT READY, Gate 1A 0/18.
 

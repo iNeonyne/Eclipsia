@@ -1,4 +1,4 @@
-# HANDOFF — new Muse start here (2026-12-30 ~12:18 +03, rebuild v1)
+# HANDOFF — new Muse start here (2026-12-30 ~13:18 +03, rebuild v1)
 
 Read `studio/TRUTH.md` first (DRAFT — not frozen without user verdict;
 Blazium 0.9.149, 4.8-based, confirmed) — it replaces every older truth/handoff
@@ -63,3 +63,17 @@ never plain-git large candidate GLBs. Verify staged exclusions, push,
 verify remote SHA.
 No APK/release without explicit approval. Hard rule: at 10M tokens
 left, stop everything and upload everything.
+
+## Update 13:18 (supersedes conflicts below)
+
+User Space verdicts ~12:20-12:44: look still wrong — do not freeze
+TRUTH, rethink look with higher-quality pics; Elyra not yet — rethink
+before set work; raise detail density without noise/cramped; concept
+art before any character/mob model, user picks in Space, model must
+match concept; Elyra inspiration sheet held local (see CURRENT.md),
+adapt not copy. Concept/detail proofs: `studio/concepts/` (candidate
+only). Provisional: cast MIX BY ROLE, resolution 640. QC >=75 +
+style >=75 lock, 70-74 usable only, <70 redo. Keep moving without
+user; Needs-you batched genuine locks, ready pics only. Space
+"Eclipsia" (eclipsia-roadmap) hub. Chapter 1 NOT READY, Gate 1A 0/18,
+final art 0, POCO/playtest NOT RUN.
