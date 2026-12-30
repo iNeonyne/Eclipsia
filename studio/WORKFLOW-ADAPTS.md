@@ -110,3 +110,66 @@ Smallest fix (Space edit, not done here — needs builder pass):
 
 Until then: hourly refresh re-reads immediately before writing and
 never writes decision answers/ideas fields.
+
+## 5. Temporal proof (owner adopted 2026-12-30 16:11)
+
+Source: video check `~/workspace/your_files/video-fM-HKRK9nJE/README.md`
+("Agentic Coding, but I Respect Your Time", A Sologamedev) — adopted
+gap, rewritten in own words. A single 640 still cannot catch flicker,
+z-fighting, popping, or broken motion; anything that moves or
+shimmers over time needs time-based evidence.
+
+Required for: animation (walk/attack/cape/halo springs), shaders
+(water, grass wind, lamp pools/godrays, day/night transitions),
+weather, camera movement, LOD swaps, and the Slice Proof gate.
+Static-only candidates keep the single in-engine 640 still.
+
+Contract:
+- Capture in-engine at 640×360 (owner engine-look rule: non-engine
+  proofs are not shown), fixed camera/seed/light unless the motion
+  under test is the camera/transition itself — then state the path.
+- Minimum: 1 second sequence — 30 frames at 30 fps (or the clip's
+  full loop if shorter/longer; state fps + frame count). Deliver a
+  playable clip (GIF/MP4/WebP) **plus** a contact sheet (≥6 frames)
+  so it can be judged without playing video, plus first/last stills.
+- Deterministic where possible: drive shader/animation time from a
+  stepped clock, not wall time, so re-runs are comparable and
+  frame-diff numbers mean something.
+- Report frame-diff evidence: consecutive-frame differing-pixel %
+  (mean/max) via odiff/golden_compare. Motion regions should change;
+  supposedly-static regions changing = flicker/z-fight suspect —
+  name it, don't average it away. Diff% is evidence, never a
+  quality score (VISUAL-REGRESSION.md contract still applies).
+- Reviewer watches/steps the sequence, not just the contact sheet,
+  and states PASS/FAIL/NOT RUN for: flicker, z-fighting, popping/
+  LOD swap, loop seam, motion readability at 640.
+- POCO temporal proof (real FPS/thermal) stays NOT RUN until device;
+  Xvfb/llvmpipe sequence proves look/motion only, never performance.
+
+## 6. Stuck-loop breaker (owner adopted 2026-12-30 16:11)
+
+Same source as §5. Adversarial fix loops (maker → reviewers → fix)
+are capped: **max 3 rounds**. A round = one fix pass + independent
+re-QC of the changed axes. Track round count + score per round in
+the lane report; scores are the independent reviewers', never the
+maker's, and never inflated to reach a target (e.g. 90/100).
+
+Breaker triggers — stop fixing, do not start another identical round:
+- Same defect survives 2 rounds, **or**
+- Round-over-round score gain is ≤2 points (no-progress), **or**
+- 3 rounds complete without reaching the bar.
+
+On trigger, in order:
+1. Fresh agent root-causes (method/tool/skill gap, wrong approach,
+   bad reference) — not the maker defending the current approach.
+2. Change approach (different technique/tool/reference/style) or
+   escalate to owner with: scores per round, surviving defects,
+   root-cause finding, options + cost. Owner verdict final.
+3. Park the candidate as a variant; never delete, never keep
+   looping silently, never report the target score as reached.
+
+This tightens, not replaces, the independent-QC fix loop (max 2
+identical redo cycles, then escalate): a 3rd round is allowed only
+with a changed approach or measured score gain. Quality > tokens
+still stands — the breaker stops *no-progress* spend, not quality
+work that is measurably improving.

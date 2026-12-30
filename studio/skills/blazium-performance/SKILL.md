@@ -94,3 +94,15 @@ Do not treat a single screenshot as proof.
 
 - `blazium-autowork` — soak
 - `blazium-mcp` — tool discovery
+
+## Mobile addendum (2026-12-30 sweep, adapted technique)
+- Mobile renderer has no auto-instancing: shared material ≠ batched;
+  merge/MultiMesh explicitly (draw-call lane precedent 1,539–1,933).
+- Shader/pipeline warmup: draw every material/mesh/particle once
+  behind loading screen, in camera frustum, or first-use hitches.
+- Thermal soak: 30 min heaviest area on POCO, gate on minutes 20–30,
+  log thermal state; short FPS burst ≠ proof.
+- Quality tier for weak devices: scaling_3d_scale ~0.7, shadows/glow
+  off, MSAA off, particles halved — quality-first, tier is fallback.
+- Overdraw/transparent layers + shadow casters are usual GPU cost;
+  cut those before cutting visible detail. ASTC textures Android.

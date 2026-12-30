@@ -1,4 +1,31 @@
-# CURRENT — 2026-12-30 ~15:18 +03 (Asia/Damascus)
+# CURRENT — 2026-12-30 ~16:18 +03 (Asia/Damascus)
+
+Hourly upload 16:18: skills mirror 37 -> 43 exact (diff clean vs
+`~/workspace/custom-skills/`): new chibi-character, cloth-cape,
+colour-palette-pixel, mazat-morphora, mesh-editor-env,
+multi-agent-orchestration; updated blazium-animation,
+blazium-performance, blazium-shaders, independent-qc. Workflow copy
+verified identical to local `.github/workflows/` copy (unstaged,
+token scope). Included: game3d environment day/night + toon/sky/
+water/grass/lamp/godray shaders and env_daynight script (candidate,
+in-engine proof owed), lefthook.yml, studio/tools/pack_manifest,
+workflow-adapts/visual-regression/agents-lean updates.
+Owner direction since 15:18 (supersedes conflicts): do NOT use
+Blender (very slow) — Marmor route for models, Blender/HairMesh/MCP
+history only unless owner reverses (15:25, supersedes 14:37 Blender
+allowance); character making is Mue1 only (15:27); do not start
+making characters until a good style is found (15:30); token budget
+removed and lane limit removed (15:35/15:47; quality priority, 10M
+hard stop+upload rule still stands); goal is engine look — show only
+in-engine 640 proofs, no non-engine proofs (15:48); always use map
+planner layouts for settlements (15:49). Candidate GLBs held local
+(LFS budget exceeded — QC-pass packs only later, never plain-git);
+candidate != done. Chapter 1 NOT READY, Slice Proof NOT PASSED,
+strictly-final art 0, POCO/playtest NOT RUN, TRUTH unfrozen.
+
+---
+
+## Previous (15:18)
 
 Hourly upload 15:18: skills mirror updated 28 -> 37 exact
 (diff clean vs `~/workspace/custom-skills/`): new

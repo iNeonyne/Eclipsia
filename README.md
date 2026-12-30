@@ -25,7 +25,7 @@ strictly-final art 0.** Device/FPS/touch/playtest NOT RUN yet.
   style blocker so far — not final/done)
 - `studio/` — TRUTH (DRAFT, not frozen), handoff, rebuild lanes,
   `m3/` Mue3 specs/validators/evidence, research, `skills/`
-  mirror (37 operative skills), workflow copy
+  mirror (43 operative skills), workflow copy
 - Pre-rebuild iso/Unity/art/studio material: GitHub history before
   the rebuild commit + local recoverable archive (see handoff);
   history only, not active direction. Unity excluded from uploads.

@@ -62,6 +62,13 @@ character/mob model; owner picks concept, model must match.
   big maps neither empty nor cramped.
 - Quality > tokens: caps are guardrails, not walls; exceed with
   coordinator approval when quality needs it. No aimless loops.
+- Temporal proof (owner 2026-12-30): moving surfaces (animation,
+  water/grass/lamp shaders, day/night, camera, LOD, Slice Proof)
+  need in-engine 640 sequence ≥30 frames/1 s + clip + contact
+  sheet, not one still (WORKFLOW-ADAPTS §5). Stuck-loop breaker
+  (§6): fix loops max 3 rounds; same defect 2 rounds or ≤2-pt
+  gain = stop, fresh root-cause / change approach / owner call.
+  Never inflate scores to hit a target.
 
 ## Roles (max parallel, none idle, disjoint write scopes)
 

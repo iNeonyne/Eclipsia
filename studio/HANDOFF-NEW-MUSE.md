@@ -15,7 +15,7 @@ block. Then `studio/CURRENT.md`, then `studio/rebuild-v1/README.md`.
   75-76.7 not corroborated; castidle/briarquest + daynight1 defects,
   fixes running Mue2-side).
 - `studio/m3/` — Mue3 specs/validators/evidence + trial designs.
-- `studio/skills/` — mirror of the 37 operative custom skills (updated 15:18; Blender allowed for Elyra head/face, models judged at 640 pixel pipeline, palette 64)
+- `studio/skills/` — mirror of the 43 operative custom skills (updated 16:18; NO Blender — very slow, Marmor route, history only unless owner reverses; character making Mue1 only and paused until good style found; token budget + lane limit removed, 10M hard stop stands; engine look only, in-engine 640 proofs only; map planner layouts always for settlements; palette 64)
   (source of truth on the studio machine: `~/workspace/custom-skills/`).
 - `studio/rebuild-v1/` — rebuild audit/pipeline/research/code/GitHub
   lanes + cleanup manifest. `studio/research/` — 3D-pixel research,

@@ -204,3 +204,27 @@ cost/cooldown/tags, unlock beat), never Ch.1 scope creep.
 
 QC also checks: vignettes/landmarks/loops walked at game size, story beats change play with visible consequences, core vs peripheral separation, authored-quest reason/prerequisite/reward, hit-formula tiers + tween rest values, shape-language greyscale read. Unmeasured axis caps score <90; makers never self-QC.
 
+
+## Temporal proof + stuck-loop breaker (owner adopted 2026-12-30)
+
+**Temporal axis:** any candidate with motion/shimmer (animation,
+cape/halo springs, water, grass wind, lamp/godray, day/night
+transition, camera move, LOD swap, Slice Proof) is QC'd on an
+in-engine 640×360 sequence (≥30 frames / 1 s, clip + contact sheet
+≥6 frames + first/last stills), not a single still. QC report adds
+a temporal verdict PASS/FAIL/NOT RUN covering flicker, z-fighting,
+popping/LOD swap, loop seam (last-vs-first frame diff), and motion
+readability at 640, with consecutive-frame diff% mean/max quoted.
+Static-region frame-to-frame change = flicker finding. No sequence
+supplied for a moving candidate = temporal axis NOT RUN, which caps
+the verdict like any unmeasured axis. Xvfb sequence ≠ POCO perf.
+
+**Stuck-loop breaker:** fix/re-QC loops max 3 rounds, round count +
+independent score per round tracked in the report. Stop and escalate
+(fresh-agent root-cause → changed approach or owner decision) when
+the same defect survives 2 rounds, score gain ≤2 points round-over-
+round, or 3 rounds pass without reaching the bar. A 3rd round needs
+a changed approach or measured gain — never a third identical redo,
+never score inflation toward a target (90/100 or any other).
+Full contract: `studio/WORKFLOW-ADAPTS.md` §5–§6,
+`studio/VISUAL-REGRESSION.md` temporal section.

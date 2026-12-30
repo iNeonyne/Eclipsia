@@ -1,0 +1,20 @@
+# Eclipsia git hooks (Lefthook, MIT — evilmartians/lefthook).
+# Install once per clone:  lefthook install
+# Guardrail, not a security boundary: --no-verify / LEFTHOOK=0 bypass
+# locally, so the hourly upload job must run upload_gate.py itself too.
+# Blocks: candidate GLBs / LFS types (LFS budget exceeded), raw store
+# art, secrets, .github/workflows/**, manifest drift. See
+# studio/tools/pack_manifest/PLAN.md (delivered alongside this file).
+
+pre-commit:
+  jobs:
+    - name: upload-gate
+      run: python3 studio/tools/pack_manifest/upload_gate.py {staged_files}
+
+pre-push:
+  jobs:
+    - name: upload-gate-push
+      # Files in commits not yet on the push remote; falls back to the
+      # last commit when no upstream is configured yet.
+      files: git diff --name-only @{push}..HEAD 2>/dev/null || git diff --name-only HEAD~1..HEAD
+      run: python3 studio/tools/pack_manifest/upload_gate.py {files}

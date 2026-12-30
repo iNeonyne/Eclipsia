@@ -74,3 +74,10 @@ JustAMCP: `create_shader` / `edit_shader`, then `assign_shader_material` and
 - `blazium-environment` — post-fx
 - `blazium-3d` — materials on MeshInstance3D
 - `blazium-autowork` — material asserts
+
+## Temporal proof (Eclipsia, owner 2026-12-30)
+Moving/shimmering work is proved with an in-engine 640×360 sequence
+(≥30 frames/1 s, clip + contact sheet), not one still — flicker,
+z-fighting, popping and loop seams are invisible in a still.
+Contract: `studio/WORKFLOW-ADAPTS.md` §5; fix loops capped by the
+stuck-loop breaker §6 (max 3 rounds, no-progress = stop/escalate).

@@ -52,3 +52,23 @@ python3 studio/tools/visual_regression/golden_compare.py \
 - Real Elyra model2 640×360 day proof vs itself `PASS diff_pct=0.0000%`,
   vs magenta-block mutation `FAIL diff_pct=6.2500%`. (Proof image only;
   model2 itself is owner-rejected — regression evidence ≠ approval.)
+
+## Temporal regression (owner adopted 2026-12-30 16:11)
+
+Stills regression cannot see flicker/z-fighting/popping. For moving
+surfaces (animation, water/grass/lamp shaders, day/night, camera,
+LOD swap, Slice Proof) the proof is a sequence, per
+WORKFLOW-ADAPTS.md §5: in-engine 640×360, ≥30 frames / 1 s, clip +
+contact sheet (≥6 frames) + first/last stills, deterministic stepped
+time where possible.
+
+- Compare consecutive frames with the same compare tool: report
+  mean/max differing-pixel % across the sequence. Expected-motion
+  regions changing is normal; static regions changing frame-to-frame
+  is a flicker/z-fight finding, reported as its own axis
+  PASS/FAIL/NOT RUN — never hidden inside a mean.
+- Baseline sequences follow the same rule as baseline stills:
+  owner-approved only, no auto-update, re-baselining is a recorded
+  deliberate act.
+- Loop seam check: last frame vs first frame diff stated for looping
+  animation/shaders.
