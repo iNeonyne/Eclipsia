@@ -1,0 +1,61 @@
+name: Studio workflow validation
+
+on:
+  pull_request:
+    paths:
+      - "AGENTS.md"
+      - "MIRROR.md"
+      - "README.md"
+      - "studio/**"
+      - "workflows/**"
+      - "tools/studio/**"
+      - ".agents/skills/**"
+      - ".github/workflows/studio-workflow.yml"
+  push:
+    paths:
+      - "AGENTS.md"
+      - "MIRROR.md"
+      - "README.md"
+      - "studio/**"
+      - "workflows/**"
+      - "tools/studio/**"
+      - ".agents/skills/**"
+      - ".github/workflows/studio-workflow.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            AGENTS.md
+            MIRROR.md
+            README.md
+            studio
+            workflows
+            tools/studio
+            .agents
+            .github/workflows
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile studio scripts
+        run: python -m compileall -q tools/studio
+      - name: Validate studio workflow (counts, ROUTER regen, superseded wording, ticket schema, links, finder golden/negative routing)
+        run: python tools/studio/validate_studio.py
+      - name: Test ticket generator and finder
+        run: python -m unittest discover -s tools/studio/tests -v
+      - name: Finder golden tests
+        run: python workflows/test_find_playbook.py
+      - name: Finder smoke (golden + fence queries, text only)
+        run: |
+          python workflows/find_playbook.py "fix save corruption"
+          python workflows/find_playbook.py "make HD-2D character sprite"
+          python workflows/find_playbook.py "localization"
+          python workflows/find_playbook.py "pixel snapper"
