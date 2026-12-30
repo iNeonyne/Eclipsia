@@ -1,5 +1,17 @@
 # Eclipsia — Handoff for a New Muse (swap-ready)
 
+> **UPDATE 2026-12-30 03:25–04:18 Asia/Damascus (hourly upload stale-audit):**
+> Iso house base = old QC74 style-first house, candidate not final (user
+> 03:25). Art method: always use image generation for art; scripts only
+> cleanup/palette/QC/proof/integration, not procedural/handmade art (user
+> 03:26). New candidate work in tree: `arena-blazium/iso_candidate/`
+> Briarford iso slice assets/code/tests (Elyra idle dirs, houses/inn/
+> terrace, trees, props, terrain/autotile/height, arc crystals) — candidate
+> only, user look verdict + device/FPS/touch/playtest NOT RUN.
+> `studio/evidence/release-readiness-2026-12-30/` + `google-play-release`
+> skill mirrored; laigter skill updated. Chapter 1 NOT READY, Gate 1A 0/18,
+> strictly-final art 0, nothing 100% done. QC ≥75 move on (03:18).
+
 > **LATEST LOCKS 2026-12-30 02:42–03:18 Asia/Damascus (user — win on
 > conflict; stale-info-audit banner added at hourly upload):** **ISO LOCK**
 > isometric 2:1, Cainos style adapted iso, remake all world art, day/night

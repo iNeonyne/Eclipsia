@@ -94,3 +94,18 @@ M2 3D meshes = candidate variants, not placed as 3D buildings;
 evidence + user re-decides; isometric/grey-no-texture Chapter 1
 superseded by pretty 2D environment. Nothing deleted by this
 roadmap.
+
+## Release after Chapter 1 (2026-12-30, user ask)
+
+Plan/proof only, no publish/spend/account action. Full plan:
+`studio/evidence/release-readiness-2026-12-30/RELEASE-AFTER-CH1.md`.
+Phases R0 AAB/signing proof -> R1 Gate 1A device/save/privacy ->
+R2 Play account ($25; personal 12x14 closed test / org D-U-N-S) ->
+R3 internal track -> R4 closed beta + listing/IARC/Data safety ->
+R5 open beta/soft launch staged -> R6 launch -> R7 live updates
+(Play Asset Delivery, self-updater out of Play build). Blazium
+0.9.149 meets API 36 + 16 KB engine-side; presets still APK/no
+Gradle/no release keystore = first release task. Skill added:
+google-play-release (118 custom). Decisions owed: account type,
+package ID, keystore backups, monetization, cloud save, analytics,
+launch languages, support/privacy host, testers, launch scope.

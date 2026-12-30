@@ -71,3 +71,35 @@ Device FPS/touch NOT RUN until POCO proof.
 - Mirrored sprites: flip normal-map R channel for mirrored directions.
 - Invert-Y: verify Godot/Blazium normal Y on proof sprite before batch.
 - Normal maps on Node2D sprites (houses/cast), not TileMap terrain tiles.
+
+## Shadows (iso, added 2026-12-30, proof `your_files/shadow-help/`)
+Three fake layers, no shadow pass; real occluders are the exception.
+1. Contact: shared ~2.6:1 ellipse under footprint, `#38170D` ~25% day,
+   scaled per footprint, child sprite `show_behind_parent`, Y-sort by
+   footprint anchor. Everything grounded; no contact = floating = FAIL.
+2. Baked NW cast: footprint diamond extruded NW iso axis, length
+   ~0.34× sprite height, `#39160A` ~32%, far end faded. Separate layer,
+   never baked into diffuse (cycle/weather fade it). Script-generated
+   from alpha/footprint (`make_shadow_proof.py`); regenerate on diffuse
+   or footprint change. Footprint = bottom-band width (trunk/feet/walls,
+   never canopy/sprite width). Alpha BAKED in mask PNG; `modulate.a`
+   relative factor day=1.0 — never re-multiply absolute alpha. Positions
+   from manifest offsets from anchor. Direction stays NW (SE plane lock): dawn/dusk
+   lengthen 0.50–0.55× + lighter/warmer, night fade ~13%, rain ~15%
+   softer/wider, snow blue-grey `#4A4E63` ~20% crisp (snow ground only).
+3. Night lamp wedge: soft dark wedge from actor/prop away from nearest
+   lamp inside fake pool; houses keep contact+AO. Zero extra lights.
+- AO: Laigter `_o` map = sprite-internal AO (eaves/door/timber); script
+  AO strip hugging base on ground; tile-edge AO baked at map paint
+  (autotile bitmask). Normal relight is not a shadow; don't double-shade.
+- Reject: skew-silhouette cast for houses/cast (reads as 2nd sprite,
+  per-frame), DirectionalLight2D sun shadows (infinitely long, fights
+  NW lock), black/grey day shadows.
+- Real shadows: PointLight2D `shadow_enabled` + LightOccluder2D
+  footprint-diamond polygon (manifest), hero lamps only ≤2,
+  `shadow_filter` none/fast (hard pixel edges), item cull mask +
+  max distance, shadows OFF on the ≤8 budget lights by default.
+  POCO FPS proof before any production use; device NOT RUN.
+- RED telegraphs above shadows, never dimmed. Teach M2: contact+NW
+  cast+wedges, colours/alphas above, no directional sun, hero-only
+  occluders.

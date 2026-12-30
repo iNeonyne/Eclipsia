@@ -68,3 +68,20 @@ problem, not a logic rewrite.
 - Honest defects: same house sprite x4 (art variety pending, style QC74<80),
   flat polygon trees, checker greybox ground, terrace/bridge read weak at
   this camera, Elyra normals SE only, device FPS/touch NOT RUN.
+
+## Slice v2 fix (2026-12-30, candidate, maker not QC)
+Terrain tiles+autotile ground (static sprites, no checker/per-frame redraw),
+retaining/cliff faces all edges, bridge/stairs sprites, QC74 house variants
+(tint/awning/sign/flip, flipped normals R-inverted), image-gen trees, Elyra
+idle 8-dir authored + Laigter normals all dirs, ATK/DASH act+reset+cooldown
++arc/dash-afterimage, viewport-relative camera/HUD, night lit windows +
+fake pools (max 8 real lights), occlusion kept (houses+trees).
+Tests: candidate 54/54 + slice 24/24 + slice_v2 51/51 headless.
+Screenshots: `~/workspace/your_files/iso-slice-v2/proof_slice_{day,night,occlusion,attack}_1280x720.png` + README with honest defects.
+
+## Slice v3 blocker fix (2026-12-30, candidate, maker not QC)
+Props-v3 padded/shrunk trees off Market Green, image-gen crystal arc frames,
+Cainos palette pass + baked lantern/sign/props + night soften, terrace
+retaining strip + far bank + apron ring + farmland rows, people scale family
+(Elyra v3 palette lift 1.05). Tests candidate 54 + slice 24 + v2 51 + v3 17
+PASS. Screenshots `~/workspace/your_files/iso-slice-v3/`. Gate 0/18, device NOT RUN.
