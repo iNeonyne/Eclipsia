@@ -1,0 +1,427 @@
+[
+ {
+  "name": "cave_cliff_a",
+  "tris": 576,
+  "lod1_tris": 192,
+  "col_tris": 12,
+  "size_m": [
+   3.843,
+   5.5,
+   2.203
+  ],
+  "min_y": -0.15,
+  "files": [
+   "cave_cliff_a.glb",
+   "cave_cliff_a_LOD1.glb",
+   "COL_cave_cliff_a.glb"
+  ]
+ },
+ {
+  "name": "cave_cliff_b",
+  "tris": 576,
+  "lod1_tris": 192,
+  "col_tris": 12,
+  "size_m": [
+   3.843,
+   5.5,
+   2.203
+  ],
+  "min_y": -0.15,
+  "files": [
+   "cave_cliff_b.glb",
+   "cave_cliff_b_LOD1.glb",
+   "COL_cave_cliff_b.glb"
+  ]
+ },
+ {
+  "name": "cave_mouth",
+  "tris": 596,
+  "lod1_tris": 340,
+  "col_tris": 12,
+  "size_m": [
+   3.455,
+   3.44,
+   1.674
+  ],
+  "min_y": -0.03,
+  "files": [
+   "cave_mouth.glb",
+   "cave_mouth_LOD1.glb",
+   "COL_cave_mouth.glb"
+  ]
+ },
+ {
+  "name": "cave_torch_post",
+  "tris": 110,
+  "lod1_tris": 102,
+  "col_tris": 12,
+  "size_m": [
+   0.627,
+   2.34,
+   0.464
+  ],
+  "min_y": -0.01,
+  "files": [
+   "cave_torch_post.glb",
+   "cave_torch_post_LOD1.glb",
+   "COL_cave_torch_post.glb"
+  ]
+ },
+ {
+  "name": "cave_warning_sign",
+  "tris": 96,
+  "lod1_tris": 96,
+  "col_tris": 12,
+  "size_m": [
+   0.95,
+   1.86,
+   0.514
+  ],
+  "min_y": -0.01,
+  "files": [
+   "cave_warning_sign.glb",
+   "cave_warning_sign_LOD1.glb",
+   "COL_cave_warning_sign.glb"
+  ]
+ },
+ {
+  "name": "cave_rubble_pile",
+  "tris": 316,
+  "lod1_tris": 172,
+  "col_tris": 12,
+  "size_m": [
+   2.102,
+   0.544,
+   1.462
+  ],
+  "min_y": -0.0583,
+  "files": [
+   "cave_rubble_pile.glb",
+   "cave_rubble_pile_LOD1.glb",
+   "COL_cave_rubble_pile.glb"
+  ]
+ },
+ {
+  "name": "cave_path_stones",
+  "tris": 216,
+  "lod1_tris": 120,
+  "col_tris": 12,
+  "size_m": [
+   1.311,
+   0.1,
+   2.197
+  ],
+  "min_y": -0.005,
+  "files": [
+   "cave_path_stones.glb",
+   "cave_path_stones_LOD1.glb",
+   "COL_cave_path_stones.glb"
+  ]
+ },
+ {
+  "name": "cave_rope_fence",
+  "tris": 246,
+  "lod1_tris": 246,
+  "col_tris": 12,
+  "size_m": [
+   2.28,
+   0.94,
+   0.177
+  ],
+  "min_y": 0.0,
+  "files": [
+   "cave_rope_fence.glb",
+   "cave_rope_fence_LOD1.glb",
+   "COL_cave_rope_fence.glb"
+  ]
+ },
+ {
+  "name": "cave_mine_cart",
+  "tris": 216,
+  "lod1_tris": 208,
+  "col_tris": 12,
+  "size_m": [
+   1.35,
+   1.38,
+   0.9
+  ],
+  "min_y": 0.0,
+  "files": [
+   "cave_mine_cart.glb",
+   "cave_mine_cart_LOD1.glb",
+   "COL_cave_mine_cart.glb"
+  ]
+ },
+ {
+  "name": "cave_crystal_cluster",
+  "tris": 182,
+  "lod1_tris": 130,
+  "col_tris": 12,
+  "size_m": [
+   1.481,
+   1.8,
+   1.231
+  ],
+  "min_y": -0.06,
+  "files": [
+   "cave_crystal_cluster.glb",
+   "cave_crystal_cluster_LOD1.glb",
+   "COL_cave_crystal_cluster.glb"
+  ]
+ },
+ {
+  "name": "cave_crystal_shard",
+  "tris": 50,
+  "lod1_tris": 50,
+  "col_tris": 12,
+  "size_m": [
+   0.596,
+   1.4,
+   0.639
+  ],
+  "min_y": -0.03,
+  "files": [
+   "cave_crystal_shard.glb",
+   "cave_crystal_shard_LOD1.glb",
+   "COL_cave_crystal_shard.glb"
+  ]
+ },
+ {
+  "name": "cave_oak_a",
+  "tris": 452,
+  "lod1_tris": 240,
+  "col_tris": 24,
+  "size_m": [
+   4.172,
+   5.22,
+   2.562
+  ],
+  "min_y": -0.02,
+  "files": [
+   "cave_oak_a.glb",
+   "cave_oak_a_LOD1.glb",
+   "COL_cave_oak_a.glb"
+  ]
+ },
+ {
+  "name": "cave_pine_b",
+  "tris": 117,
+  "lod1_tris": 75,
+  "col_tris": 24,
+  "size_m": [
+   2.3,
+   4.8,
+   2.3
+  ],
+  "min_y": 0.0,
+  "files": [
+   "cave_pine_b.glb",
+   "cave_pine_b_LOD1.glb",
+   "COL_cave_pine_b.glb"
+  ]
+ },
+ {
+  "name": "cave_bush_a",
+  "tris": 168,
+  "lod1_tris": 108,
+  "col_tris": 12,
+  "size_m": [
+   1.713,
+   1.19,
+   1.123
+  ],
+  "min_y": 0.05,
+  "files": [
+   "cave_bush_a.glb",
+   "cave_bush_a_LOD1.glb",
+   "COL_cave_bush_a.glb"
+  ]
+ },
+ {
+  "name": "cave_fern_clump",
+  "tris": 78,
+  "lod1_tris": 42,
+  "col_tris": 12,
+  "size_m": [
+   1.199,
+   0.898,
+   1.345
+  ],
+  "min_y": 0.0,
+  "files": [
+   "cave_fern_clump.glb",
+   "cave_fern_clump_LOD1.glb",
+   "COL_cave_fern_clump.glb"
+  ]
+ },
+ {
+  "name": "cave_grass_tuft",
+  "tris": 120,
+  "lod1_tris": 54,
+  "col_tris": 12,
+  "size_m": [
+   1.092,
+   0.718,
+   0.863
+  ],
+  "min_y": 0.0,
+  "files": [
+   "cave_grass_tuft.glb",
+   "cave_grass_tuft_LOD1.glb",
+   "COL_cave_grass_tuft.glb"
+  ]
+ },
+ {
+  "name": "cave_flower_patch",
+  "tris": 280,
+  "lod1_tris": 140,
+  "col_tris": 12,
+  "size_m": [
+   1.23,
+   0.627,
+   0.931
+  ],
+  "min_y": -0.02,
+  "files": [
+   "cave_flower_patch.glb",
+   "cave_flower_patch_LOD1.glb",
+   "COL_cave_flower_patch.glb"
+  ]
+ },
+ {
+  "name": "cave_rock_a",
+  "tris": 134,
+  "lod1_tris": 36,
+  "col_tris": 12,
+  "size_m": [
+   1.582,
+   1.06,
+   1.135
+  ],
+  "min_y": -0.08,
+  "files": [
+   "cave_rock_a.glb",
+   "cave_rock_a_LOD1.glb",
+   "COL_cave_rock_a.glb"
+  ]
+ },
+ {
+  "name": "cave_rock_tall_b",
+  "tris": 88,
+  "lod1_tris": 48,
+  "col_tris": 12,
+  "size_m": [
+   1.259,
+   1.9,
+   1.062
+  ],
+  "min_y": -0.1,
+  "files": [
+   "cave_rock_tall_b.glb",
+   "cave_rock_tall_b_LOD1.glb",
+   "COL_cave_rock_tall_b.glb"
+  ]
+ },
+ {
+  "name": "cave_fallen_log",
+  "tris": 321,
+  "lod1_tris": 222,
+  "col_tris": 12,
+  "size_m": [
+   2.442,
+   0.73,
+   0.594
+  ],
+  "min_y": -0.01,
+  "files": [
+   "cave_fallen_log.glb",
+   "cave_fallen_log_LOD1.glb",
+   "COL_cave_fallen_log.glb"
+  ]
+ },
+ {
+  "name": "cave_brazier",
+  "tris": 113,
+  "lod1_tris": 97,
+  "col_tris": 12,
+  "size_m": [
+   0.84,
+   1.59,
+   0.84
+  ],
+  "min_y": -0.01,
+  "files": [
+   "cave_brazier.glb",
+   "cave_brazier_LOD1.glb",
+   "COL_cave_brazier.glb"
+  ]
+ },
+ {
+  "name": "cave_crate_stack",
+  "tris": 60,
+  "lod1_tris": 48,
+  "col_tris": 12,
+  "size_m": [
+   1.446,
+   1.28,
+   0.829
+  ],
+  "min_y": 0.0,
+  "files": [
+   "cave_crate_stack.glb",
+   "cave_crate_stack_LOD1.glb",
+   "COL_cave_crate_stack.glb"
+  ]
+ },
+ {
+  "name": "cave_barrel",
+  "tris": 161,
+  "lod1_tris": 155,
+  "col_tris": 12,
+  "size_m": [
+   0.648,
+   0.88,
+   0.64
+  ],
+  "min_y": 0.0,
+  "files": [
+   "cave_barrel.glb",
+   "cave_barrel_LOD1.glb",
+   "COL_cave_barrel.glb"
+  ]
+ },
+ {
+  "name": "cave_fence_segment",
+  "tris": 120,
+  "lod1_tris": 120,
+  "col_tris": 12,
+  "size_m": [
+   2.0,
+   1.14,
+   0.2
+  ],
+  "min_y": 0.0,
+  "files": [
+   "cave_fence_segment.glb",
+   "cave_fence_segment_LOD1.glb",
+   "COL_cave_fence_segment.glb"
+  ]
+ },
+ {
+  "name": "cave_elyra_silhouette",
+  "tris": 538,
+  "lod1_tris": 530,
+  "col_tris": 12,
+  "size_m": [
+   1.042,
+   2.329,
+   0.799
+  ],
+  "min_y": 0.0,
+  "files": [
+   "cave_elyra_silhouette.glb",
+   "cave_elyra_silhouette_LOD1.glb",
+   "COL_cave_elyra_silhouette.glb"
+  ]
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "role": "elder",
+  "display": "Elder Rowan",
+  "line": "The crystal woke when you arrived, Elyra.",
+  "expressions": [
+   "neutral",
+   "talk",
+   "smile"
+  ]
+ },
+ {
+  "role": "alba",
+  "display": "Alba - innkeeper",
+  "line": "Sit. Eat first. Questions keep better warm.",
+  "expressions": [
+   "neutral",
+   "talk",
+   "smile"
+  ]
+ },
+ {
+  "role": "smith",
+  "display": "Bram - smith",
+  "line": "That blade sings. Bring me shard-iron.",
+  "expressions": [
+   "neutral",
+   "talk",
+   "smile"
+  ]
+ },
+ {
+  "role": "herbalist",
+  "display": "Wren - herbalist",
+  "line": "Briarroot for the road. Mind the thorns.",
+  "expressions": [
+   "neutral",
+   "talk",
+   "smile"
+  ]
+ },
+ {
+  "role": "priest",
+  "display": "Father Ansel",
+  "line": "The shrine remembers every name given.",
+  "expressions": [
+   "neutral",
+   "talk",
+   "smile"
+  ]
+ }
+]

@@ -1,0 +1,50 @@
+{
+ "placements": [
+  {
+   "asset": "elyra_attack_strike (m2elyrakey1 reuse, proof only)",
+   "x": -0.55,
+   "z": -0.15
+  },
+  {
+   "asset": "trail_arc",
+   "x": -0.55,
+   "y": 0.35,
+   "z": -0.55
+  },
+  {
+   "asset": "telegraph_ring+impact_burst",
+   "x": 1.15,
+   "z": -0.55
+  },
+  {
+   "asset": "telegraph_lane",
+   "x": -2.3,
+   "z": 0.9
+  },
+  {
+   "asset": "shard_medium",
+   "x": 0.55,
+   "y": 0.75,
+   "z": -0.75
+  },
+  {
+   "asset": "shard_small",
+   "x": -1.45,
+   "y": 1.15,
+   "z": -0.5
+  },
+  {
+   "asset": "shard_violet",
+   "x": 0.05,
+   "y": 1.35,
+   "z": -0.9
+  },
+  {
+   "asset": "charge_orb",
+   "x": -2.15,
+   "y": 0.9,
+   "z": 0.35
+  }
+ ],
+ "context": "Briarford street backdrop in-script; Elyra strike reused from m2elyrakey1 GLB for proof scale only, not in pack"
+}

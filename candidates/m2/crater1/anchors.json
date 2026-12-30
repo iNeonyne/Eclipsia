@@ -1,0 +1,310 @@
+{
+ "crater_spire_big": {
+  "footprint_m": [
+   1.705,
+   1.771
+  ],
+  "height_m": 3.639,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.597,
+   "height_m": 3.639
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_crystal_cluster_a": {
+  "footprint_m": [
+   1.33,
+   1.168
+  ],
+  "height_m": 1.903,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.409,
+   "height_m": 1.903
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_crystal_cluster_b": {
+  "footprint_m": [
+   1.326,
+   1.269
+  ],
+  "height_m": 1.397,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.444,
+   "height_m": 1.397
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_shards_small": {
+  "footprint_m": [
+   0.912,
+   0.779
+  ],
+  "height_m": 0.778,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.273,
+   "height_m": 0.778
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_shard_leaning": {
+  "footprint_m": [
+   1.271,
+   1.452
+  ],
+  "height_m": 2.106,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.445,
+   "height_m": 2.106
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_shard_sprout": {
+  "footprint_m": [
+   0.804,
+   0.597
+  ],
+  "height_m": 0.573,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.209,
+   "height_m": 0.573
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_rock_a": {
+  "footprint_m": [
+   1.107,
+   0.991
+  ],
+  "height_m": 1.088,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.347,
+   "height_m": 1.088
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_rock_tall_b": {
+  "footprint_m": [
+   0.95,
+   0.794
+  ],
+  "height_m": 1.845,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.278,
+   "height_m": 1.845
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_rock_flat_c": {
+  "footprint_m": [
+   1.388,
+   1.186
+  ],
+  "height_m": 0.6,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.415,
+   "height_m": 0.6
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_rim_rock": {
+  "footprint_m": [
+   2.579,
+   1.574
+  ],
+  "height_m": 2.143,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.551,
+   "height_m": 2.143
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_rubble": {
+  "footprint_m": [
+   1.66,
+   1.414
+  ],
+  "height_m": 0.533,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.495,
+   "height_m": 0.533
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_dead_tree_a": {
+  "footprint_m": [
+   3.152,
+   3.094
+  ],
+  "height_m": 3.888,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 1.083,
+   "height_m": 3.888
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_dead_tree_b": {
+  "footprint_m": [
+   2.912,
+   2.333
+  ],
+  "height_m": 3.185,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.817,
+   "height_m": 3.185
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_dead_bush": {
+  "footprint_m": [
+   1.14,
+   1.396
+  ],
+  "height_m": 1.056,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.399,
+   "height_m": 1.056
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_bone_ribs": {
+  "footprint_m": [
+   1.571,
+   1.58
+  ],
+  "height_m": 1.217,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.55,
+   "height_m": 1.217
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_ground_ash": {
+  "footprint_m": [
+   2.152,
+   1.766
+  ],
+  "height_m": 0.06,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.618,
+   "height_m": 0.06
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_ground_dead": {
+  "footprint_m": [
+   2.074,
+   1.734
+  ],
+  "height_m": 0.06,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.607,
+   "height_m": 0.06
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_ground_cracked": {
+  "footprint_m": [
+   1.954,
+   1.728
+  ],
+  "height_m": 0.066,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.605,
+   "height_m": 0.066
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_ground_glowcrack": {
+  "footprint_m": [
+   2.243,
+   1.638
+  ],
+  "height_m": 0.066,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.573,
+   "height_m": 0.066
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_teal_pool": {
+  "footprint_m": [
+   2.73,
+   2.05
+  ],
+  "height_m": 0.68,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.717,
+   "height_m": 0.68
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_spore_shrooms": {
+  "footprint_m": [
+   0.84,
+   0.877
+  ],
+  "height_m": 0.408,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.294,
+   "height_m": 0.408
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ },
+ "crater_corrupted_roots": {
+  "footprint_m": [
+   2.61,
+   2.757
+  ],
+  "height_m": 1.006,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.913,
+   "height_m": 1.006
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; ground patches -> decal",
+  "y_sort": "base origin y=0; proof lifts placements by crater ground_h, engine must snap to terrain"
+ }
+}

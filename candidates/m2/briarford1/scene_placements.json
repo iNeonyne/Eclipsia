@@ -1,0 +1,3124 @@
+{
+ "pack": "m2briarford1",
+ "candidate": true,
+ "scale": "metres, +Y up, base y=0, kit front -Z",
+ "layout": "Briarford: bent lane west gate->market green(well+market cross)->ford crossing east river, watermill NE, south branch, 10 clustered houses facing lane/square, gardens/fences, tree backdrop",
+ "lane_centreline_xz": [
+  [
+   -24,
+   10.5
+  ],
+  [
+   -17,
+   8.2
+  ],
+  [
+   -11,
+   6.0
+  ],
+  [
+   -5,
+   4.6
+  ],
+  [
+   0.5,
+   3.4
+  ],
+  [
+   6,
+   2.2
+  ],
+  [
+   11,
+   0.8
+  ],
+  [
+   16.5,
+   1.4
+  ]
+ ],
+ "square_centre_xz": [
+  -0.5,
+  0.5
+ ],
+ "stream_xz": [
+  [
+   17.5,
+   -16
+  ],
+  [
+   16.2,
+   -10
+  ],
+  [
+   16.8,
+   -4
+  ],
+  [
+   15.6,
+   2
+  ],
+  [
+   16.4,
+   8
+  ],
+  [
+   17.6,
+   15
+  ]
+ ],
+ "ground": "briarford_ground.glb (meadow patches, cobble square fan, bent lane ribbons, stream/millpond)",
+ "assets_used": {
+  "house_inn_alba": 1,
+  "briarford_mill": 1,
+  "house_smithy": 1,
+  "house_elder": 2,
+  "house_cottage": 5,
+  "briar_well": 1,
+  "briarford_market_cross": 1,
+  "briar_market_stall": 2,
+  "briar_crates_barrels": 2,
+  "briar_cart": 2,
+  "briar_signpost": 2,
+  "briar_lamp_post": 6,
+  "briar_bench": 2,
+  "briar_woodpile": 1,
+  "briar_shrine": 1,
+  "briar_bridge_segment": 1,
+  "briar_ford_stones": 2,
+  "briar_fence_gate": 1,
+  "town_fence_run": 6,
+  "town_garden_plot": 4,
+  "town_hedge": 3,
+  "env_tree_oak_a": 9,
+  "env_tree_pine_b": 9,
+  "env_tree_birch_c": 9,
+  "env_tree_round_d": 9,
+  "env_bush_a": 14,
+  "env_bush_berry_b": 8,
+  "env_bush_wide_c": 8,
+  "env_bush_small_d": 10,
+  "env_rock_a": 6,
+  "env_rock_flat_c": 5,
+  "env_rock_tall_b": 4,
+  "env_rock_bare_d": 4,
+  "env_grass_a": 16,
+  "env_grass_tall_b": 12,
+  "env_grass_dense_c": 12,
+  "env_grass_sparse_d": 10,
+  "env_flower_cream_a": 6,
+  "env_flower_rose_b": 5,
+  "env_flower_gold_c": 5,
+  "env_flower_lilac_d": 5,
+  "env_fern_clump": 8,
+  "env_stump": 3,
+  "env_fallen_log": 3,
+  "env_mushroom_cluster": 4
+ },
+ "placement_count": 231,
+ "placements": [
+  {
+   "asset": "house_inn_alba",
+   "kind": "kit",
+   "pos": [
+    3.8,
+    0,
+    -8.4
+   ],
+   "yaw_deg": 159.0,
+   "scale": 1.0,
+   "note": "Alba inn NE of market green",
+   "source": "m2housekit2/house_inn_alba.glb"
+  },
+  {
+   "asset": "briarford_mill",
+   "kind": "new",
+   "pos": [
+    11.4,
+    0,
+    -7.2
+   ],
+   "yaw_deg": -55,
+   "scale": 1.0,
+   "note": "watermill, wheel +X over stream",
+   "source": "generated m2_briarford1.py"
+  },
+  {
+   "asset": "house_smithy",
+   "kind": "kit",
+   "pos": [
+    -7.8,
+    0,
+    -7.6
+   ],
+   "yaw_deg": -142.7,
+   "scale": 0.95,
+   "note": "smithy NW",
+   "source": "m2housekit2/house_smithy.glb"
+  },
+  {
+   "asset": "house_elder",
+   "kind": "kit",
+   "pos": [
+    -14.5,
+    0,
+    -3.8
+   ],
+   "yaw_deg": -131.7,
+   "scale": 1.0,
+   "note": "elder house W",
+   "source": "m2housekit2/house_elder.glb"
+  },
+  {
+   "asset": "house_cottage",
+   "kind": "kit",
+   "pos": [
+    -11.8,
+    0,
+    11.2
+   ],
+   "yaw_deg": -43.4,
+   "scale": 1.0,
+   "note": "cottage SW",
+   "source": "m2housekit2/house_cottage.glb"
+  },
+  {
+   "asset": "house_cottage",
+   "kind": "kit",
+   "pos": [
+    4.6,
+    0,
+    10.8
+   ],
+   "yaw_deg": 30.5,
+   "scale": 0.92,
+   "note": "cottage SE",
+   "source": "m2housekit2/house_cottage.glb"
+  },
+  {
+   "asset": "house_cottage",
+   "kind": "kit",
+   "pos": [
+    -18.6,
+    0,
+    0.6
+   ],
+   "yaw_deg": -133.7,
+   "scale": 1.05,
+   "note": "cottage west lane",
+   "source": "m2housekit2/house_cottage.glb"
+  },
+  {
+   "asset": "house_cottage",
+   "kind": "kit",
+   "pos": [
+    8.6,
+    0,
+    6.4
+   ],
+   "yaw_deg": 51.8,
+   "scale": 0.95,
+   "note": "cottage E, stream side",
+   "source": "m2housekit2/house_cottage.glb"
+  },
+  {
+   "asset": "house_elder",
+   "kind": "kit",
+   "pos": [
+    -7.6,
+    0,
+    -11.4
+   ],
+   "yaw_deg": -148.1,
+   "scale": 0.85,
+   "note": "tall house NW backdrop",
+   "source": "m2housekit2/house_elder.glb"
+  },
+  {
+   "asset": "house_cottage",
+   "kind": "kit",
+   "pos": [
+    13.8,
+    0,
+    4.8
+   ],
+   "yaw_deg": 56.8,
+   "scale": 0.88,
+   "note": "mill cottage by stream",
+   "source": "m2housekit2/house_cottage.glb"
+  },
+  {
+   "asset": "briar_well",
+   "kind": "kit",
+   "pos": [
+    -0.5,
+    0,
+    0.5
+   ],
+   "yaw_deg": 20,
+   "scale": 1.9,
+   "note": "well, square centre",
+   "source": "m2housekit2/briar_well.glb"
+  },
+  {
+   "asset": "briarford_market_cross",
+   "kind": "new",
+   "pos": [
+    2.8,
+    0,
+    -1.8
+   ],
+   "yaw_deg": -15,
+   "scale": 1.0,
+   "note": "market cross, square E",
+   "source": "generated m2_briarford1.py"
+  },
+  {
+   "asset": "briar_market_stall",
+   "kind": "kit",
+   "pos": [
+    -7.6,
+    0,
+    -3.2
+   ],
+   "yaw_deg": -114.1,
+   "scale": 0.9,
+   "note": "",
+   "source": "m2housekit2/briar_market_stall.glb"
+  },
+  {
+   "asset": "briar_market_stall",
+   "kind": "kit",
+   "pos": [
+    4.8,
+    0,
+    5.8
+   ],
+   "yaw_deg": 43.4,
+   "scale": 0.85,
+   "note": "",
+   "source": "m2housekit2/briar_market_stall.glb"
+  },
+  {
+   "asset": "briar_crates_barrels",
+   "kind": "kit",
+   "pos": [
+    5.2,
+    0,
+    -3.2
+   ],
+   "yaw_deg": 40,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/briar_crates_barrels.glb"
+  },
+  {
+   "asset": "briar_crates_barrels",
+   "kind": "kit",
+   "pos": [
+    -4.4,
+    0,
+    -3.6
+   ],
+   "yaw_deg": -30,
+   "scale": 0.9,
+   "note": "",
+   "source": "m2housekit2/briar_crates_barrels.glb"
+  },
+  {
+   "asset": "briar_cart",
+   "kind": "kit",
+   "pos": [
+    -8.2,
+    0,
+    7.4
+   ],
+   "yaw_deg": 60,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/briar_cart.glb"
+  },
+  {
+   "asset": "briar_cart",
+   "kind": "kit",
+   "pos": [
+    7.2,
+    0,
+    3.4
+   ],
+   "yaw_deg": -50,
+   "scale": 0.9,
+   "note": "grain cart to mill",
+   "source": "m2housekit2/briar_cart.glb"
+  },
+  {
+   "asset": "briar_signpost",
+   "kind": "kit",
+   "pos": [
+    -3.4,
+    0,
+    5.0
+   ],
+   "yaw_deg": 10,
+   "scale": 1.0,
+   "note": "lane fork sign",
+   "source": "m2housekit2/briar_signpost.glb"
+  },
+  {
+   "asset": "briar_signpost",
+   "kind": "kit",
+   "pos": [
+    9.8,
+    0,
+    -1.8
+   ],
+   "yaw_deg": -35,
+   "scale": 0.95,
+   "note": "mill turning sign",
+   "source": "m2housekit2/briar_signpost.glb"
+  },
+  {
+   "asset": "briar_lamp_post",
+   "kind": "kit",
+   "pos": [
+    -3.2,
+    0,
+    3.2
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/briar_lamp_post.glb"
+  },
+  {
+   "asset": "briar_lamp_post",
+   "kind": "kit",
+   "pos": [
+    3.0,
+    0,
+    2.6
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/briar_lamp_post.glb"
+  },
+  {
+   "asset": "briar_lamp_post",
+   "kind": "kit",
+   "pos": [
+    -12.0,
+    0,
+    6.4
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/briar_lamp_post.glb"
+  },
+  {
+   "asset": "briar_lamp_post",
+   "kind": "kit",
+   "pos": [
+    11.0,
+    0,
+    -2.2
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/briar_lamp_post.glb"
+  },
+  {
+   "asset": "briar_lamp_post",
+   "kind": "kit",
+   "pos": [
+    -1.4,
+    0,
+    9.2
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/briar_lamp_post.glb"
+  },
+  {
+   "asset": "briar_lamp_post",
+   "kind": "kit",
+   "pos": [
+    6.4,
+    0,
+    -5.4
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/briar_lamp_post.glb"
+  },
+  {
+   "asset": "briar_bench",
+   "kind": "kit",
+   "pos": [
+    1.8,
+    0,
+    3.6
+   ],
+   "yaw_deg": 170,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/briar_bench.glb"
+  },
+  {
+   "asset": "briar_bench",
+   "kind": "kit",
+   "pos": [
+    -2.6,
+    0,
+    -1.4
+   ],
+   "yaw_deg": 5,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/briar_bench.glb"
+  },
+  {
+   "asset": "briar_woodpile",
+   "kind": "kit",
+   "pos": [
+    8.4,
+    0,
+    -8.2
+   ],
+   "yaw_deg": -15,
+   "scale": 1.0,
+   "note": "by smithy",
+   "source": "m2housekit2/briar_woodpile.glb"
+  },
+  {
+   "asset": "briar_shrine",
+   "kind": "kit",
+   "pos": [
+    -19.8,
+    0,
+    -3.4
+   ],
+   "yaw_deg": -138.4,
+   "scale": 1.0,
+   "note": "west shrine",
+   "source": "m2housekit2/briar_shrine.glb"
+  },
+  {
+   "asset": "briar_bridge_segment",
+   "kind": "kit",
+   "pos": [
+    16.2,
+    0,
+    7.8
+   ],
+   "yaw_deg": 84,
+   "scale": 1.05,
+   "note": "foot bridge over ford river",
+   "source": "m2props2/briar_bridge_segment.glb"
+  },
+  {
+   "asset": "briar_ford_stones",
+   "kind": "kit",
+   "pos": [
+    16.4,
+    0,
+    1.5
+   ],
+   "yaw_deg": 80,
+   "scale": 1.35,
+   "note": "Briarford ford crossing E",
+   "source": "m2props2/briar_ford_stones.glb"
+  },
+  {
+   "asset": "briar_ford_stones",
+   "kind": "kit",
+   "pos": [
+    16.8,
+    0,
+    -6.5
+   ],
+   "yaw_deg": 20,
+   "scale": 1.0,
+   "note": "south ford stones",
+   "source": "m2props2/briar_ford_stones.glb"
+  },
+  {
+   "asset": "briar_fence_gate",
+   "kind": "kit",
+   "pos": [
+    -15.5,
+    0,
+    8.6
+   ],
+   "yaw_deg": 24,
+   "scale": 1.0,
+   "note": "west lane gate",
+   "source": "m2housekit2/briar_fence_gate.glb"
+  },
+  {
+   "asset": "town_fence_run",
+   "kind": "kit",
+   "pos": [
+    -14.5,
+    0,
+    -0.5
+   ],
+   "yaw_deg": 80,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_fence_run.glb"
+  },
+  {
+   "asset": "town_fence_run",
+   "kind": "kit",
+   "pos": [
+    -9.5,
+    0,
+    12.6
+   ],
+   "yaw_deg": 12,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_fence_run.glb"
+  },
+  {
+   "asset": "town_fence_run",
+   "kind": "kit",
+   "pos": [
+    6.8,
+    0,
+    12.2
+   ],
+   "yaw_deg": -18,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_fence_run.glb"
+  },
+  {
+   "asset": "town_fence_run",
+   "kind": "kit",
+   "pos": [
+    10.8,
+    0,
+    9.0
+   ],
+   "yaw_deg": 55,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_fence_run.glb"
+  },
+  {
+   "asset": "town_fence_run",
+   "kind": "kit",
+   "pos": [
+    -16.8,
+    0,
+    11.8
+   ],
+   "yaw_deg": 30,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_fence_run.glb"
+  },
+  {
+   "asset": "town_fence_run",
+   "kind": "kit",
+   "pos": [
+    1.8,
+    0,
+    -6.2
+   ],
+   "yaw_deg": 88,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_fence_run.glb"
+  },
+  {
+   "asset": "town_garden_plot",
+   "kind": "kit",
+   "pos": [
+    -9.8,
+    0,
+    9.4
+   ],
+   "yaw_deg": 15,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_garden_plot.glb"
+  },
+  {
+   "asset": "town_garden_plot",
+   "kind": "kit",
+   "pos": [
+    7.0,
+    0,
+    9.6
+   ],
+   "yaw_deg": -20,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_garden_plot.glb"
+  },
+  {
+   "asset": "town_garden_plot",
+   "kind": "kit",
+   "pos": [
+    -15.2,
+    0,
+    3.8
+   ],
+   "yaw_deg": 40,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_garden_plot.glb"
+  },
+  {
+   "asset": "town_garden_plot",
+   "kind": "kit",
+   "pos": [
+    11.6,
+    0,
+    7.8
+   ],
+   "yaw_deg": 70,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_garden_plot.glb"
+  },
+  {
+   "asset": "town_hedge",
+   "kind": "kit",
+   "pos": [
+    -6.4,
+    0,
+    -5.6
+   ],
+   "yaw_deg": 10,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_hedge.glb"
+  },
+  {
+   "asset": "town_hedge",
+   "kind": "kit",
+   "pos": [
+    2.2,
+    0,
+    -6.8
+   ],
+   "yaw_deg": -25,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_hedge.glb"
+  },
+  {
+   "asset": "town_hedge",
+   "kind": "kit",
+   "pos": [
+    -13.8,
+    0,
+    8.2
+   ],
+   "yaw_deg": 45,
+   "scale": 1.0,
+   "note": "",
+   "source": "m2housekit2/town_hedge.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    -20.79,
+    0,
+    -8.09
+   ],
+   "yaw_deg": 139,
+   "scale": 1.38,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    -16.48,
+    0,
+    -9.36
+   ],
+   "yaw_deg": 355,
+   "scale": 1.26,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    -11.58,
+    0,
+    -9.48
+   ],
+   "yaw_deg": 85,
+   "scale": 1.31,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    -2.8,
+    0,
+    -11.52
+   ],
+   "yaw_deg": 279,
+   "scale": 1.5,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    3.14,
+    0,
+    -12.16
+   ],
+   "yaw_deg": 114,
+   "scale": 1.29,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    10.54,
+    0,
+    -11.68
+   ],
+   "yaw_deg": 86,
+   "scale": 1.19,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    19.63,
+    0,
+    -6.78
+   ],
+   "yaw_deg": 336,
+   "scale": 1.44,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    21.5,
+    0,
+    -0.65
+   ],
+   "yaw_deg": 347,
+   "scale": 1.23,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    -22.06,
+    0,
+    3.64
+   ],
+   "yaw_deg": 191,
+   "scale": 1.51,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    -20.28,
+    0,
+    13.42
+   ],
+   "yaw_deg": 117,
+   "scale": 1.24,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    -12.43,
+    0,
+    14.5
+   ],
+   "yaw_deg": 345,
+   "scale": 1.46,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    -5.35,
+    0,
+    14.22
+   ],
+   "yaw_deg": 281,
+   "scale": 1.5,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    2.46,
+    0,
+    14.03
+   ],
+   "yaw_deg": 308,
+   "scale": 1.35,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    10.77,
+    0,
+    12.37
+   ],
+   "yaw_deg": 335,
+   "scale": 1.5,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    20.42,
+    0,
+    9.35
+   ],
+   "yaw_deg": 68,
+   "scale": 1.45,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    -9.34,
+    0,
+    -6.86
+   ],
+   "yaw_deg": 312,
+   "scale": 1.42,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    14.68,
+    0,
+    -10.31
+   ],
+   "yaw_deg": 275,
+   "scale": 1.44,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    -19.27,
+    0,
+    -5.5
+   ],
+   "yaw_deg": 189,
+   "scale": 1.53,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    -14.98,
+    0,
+    14.96
+   ],
+   "yaw_deg": 239,
+   "scale": 1.34,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    6.37,
+    0,
+    13.91
+   ],
+   "yaw_deg": 166,
+   "scale": 1.5,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    -21.7,
+    0,
+    10.09
+   ],
+   "yaw_deg": 355,
+   "scale": 1.54,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    20.4,
+    0,
+    5.45
+   ],
+   "yaw_deg": 26,
+   "scale": 1.18,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    -5.96,
+    0,
+    12.54
+   ],
+   "yaw_deg": 115,
+   "scale": 1.39,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    12.78,
+    0,
+    11.02
+   ],
+   "yaw_deg": 48,
+   "scale": 1.41,
+   "note": "tree cluster",
+   "source": "m2housekit2/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    -22.07,
+    0,
+    -14.2
+   ],
+   "yaw_deg": 272,
+   "scale": 1.77,
+   "note": "north tree wall",
+   "source": "m2housekit2/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    -18.68,
+    0,
+    -14.89
+   ],
+   "yaw_deg": 73,
+   "scale": 1.53,
+   "note": "north tree wall",
+   "source": "m2housekit2/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    -14.2,
+    0,
+    -13.9
+   ],
+   "yaw_deg": 15,
+   "scale": 1.6,
+   "note": "north tree wall",
+   "source": "m2housekit2/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    -9.78,
+    0,
+    -14.06
+   ],
+   "yaw_deg": 334,
+   "scale": 1.57,
+   "note": "north tree wall",
+   "source": "m2housekit2/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    -6.42,
+    0,
+    -14.38
+   ],
+   "yaw_deg": 296,
+   "scale": 1.87,
+   "note": "north tree wall",
+   "source": "m2housekit2/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    -2.35,
+    0,
+    -15.15
+   ],
+   "yaw_deg": 71,
+   "scale": 1.58,
+   "note": "north tree wall",
+   "source": "m2housekit2/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    1.1,
+    0,
+    -15.1
+   ],
+   "yaw_deg": 4,
+   "scale": 1.68,
+   "note": "north tree wall",
+   "source": "m2housekit2/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    5.4,
+    0,
+    -14.38
+   ],
+   "yaw_deg": 320,
+   "scale": 1.55,
+   "note": "north tree wall",
+   "source": "m2housekit2/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    9.29,
+    0,
+    -14.67
+   ],
+   "yaw_deg": 52,
+   "scale": 1.73,
+   "note": "north tree wall",
+   "source": "m2housekit2/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    13.86,
+    0,
+    -14.98
+   ],
+   "yaw_deg": 69,
+   "scale": 1.77,
+   "note": "north tree wall",
+   "source": "m2housekit2/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    17.77,
+    0,
+    -15.27
+   ],
+   "yaw_deg": 358,
+   "scale": 1.89,
+   "note": "north tree wall",
+   "source": "m2housekit2/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    22.68,
+    0,
+    -14.75
+   ],
+   "yaw_deg": 104,
+   "scale": 1.9,
+   "note": "north tree wall",
+   "source": "m2housekit2/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    -15.18,
+    0,
+    -11.64
+   ],
+   "yaw_deg": 265,
+   "scale": 1.18,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    -21.55,
+    0,
+    13.7
+   ],
+   "yaw_deg": 82,
+   "scale": 0.94,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    20.08,
+    0,
+    5.27
+   ],
+   "yaw_deg": 115,
+   "scale": 0.94,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    20.46,
+    0,
+    14.23
+   ],
+   "yaw_deg": 333,
+   "scale": 1.23,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    21.43,
+    0,
+    -12.35
+   ],
+   "yaw_deg": 190,
+   "scale": 1.07,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    20.35,
+    0,
+    -9.89
+   ],
+   "yaw_deg": 177,
+   "scale": 0.85,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    -18.43,
+    0,
+    -12.49
+   ],
+   "yaw_deg": 342,
+   "scale": 0.95,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    12.35,
+    0,
+    14.22
+   ],
+   "yaw_deg": 204,
+   "scale": 1.17,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    -16.04,
+    0,
+    -10.53
+   ],
+   "yaw_deg": 339,
+   "scale": 1.13,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    -0.72,
+    0,
+    13.39
+   ],
+   "yaw_deg": 28,
+   "scale": 0.8,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    22.48,
+    0,
+    -7.72
+   ],
+   "yaw_deg": 126,
+   "scale": 1.01,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    22.8,
+    0,
+    -6.09
+   ],
+   "yaw_deg": 141,
+   "scale": 0.91,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    20.8,
+    0,
+    -1.77
+   ],
+   "yaw_deg": 213,
+   "scale": 0.97,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    13.34,
+    0,
+    13.99
+   ],
+   "yaw_deg": 252,
+   "scale": 0.91,
+   "note": "",
+   "source": "m2housekit2/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    -1.14,
+    0,
+    13.1
+   ],
+   "yaw_deg": 358,
+   "scale": 1.12,
+   "note": "",
+   "source": "m2housekit2/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    21.8,
+    0,
+    -3.74
+   ],
+   "yaw_deg": 226,
+   "scale": 1.12,
+   "note": "",
+   "source": "m2housekit2/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    22.45,
+    0,
+    -0.05
+   ],
+   "yaw_deg": 50,
+   "scale": 0.87,
+   "note": "",
+   "source": "m2housekit2/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    -18.59,
+    0,
+    -10.51
+   ],
+   "yaw_deg": 41,
+   "scale": 1.13,
+   "note": "",
+   "source": "m2housekit2/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    -22.62,
+    0,
+    6.35
+   ],
+   "yaw_deg": 224,
+   "scale": 1.16,
+   "note": "",
+   "source": "m2housekit2/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    -12.59,
+    0,
+    3.32
+   ],
+   "yaw_deg": 111,
+   "scale": 0.83,
+   "note": "",
+   "source": "m2housekit2/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    21.96,
+    0,
+    3.1
+   ],
+   "yaw_deg": 357,
+   "scale": 1.02,
+   "note": "",
+   "source": "m2housekit2/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    20.73,
+    0,
+    -4.96
+   ],
+   "yaw_deg": 163,
+   "scale": 1.14,
+   "note": "",
+   "source": "m2housekit2/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    -18.91,
+    0,
+    -12.64
+   ],
+   "yaw_deg": 177,
+   "scale": 1.23,
+   "note": "",
+   "source": "m2housekit2/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    -8.33,
+    0,
+    0.91
+   ],
+   "yaw_deg": 267,
+   "scale": 0.9,
+   "note": "",
+   "source": "m2housekit2/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    20.78,
+    0,
+    6.56
+   ],
+   "yaw_deg": 46,
+   "scale": 1.1,
+   "note": "",
+   "source": "m2housekit2/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    21.5,
+    0,
+    -1.18
+   ],
+   "yaw_deg": 289,
+   "scale": 0.88,
+   "note": "",
+   "source": "m2housekit2/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    -5.57,
+    0,
+    14.16
+   ],
+   "yaw_deg": 42,
+   "scale": 0.97,
+   "note": "",
+   "source": "m2housekit2/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    -2.01,
+    0,
+    7.95
+   ],
+   "yaw_deg": 244,
+   "scale": 0.96,
+   "note": "",
+   "source": "m2housekit2/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    21.47,
+    0,
+    -3.32
+   ],
+   "yaw_deg": 268,
+   "scale": 0.93,
+   "note": "",
+   "source": "m2housekit2/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    12.23,
+    0,
+    12.83
+   ],
+   "yaw_deg": 32,
+   "scale": 0.83,
+   "note": "",
+   "source": "m2housekit2/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    21.0,
+    0,
+    -7.12
+   ],
+   "yaw_deg": 338,
+   "scale": 1.1,
+   "note": "",
+   "source": "m2housekit2/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    -17.82,
+    0,
+    -10.35
+   ],
+   "yaw_deg": 271,
+   "scale": 0.98,
+   "note": "",
+   "source": "m2housekit2/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    20.53,
+    0,
+    4.4
+   ],
+   "yaw_deg": 117,
+   "scale": 0.95,
+   "note": "",
+   "source": "m2housekit2/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    20.52,
+    0,
+    -4.99
+   ],
+   "yaw_deg": 297,
+   "scale": 0.91,
+   "note": "",
+   "source": "m2housekit2/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    -3.68,
+    0,
+    9.23
+   ],
+   "yaw_deg": 66,
+   "scale": 1.06,
+   "note": "",
+   "source": "m2housekit2/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    20.28,
+    0,
+    0.75
+   ],
+   "yaw_deg": 17,
+   "scale": 0.87,
+   "note": "",
+   "source": "m2housekit2/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    22.28,
+    0,
+    -0.01
+   ],
+   "yaw_deg": 307,
+   "scale": 0.98,
+   "note": "",
+   "source": "m2housekit2/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    -21.8,
+    0,
+    -5.17
+   ],
+   "yaw_deg": 182,
+   "scale": 0.93,
+   "note": "",
+   "source": "m2housekit2/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    21.81,
+    0,
+    -2.1
+   ],
+   "yaw_deg": 273,
+   "scale": 1.11,
+   "note": "",
+   "source": "m2housekit2/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    20.17,
+    0,
+    -0.51
+   ],
+   "yaw_deg": 180,
+   "scale": 1.08,
+   "note": "",
+   "source": "m2housekit2/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_rock_a",
+   "kind": "kit",
+   "pos": [
+    -21.84,
+    0,
+    -11.42
+   ],
+   "yaw_deg": 0,
+   "scale": 1.04,
+   "note": "",
+   "source": "m2housekit2/env_rock_a.glb"
+  },
+  {
+   "asset": "env_rock_a",
+   "kind": "kit",
+   "pos": [
+    -2.87,
+    0,
+    12.85
+   ],
+   "yaw_deg": 301,
+   "scale": 1.06,
+   "note": "",
+   "source": "m2housekit2/env_rock_a.glb"
+  },
+  {
+   "asset": "env_rock_a",
+   "kind": "kit",
+   "pos": [
+    -7.51,
+    0,
+    -1.35
+   ],
+   "yaw_deg": 280,
+   "scale": 0.99,
+   "note": "",
+   "source": "m2housekit2/env_rock_a.glb"
+  },
+  {
+   "asset": "env_rock_a",
+   "kind": "kit",
+   "pos": [
+    22.14,
+    0,
+    12.25
+   ],
+   "yaw_deg": 298,
+   "scale": 0.81,
+   "note": "",
+   "source": "m2housekit2/env_rock_a.glb"
+  },
+  {
+   "asset": "env_rock_a",
+   "kind": "kit",
+   "pos": [
+    21.46,
+    0,
+    -5.43
+   ],
+   "yaw_deg": 229,
+   "scale": 0.98,
+   "note": "",
+   "source": "m2housekit2/env_rock_a.glb"
+  },
+  {
+   "asset": "env_rock_a",
+   "kind": "kit",
+   "pos": [
+    -6.81,
+    0,
+    0.0
+   ],
+   "yaw_deg": 239,
+   "scale": 1.08,
+   "note": "",
+   "source": "m2housekit2/env_rock_a.glb"
+  },
+  {
+   "asset": "env_rock_flat_c",
+   "kind": "kit",
+   "pos": [
+    -8.42,
+    0,
+    -1.01
+   ],
+   "yaw_deg": 95,
+   "scale": 1.22,
+   "note": "",
+   "source": "m2envkit2/env_rock_flat_c.glb"
+  },
+  {
+   "asset": "env_rock_flat_c",
+   "kind": "kit",
+   "pos": [
+    -19.22,
+    0,
+    -12.69
+   ],
+   "yaw_deg": 257,
+   "scale": 1.06,
+   "note": "",
+   "source": "m2envkit2/env_rock_flat_c.glb"
+  },
+  {
+   "asset": "env_rock_flat_c",
+   "kind": "kit",
+   "pos": [
+    -20.4,
+    0,
+    -13.37
+   ],
+   "yaw_deg": 258,
+   "scale": 0.84,
+   "note": "",
+   "source": "m2envkit2/env_rock_flat_c.glb"
+  },
+  {
+   "asset": "env_rock_flat_c",
+   "kind": "kit",
+   "pos": [
+    -3.43,
+    0,
+    12.41
+   ],
+   "yaw_deg": 275,
+   "scale": 1.15,
+   "note": "",
+   "source": "m2envkit2/env_rock_flat_c.glb"
+  },
+  {
+   "asset": "env_rock_flat_c",
+   "kind": "kit",
+   "pos": [
+    -9.22,
+    0,
+    0.54
+   ],
+   "yaw_deg": 200,
+   "scale": 1.01,
+   "note": "",
+   "source": "m2envkit2/env_rock_flat_c.glb"
+  },
+  {
+   "asset": "env_rock_tall_b",
+   "kind": "kit",
+   "pos": [
+    22.53,
+    0,
+    3.74
+   ],
+   "yaw_deg": 279,
+   "scale": 0.87,
+   "note": "",
+   "source": "m2housekit2/env_rock_tall_b.glb"
+  },
+  {
+   "asset": "env_rock_tall_b",
+   "kind": "kit",
+   "pos": [
+    -21.77,
+    0,
+    -6.65
+   ],
+   "yaw_deg": 10,
+   "scale": 1.05,
+   "note": "",
+   "source": "m2housekit2/env_rock_tall_b.glb"
+  },
+  {
+   "asset": "env_rock_tall_b",
+   "kind": "kit",
+   "pos": [
+    22.11,
+    0,
+    6.9
+   ],
+   "yaw_deg": 57,
+   "scale": 0.85,
+   "note": "",
+   "source": "m2housekit2/env_rock_tall_b.glb"
+  },
+  {
+   "asset": "env_rock_tall_b",
+   "kind": "kit",
+   "pos": [
+    -20.03,
+    0,
+    -13.23
+   ],
+   "yaw_deg": 40,
+   "scale": 0.88,
+   "note": "",
+   "source": "m2housekit2/env_rock_tall_b.glb"
+  },
+  {
+   "asset": "env_rock_bare_d",
+   "kind": "kit",
+   "pos": [
+    22.42,
+    0,
+    11.29
+   ],
+   "yaw_deg": 121,
+   "scale": 1.14,
+   "note": "",
+   "source": "m2envkit2/env_rock_bare_d.glb"
+  },
+  {
+   "asset": "env_rock_bare_d",
+   "kind": "kit",
+   "pos": [
+    20.51,
+    0,
+    1.49
+   ],
+   "yaw_deg": 169,
+   "scale": 1.17,
+   "note": "",
+   "source": "m2envkit2/env_rock_bare_d.glb"
+  },
+  {
+   "asset": "env_rock_bare_d",
+   "kind": "kit",
+   "pos": [
+    -21.38,
+    0,
+    -5.67
+   ],
+   "yaw_deg": 195,
+   "scale": 0.87,
+   "note": "",
+   "source": "m2envkit2/env_rock_bare_d.glb"
+  },
+  {
+   "asset": "env_rock_bare_d",
+   "kind": "kit",
+   "pos": [
+    -3.27,
+    0,
+    8.6
+   ],
+   "yaw_deg": 255,
+   "scale": 0.91,
+   "note": "",
+   "source": "m2envkit2/env_rock_bare_d.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -1.32,
+    0,
+    7.19
+   ],
+   "yaw_deg": 134,
+   "scale": 0.85,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    19.71,
+    0,
+    10.2
+   ],
+   "yaw_deg": 86,
+   "scale": 1.07,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    21.69,
+    0,
+    -4.43
+   ],
+   "yaw_deg": 5,
+   "scale": 1.23,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -2.51,
+    0,
+    -9.84
+   ],
+   "yaw_deg": 6,
+   "scale": 0.98,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -16.06,
+    0,
+    -12.36
+   ],
+   "yaw_deg": 33,
+   "scale": 0.97,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -4.7,
+    0,
+    8.5
+   ],
+   "yaw_deg": 46,
+   "scale": 1.15,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -4.2,
+    0,
+    -3.09
+   ],
+   "yaw_deg": 203,
+   "scale": 0.83,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -2.17,
+    0,
+    14.24
+   ],
+   "yaw_deg": 153,
+   "scale": 0.83,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    20.21,
+    0,
+    1.26
+   ],
+   "yaw_deg": 41,
+   "scale": 1.15,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -7.75,
+    0,
+    0.76
+   ],
+   "yaw_deg": 235,
+   "scale": 1.09,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    20.76,
+    0,
+    5.45
+   ],
+   "yaw_deg": 70,
+   "scale": 1.1,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    19.46,
+    0,
+    9.97
+   ],
+   "yaw_deg": 6,
+   "scale": 1.1,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    20.66,
+    0,
+    -2.79
+   ],
+   "yaw_deg": 72,
+   "scale": 1.18,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -6.79,
+    0,
+    8.06
+   ],
+   "yaw_deg": 153,
+   "scale": 1.04,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    21.75,
+    0,
+    3.54
+   ],
+   "yaw_deg": 81,
+   "scale": 0.86,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -0.73,
+    0,
+    9.77
+   ],
+   "yaw_deg": 223,
+   "scale": 1.08,
+   "note": "",
+   "source": "m2housekit2/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    19.48,
+    0,
+    -1.02
+   ],
+   "yaw_deg": 158,
+   "scale": 0.85,
+   "note": "",
+   "source": "m2housekit2/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    11.16,
+    0,
+    12.48
+   ],
+   "yaw_deg": 282,
+   "scale": 0.89,
+   "note": "",
+   "source": "m2housekit2/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    13.66,
+    0,
+    10.26
+   ],
+   "yaw_deg": 209,
+   "scale": 0.86,
+   "note": "",
+   "source": "m2housekit2/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    10.0,
+    0,
+    -12.73
+   ],
+   "yaw_deg": 67,
+   "scale": 0.97,
+   "note": "",
+   "source": "m2housekit2/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    -4.9,
+    0,
+    8.08
+   ],
+   "yaw_deg": 23,
+   "scale": 1.19,
+   "note": "",
+   "source": "m2housekit2/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    -18.49,
+    0,
+    -9.77
+   ],
+   "yaw_deg": 350,
+   "scale": 0.94,
+   "note": "",
+   "source": "m2housekit2/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    -21.22,
+    0,
+    6.19
+   ],
+   "yaw_deg": 350,
+   "scale": 1.21,
+   "note": "",
+   "source": "m2housekit2/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    6.81,
+    0,
+    -0.57
+   ],
+   "yaw_deg": 269,
+   "scale": 1.02,
+   "note": "",
+   "source": "m2housekit2/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    22.98,
+    0,
+    -8.75
+   ],
+   "yaw_deg": 233,
+   "scale": 0.96,
+   "note": "",
+   "source": "m2housekit2/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    10.18,
+    0,
+    13.96
+   ],
+   "yaw_deg": 158,
+   "scale": 1.18,
+   "note": "",
+   "source": "m2housekit2/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    -2.23,
+    0,
+    -11.5
+   ],
+   "yaw_deg": 320,
+   "scale": 1.18,
+   "note": "",
+   "source": "m2housekit2/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    22.82,
+    0,
+    -13.27
+   ],
+   "yaw_deg": 272,
+   "scale": 1.19,
+   "note": "",
+   "source": "m2housekit2/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    22.82,
+    0,
+    -12.69
+   ],
+   "yaw_deg": 124,
+   "scale": 1.01,
+   "note": "",
+   "source": "m2housekit2/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -15.45,
+    0,
+    -9.65
+   ],
+   "yaw_deg": 238,
+   "scale": 1.15,
+   "note": "",
+   "source": "m2housekit2/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -22.77,
+    0,
+    -9.19
+   ],
+   "yaw_deg": 272,
+   "scale": 1.24,
+   "note": "",
+   "source": "m2housekit2/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -2.52,
+    0,
+    8.47
+   ],
+   "yaw_deg": 347,
+   "scale": 0.95,
+   "note": "",
+   "source": "m2housekit2/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    21.96,
+    0,
+    5.18
+   ],
+   "yaw_deg": 44,
+   "scale": 0.9,
+   "note": "",
+   "source": "m2housekit2/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    20.5,
+    0,
+    -8.48
+   ],
+   "yaw_deg": 320,
+   "scale": 1.03,
+   "note": "",
+   "source": "m2housekit2/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -4.95,
+    0,
+    11.68
+   ],
+   "yaw_deg": 314,
+   "scale": 0.91,
+   "note": "",
+   "source": "m2housekit2/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -22.64,
+    0,
+    -9.05
+   ],
+   "yaw_deg": 200,
+   "scale": 1.01,
+   "note": "",
+   "source": "m2housekit2/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -22.02,
+    0,
+    -13.38
+   ],
+   "yaw_deg": 102,
+   "scale": 0.92,
+   "note": "",
+   "source": "m2housekit2/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -12.55,
+    0,
+    3.43
+   ],
+   "yaw_deg": 231,
+   "scale": 1.17,
+   "note": "",
+   "source": "m2housekit2/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    21.05,
+    0,
+    -3.46
+   ],
+   "yaw_deg": 261,
+   "scale": 0.88,
+   "note": "",
+   "source": "m2housekit2/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    21.5,
+    0,
+    -9.81
+   ],
+   "yaw_deg": 93,
+   "scale": 0.91,
+   "note": "",
+   "source": "m2housekit2/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -15.62,
+    0,
+    -13.42
+   ],
+   "yaw_deg": 137,
+   "scale": 1.05,
+   "note": "",
+   "source": "m2envkit2/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -5.76,
+    0,
+    9.25
+   ],
+   "yaw_deg": 294,
+   "scale": 1.19,
+   "note": "",
+   "source": "m2envkit2/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -18.65,
+    0,
+    13.81
+   ],
+   "yaw_deg": 209,
+   "scale": 0.97,
+   "note": "",
+   "source": "m2envkit2/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    22.04,
+    0,
+    -9.82
+   ],
+   "yaw_deg": 189,
+   "scale": 1.12,
+   "note": "",
+   "source": "m2envkit2/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -21.3,
+    0,
+    -11.75
+   ],
+   "yaw_deg": 294,
+   "scale": 0.92,
+   "note": "",
+   "source": "m2envkit2/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -3.25,
+    0,
+    12.23
+   ],
+   "yaw_deg": 229,
+   "scale": 1.04,
+   "note": "",
+   "source": "m2envkit2/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    14.75,
+    0,
+    13.22
+   ],
+   "yaw_deg": 174,
+   "scale": 0.91,
+   "note": "",
+   "source": "m2envkit2/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -5.38,
+    0,
+    9.76
+   ],
+   "yaw_deg": 250,
+   "scale": 0.95,
+   "note": "",
+   "source": "m2envkit2/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    22.84,
+    0,
+    -12.2
+   ],
+   "yaw_deg": 307,
+   "scale": 1.03,
+   "note": "",
+   "source": "m2envkit2/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -1.82,
+    0,
+    -4.49
+   ],
+   "yaw_deg": 144,
+   "scale": 1.05,
+   "note": "",
+   "source": "m2envkit2/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_flower_cream_a",
+   "kind": "kit",
+   "pos": [
+    5.15,
+    0,
+    -1.76
+   ],
+   "yaw_deg": 158,
+   "scale": 1.13,
+   "note": "",
+   "source": "m2housekit2/env_flower_cream_a.glb"
+  },
+  {
+   "asset": "env_flower_cream_a",
+   "kind": "kit",
+   "pos": [
+    -19.38,
+    0,
+    12.62
+   ],
+   "yaw_deg": 96,
+   "scale": 1.06,
+   "note": "",
+   "source": "m2housekit2/env_flower_cream_a.glb"
+  },
+  {
+   "asset": "env_flower_cream_a",
+   "kind": "kit",
+   "pos": [
+    19.08,
+    0,
+    -4.64
+   ],
+   "yaw_deg": 55,
+   "scale": 0.81,
+   "note": "",
+   "source": "m2housekit2/env_flower_cream_a.glb"
+  },
+  {
+   "asset": "env_flower_cream_a",
+   "kind": "kit",
+   "pos": [
+    -1.87,
+    0,
+    -4.57
+   ],
+   "yaw_deg": 206,
+   "scale": 1.07,
+   "note": "",
+   "source": "m2housekit2/env_flower_cream_a.glb"
+  },
+  {
+   "asset": "env_flower_cream_a",
+   "kind": "kit",
+   "pos": [
+    -19.29,
+    0,
+    -12.08
+   ],
+   "yaw_deg": 61,
+   "scale": 1.15,
+   "note": "",
+   "source": "m2housekit2/env_flower_cream_a.glb"
+  },
+  {
+   "asset": "env_flower_cream_a",
+   "kind": "kit",
+   "pos": [
+    -9.39,
+    0,
+    -0.8
+   ],
+   "yaw_deg": 89,
+   "scale": 1.14,
+   "note": "",
+   "source": "m2housekit2/env_flower_cream_a.glb"
+  },
+  {
+   "asset": "env_flower_rose_b",
+   "kind": "kit",
+   "pos": [
+    -2.28,
+    0,
+    -10.49
+   ],
+   "yaw_deg": 154,
+   "scale": 1.16,
+   "note": "",
+   "source": "m2housekit2/env_flower_rose_b.glb"
+  },
+  {
+   "asset": "env_flower_rose_b",
+   "kind": "kit",
+   "pos": [
+    9.5,
+    0,
+    -12.76
+   ],
+   "yaw_deg": 76,
+   "scale": 1.08,
+   "note": "",
+   "source": "m2housekit2/env_flower_rose_b.glb"
+  },
+  {
+   "asset": "env_flower_rose_b",
+   "kind": "kit",
+   "pos": [
+    21.04,
+    0,
+    -7.27
+   ],
+   "yaw_deg": 121,
+   "scale": 1.09,
+   "note": "",
+   "source": "m2housekit2/env_flower_rose_b.glb"
+  },
+  {
+   "asset": "env_flower_rose_b",
+   "kind": "kit",
+   "pos": [
+    4.6,
+    0,
+    -2.47
+   ],
+   "yaw_deg": 250,
+   "scale": 0.98,
+   "note": "",
+   "source": "m2housekit2/env_flower_rose_b.glb"
+  },
+  {
+   "asset": "env_flower_rose_b",
+   "kind": "kit",
+   "pos": [
+    -15.14,
+    0,
+    -9.78
+   ],
+   "yaw_deg": 175,
+   "scale": 0.9,
+   "note": "",
+   "source": "m2housekit2/env_flower_rose_b.glb"
+  },
+  {
+   "asset": "env_flower_gold_c",
+   "kind": "kit",
+   "pos": [
+    12.83,
+    0,
+    13.04
+   ],
+   "yaw_deg": 18,
+   "scale": 0.83,
+   "note": "",
+   "source": "m2housekit2/env_flower_gold_c.glb"
+  },
+  {
+   "asset": "env_flower_gold_c",
+   "kind": "kit",
+   "pos": [
+    5.71,
+    0,
+    -1.25
+   ],
+   "yaw_deg": 71,
+   "scale": 1.16,
+   "note": "",
+   "source": "m2housekit2/env_flower_gold_c.glb"
+  },
+  {
+   "asset": "env_flower_gold_c",
+   "kind": "kit",
+   "pos": [
+    22.78,
+    0,
+    12.74
+   ],
+   "yaw_deg": 118,
+   "scale": 0.95,
+   "note": "",
+   "source": "m2housekit2/env_flower_gold_c.glb"
+  },
+  {
+   "asset": "env_flower_gold_c",
+   "kind": "kit",
+   "pos": [
+    20.04,
+    0,
+    -9.13
+   ],
+   "yaw_deg": 196,
+   "scale": 0.82,
+   "note": "",
+   "source": "m2housekit2/env_flower_gold_c.glb"
+  },
+  {
+   "asset": "env_flower_gold_c",
+   "kind": "kit",
+   "pos": [
+    12.99,
+    0,
+    10.65
+   ],
+   "yaw_deg": 272,
+   "scale": 1.12,
+   "note": "",
+   "source": "m2housekit2/env_flower_gold_c.glb"
+  },
+  {
+   "asset": "env_flower_lilac_d",
+   "kind": "kit",
+   "pos": [
+    20.41,
+    0,
+    -10.62
+   ],
+   "yaw_deg": 245,
+   "scale": 1.02,
+   "note": "",
+   "source": "m2envkit2/env_flower_lilac_d.glb"
+  },
+  {
+   "asset": "env_flower_lilac_d",
+   "kind": "kit",
+   "pos": [
+    -20.52,
+    0,
+    -11.11
+   ],
+   "yaw_deg": 52,
+   "scale": 1.11,
+   "note": "",
+   "source": "m2envkit2/env_flower_lilac_d.glb"
+  },
+  {
+   "asset": "env_flower_lilac_d",
+   "kind": "kit",
+   "pos": [
+    8.52,
+    0,
+    -12.77
+   ],
+   "yaw_deg": 251,
+   "scale": 0.82,
+   "note": "",
+   "source": "m2envkit2/env_flower_lilac_d.glb"
+  },
+  {
+   "asset": "env_flower_lilac_d",
+   "kind": "kit",
+   "pos": [
+    -5.15,
+    0,
+    9.2
+   ],
+   "yaw_deg": 293,
+   "scale": 0.88,
+   "note": "",
+   "source": "m2envkit2/env_flower_lilac_d.glb"
+  },
+  {
+   "asset": "env_flower_lilac_d",
+   "kind": "kit",
+   "pos": [
+    20.26,
+    0,
+    5.52
+   ],
+   "yaw_deg": 108,
+   "scale": 0.85,
+   "note": "",
+   "source": "m2envkit2/env_flower_lilac_d.glb"
+  },
+  {
+   "asset": "env_fern_clump",
+   "kind": "kit",
+   "pos": [
+    -14.25,
+    0,
+    -11.6
+   ],
+   "yaw_deg": 209,
+   "scale": 1.02,
+   "note": "",
+   "source": "m2envkit2/env_fern_clump.glb"
+  },
+  {
+   "asset": "env_fern_clump",
+   "kind": "kit",
+   "pos": [
+    19.82,
+    0,
+    -8.73
+   ],
+   "yaw_deg": 249,
+   "scale": 1.22,
+   "note": "",
+   "source": "m2envkit2/env_fern_clump.glb"
+  },
+  {
+   "asset": "env_fern_clump",
+   "kind": "kit",
+   "pos": [
+    -1.55,
+    0,
+    11.35
+   ],
+   "yaw_deg": 32,
+   "scale": 0.98,
+   "note": "",
+   "source": "m2envkit2/env_fern_clump.glb"
+  },
+  {
+   "asset": "env_fern_clump",
+   "kind": "kit",
+   "pos": [
+    21.31,
+    0,
+    -9.97
+   ],
+   "yaw_deg": 201,
+   "scale": 1.11,
+   "note": "",
+   "source": "m2envkit2/env_fern_clump.glb"
+  },
+  {
+   "asset": "env_fern_clump",
+   "kind": "kit",
+   "pos": [
+    22.0,
+    0,
+    -6.89
+   ],
+   "yaw_deg": 324,
+   "scale": 1.03,
+   "note": "",
+   "source": "m2envkit2/env_fern_clump.glb"
+  },
+  {
+   "asset": "env_fern_clump",
+   "kind": "kit",
+   "pos": [
+    -3.06,
+    0,
+    11.43
+   ],
+   "yaw_deg": 259,
+   "scale": 0.9,
+   "note": "",
+   "source": "m2envkit2/env_fern_clump.glb"
+  },
+  {
+   "asset": "env_fern_clump",
+   "kind": "kit",
+   "pos": [
+    -4.74,
+    0,
+    10.67
+   ],
+   "yaw_deg": 351,
+   "scale": 0.98,
+   "note": "",
+   "source": "m2envkit2/env_fern_clump.glb"
+  },
+  {
+   "asset": "env_fern_clump",
+   "kind": "kit",
+   "pos": [
+    -2.67,
+    0,
+    13.5
+   ],
+   "yaw_deg": 231,
+   "scale": 1.21,
+   "note": "",
+   "source": "m2envkit2/env_fern_clump.glb"
+  },
+  {
+   "asset": "env_stump",
+   "kind": "kit",
+   "pos": [
+    21.53,
+    0,
+    12.98
+   ],
+   "yaw_deg": 2,
+   "scale": 0.89,
+   "note": "",
+   "source": "m2housekit2/env_stump.glb"
+  },
+  {
+   "asset": "env_stump",
+   "kind": "kit",
+   "pos": [
+    21.22,
+    0,
+    -11.11
+   ],
+   "yaw_deg": 229,
+   "scale": 0.95,
+   "note": "",
+   "source": "m2housekit2/env_stump.glb"
+  },
+  {
+   "asset": "env_stump",
+   "kind": "kit",
+   "pos": [
+    21.3,
+    0,
+    -2.89
+   ],
+   "yaw_deg": 93,
+   "scale": 1.01,
+   "note": "",
+   "source": "m2housekit2/env_stump.glb"
+  },
+  {
+   "asset": "env_fallen_log",
+   "kind": "kit",
+   "pos": [
+    22.52,
+    0,
+    -12.95
+   ],
+   "yaw_deg": 273,
+   "scale": 0.87,
+   "note": "",
+   "source": "m2housekit2/env_fallen_log.glb"
+  },
+  {
+   "asset": "env_fallen_log",
+   "kind": "kit",
+   "pos": [
+    -5.81,
+    0,
+    8.7
+   ],
+   "yaw_deg": 244,
+   "scale": 1.13,
+   "note": "",
+   "source": "m2housekit2/env_fallen_log.glb"
+  },
+  {
+   "asset": "env_fallen_log",
+   "kind": "kit",
+   "pos": [
+    20.38,
+    0,
+    2.39
+   ],
+   "yaw_deg": 268,
+   "scale": 1.24,
+   "note": "",
+   "source": "m2housekit2/env_fallen_log.glb"
+  },
+  {
+   "asset": "env_mushroom_cluster",
+   "kind": "kit",
+   "pos": [
+    22.3,
+    0,
+    -4.26
+   ],
+   "yaw_deg": 86,
+   "scale": 1.2,
+   "note": "",
+   "source": "m2envkit2/env_mushroom_cluster.glb"
+  },
+  {
+   "asset": "env_mushroom_cluster",
+   "kind": "kit",
+   "pos": [
+    -19.07,
+    0,
+    -9.19
+   ],
+   "yaw_deg": 80,
+   "scale": 0.88,
+   "note": "",
+   "source": "m2envkit2/env_mushroom_cluster.glb"
+  },
+  {
+   "asset": "env_mushroom_cluster",
+   "kind": "kit",
+   "pos": [
+    -6.9,
+    0,
+    1.74
+   ],
+   "yaw_deg": 257,
+   "scale": 0.93,
+   "note": "",
+   "source": "m2envkit2/env_mushroom_cluster.glb"
+  },
+  {
+   "asset": "env_mushroom_cluster",
+   "kind": "kit",
+   "pos": [
+    12.51,
+    0,
+    11.2
+   ],
+   "yaw_deg": 315,
+   "scale": 1.03,
+   "note": "",
+   "source": "m2envkit2/env_mushroom_cluster.glb"
+  }
+ ]
+}

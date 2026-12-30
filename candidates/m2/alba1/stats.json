@@ -1,0 +1,247 @@
+{
+ "alba_great_hearth": {
+  "tris": 1508,
+  "lod_tris": 520,
+  "dims": [
+   5.2,
+   3.45,
+   1.6
+  ],
+  "anchors": {
+   "anchor_fire": [
+    0,
+    0.6,
+    -0.2
+   ],
+   "anchor_mantel": [
+    0,
+    2.35,
+    -0.1
+   ],
+   "anchor_cauldron": [
+    -0.35,
+    1.0,
+    -0.42
+   ],
+   "anchor_inglenook_l": [
+    -2.15,
+    0.62,
+    -0.15
+   ],
+   "anchor_inglenook_r": [
+    2.15,
+    0.62,
+    -0.15
+   ]
+  },
+  "new": true
+ },
+ "alba_long_table": {
+  "tris": 964,
+  "lod_tris": 204,
+  "dims": [
+   3.4,
+   1.15,
+   2.35
+  ],
+  "anchors": {
+   "anchor_tabletop": [
+    0,
+    0.86,
+    0
+   ],
+   "anchor_candle_mid": [
+    0.05,
+    1.1,
+    -0.05
+   ],
+   "anchor_bench_n": [
+    0,
+    0.56,
+    -0.95
+   ],
+   "anchor_bench_s": [
+    0,
+    0.56,
+    0.95
+   ]
+  },
+  "new": true
+ },
+ "alba_serving_counter": {
+  "tris": 1712,
+  "lod_tris": 180,
+  "dims": [
+   3.3,
+   2.55,
+   1.9
+  ],
+  "anchors": {
+   "anchor_counter_top": [
+    0,
+    1.15,
+    0
+   ],
+   "anchor_candle": [
+    1.45,
+    1.38,
+    -0.15
+   ],
+   "anchor_shelf": [
+    0,
+    1.63,
+    0.6
+   ]
+  },
+  "new": true
+ },
+ "alba_bed_alcove": {
+  "tris": 480,
+  "lod_tris": 300,
+  "dims": [
+   2.3,
+   2.55,
+   2.7
+  ],
+  "anchors": {
+   "anchor_sleep": [
+    0,
+    0.8,
+    -0.5
+   ],
+   "anchor_candle": [
+    0.85,
+    0.68,
+    -0.95
+   ],
+   "anchor_curtain": [
+    0,
+    2.4,
+    -1.25
+   ]
+  },
+  "new": true
+ },
+ "alba_armchair": {
+  "tris": 168,
+  "lod_tris": 120,
+  "dims": [
+   1.25,
+   1.65,
+   1.35
+  ],
+  "anchors": {
+   "anchor_seat": [
+    0,
+    0.72,
+    0
+   ]
+  },
+  "new": true
+ },
+ "alba_pot_rack": {
+  "tris": 764,
+  "lod_tris": 324,
+  "dims": [
+   2.25,
+   2.35,
+   0.85
+  ],
+  "anchors": {
+   "anchor_rack": [
+    0,
+    2.1,
+    0
+   ]
+  },
+  "new": true
+ },
+ "alba_guest_chests": {
+  "tris": 432,
+  "lod_tris": 180,
+  "dims": [
+   3.25,
+   1.0,
+   1.25
+  ],
+  "anchors": {
+   "anchor_candle": [
+    1.35,
+    0.97,
+    -0.1
+   ]
+  },
+  "new": true
+ },
+ "alba_loft_stair": {
+  "tris": 816,
+  "lod_tris": 360,
+  "dims": [
+   4.3,
+   3.05,
+   1.9
+  ],
+  "anchors": {
+   "anchor_loft": [
+    1.85,
+    2.2,
+    0
+   ],
+   "anchor_candle": [
+    2.35,
+    2.42,
+    -0.4
+   ]
+  },
+  "new": true
+ },
+ "alba_wood_store": {
+  "tris": 2376,
+  "lod_tris": 1504,
+  "dims": [
+   3.7,
+   2.15,
+   1.1
+  ],
+  "anchors": {
+   "anchor_stump": [
+    1.65,
+    0.55,
+    -0.35
+   ]
+  },
+  "new": true
+ },
+ "int_chair": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "aa4143cbbacbebfbec7fbfa610dfb2216e8fad91a95bc3a04a1546b80432088e"
+ },
+ "int_bed": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "34d24d2da9ff532453c0a49ed89d534bba0c636931875a625e59121d0abadd32"
+ },
+ "int_barrels_crates": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "05dfd4ef69bdc3eecf7558ec5f80a560aef53bfb688778d806016db4a6bd38b0"
+ },
+ "int_rug": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "cc768221c37c6fc244e82cc7de59390353fd54e93d91959f0eb15a220f06345c"
+ },
+ "int_lamp_stand": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "63112e518e917edda18224cbd6b565fc82cfa53f92df22396ea197658863e0c9"
+ },
+ "int_bookshelf": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "7a472f2b18230de524224c145962a9cdd53317e838fa7ae96ee522036b305e48"
+ },
+ "int_chest": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "e64fabbfa7e7b939a16d448bd89c2c863daba5fc8ee674060b87f945b74f1a6b"
+ },
+ "int_dining_table": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "81d9c80579723437f689d3600f34a477b6cc998aa432e42b44140377c6597225"
+ }
+}

@@ -1,0 +1,830 @@
+{
+ "pack": "m2housekit2",
+ "candidate": true,
+ "fix": "housekit1 FAIL75 context: flat slab ground, sparse, no density/height",
+ "method": "Python vertex-colour GLB; houses/env/props reused verbatim (hash-checked), 8 new town-context GLBs, dense clustered terraced placement, organic S lane",
+ "scale": "metres, +Y up, base y=0, front -Z (houses ry~pi in scene to face lane/camera)",
+ "placements": 291,
+ "houses_in_scene": 7,
+ "new_assets": {
+  "town_terrace_platform": {
+   "file": "town_terrace_platform.glb",
+   "stats": {
+    "tris": 636,
+    "verts": 1908,
+    "min": [
+     -4.3,
+     0.0,
+     -3.3
+    ],
+    "max": [
+     4.46,
+     1.555,
+     4.64
+    ],
+    "size": [
+     8.76,
+     1.555,
+     7.94
+    ]
+   },
+   "glb": {
+    "bytes": 91728,
+    "sha256": "3a27061a8764e1e0",
+    "nodes": [
+     "town_terrace_platform",
+     "town_terrace_platform_LOD1",
+     "town_terrace_platform_COL"
+    ],
+    "tris": 672
+   }
+  },
+  "town_fence_run": {
+   "file": "town_fence_run.glb",
+   "stats": {
+    "tris": 141,
+    "verts": 423,
+    "min": [
+     -2.07,
+     0.0,
+     -0.03
+    ],
+    "max": [
+     2.07,
+     1.17,
+     0.075
+    ],
+    "size": [
+     4.14,
+     1.17,
+     0.105
+    ]
+   },
+   "glb": {
+    "bytes": 24736,
+    "sha256": "64a933dcddea9dac",
+    "nodes": [
+     "town_fence_run",
+     "town_fence_run_LOD1",
+     "town_fence_run_COL"
+    ],
+    "tris": 165
+   }
+  },
+  "town_garden_plot": {
+   "file": "town_garden_plot.glb",
+   "stats": {
+    "tris": 1104,
+    "verts": 3312,
+    "min": [
+     -1.91,
+     0.0,
+     -1.41
+    ],
+    "max": [
+     1.91,
+     0.748,
+     1.41
+    ],
+    "size": [
+     3.82,
+     0.748,
+     2.82
+    ]
+   },
+   "glb": {
+    "bytes": 151908,
+    "sha256": "88158eec460fcb35",
+    "nodes": [
+     "town_garden_plot",
+     "town_garden_plot_LOD1",
+     "town_garden_plot_COL"
+    ],
+    "tris": 1128
+   }
+  },
+  "town_hedge": {
+   "file": "town_hedge.glb",
+   "stats": {
+    "tris": 280,
+    "verts": 840,
+    "min": [
+     -2.081,
+     0.083,
+     -0.543
+    ],
+    "max": [
+     2.105,
+     1.018,
+     0.497
+    ],
+    "size": [
+     4.186,
+     0.935,
+     1.04
+    ]
+   },
+   "glb": {
+    "bytes": 43076,
+    "sha256": "1f85b96b559a40d9",
+    "nodes": [
+     "town_hedge",
+     "town_hedge_LOD1",
+     "town_hedge_COL"
+    ],
+    "tris": 304
+   }
+  },
+  "town_ground_patch": {
+   "file": "town_ground_patch.glb",
+   "stats": {
+    "tris": 35,
+    "verts": 105,
+    "min": [
+     -2.103,
+     0.02,
+     -0.961
+    ],
+    "max": [
+     2.869,
+     0.044,
+     1.925
+    ],
+    "size": [
+     4.972,
+     0.024,
+     2.886
+    ]
+   },
+   "glb": {
+    "bytes": 5888,
+    "sha256": "eeb7cb8c8c1e170c",
+    "nodes": [
+     "town_ground_patch"
+    ],
+    "tris": 35
+   }
+  },
+  "town_lane_segment": {
+   "file": "town_lane_segment.glb",
+   "stats": {
+    "tris": 276,
+    "verts": 828,
+    "min": [
+     -1.6,
+     0.0,
+     -1.482
+    ],
+    "max": [
+     1.6,
+     0.19,
+     1.451
+    ],
+    "size": [
+     3.2,
+     0.19,
+     2.934
+    ]
+   },
+   "glb": {
+    "bytes": 37688,
+    "sha256": "c4f3375ca3ec7e87",
+    "nodes": [
+     "town_lane_segment"
+    ],
+    "tris": 276
+   }
+  },
+  "town_ground_base": {
+   "file": "town_ground_base.glb",
+   "stats": {
+    "tris": 4224,
+    "verts": 12672,
+    "min": [
+     -33.02,
+     -0.16,
+     -19.02
+    ],
+    "max": [
+     33.02,
+     1.012,
+     29.02
+    ],
+    "size": [
+     66.04,
+     1.172,
+     48.04
+    ]
+   },
+   "glb": {
+    "bytes": 558856,
+    "sha256": "f6bc030b2839164e",
+    "nodes": [
+     "town_ground_base"
+    ],
+    "tris": 4224
+   }
+  },
+  "town_backdrop_hills": {
+   "file": "town_backdrop_hills.glb",
+   "stats": {
+    "tris": 344,
+    "verts": 1032,
+    "min": [
+     -37.0,
+     0.0,
+     -31.0
+    ],
+    "max": [
+     38.0,
+     4.4,
+     -15.742
+    ],
+    "size": [
+     75.0,
+     4.4,
+     15.258
+    ]
+   },
+   "glb": {
+    "bytes": 46636,
+    "sha256": "7d7a77ca404fb642",
+    "nodes": [
+     "town_backdrop_hills"
+    ],
+    "tris": 344
+   }
+  }
+ },
+ "reused": [
+  {
+   "file": "house_cottage.glb",
+   "source": "m2housekit1",
+   "identical": true,
+   "glb": {
+    "bytes": 237888,
+    "sha256": "51670d6de89bec9b",
+    "nodes": [
+     "house_cottage",
+     "house_cottage_LOD1",
+     "house_cottage_COL"
+    ],
+    "tris": 1780
+   }
+  },
+  {
+   "file": "house_inn_alba.glb",
+   "source": "m2housekit1",
+   "identical": true,
+   "glb": {
+    "bytes": 445416,
+    "sha256": "ec33e5941522bc34",
+    "nodes": [
+     "house_inn_alba",
+     "house_inn_alba_LOD1",
+     "house_inn_alba_COL"
+    ],
+    "tris": 3352
+   }
+  },
+  {
+   "file": "house_smithy.glb",
+   "source": "m2housekit1",
+   "identical": true,
+   "glb": {
+    "bytes": 356728,
+    "sha256": "def5c56b85880a1f",
+    "nodes": [
+     "house_smithy",
+     "house_smithy_LOD1",
+     "house_smithy_COL"
+    ],
+    "tris": 2680
+   }
+  },
+  {
+   "file": "house_elder.glb",
+   "source": "m2housekit1",
+   "identical": true,
+   "glb": {
+    "bytes": 269584,
+    "sha256": "1f7424e839fdff73",
+    "nodes": [
+     "house_elder",
+     "house_elder_LOD1",
+     "house_elder_COL"
+    ],
+    "tris": 2020
+   }
+  },
+  {
+   "file": "env_tree_oak_a.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 46796,
+    "sha256": "b9c1279edcab870d",
+    "nodes": [
+     "env_tree_oak_a"
+    ],
+    "tris": 346
+   }
+  },
+  {
+   "file": "env_tree_pine_b.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 13392,
+    "sha256": "75e0ecff4cbe37d3",
+    "nodes": [
+     "env_tree_pine_b"
+    ],
+    "tris": 93
+   }
+  },
+  {
+   "file": "env_tree_birch_c.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 34384,
+    "sha256": "d28cc1c5dc37c6d7",
+    "nodes": [
+     "env_tree_birch_c"
+    ],
+    "tris": 252
+   }
+  },
+  {
+   "file": "env_tree_round_d.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 29232,
+    "sha256": "99d78f3e63678721",
+    "nodes": [
+     "env_tree_round_d"
+    ],
+    "tris": 213
+   }
+  },
+  {
+   "file": "env_bush_a.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 30692,
+    "sha256": "cc1f9e9bbfba73ca",
+    "nodes": [
+     "env_bush_a"
+    ],
+    "tris": 224
+   }
+  },
+  {
+   "file": "env_bush_berry_b.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 40212,
+    "sha256": "fada6aba8ada1166",
+    "nodes": [
+     "env_bush_berry_b"
+    ],
+    "tris": 296
+   }
+  },
+  {
+   "file": "env_bush_wide_c.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 30704,
+    "sha256": "83c8734c4e417d29",
+    "nodes": [
+     "env_bush_wide_c"
+    ],
+    "tris": 224
+   }
+  },
+  {
+   "file": "env_bush_small_d.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 30704,
+    "sha256": "961aeefdbb0cc439",
+    "nodes": [
+     "env_bush_small_d"
+    ],
+    "tris": 224
+   }
+  },
+  {
+   "file": "env_grass_a.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 11404,
+    "sha256": "fd1d9ae984b9c14b",
+    "nodes": [
+     "env_grass_a"
+    ],
+    "tris": 78
+   }
+  },
+  {
+   "file": "env_grass_tall_b.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 9832,
+    "sha256": "ceff58d387b569f2",
+    "nodes": [
+     "env_grass_tall_b"
+    ],
+    "tris": 66
+   }
+  },
+  {
+   "file": "env_grass_dense_c.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 16172,
+    "sha256": "a7e5ee352a1e4503",
+    "nodes": [
+     "env_grass_dense_c"
+    ],
+    "tris": 114
+   }
+  },
+  {
+   "file": "env_flower_cream_a.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 32016,
+    "sha256": "ee178b19a33db247",
+    "nodes": [
+     "env_flower_cream_a"
+    ],
+    "tris": 234
+   }
+  },
+  {
+   "file": "env_flower_rose_b.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 32008,
+    "sha256": "5b89eb80b124d37e",
+    "nodes": [
+     "env_flower_rose_b"
+    ],
+    "tris": 234
+   }
+  },
+  {
+   "file": "env_flower_gold_c.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 32012,
+    "sha256": "7f7c1e0187a68f84",
+    "nodes": [
+     "env_flower_gold_c"
+    ],
+    "tris": 234
+   }
+  },
+  {
+   "file": "env_rock_a.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 20640,
+    "sha256": "8f517cdd1742b80d",
+    "nodes": [
+     "env_rock_a"
+    ],
+    "tris": 148
+   }
+  },
+  {
+   "file": "env_rock_tall_b.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 20652,
+    "sha256": "86581e3f1d2d0818",
+    "nodes": [
+     "env_rock_tall_b"
+    ],
+    "tris": 148
+   }
+  },
+  {
+   "file": "env_ground_moss.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 5088,
+    "sha256": "8e47e01eb35a1bf2",
+    "nodes": [
+     "env_ground_moss"
+    ],
+    "tris": 30
+   }
+  },
+  {
+   "file": "env_ground_dirt.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 5088,
+    "sha256": "850702c106e56f03",
+    "nodes": [
+     "env_ground_dirt"
+    ],
+    "tris": 30
+   }
+  },
+  {
+   "file": "env_ground_drygrass.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 5096,
+    "sha256": "42d558a0a627f3d0",
+    "nodes": [
+     "env_ground_drygrass"
+    ],
+    "tris": 30
+   }
+  },
+  {
+   "file": "env_path_stones.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 32800,
+    "sha256": "de9cd2913d69051c",
+    "nodes": [
+     "env_path_stones"
+    ],
+    "tris": 240
+   }
+  },
+  {
+   "file": "env_stump.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 26468,
+    "sha256": "50d4dc81530b7f7a",
+    "nodes": [
+     "env_stump"
+    ],
+    "tris": 192
+   }
+  },
+  {
+   "file": "env_fallen_log.glb",
+   "source": "m2envkit2",
+   "identical": true,
+   "glb": {
+    "bytes": 18536,
+    "sha256": "f0a85dc17956844a",
+    "nodes": [
+     "env_fallen_log"
+    ],
+    "tris": 132
+   }
+  },
+  {
+   "file": "briar_well.glb",
+   "source": "m2props1",
+   "identical": true,
+   "glb": {
+    "bytes": 95936,
+    "sha256": "f808f59a9fe9d4c1",
+    "nodes": [
+     "briar_well",
+     "briar_well_LOD1",
+     "COL_briar_well",
+     "anchor_bucket"
+    ],
+    "tris": 774
+   }
+  },
+  {
+   "file": "briar_market_stall.glb",
+   "source": "m2props1",
+   "identical": true,
+   "glb": {
+    "bytes": 128932,
+    "sha256": "285505e890ecb135",
+    "nodes": [
+     "briar_market_stall",
+     "briar_market_stall_LOD1",
+     "COL_briar_market_stall",
+     "anchor_sign",
+     "anchor_awning"
+    ],
+    "tris": 1048
+   }
+  },
+  {
+   "file": "briar_cart.glb",
+   "source": "m2props1",
+   "identical": true,
+   "glb": {
+    "bytes": 110992,
+    "sha256": "2a4bbdca0943ba10",
+    "nodes": [
+     "briar_cart",
+     "briar_cart_LOD1",
+     "COL_briar_cart"
+    ],
+    "tris": 900
+   }
+  },
+  {
+   "file": "briar_crates_barrels.glb",
+   "source": "m2props1",
+   "identical": true,
+   "glb": {
+    "bytes": 124968,
+    "sha256": "7f9fe616ceb67353",
+    "nodes": [
+     "briar_crates_barrels",
+     "briar_crates_barrels_LOD1",
+     "COL_briar_crates_barrels"
+    ],
+    "tris": 1016
+   }
+  },
+  {
+   "file": "briar_fence_gate.glb",
+   "source": "m2props1",
+   "identical": true,
+   "glb": {
+    "bytes": 77244,
+    "sha256": "a46b78b1467961ff",
+    "nodes": [
+     "briar_fence_gate",
+     "briar_fence_gate_LOD1",
+     "COL_briar_fence_gate",
+     "anchor_gate"
+    ],
+    "tris": 618
+   }
+  },
+  {
+   "file": "briar_lamp_post.glb",
+   "source": "m2props1",
+   "identical": true,
+   "glb": {
+    "bytes": 36924,
+    "sha256": "219a9b016220ce91",
+    "nodes": [
+     "briar_lamp_post",
+     "briar_lamp_post_LOD1",
+     "COL_briar_lamp_post",
+     "anchor_lantern"
+    ],
+    "tris": 282
+   }
+  },
+  {
+   "file": "briar_signpost.glb",
+   "source": "m2props1",
+   "identical": true,
+   "glb": {
+    "bytes": 30844,
+    "sha256": "d4e1ba64e6f179d1",
+    "nodes": [
+     "briar_signpost",
+     "briar_signpost_LOD1",
+     "COL_briar_signpost",
+     "anchor_sign"
+    ],
+    "tris": 232
+   }
+  },
+  {
+   "file": "briar_bench.glb",
+   "source": "m2props1",
+   "identical": true,
+   "glb": {
+    "bytes": 45928,
+    "sha256": "e05eecbd422fbac4",
+    "nodes": [
+     "briar_bench",
+     "briar_bench_LOD1",
+     "COL_briar_bench"
+    ],
+    "tris": 358
+   }
+  },
+  {
+   "file": "briar_woodpile.glb",
+   "source": "m2props1",
+   "identical": true,
+   "glb": {
+    "bytes": 206016,
+    "sha256": "63fd631ee42dfda1",
+    "nodes": [
+     "briar_woodpile",
+     "briar_woodpile_LOD1",
+     "COL_briar_woodpile"
+    ],
+    "tris": 1692
+   }
+  },
+  {
+   "file": "briar_shrine.glb",
+   "source": "m2props1",
+   "identical": true,
+   "glb": {
+    "bytes": 58392,
+    "sha256": "280cb5afc35e3422",
+    "nodes": [
+     "briar_shrine",
+     "briar_shrine_LOD1",
+     "COL_briar_shrine",
+     "anchor_crystal",
+     "anchor_banner_l",
+     "anchor_banner_r"
+    ],
+    "tris": 460
+   }
+  }
+ ],
+ "anchors": {
+  "terrace_steps": "front centre +Z local",
+  "lane": "scene_placements.json curve z=3.4+1.7sin(x/6.5)",
+  "lamps": [
+   {
+    "asset": "briar_lamp_post",
+    "x": -14,
+    "y": 0.05,
+    "z": 0.08,
+    "ry": 0,
+    "scale": 1.0
+   },
+   {
+    "asset": "briar_lamp_post",
+    "x": -7,
+    "y": 0.05,
+    "z": 0.0,
+    "ry": 0,
+    "scale": 1.0
+   },
+   {
+    "asset": "briar_lamp_post",
+    "x": 0,
+    "y": 0.05,
+    "z": 1.5,
+    "ry": 0,
+    "scale": 1.0
+   },
+   {
+    "asset": "briar_lamp_post",
+    "x": 7,
+    "y": 0.05,
+    "z": 3.0,
+    "ry": 0,
+    "scale": 1.0
+   },
+   {
+    "asset": "briar_lamp_post",
+    "x": 14,
+    "y": 0.05,
+    "z": 2.92,
+    "ry": 0,
+    "scale": 1.0
+   }
+  ]
+ },
+ "qc": {
+  "total": "46/60=76.7",
+  "density_context": 8,
+  "height_terraces": 7,
+  "ground_variation": 7,
+  "style_fit": 7,
+  "palette": 7,
+  "pack_proof": 5,
+  "cainos_exact": 5,
+  "note": "maker-QC only vs QC75, style-fit blocker"
+ },
+ "fails": [
+  "procedural boxes/prisms/blobs, flat at zoom, not sculpted; house fails from housekit1 carry over",
+  "ground base subdivided low-contrast quads + patches; can read plate-like at some angles",
+  "painter-sort ortho proof, night lamp pools composite; NOT Robert-K pipeline/in-engine (NOT RUN)",
+  "COL/LOD on new context crude AABB/detail-omission, untested in engine",
+  "scale beside real Robert-K / Elyra NOT RUN; look Neonyne verdict, independent QC owed"
+ ]
+}

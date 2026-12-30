@@ -1,0 +1,97 @@
+{
+ "fence_rail_timber": {},
+ "fence_picket_tall": {},
+ "fence_wattle": {},
+ "wall_stone_dry": {},
+ "wall_gate_pillars": {
+  "anchor_lantern_l": [
+   -0.73,
+   1.45,
+   -0.18
+  ],
+  "anchor_lantern_r": [
+   0.73,
+   1.45,
+   -0.18
+  ],
+  "anchor_gateway": [
+   0,
+   1.2,
+   0
+  ]
+ },
+ "hedge_run_tall": {},
+ "hedge_topiary": {},
+ "gate_garden_ajar": {
+  "anchor_gate_swing": [
+   -0.72,
+   0.75,
+   0
+  ]
+ },
+ "gate_field_fivebar": {
+  "anchor_gate_swing": [
+   -1.55,
+   0.8,
+   0
+  ],
+  "anchor_latch": [
+   1.62,
+   1.05,
+   -0.2
+  ]
+ },
+ "fence_stile": {
+  "anchor_stile_top": [
+   0,
+   1.05,
+   0
+  ]
+ },
+ "trellis_arch_rose": {
+  "anchor_arch_centre": [
+   0,
+   1.7,
+   0
+  ]
+ },
+ "trellis_panel_bean": {},
+ "fence_corner": {
+  "anchor_lantern": [
+   0,
+   1.45,
+   -0.22
+  ]
+ },
+ "fence_broken_gap": {
+  "anchor_gap": [
+   0,
+   0.5,
+   0
+  ]
+ },
+ "fence_house_backdrop": {
+  "anchor_door": [
+   -1.1,
+   1.4,
+   -2.35
+  ],
+  "anchor_chimney_smoke": [
+   1.38,
+   6.231999999999999,
+   0.3
+  ]
+ },
+ "fence_lane_ground": {
+  "anchor_lane_front": [
+   0,
+   0.1,
+   -6.5
+  ],
+  "anchor_lane_back": [
+   -0.38331165304024684,
+   0.1,
+   5.0
+  ]
+ }
+}

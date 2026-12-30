@@ -1,0 +1,224 @@
+{
+ "inn_bar_counter": {
+  "tris": 1124,
+  "lod_tris": 120,
+  "dims": [
+   3.45,
+   1.4,
+   1.7
+  ],
+  "anchors": {
+   "anchor_bar_top": [
+    0,
+    1.12,
+    0
+   ],
+   "anchor_candle": [
+    1.45,
+    1.35,
+    0.1
+   ]
+  },
+  "new": true
+ },
+ "inn_tap_kegs": {
+  "tris": 1148,
+  "lod_tris": 696,
+  "dims": [
+   2.65,
+   2.05,
+   1.1
+  ],
+  "anchors": {
+   "anchor_tap_mid": [
+    0,
+    0.45,
+    -0.35
+   ]
+  },
+  "new": true
+ },
+ "inn_round_table": {
+  "tris": 536,
+  "lod_tris": 112,
+  "dims": [
+   2.5,
+   1.1,
+   2.5
+  ],
+  "anchors": {
+   "anchor_tabletop": [
+    0,
+    0.82,
+    0
+   ],
+   "anchor_candle": [
+    0,
+    1.05,
+    0
+   ]
+  },
+  "new": true
+ },
+ "inn_bench": {
+  "tris": 132,
+  "lod_tris": 84,
+  "dims": [
+   1.95,
+   1.05,
+   0.6
+  ],
+  "anchors": {
+   "anchor_seat": [
+    0,
+    0.58,
+    0
+   ]
+  },
+  "new": true
+ },
+ "inn_bunk_bed": {
+  "tris": 300,
+  "lod_tris": 204,
+  "dims": [
+   1.9,
+   2.15,
+   2.3
+  ],
+  "anchors": {
+   "anchor_sleep_low": [
+    0,
+    0.65,
+    -0.6
+   ],
+   "anchor_sleep_high": [
+    0,
+    1.65,
+    -0.6
+   ]
+  },
+  "new": true
+ },
+ "inn_booth": {
+  "tris": 304,
+  "lod_tris": 132,
+  "dims": [
+   2.3,
+   1.65,
+   1.6
+  ],
+  "anchors": {
+   "anchor_tabletop": [
+    0,
+    0.82,
+    0
+   ]
+  },
+  "new": true
+ },
+ "inn_bottle_shelf": {
+  "tris": 1332,
+  "lod_tris": 864,
+  "dims": [
+   2.25,
+   2.35,
+   0.5
+  ],
+  "anchors": {},
+  "new": true
+ },
+ "inn_menu_board": {
+  "tris": 196,
+  "lod_tris": 60,
+  "dims": [
+   1.7,
+   1.95,
+   0.55
+  ],
+  "anchors": {
+   "anchor_board": [
+    0,
+    1.25,
+    -0.08
+   ]
+  },
+  "new": true
+ },
+ "inn_coat_rack": {
+  "tris": 228,
+  "lod_tris": 96,
+  "dims": [
+   1.1,
+   2.0,
+   1.1
+  ],
+  "anchors": {},
+  "new": true
+ },
+ "inn_stage": {
+  "tris": 296,
+  "lod_tris": 72,
+  "dims": [
+   2.65,
+   1.0,
+   1.75
+  ],
+  "anchors": {
+   "anchor_stage": [
+    0,
+    0.35,
+    0
+   ]
+  },
+  "new": true
+ },
+ "inn_door": {
+  "tris": 216,
+  "lod_tris": 156,
+  "dims": [
+   1.9,
+   2.9,
+   1.0
+  ],
+  "anchors": {
+   "anchor_door": [
+    0,
+    1.1,
+    -0.1
+   ],
+   "anchor_sign": [
+    0,
+    2.65,
+    -0.08
+   ]
+  },
+  "new": true
+ },
+ "int_hearth": {
+  "reused_from": "m2interior1 verbatim"
+ },
+ "int_dining_table": {
+  "reused_from": "m2interior1 verbatim"
+ },
+ "int_chair": {
+  "reused_from": "m2interior1 verbatim"
+ },
+ "int_bed": {
+  "reused_from": "m2interior1 verbatim"
+ },
+ "int_barrels_crates": {
+  "reused_from": "m2interior1 verbatim"
+ },
+ "int_rug": {
+  "reused_from": "m2interior1 verbatim"
+ },
+ "int_lamp_stand": {
+  "reused_from": "m2interior1 verbatim"
+ },
+ "int_bookshelf": {
+  "reused_from": "m2interior1 verbatim"
+ },
+ "int_chest": {
+  "reused_from": "m2interior1 verbatim"
+ }
+}

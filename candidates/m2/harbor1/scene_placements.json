@@ -1,0 +1,690 @@
+[
+ {
+  "mesh": "coast_lighthouse_small",
+  "x": -6.4,
+  "z": -1.985,
+  "y": 0.0,
+  "scale": 0.92,
+  "rot": 0.25
+ },
+ {
+  "mesh": "coast_rock_shore_b",
+  "x": -7.7,
+  "z": -2.022,
+  "y": 0.0,
+  "scale": 1.15,
+  "rot": 0.6
+ },
+ {
+  "mesh": "coast_rock_shore_a",
+  "x": -5.1,
+  "z": -2.673,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 2.1
+ },
+ {
+  "mesh": "coast_rock_shore_a",
+  "x": -8.6,
+  "z": -0.843,
+  "y": 0.0,
+  "scale": 0.9,
+  "rot": 1.2
+ },
+ {
+  "mesh": "coast_pine_windbent",
+  "x": -7.9,
+  "z": 1.32,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 0.4
+ },
+ {
+  "mesh": "coast_dock_pier",
+  "x": 2.2,
+  "z": -1.521,
+  "y": -0.42,
+  "scale": 1.0,
+  "rot": 0.12
+ },
+ {
+  "mesh": "coast_boat_sail",
+  "x": 4.6,
+  "z": -3.16,
+  "y": 0.02,
+  "scale": 0.95,
+  "rot": 0.7
+ },
+ {
+  "mesh": "coast_boat_row",
+  "x": 0.4,
+  "z": -3.311,
+  "y": 0.02,
+  "scale": 0.95,
+  "rot": -0.5
+ },
+ {
+  "mesh": "coast_boat_row",
+  "x": 6.9,
+  "z": -2.732,
+  "y": 0.02,
+  "scale": 0.85,
+  "rot": 2.4
+ },
+ {
+  "mesh": "coast_buoy",
+  "x": -2.6,
+  "z": -4.811,
+  "y": 0.0,
+  "scale": 0.9,
+  "rot": 0.3
+ },
+ {
+  "mesh": "coast_buoy",
+  "x": 7.8,
+  "z": -4.686,
+  "y": 0.0,
+  "scale": 0.8,
+  "rot": 1.1
+ },
+ {
+  "mesh": "coast_water_patch",
+  "x": -4.4,
+  "z": -4.718,
+  "y": 0.0,
+  "scale": 1.15,
+  "rot": -4.4
+ },
+ {
+  "mesh": "coast_water_patch",
+  "x": -0.6,
+  "z": -4.177,
+  "y": 0.0,
+  "scale": 1.15,
+  "rot": -0.6
+ },
+ {
+  "mesh": "coast_water_patch",
+  "x": 3.4,
+  "z": -3.411,
+  "y": 0.0,
+  "scale": 1.15,
+  "rot": 3.4
+ },
+ {
+  "mesh": "coast_water_patch",
+  "x": 6.2,
+  "z": -3.749,
+  "y": 0.0,
+  "scale": 1.15,
+  "rot": 6.2
+ },
+ {
+  "mesh": "coast_foam_edge",
+  "x": -5.6,
+  "z": -1.865,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 0.063
+ },
+ {
+  "mesh": "coast_foam_edge",
+  "x": -2.2,
+  "z": -1.795,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": -0.081
+ },
+ {
+  "mesh": "coast_foam_edge",
+  "x": 1.2,
+  "z": -0.964,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 0.093
+ },
+ {
+  "mesh": "coast_foam_edge",
+  "x": 4.9,
+  "z": -0.746,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": -0.098
+ },
+ {
+  "mesh": "coast_fish_stall",
+  "x": 4.9,
+  "z": 2.204,
+  "y": 0.0,
+  "scale": 0.95,
+  "rot": -0.35
+ },
+ {
+  "mesh": "coast_crates_stack",
+  "x": 3.3,
+  "z": 2.185,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 0.4
+ },
+ {
+  "mesh": "coast_barrels_group",
+  "x": 6.6,
+  "z": 1.649,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 1.2
+ },
+ {
+  "mesh": "coast_net_rack",
+  "x": 1.6,
+  "z": 2.172,
+  "y": 0.0,
+  "scale": 0.95,
+  "rot": 0.25
+ },
+ {
+  "mesh": "coast_anchor_prop",
+  "x": 2.9,
+  "z": 1.011,
+  "y": 0.0,
+  "scale": 0.85,
+  "rot": 0.5
+ },
+ {
+  "mesh": "coast_crates_stack",
+  "x": -3.4,
+  "z": 1.002,
+  "y": 0.0,
+  "scale": 0.9,
+  "rot": -0.3
+ },
+ {
+  "mesh": "coast_barrels_group",
+  "x": -4.7,
+  "z": 1.396,
+  "y": 0.0,
+  "scale": 0.9,
+  "rot": 0.7
+ },
+ {
+  "mesh": "coast_boat_row",
+  "x": -1.7,
+  "z": -0.395,
+  "y": 0.0,
+  "scale": 0.8,
+  "rot": 1.35
+ },
+ {
+  "mesh": "coast_harbor_lamp",
+  "x": -5.2,
+  "z": 0.787,
+  "y": 0.0,
+  "scale": 0.92,
+  "rot": -1.04
+ },
+ {
+  "mesh": "coast_harbor_lamp",
+  "x": -0.4,
+  "z": 1.326,
+  "y": 0.0,
+  "scale": 0.92,
+  "rot": -0.08
+ },
+ {
+  "mesh": "coast_harbor_lamp",
+  "x": 3.9,
+  "z": 2.038,
+  "y": 0.0,
+  "scale": 0.92,
+  "rot": 0.78
+ },
+ {
+  "mesh": "coast_harbor_lamp",
+  "x": 7.4,
+  "z": 1.378,
+  "y": 0.0,
+  "scale": 0.92,
+  "rot": 1.48
+ },
+ {
+  "mesh": "coast_bollard_rope",
+  "x": -2.9,
+  "z": -0.001,
+  "y": 0.0,
+  "scale": 0.95,
+  "rot": -0.435
+ },
+ {
+  "mesh": "coast_bollard_rope",
+  "x": 1.1,
+  "z": 0.913,
+  "y": 0.0,
+  "scale": 0.95,
+  "rot": 0.165
+ },
+ {
+  "mesh": "coast_bollard_rope",
+  "x": 5.9,
+  "z": 0.971,
+  "y": 0.0,
+  "scale": 0.95,
+  "rot": 0.885
+ },
+ {
+  "mesh": "coast_rock_shore_a",
+  "x": 8.4,
+  "z": -1.253,
+  "y": 0.0,
+  "scale": 1.05,
+  "rot": 0.9
+ },
+ {
+  "mesh": "coast_rock_shore_b",
+  "x": -9.0,
+  "z": -2.473,
+  "y": 0.0,
+  "scale": 0.95,
+  "rot": 2.6
+ },
+ {
+  "mesh": "coast_sand_patch",
+  "x": -4.2,
+  "z": -0.922,
+  "y": 0.0,
+  "scale": 1.2,
+  "rot": 0.4
+ },
+ {
+  "mesh": "coast_sand_patch",
+  "x": 0.9,
+  "z": 0.116,
+  "y": 0.0,
+  "scale": 1.1,
+  "rot": 1.7
+ },
+ {
+  "mesh": "coast_sand_patch",
+  "x": 6.1,
+  "z": -0.025,
+  "y": 0.0,
+  "scale": 1.15,
+  "rot": 2.9
+ },
+ {
+  "mesh": "coast_dune_grass",
+  "x": -6.1,
+  "z": 0.562,
+  "y": 0.0,
+  "scale": 1.2,
+  "rot": 0.3
+ },
+ {
+  "mesh": "coast_dune_grass",
+  "x": -1.2,
+  "z": 0.92,
+  "y": 0.0,
+  "scale": 1.15,
+  "rot": 1.4
+ },
+ {
+  "mesh": "coast_dune_grass",
+  "x": 7.9,
+  "z": 0.986,
+  "y": 0.0,
+  "scale": 1.2,
+  "rot": 2.2
+ },
+ {
+  "mesh": "coast_dune_grass",
+  "x": -8.3,
+  "z": 2.2,
+  "y": 0.0,
+  "scale": 1.3,
+  "rot": 0.9
+ },
+ {
+  "mesh": "coast_dune_grass",
+  "x": 8.7,
+  "z": 1.967,
+  "y": 0.0,
+  "scale": 1.3,
+  "rot": 1.8
+ },
+ {
+  "mesh": "coast_pine_windbent",
+  "x": 8.9,
+  "z": 1.417,
+  "y": 0.0,
+  "scale": 0.9,
+  "rot": 2.6
+ },
+ {
+  "mesh": "coast_rock_shore_a",
+  "x": -6.9,
+  "z": -0.188,
+  "y": 0.0,
+  "scale": 0.8,
+  "rot": 1.9
+ },
+ {
+  "mesh": "coast_dune_grass",
+  "x": -6.8,
+  "z": 2.792,
+  "y": 0.0,
+  "scale": 1.35,
+  "rot": 0.5
+ },
+ {
+  "mesh": "coast_barrels_group",
+  "x": -5.4,
+  "z": 2.76,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 0.9
+ },
+ {
+  "mesh": "coast_crates_stack",
+  "x": 7.2,
+  "z": 3.285,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 0.6
+ },
+ {
+  "mesh": "coast_dune_grass",
+  "x": 8.6,
+  "z": 2.693,
+  "y": 0.0,
+  "scale": 1.3,
+  "rot": 1.6
+ },
+ {
+  "mesh": "coast_sand_patch",
+  "x": -2.2,
+  "z": 2.955,
+  "y": 0.0,
+  "scale": 1.25,
+  "rot": 0.8
+ },
+ {
+  "mesh": "coast_dune_grass",
+  "x": 1.8,
+  "z": 4.011,
+  "y": 0.0,
+  "scale": 1.25,
+  "rot": 2.4
+ },
+ {
+  "mesh": "coast_gull_standing",
+  "x": 1.1,
+  "z": 0.913,
+  "y": 0.6,
+  "scale": 0.95,
+  "rot": 2.6
+ },
+ {
+  "mesh": "coast_gull_standing",
+  "x": -3.0,
+  "z": -1.012,
+  "y": 0.0,
+  "scale": 0.9,
+  "rot": 0.7
+ },
+ {
+  "mesh": "coast_gull_standing",
+  "x": 5.6,
+  "z": -0.065,
+  "y": 0.0,
+  "scale": 0.9,
+  "rot": -0.9
+ },
+ {
+  "mesh": "coast_gull_flying",
+  "x": -3.4,
+  "z": -5.398,
+  "y": 2.6,
+  "scale": 0.95,
+  "rot": 0.5
+ },
+ {
+  "mesh": "coast_gull_flying",
+  "x": 2.8,
+  "z": -4.748,
+  "y": 3.2,
+  "scale": 0.8,
+  "rot": -0.4
+ },
+ {
+  "mesh": "coast_gull_flying",
+  "x": 6.4,
+  "z": -4.099,
+  "y": 2.2,
+  "scale": 0.7,
+  "rot": 0.9
+ },
+ {
+  "mesh": "harbor_warehouse_a",
+  "x": -5.6,
+  "z": 2.635,
+  "y": 0.0,
+  "scale": 0.88,
+  "rot": 0.18
+ },
+ {
+  "mesh": "harbor_house",
+  "x": -1.6,
+  "z": 3.027,
+  "y": 0.0,
+  "scale": 0.82,
+  "rot": -0.1
+ },
+ {
+  "mesh": "harbor_warehouse_b",
+  "x": 2.3,
+  "z": 3.794,
+  "y": 0.0,
+  "scale": 0.9,
+  "rot": 0.08
+ },
+ {
+  "mesh": "harbor_house",
+  "x": 6.3,
+  "z": 3.627,
+  "y": 0.0,
+  "scale": 0.8,
+  "rot": -0.22
+ },
+ {
+  "mesh": "harbor_warehouse_a",
+  "x": 9.6,
+  "z": 2.56,
+  "y": 0.0,
+  "scale": 0.85,
+  "rot": 0.3
+ },
+ {
+  "mesh": "harbor_warehouse_b",
+  "x": -9.4,
+  "z": 3.236,
+  "y": 0.0,
+  "scale": 0.85,
+  "rot": -0.28
+ },
+ {
+  "mesh": "harbor_quay_wall",
+  "x": -7.5,
+  "z": -0.814,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": -0.056
+ },
+ {
+  "mesh": "harbor_quay_wall",
+  "x": -2.5,
+  "z": -1.146,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": -0.036
+ },
+ {
+  "mesh": "harbor_quay_wall",
+  "x": 2.5,
+  "z": -0.03,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 0.036
+ },
+ {
+  "mesh": "harbor_quay_wall",
+  "x": 7.5,
+  "z": -0.65,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 0.056
+ },
+ {
+  "mesh": "harbor_crane",
+  "x": 3.6,
+  "z": 0.992,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 0.35
+ },
+ {
+  "mesh": "harbor_crane",
+  "x": -4.9,
+  "z": -0.19,
+  "y": 0.0,
+  "scale": 0.88,
+  "rot": 2.7
+ },
+ {
+  "mesh": "harbor_cargo_pile",
+  "x": 0.9,
+  "z": 1.516,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 0.4
+ },
+ {
+  "mesh": "harbor_cargo_pile",
+  "x": 5.9,
+  "z": 2.821,
+  "y": 0.0,
+  "scale": 1.05,
+  "rot": 1.3
+ },
+ {
+  "mesh": "harbor_cargo_pile",
+  "x": -3.9,
+  "z": 1.879,
+  "y": 0.0,
+  "scale": 0.95,
+  "rot": 2.2
+ },
+ {
+  "mesh": "harbor_cargo_pile",
+  "x": 8.2,
+  "z": 1.201,
+  "y": 0.0,
+  "scale": 0.95,
+  "rot": 0.8
+ },
+ {
+  "mesh": "coast_crates_stack",
+  "x": -0.9,
+  "z": 2.545,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 0.9
+ },
+ {
+  "mesh": "coast_barrels_group",
+  "x": 1.9,
+  "z": 3.429,
+  "y": 0.0,
+  "scale": 1.0,
+  "rot": 0.2
+ },
+ {
+  "mesh": "coast_fish_stall",
+  "x": -6.8,
+  "z": 1.892,
+  "y": 0.0,
+  "scale": 0.95,
+  "rot": 0.45
+ },
+ {
+  "mesh": "coast_net_rack",
+  "x": 7.1,
+  "z": 2.913,
+  "y": 0.0,
+  "scale": 0.95,
+  "rot": -0.3
+ },
+ {
+  "mesh": "coast_pine_windbent",
+  "x": -8.8,
+  "z": 3.493,
+  "y": 0.0,
+  "scale": 0.95,
+  "rot": 1.1
+ },
+ {
+  "mesh": "coast_pine_windbent",
+  "x": 9.1,
+  "z": 2.769,
+  "y": 0.0,
+  "scale": 0.9,
+  "rot": 2.0
+ },
+ {
+  "mesh": "coast_dock_pier",
+  "x": -3.1,
+  "z": -2.773,
+  "y": -0.42,
+  "scale": 0.92,
+  "rot": -0.18
+ },
+ {
+  "mesh": "coast_boat_sail",
+  "x": -5.4,
+  "z": -4.64,
+  "y": 0.02,
+  "scale": 0.88,
+  "rot": -0.7
+ },
+ {
+  "mesh": "coast_boat_row",
+  "x": 8.6,
+  "z": -3.707,
+  "y": 0.02,
+  "scale": 0.9,
+  "rot": 1.8
+ },
+ {
+  "mesh": "coast_harbor_lamp",
+  "x": -7.6,
+  "z": 1.757,
+  "y": 0.0,
+  "scale": 0.92,
+  "rot": -1.14
+ },
+ {
+  "mesh": "coast_harbor_lamp",
+  "x": 1.4,
+  "z": 2.331,
+  "y": 0.0,
+  "scale": 0.92,
+  "rot": 0.21
+ },
+ {
+  "mesh": "coast_harbor_lamp",
+  "x": 6.0,
+  "z": 2.299,
+  "y": 0.0,
+  "scale": 0.92,
+  "rot": 0.9
+ }
+]

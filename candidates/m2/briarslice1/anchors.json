@@ -1,0 +1,84 @@
+{
+ "anchor_spawn_street_south": [
+  0,
+  0,
+  -7.5
+ ],
+ "anchor_well_centre": [
+  0,
+  0,
+  0.4
+ ],
+ "anchor_quest_board": [
+  -4.4,
+  1.8,
+  -2.6
+ ],
+ "anchor_quest_marker": [
+  -4.4,
+  0,
+  -1.2
+ ],
+ "anchor_market_west": [
+  -6.8,
+  0,
+  1.0
+ ],
+ "anchor_market_east": [
+  6.9,
+  0,
+  1.0
+ ],
+ "anchor_inn_door": [
+  -6.8,
+  0,
+  5.4
+ ],
+ "anchor_raised_house_door": [
+  -1.6,
+  0.95,
+  5.6
+ ],
+ "anchor_stairs_bottom": [
+  6.6,
+  0,
+  3.0
+ ],
+ "anchor_stairs_top": [
+  6.6,
+  1.42,
+  6.2
+ ],
+ "anchor_forest_gate_west": [
+  -10.6,
+  0,
+  -4.4
+ ],
+ "anchor_forest_gate_east": [
+  10.2,
+  0,
+  -4.6
+ ],
+ "anchor_lamp_glow": [
+  [
+   -3.2,
+   2.6,
+   -4.4
+  ],
+  [
+   3.2,
+   2.6,
+   -4.4
+  ],
+  [
+   -6.4,
+   2.6,
+   4.6
+  ],
+  [
+   6.0,
+   2.6,
+   4.6
+  ]
+ ]
+}

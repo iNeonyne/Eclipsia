@@ -1,0 +1,121 @@
+[
+ {
+  "item": "fence_lane_ground",
+  "x": 0,
+  "z": 0,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "fence_house_backdrop",
+  "x": -5.2,
+  "z": 5.2,
+  "ry": 0.06,
+  "scale": 1
+ },
+ {
+  "item": "fence_house_backdrop",
+  "x": 4.6,
+  "z": 5.6,
+  "ry": -0.05,
+  "scale": 0.92
+ },
+ {
+  "item": "hedge_run_tall",
+  "x": -6.8,
+  "z": 1.6,
+  "ry": 0.32,
+  "scale": 1
+ },
+ {
+  "item": "fence_picket_tall",
+  "x": -6.2,
+  "z": -3.2,
+  "ry": 0.18,
+  "scale": 1
+ },
+ {
+  "item": "gate_garden_ajar",
+  "x": -3.1,
+  "z": -4.9,
+  "ry": 0.35,
+  "scale": 1
+ },
+ {
+  "item": "wall_stone_dry",
+  "x": 6.6,
+  "z": 0.6,
+  "ry": -0.3,
+  "scale": 1
+ },
+ {
+  "item": "wall_gate_pillars",
+  "x": 3.4,
+  "z": -4.4,
+  "ry": -0.22,
+  "scale": 1
+ },
+ {
+  "item": "fence_rail_timber",
+  "x": 7.0,
+  "z": -3.6,
+  "ry": -0.42,
+  "scale": 1
+ },
+ {
+  "item": "fence_wattle",
+  "x": -8.6,
+  "z": -1.2,
+  "ry": 1.25,
+  "scale": 0.95
+ },
+ {
+  "item": "trellis_panel_bean",
+  "x": 8.4,
+  "z": 2.8,
+  "ry": -1.1,
+  "scale": 1
+ },
+ {
+  "item": "hedge_topiary",
+  "x": -1.8,
+  "z": 3.4,
+  "ry": 0.08,
+  "scale": 0.95
+ },
+ {
+  "item": "fence_stile",
+  "x": 6.9,
+  "z": 3.9,
+  "ry": -0.55,
+  "scale": 0.95
+ },
+ {
+  "item": "trellis_arch_rose",
+  "x": -4.4,
+  "z": -5.6,
+  "ry": 0.5,
+  "scale": 0.92
+ },
+ {
+  "item": "gate_field_fivebar",
+  "x": -8.9,
+  "z": 3.6,
+  "ry": 0.75,
+  "scale": 0.95
+ },
+ {
+  "item": "fence_corner",
+  "x": 9.3,
+  "z": -5.2,
+  "ry": 3.6,
+  "scale": 0.95
+ },
+ {
+  "item": "fence_broken_gap",
+  "x": 1.2,
+  "z": 1.4,
+  "ry": 1.35,
+  "scale": 0.9
+ }
+]

@@ -1,0 +1,156 @@
+{
+ "weather_rain_streaks": {
+  "anchor_spawn_top": [
+   0,
+   4.2,
+   0
+  ],
+  "anchor_wind_dir": [
+   0.8,
+   3.6,
+   0
+  ]
+ },
+ "weather_rain_sheet_edge": {
+  "anchor_drip_line": [
+   0,
+   3.3,
+   0
+  ],
+  "anchor_splash_row": [
+   0,
+   0.1,
+   0.15
+  ]
+ },
+ "weather_snow_drift_large": {
+  "anchor_crest": [
+   0,
+   0.95,
+   0
+  ],
+  "anchor_walk_block": [
+   0,
+   0.45,
+   0
+  ]
+ },
+ "weather_snow_drift_small": {
+  "anchor_crest": [
+   0,
+   0.5,
+   0
+  ]
+ },
+ "weather_snow_roof_cap": {
+  "anchor_ridge": [
+   0,
+   1.05,
+   0
+  ],
+  "anchor_eave_l": [
+   -1.7,
+   0.15,
+   0
+  ],
+  "anchor_eave_r": [
+   1.7,
+   0.15,
+   0
+  ]
+ },
+ "weather_fog_bank_low": {
+  "anchor_fog_centre": [
+   0,
+   0.55,
+   0
+  ],
+  "anchor_drift_dir": [
+   1.5,
+   0.55,
+   0
+  ]
+ },
+ "weather_fog_wisp_tall": {
+  "anchor_wisp_top": [
+   0,
+   2.9,
+   0
+  ],
+  "anchor_base": [
+   0,
+   0.3,
+   0
+  ]
+ },
+ "weather_puddle_large": {
+  "anchor_ripple": [
+   0.2,
+   0.1,
+   0
+  ],
+  "anchor_reflect": [
+   0,
+   0.08,
+   0
+  ]
+ },
+ "weather_puddle_small": {
+  "anchor_ripple": [
+   0.1,
+   0.1,
+   0
+  ]
+ },
+ "weather_splash_rings": {
+  "anchor_splash_centre": [
+   0,
+   0.15,
+   0
+  ]
+ },
+ "weather_leaf_pile": {
+  "anchor_pile_top": [
+   0,
+   0.6,
+   0
+  ],
+  "anchor_swirl": [
+   0,
+   1.2,
+   0
+  ]
+ },
+ "weather_leaf_scatter": {
+  "anchor_wind_dir": [
+   2.0,
+   0.7,
+   0
+  ]
+ },
+ "weather_icicle_row": {
+  "anchor_eave": [
+   0,
+   1.72,
+   0
+  ],
+  "anchor_drip": [
+   0,
+   0.35,
+   0
+  ]
+ },
+ "weather_mist_ring_shrine": {
+  "anchor_crystal": [
+   0,
+   1.6,
+   0
+  ],
+  "anchor_mist_ring": [
+   1.35,
+   0.4,
+   0
+  ]
+ },
+ "weather_street_ground_wet": {}
+}

@@ -1,0 +1,54 @@
+{
+ "poses": {
+  "elder": [
+   "idle1",
+   "idle2_breath",
+   "activity1_point_windup",
+   "activity2_point"
+  ],
+  "alba_innkeeper": [
+   "idle1",
+   "idle2_breath",
+   "activity1_serve_windup",
+   "activity2_serve"
+  ],
+  "smith": [
+   "idle1",
+   "idle2_breath",
+   "activity1_hammer_windup",
+   "activity2_hammer"
+  ],
+  "guard": [
+   "idle1",
+   "idle2_breath",
+   "activity1_salute_windup",
+   "activity2_salute"
+  ],
+  "farmer": [
+   "idle1",
+   "idle2_breath",
+   "activity1_hoe_windup",
+   "activity2_hoe"
+  ],
+  "merchant": [
+   "idle1",
+   "idle2_breath",
+   "activity1_offer_windup",
+   "activity2_offer"
+  ],
+  "herbalist": [
+   "idle1",
+   "idle2_breath",
+   "activity1_sort_windup",
+   "activity2_sort"
+  ],
+  "priest": [
+   "idle1",
+   "idle2_breath",
+   "activity1_bless_windup",
+   "activity2_bless"
+  ]
+ },
+ "rig": false,
+ "note": "idle/activity keyframe meshes only; interpolation NOT RUN"
+}

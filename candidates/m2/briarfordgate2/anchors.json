@@ -1,0 +1,747 @@
+{
+ "env_bush_a": {
+  "footprint_m": [
+   1.66,
+   1.207
+  ],
+  "height_m": 0.858,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.435,
+   "height_m": 0.858
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_bush_berry_b": {
+  "footprint_m": [
+   1.662,
+   1.259
+  ],
+  "height_m": 0.858,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.453,
+   "height_m": 0.858
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_bush_small_d": {
+  "footprint_m": [
+   1.377,
+   1.261
+  ],
+  "height_m": 0.712,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.454,
+   "height_m": 0.712
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_bush_wide_c": {
+  "footprint_m": [
+   1.942,
+   1.305
+  ],
+  "height_m": 1.158,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.47,
+   "height_m": 1.158
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_fallen_log": {
+  "footprint_m": [
+   1.9,
+   0.6
+  ],
+  "height_m": 0.54,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.216,
+   "height_m": 0.54
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_fern_clump": {
+  "footprint_m": [
+   1.034,
+   1.107
+  ],
+  "height_m": 0.712,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.372,
+   "height_m": 0.712
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_flower_cream_a": {
+  "footprint_m": [
+   0.632,
+   0.519
+  ],
+  "height_m": 0.532,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.187,
+   "height_m": 0.532
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_flower_gold_c": {
+  "footprint_m": [
+   0.539,
+   0.727
+  ],
+  "height_m": 0.543,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.194,
+   "height_m": 0.543
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_flower_lilac_d": {
+  "footprint_m": [
+   0.522,
+   0.565
+  ],
+  "height_m": 0.568,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.188,
+   "height_m": 0.568
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_flower_rose_b": {
+  "footprint_m": [
+   0.657,
+   0.616
+  ],
+  "height_m": 0.587,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.222,
+   "height_m": 0.587
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_grass_a": {
+  "footprint_m": [
+   0.59,
+   0.527
+  ],
+  "height_m": 0.499,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.19,
+   "height_m": 0.499
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_grass_dense_c": {
+  "footprint_m": [
+   0.576,
+   0.742
+  ],
+  "height_m": 0.445,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.207,
+   "height_m": 0.445
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_grass_sparse_d": {
+  "footprint_m": [
+   0.649,
+   0.513
+  ],
+  "height_m": 0.553,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.185,
+   "height_m": 0.553
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_grass_tall_b": {
+  "footprint_m": [
+   0.484,
+   0.711
+  ],
+  "height_m": 0.665,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.174,
+   "height_m": 0.665
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_ground_dirt": {
+  "footprint_m": [
+   1.514,
+   1.463
+  ],
+  "height_m": 0.04,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.527,
+   "height_m": 0.04
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_ground_drygrass": {
+  "footprint_m": [
+   2.106,
+   1.436
+  ],
+  "height_m": 0.04,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.517,
+   "height_m": 0.04
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_ground_moss": {
+  "footprint_m": [
+   1.958,
+   1.486
+  ],
+  "height_m": 0.04,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.535,
+   "height_m": 0.04
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_leaf_litter": {
+  "footprint_m": [
+   1.694,
+   1.361
+  ],
+  "height_m": 0.058,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.49,
+   "height_m": 0.058
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_mushroom_cluster": {
+  "footprint_m": [
+   0.514,
+   0.446
+  ],
+  "height_m": 0.36,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.161,
+   "height_m": 0.36
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_path_pebbles": {
+  "footprint_m": [
+   1.362,
+   2.138
+  ],
+  "height_m": 0.09,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.49,
+   "height_m": 0.09
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_path_stones": {
+  "footprint_m": [
+   0.744,
+   2.048
+  ],
+  "height_m": 0.11,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.268,
+   "height_m": 0.11
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_rock_a": {
+  "footprint_m": [
+   1.327,
+   0.999
+  ],
+  "height_m": 0.96,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.36,
+   "height_m": 0.96
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_rock_bare_d": {
+  "footprint_m": [
+   1.259,
+   1.106
+  ],
+  "height_m": 1.1,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.398,
+   "height_m": 1.1
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_rock_flat_c": {
+  "footprint_m": [
+   1.628,
+   1.269
+  ],
+  "height_m": 0.6,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.457,
+   "height_m": 0.6
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_rock_tall_b": {
+  "footprint_m": [
+   0.827,
+   0.711
+  ],
+  "height_m": 1.56,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.256,
+   "height_m": 1.56
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_stump": {
+  "footprint_m": [
+   0.97,
+   0.815
+  ],
+  "height_m": 0.52,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.293,
+   "height_m": 0.52
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_tree_birch_c": {
+  "footprint_m": [
+   2.453,
+   1.629
+  ],
+  "height_m": 3.8,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.261,
+   "height_m": 3.8
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_tree_oak_a": {
+  "footprint_m": [
+   3.243,
+   2.565
+  ],
+  "height_m": 4.15,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.41,
+   "height_m": 4.15
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_tree_pine_b": {
+  "footprint_m": [
+   2.099,
+   2.099
+  ],
+  "height_m": 3.7,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.336,
+   "height_m": 3.7
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "env_tree_round_d": {
+  "footprint_m": [
+   3.126,
+   2.457
+  ],
+  "height_m": 2.95,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.393,
+   "height_m": 2.95
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_gatehouse_a": {
+  "footprint_m": [
+   6.197,
+   2.68
+  ],
+  "height_m": 6.155,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.965,
+   "height_m": 6.155
+  },
+  "anchors": {
+   "gate_arch": [
+    0,
+    1.42,
+    -0.12
+   ],
+   "crest": [
+    0,
+    3.72,
+    -0.54
+   ],
+   "gallery": [
+    0,
+    4.48,
+    -0.18
+   ],
+   "lantern_l": [
+    -1.0,
+    2.35,
+    -0.82
+   ],
+   "lantern_r": [
+    1.0,
+    2.35,
+    -0.82
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_wall_run_b": {
+  "footprint_m": [
+   5.13,
+   1.566
+  ],
+  "height_m": 3.59,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.564,
+   "height_m": 3.59
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_wall_broken_c": {
+  "footprint_m": [
+   4.929,
+   2.002
+  ],
+  "height_m": 3.524,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.721,
+   "height_m": 3.524
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_guard_post_d": {
+  "footprint_m": [
+   2.825,
+   2.485
+  ],
+  "height_m": 3.225,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.895,
+   "height_m": 3.225
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_banner_post_e": {
+  "footprint_m": [
+   1.532,
+   0.657
+  ],
+  "height_m": 3.81,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.237,
+   "height_m": 3.81
+  },
+  "anchors": {
+   "banner_l": [
+    -0.36,
+    2.58,
+    0
+   ],
+   "banner_r": [
+    0.36,
+    2.58,
+    0
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_signpost_f": {
+  "footprint_m": [
+   2.501,
+   1.543
+  ],
+  "height_m": 2.58,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.555,
+   "height_m": 2.58
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_lantern_pair_g": {
+  "footprint_m": [
+   3.725,
+   0.812
+  ],
+  "height_m": 2.772,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.292,
+   "height_m": 2.772
+  },
+  "anchors": {
+   "lantern_l": [
+    -1.55,
+    2.32,
+    -0.18
+   ],
+   "lantern_r": [
+    1.55,
+    2.32,
+    -0.18
+   ],
+   "bunting": [
+    0,
+    2.3,
+    0
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_wall_stairs_h": {
+  "footprint_m": [
+   2.245,
+   3.676
+  ],
+  "height_m": 4.47,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.808,
+   "height_m": 4.47
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_barricade_i": {
+  "footprint_m": [
+   3.59,
+   1.652
+  ],
+  "height_m": 2.007,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.595,
+   "height_m": 2.007
+  },
+  "anchors": {
+   "lantern": [
+    0,
+    1.62,
+    -0.15
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_market_stall_j": {
+  "footprint_m": [
+   3.725,
+   1.925
+  ],
+  "height_m": 2.84,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.693,
+   "height_m": 2.84
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_cart_k": {
+  "footprint_m": [
+   2.605,
+   3.395
+  ],
+  "height_m": 1.836,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.938,
+   "height_m": 1.836
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_crates_barrels_l": {
+  "footprint_m": [
+   3.215,
+   1.856
+  ],
+  "height_m": 2.026,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.668,
+   "height_m": 2.026
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_cottage_m": {
+  "footprint_m": [
+   4.282,
+   3.675
+  ],
+  "height_m": 4.86,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 1.323,
+   "height_m": 4.86
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_well_n": {
+  "footprint_m": [
+   2.23,
+   1.63
+  ],
+  "height_m": 3.115,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.587,
+   "height_m": 3.115
+  },
+  "anchors": {
+   "bucket": [
+    0,
+    1.18,
+    0
+   ],
+   "lantern": [
+    0.92,
+    1.72,
+    -0.25
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ },
+ "bg_fence_run_o": {
+  "footprint_m": [
+   4.053,
+   0.97
+  ],
+  "height_m": 1.716,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.349,
+   "height_m": 1.716
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/stone patches; battlements halve; shingle rows -> 2 bands; canopy -> 2 blobs",
+  "y_sort": "base origin y=0"
+ }
+}

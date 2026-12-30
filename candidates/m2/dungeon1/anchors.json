@@ -1,0 +1,325 @@
+{
+ "dun_arch_a": {
+  "footprint_m": [
+   3.14,
+   0.89
+  ],
+  "height_m": 3.68,
+  "collision": {
+   "type": "pass_through_opening_1.6x2.3",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_arch_broken_b": {
+  "footprint_m": [
+   3.14,
+   1.504
+  ],
+  "height_m": 3.71,
+  "collision": {
+   "type": "pass_through_rubble_block_edge",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_pillar_a": {
+  "footprint_m": [
+   0.88,
+   0.88
+  ],
+  "height_m": 3.62,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_pillar_broken_b": {
+  "footprint_m": [
+   1.568,
+   1.27
+  ],
+  "height_m": 1.784,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_wall_torch_a": {
+  "footprint_m": [
+   3.1,
+   1.244
+  ],
+  "height_m": 3.244,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_wall_corner_b": {
+  "footprint_m": [
+   1.87,
+   2.345
+  ],
+  "height_m": 3.248,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_floor_flag_a": {
+  "footprint_m": [
+   2.015,
+   2.0
+  ],
+  "height_m": 0.155,
+  "collision": {
+   "type": "flat_walkable",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_floor_cracked_b": {
+  "footprint_m": [
+   2.017,
+   2.0
+  ],
+  "height_m": 0.723,
+  "collision": {
+   "type": "pit_blocked_centre",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_portcullis_a": {
+  "footprint_m": [
+   3.1,
+   1.057
+  ],
+  "height_m": 3.7,
+  "collision": {
+   "type": "blocked_gate",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_portcullis_raised_b": {
+  "footprint_m": [
+   3.1,
+   1.057
+  ],
+  "height_m": 3.605,
+  "collision": {
+   "type": "pass_under_raised_1.15_clearance_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_iron_door_a": {
+  "footprint_m": [
+   2.97,
+   1.177
+  ],
+  "height_m": 3.26,
+  "collision": {
+   "type": "blocked_door_interact",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_crystal_teal_a": {
+  "footprint_m": [
+   1.341,
+   0.931
+  ],
+  "height_m": 1.194,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_crystal_purple_b": {
+  "footprint_m": [
+   1.196,
+   0.98
+  ],
+  "height_m": 1.038,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_rubble_a": {
+  "footprint_m": [
+   1.558,
+   1.215
+  ],
+  "height_m": 0.62,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_stalagmite_a": {
+  "footprint_m": [
+   1.991,
+   1.573
+  ],
+  "height_m": 1.82,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_brazier_a": {
+  "footprint_m": [
+   1.268,
+   0.912
+  ],
+  "height_m": 1.66,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_sarcophagus_a": {
+  "footprint_m": [
+   2.243,
+   2.1
+  ],
+  "height_m": 1.564,
+  "collision": {
+   "type": "blocked_interact",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_altar_a": {
+  "footprint_m": [
+   3.02,
+   1.86
+  ],
+  "height_m": 2.624,
+  "collision": {
+   "type": "blocked_steps_interact",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "dun_bones_a": {
+  "footprint_m": [
+   1.32,
+   1.02
+  ],
+  "height_m": 0.51,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge stone courses; drop rubble/moss/studs; crystals 5->3",
+  "y_sort": "base origin y=0"
+ }
+}

@@ -38,3 +38,8 @@ vendor/
 *.so
 *.dylib
 archive-pre-rebuild-2026-12-30/
+
+# Candidate GLBs held local: Git LFS budget EXCEEDED (verified 2026-12-30 12:09, LFS API 403)
+# User decision 12:07: LFS for GLBs check budget first; if insufficient hold local, never plain-git.
+# Remove this line only after LFS budget restored, then git add candidates (GLBs become LFS pointers).
+candidates/**/*.glb

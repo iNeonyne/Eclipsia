@@ -1,0 +1,12 @@
+{
+ "cycle_order": [
+  "walk1_contact_L",
+  "walk2_pass_L",
+  "walk3_contact_R",
+  "walk4_pass_R"
+ ],
+ "suggested_fps": 6,
+ "loop": true,
+ "rig": false,
+ "note": "keyframe meshes only; interpolation NOT RUN"
+}

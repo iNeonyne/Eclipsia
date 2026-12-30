@@ -1,0 +1,189 @@
+{
+ "ad_alba_inn_shell": {
+  "anchor_door": [
+   0,
+   0,
+   -2.5
+  ],
+  "anchor_hearth_zone": [
+   -2.2,
+   0,
+   1.6
+  ],
+  "anchor_lantern_l": [
+   -3.0,
+   2.2,
+   -2.75
+  ],
+  "anchor_lantern_r": [
+   3.0,
+   2.2,
+   -2.75
+  ],
+  "anchor_chimney": [
+   2.8,
+   5.3,
+   1.8
+  ],
+  "anchor_sign": [
+   1.6,
+   2.4,
+   -2.8
+  ]
+ },
+ "ad_elder_house_shell": {
+  "anchor_door": [
+   0,
+   0,
+   -2.2
+  ],
+  "anchor_desk_zone": [
+   1.2,
+   0,
+   1.2
+  ],
+  "anchor_lantern_l": [
+   -2.1,
+   2.0,
+   -2.45
+  ],
+  "anchor_lantern_r": [
+   2.1,
+   2.0,
+   -2.45
+  ],
+  "anchor_chimney": [
+   1.9,
+   5.1,
+   1.5
+  ],
+  "anchor_sign": [
+   -1.4,
+   2.2,
+   -2.5
+  ]
+ },
+ "ad_door_alba": {
+  "anchor_threshold": [
+   0,
+   0.12,
+   -0.1
+  ],
+  "anchor_door_leaf": [
+   0,
+   1.1,
+   0.3
+  ],
+  "anchor_step": [
+   0,
+   0.07,
+   -0.5
+  ]
+ },
+ "ad_door_elder": {
+  "anchor_threshold": [
+   0,
+   0.12,
+   -0.1
+  ],
+  "anchor_door_leaf": [
+   0,
+   1.1,
+   0.3
+  ],
+  "anchor_step": [
+   0,
+   0.07,
+   -0.5
+  ]
+ },
+ "ad_sign_alba": {
+  "anchor_sign_board": [
+   1.05,
+   1.95,
+   0
+  ],
+  "anchor_lantern": [
+   1.05,
+   2.77,
+   0
+  ]
+ },
+ "ad_sign_elder": {
+  "anchor_sign_board": [
+   1.05,
+   1.95,
+   0
+  ],
+  "anchor_lantern": [
+   1.05,
+   2.77,
+   0
+  ]
+ },
+ "ad_porch_alba": {
+  "anchor_porch_bench": [
+   -1.5499999999999998,
+   0.58,
+   -0.55
+  ],
+  "anchor_porch_lantern": [
+   0,
+   2.1,
+   -0.85
+  ]
+ },
+ "ad_porch_elder": {
+  "anchor_porch_bench": [
+   -1.05,
+   0.58,
+   -0.55
+  ],
+  "anchor_porch_lantern": [
+   0,
+   2.1,
+   -0.85
+  ]
+ },
+ "ad_lane_link": {
+  "anchor_lamp": [
+   0,
+   2.56,
+   -1.45
+  ],
+  "anchor_crossing": [
+   0,
+   0,
+   0
+  ],
+  "anchor_bench": [
+   -2.6,
+   0.54,
+   1.55
+  ]
+ },
+ "ad_threshold_steps": {
+  "anchor_top_step": [
+   0,
+   0.16,
+   -0.25
+  ],
+  "anchor_ramp": [
+   0.95,
+   0.1,
+   -0.65
+  ]
+ },
+ "int_hearth": {},
+ "int_dining_table": {},
+ "int_chair": {},
+ "int_counter": {},
+ "int_desk": {},
+ "int_bookshelf": {},
+ "int_rug": {},
+ "int_lamp_stand": {},
+ "int_barrels_crates": {},
+ "int_bed": {},
+ "int_chest": {},
+ "int_wardrobe": {}
+}

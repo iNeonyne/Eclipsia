@@ -1,0 +1,634 @@
+[
+ {
+  "mesh": "crater_spire_big",
+  "x": 0.2,
+  "z": -1.3,
+  "scale": 1.15,
+  "rot": 0.4,
+  "ground_y": -0.377
+ },
+ {
+  "mesh": "crater_crystal_cluster_a",
+  "x": -1.9,
+  "z": -0.7,
+  "scale": 1.1,
+  "rot": 1.2,
+  "ground_y": -0.296
+ },
+ {
+  "mesh": "crater_crystal_cluster_b",
+  "x": 2.1,
+  "z": -0.9,
+  "scale": 1.15,
+  "rot": 2.6,
+  "ground_y": -0.234
+ },
+ {
+  "mesh": "crater_shard_leaning",
+  "x": -1.2,
+  "z": -2.5,
+  "scale": 1.0,
+  "rot": 0.8,
+  "ground_y": -0.221
+ },
+ {
+  "mesh": "crater_shard_leaning",
+  "x": 1.6,
+  "z": -2.7,
+  "scale": 0.9,
+  "rot": 3.4,
+  "ground_y": -0.241
+ },
+ {
+  "mesh": "crater_teal_pool",
+  "x": -2.7,
+  "z": 0.9,
+  "scale": 1.05,
+  "rot": 0.5,
+  "ground_y": -0.227
+ },
+ {
+  "mesh": "crater_bone_ribs",
+  "x": 3.0,
+  "z": 0.7,
+  "scale": 1.1,
+  "rot": 0.7,
+  "ground_y": -0.245
+ },
+ {
+  "mesh": "crater_corrupted_roots",
+  "x": 0.9,
+  "z": 0.6,
+  "scale": 1.1,
+  "rot": 1.9,
+  "ground_y": -0.254
+ },
+ {
+  "mesh": "crater_ground_glowcrack",
+  "x": -0.4,
+  "z": 0.4,
+  "scale": 1.5,
+  "rot": 0.3,
+  "ground_y": -0.331
+ },
+ {
+  "mesh": "crater_ground_cracked",
+  "x": 1.4,
+  "z": -1.9,
+  "scale": 1.4,
+  "rot": 1.1,
+  "ground_y": -0.277
+ },
+ {
+  "mesh": "crater_ground_cracked",
+  "x": -2.2,
+  "z": -2.0,
+  "scale": 1.3,
+  "rot": 2.2,
+  "ground_y": -0.19
+ },
+ {
+  "mesh": "crater_crystal_cluster_b",
+  "x": -4.0,
+  "z": -1.6,
+  "scale": 1.0,
+  "rot": 0.4,
+  "ground_y": -0.124
+ },
+ {
+  "mesh": "crater_crystal_cluster_a",
+  "x": 4.2,
+  "z": -1.9,
+  "scale": 1.0,
+  "rot": 2.0,
+  "ground_y": -0.076
+ },
+ {
+  "mesh": "crater_rock_tall_b",
+  "x": -3.4,
+  "z": -2.9,
+  "scale": 1.15,
+  "rot": 1.1,
+  "ground_y": -0.099
+ },
+ {
+  "mesh": "crater_rock_a",
+  "x": 3.7,
+  "z": -3.1,
+  "scale": 1.2,
+  "rot": 2.8,
+  "ground_y": 0.078
+ },
+ {
+  "mesh": "crater_spore_shrooms",
+  "x": -3.1,
+  "z": 0.2,
+  "scale": 1.3,
+  "rot": 0.0,
+  "ground_y": -0.174
+ },
+ {
+  "mesh": "crater_spore_shrooms",
+  "x": 2.4,
+  "z": 1.8,
+  "scale": 1.25,
+  "rot": 0.0,
+  "ground_y": -0.209
+ },
+ {
+  "mesh": "crater_dead_bush",
+  "x": -4.4,
+  "z": 0.3,
+  "scale": 1.2,
+  "rot": 0.7,
+  "ground_y": -0.0
+ },
+ {
+  "mesh": "crater_dead_bush",
+  "x": 4.6,
+  "z": 0.1,
+  "scale": 1.15,
+  "rot": 2.1,
+  "ground_y": -0.011
+ },
+ {
+  "mesh": "crater_rubble",
+  "x": -1.6,
+  "z": 1.9,
+  "scale": 1.3,
+  "rot": 0.9,
+  "ground_y": -0.209
+ },
+ {
+  "mesh": "crater_rubble",
+  "x": 1.9,
+  "z": -0.1,
+  "scale": 1.15,
+  "rot": 2.4,
+  "ground_y": -0.255
+ },
+ {
+  "mesh": "crater_shards_small",
+  "x": -0.9,
+  "z": -0.2,
+  "scale": 1.4,
+  "rot": 0.5,
+  "ground_y": -0.382
+ },
+ {
+  "mesh": "crater_shards_small",
+  "x": 1.2,
+  "z": -3.3,
+  "scale": 1.3,
+  "rot": 1.7,
+  "ground_y": -0.235
+ },
+ {
+  "mesh": "crater_shard_sprout",
+  "x": -2.5,
+  "z": -1.5,
+  "scale": 1.5,
+  "rot": 0.0,
+  "ground_y": -0.194
+ },
+ {
+  "mesh": "crater_shard_sprout",
+  "x": 2.9,
+  "z": -2.2,
+  "scale": 1.4,
+  "rot": 0.0,
+  "ground_y": -0.138
+ },
+ {
+  "mesh": "crater_shard_sprout",
+  "x": 0.1,
+  "z": 1.6,
+  "scale": 1.6,
+  "rot": 0.0,
+  "ground_y": -0.197
+ },
+ {
+  "mesh": "crater_ground_ash",
+  "x": -3.9,
+  "z": 1.7,
+  "scale": 1.35,
+  "rot": 0.6,
+  "ground_y": 0.055
+ },
+ {
+  "mesh": "crater_ground_dead",
+  "x": 3.9,
+  "z": 2.0,
+  "scale": 1.3,
+  "rot": 1.8,
+  "ground_y": 0.14
+ },
+ {
+  "mesh": "crater_ground_glowcrack",
+  "x": 2.6,
+  "z": -3.6,
+  "scale": 1.3,
+  "rot": 0.9,
+  "ground_y": -0.041
+ },
+ {
+  "mesh": "crater_rim_rock",
+  "x": -5.6,
+  "z": -2.6,
+  "scale": 1.25,
+  "rot": 0.5,
+  "ground_y": 0.634
+ },
+ {
+  "mesh": "crater_rim_rock",
+  "x": 5.7,
+  "z": -2.9,
+  "scale": 1.3,
+  "rot": 2.4,
+  "ground_y": 0.672
+ },
+ {
+  "mesh": "crater_rim_rock",
+  "x": -4.4,
+  "z": -4.4,
+  "scale": 1.15,
+  "rot": 1.3,
+  "ground_y": 0.747
+ },
+ {
+  "mesh": "crater_rim_rock",
+  "x": 4.6,
+  "z": -4.6,
+  "scale": 1.2,
+  "rot": 3.6,
+  "ground_y": 0.852
+ },
+ {
+  "mesh": "crater_rim_rock",
+  "x": 0.2,
+  "z": -5.6,
+  "scale": 1.35,
+  "rot": 0.1,
+  "ground_y": 0.671
+ },
+ {
+  "mesh": "crater_dead_tree_a",
+  "x": -6.3,
+  "z": -1.2,
+  "scale": 1.05,
+  "rot": 0.6,
+  "ground_y": 0.711
+ },
+ {
+  "mesh": "crater_dead_tree_b",
+  "x": 6.5,
+  "z": -1.4,
+  "scale": 1.1,
+  "rot": 2.2,
+  "ground_y": 0.822
+ },
+ {
+  "mesh": "crater_dead_tree_a",
+  "x": -5.2,
+  "z": -4.9,
+  "scale": 0.95,
+  "rot": 1.8,
+  "ground_y": 0.77
+ },
+ {
+  "mesh": "crater_dead_tree_b",
+  "x": 5.4,
+  "z": -5.1,
+  "scale": 1.0,
+  "rot": 0.3,
+  "ground_y": 0.631
+ },
+ {
+  "mesh": "crater_crystal_cluster_a",
+  "x": -6.0,
+  "z": -3.9,
+  "scale": 0.95,
+  "rot": 1.5,
+  "ground_y": 0.815
+ },
+ {
+  "mesh": "crater_crystal_cluster_b",
+  "x": 6.2,
+  "z": -4.1,
+  "scale": 0.95,
+  "rot": 2.9,
+  "ground_y": 0.623
+ },
+ {
+  "mesh": "crater_rock_flat_c",
+  "x": -6.8,
+  "z": 0.6,
+  "scale": 1.2,
+  "rot": 0.9,
+  "ground_y": 0.765
+ },
+ {
+  "mesh": "crater_rock_a",
+  "x": 6.9,
+  "z": 0.4,
+  "scale": 1.15,
+  "rot": 2.0,
+  "ground_y": 0.81
+ },
+ {
+  "mesh": "crater_shard_leaning",
+  "x": -3.0,
+  "z": -5.2,
+  "scale": 0.9,
+  "rot": 1.2,
+  "ground_y": 0.688
+ },
+ {
+  "mesh": "crater_shard_leaning",
+  "x": 3.2,
+  "z": -5.3,
+  "scale": 0.85,
+  "rot": 4.2,
+  "ground_y": 0.752
+ },
+ {
+  "mesh": "crater_crystal_cluster_b",
+  "x": -5.0,
+  "z": 2.6,
+  "scale": 1.1,
+  "rot": 0.8,
+  "ground_y": 0.761
+ },
+ {
+  "mesh": "crater_crystal_cluster_a",
+  "x": 5.2,
+  "z": 2.8,
+  "scale": 1.05,
+  "rot": 2.5,
+  "ground_y": 0.804
+ },
+ {
+  "mesh": "crater_dead_tree_b",
+  "x": -6.6,
+  "z": 2.2,
+  "scale": 0.95,
+  "rot": 1.4,
+  "ground_y": 0.69
+ },
+ {
+  "mesh": "crater_dead_tree_a",
+  "x": 6.8,
+  "z": 2.4,
+  "scale": 0.9,
+  "rot": 2.8,
+  "ground_y": 0.538
+ },
+ {
+  "mesh": "crater_rock_a",
+  "x": -3.9,
+  "z": 3.4,
+  "scale": 1.1,
+  "rot": 0.2,
+  "ground_y": 0.638
+ },
+ {
+  "mesh": "crater_rock_tall_b",
+  "x": 4.1,
+  "z": 3.5,
+  "scale": 1.0,
+  "rot": 1.6,
+  "ground_y": 0.798
+ },
+ {
+  "mesh": "crater_shards_small",
+  "x": -2.2,
+  "z": 3.0,
+  "scale": 1.5,
+  "rot": 1.1,
+  "ground_y": 0.063
+ },
+ {
+  "mesh": "crater_shards_small",
+  "x": 2.5,
+  "z": 3.2,
+  "scale": 1.45,
+  "rot": 2.3,
+  "ground_y": 0.204
+ },
+ {
+  "mesh": "crater_spore_shrooms",
+  "x": -4.7,
+  "z": 1.4,
+  "scale": 1.3,
+  "rot": 0.0,
+  "ground_y": 0.275
+ },
+ {
+  "mesh": "crater_dead_bush",
+  "x": 4.8,
+  "z": 1.5,
+  "scale": 1.25,
+  "rot": 0.4,
+  "ground_y": 0.342
+ },
+ {
+  "mesh": "crater_ground_ash",
+  "x": -1.2,
+  "z": 3.6,
+  "scale": 1.4,
+  "rot": 1.2,
+  "ground_y": 0.259
+ },
+ {
+  "mesh": "crater_ground_dead",
+  "x": 1.5,
+  "z": 3.8,
+  "scale": 1.35,
+  "rot": 0.5,
+  "ground_y": 0.319
+ },
+ {
+  "mesh": "crater_rubble",
+  "x": 0.2,
+  "z": 2.9,
+  "scale": 1.25,
+  "rot": 1.9,
+  "ground_y": -0.078
+ },
+ {
+  "mesh": "crater_shard_sprout",
+  "x": -3.3,
+  "z": 2.3,
+  "scale": 1.5,
+  "rot": 0.0,
+  "ground_y": 0.007
+ },
+ {
+  "mesh": "crater_shard_sprout",
+  "x": 3.5,
+  "z": 2.4,
+  "scale": 1.45,
+  "rot": 0.0,
+  "ground_y": 0.148
+ },
+ {
+  "mesh": "crater_corrupted_roots",
+  "x": -5.9,
+  "z": 3.6,
+  "scale": 1.0,
+  "rot": 0.7,
+  "ground_y": 0.595
+ },
+ {
+  "mesh": "crater_bone_ribs",
+  "x": -7.3,
+  "z": -0.4,
+  "scale": 0.95,
+  "rot": 1.9,
+  "ground_y": 0.767
+ },
+ {
+  "mesh": "crater_teal_pool",
+  "x": 7.4,
+  "z": -0.6,
+  "scale": 0.85,
+  "rot": 1.2,
+  "ground_y": 0.733
+ },
+ {
+  "mesh": "crater_rim_rock",
+  "x": -7.2,
+  "z": -5.4,
+  "scale": 1.2,
+  "rot": 1.0,
+  "ground_y": 0.013
+ },
+ {
+  "mesh": "crater_rim_rock",
+  "x": 7.3,
+  "z": -5.6,
+  "scale": 1.25,
+  "rot": 2.8,
+  "ground_y": -0.011
+ },
+ {
+  "mesh": "crater_dead_tree_a",
+  "x": -2.6,
+  "z": -6.4,
+  "scale": 0.9,
+  "rot": 0.9,
+  "ground_y": 0.652
+ },
+ {
+  "mesh": "crater_dead_tree_b",
+  "x": 2.8,
+  "z": -6.5,
+  "scale": 0.95,
+  "rot": 2.0,
+  "ground_y": 0.549
+ },
+ {
+  "mesh": "crater_crystal_cluster_b",
+  "x": -5.4,
+  "z": -6.2,
+  "scale": 0.9,
+  "rot": 1.7,
+  "ground_y": 0.183
+ },
+ {
+  "mesh": "crater_crystal_cluster_a",
+  "x": 5.6,
+  "z": -6.3,
+  "scale": 0.9,
+  "rot": 0.6,
+  "ground_y": 0.176
+ },
+ {
+  "mesh": "crater_rock_tall_b",
+  "x": -0.4,
+  "z": -6.8,
+  "scale": 1.1,
+  "rot": 1.4,
+  "ground_y": 0.635
+ },
+ {
+  "mesh": "crater_shard_leaning",
+  "x": -8.4,
+  "z": -3.4,
+  "scale": 0.95,
+  "rot": 2.6,
+  "ground_y": 0.047
+ },
+ {
+  "mesh": "crater_shard_leaning",
+  "x": 8.5,
+  "z": -3.6,
+  "scale": 0.9,
+  "rot": 5.0,
+  "ground_y": 0.116
+ },
+ {
+  "mesh": "crater_dead_bush",
+  "x": -8.6,
+  "z": -1.8,
+  "scale": 1.2,
+  "rot": 0.3,
+  "ground_y": 0.168
+ },
+ {
+  "mesh": "crater_dead_bush",
+  "x": 8.7,
+  "z": -2.0,
+  "scale": 1.15,
+  "rot": 1.8,
+  "ground_y": 0.136
+ },
+ {
+  "mesh": "crater_rubble",
+  "x": -7.8,
+  "z": 1.2,
+  "scale": 1.2,
+  "rot": 0.5,
+  "ground_y": 0.397
+ },
+ {
+  "mesh": "crater_rubble",
+  "x": 7.9,
+  "z": 1.0,
+  "scale": 1.15,
+  "rot": 2.2,
+  "ground_y": 0.35
+ },
+ {
+  "mesh": "crater_shard_sprout",
+  "x": -0.9,
+  "z": 4.6,
+  "scale": 1.3,
+  "rot": 0.0,
+  "ground_y": 0.748
+ },
+ {
+  "mesh": "crater_shards_small",
+  "x": 1.0,
+  "z": 4.8999999999999995,
+  "scale": 1.25,
+  "rot": 4.6,
+  "ground_y": 0.784
+ },
+ {
+  "mesh": "crater_shard_sprout",
+  "x": -0.9,
+  "z": 3.9,
+  "scale": 1.3,
+  "rot": 0.0,
+  "ground_y": 0.389
+ },
+ {
+  "mesh": "crater_shards_small",
+  "x": 1.0,
+  "z": 4.2,
+  "scale": 1.25,
+  "rot": 3.9,
+  "ground_y": 0.498
+ }
+]

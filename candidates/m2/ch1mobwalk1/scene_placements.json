@@ -1,0 +1,50 @@
+[
+ {
+  "asset": "golem_walk1",
+  "x": -3.15,
+  "z": -0.85,
+  "scale_px_per_m": 50
+ },
+ {
+  "asset": "wolf_attack_strike",
+  "x": -1.75,
+  "z": 0.45,
+  "scale_px_per_m": 60
+ },
+ {
+  "asset": "slime_walk2",
+  "x": -0.45,
+  "z": 0.85,
+  "scale_px_per_m": 66
+ },
+ {
+  "asset": "boar_attack_windup",
+  "x": 0.95,
+  "z": 0.4,
+  "scale_px_per_m": 58
+ },
+ {
+  "asset": "sprite_walk1",
+  "x": 2.05,
+  "z": -0.35,
+  "scale_px_per_m": 56
+ },
+ {
+  "asset": "cultist_attack_strike",
+  "x": 3.25,
+  "z": -0.75,
+  "scale_px_per_m": 52
+ },
+ {
+  "asset": "slime_attack_strike",
+  "x": -0.15,
+  "z": -0.75,
+  "scale_px_per_m": 54
+ },
+ {
+  "asset": "wolf_walk2",
+  "x": 1.85,
+  "z": 0.85,
+  "scale_px_per_m": 54
+ }
+]

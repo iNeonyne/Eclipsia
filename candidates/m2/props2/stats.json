@@ -1,0 +1,44 @@
+{
+ "props_reused": [
+  "briar_well",
+  "briar_market_stall",
+  "briar_cart",
+  "briar_crates_barrels",
+  "briar_fence_gate",
+  "briar_lamp_post",
+  "briar_signpost",
+  "briar_shrine",
+  "briar_bridge_segment",
+  "briar_ford_stones",
+  "briar_bench",
+  "briar_woodpile"
+ ],
+ "prop_sha256_16": {
+  "briar_well": "f808f59a9fe9d4c1",
+  "briar_market_stall": "285505e890ecb135",
+  "briar_cart": "2a4bbdca0943ba10",
+  "briar_crates_barrels": "7f9fe616ceb67353",
+  "briar_fence_gate": "a46b78b1467961ff",
+  "briar_lamp_post": "219a9b016220ce91",
+  "briar_signpost": "d4e1ba64e6f179d1",
+  "briar_shrine": "280cb5afc35e3422",
+  "briar_bridge_segment": "b15c8aaadb31d6fa",
+  "briar_ford_stones": "8a380fca3ff8869c",
+  "briar_bench": "e05eecbd422fbac4",
+  "briar_woodpile": "63fd631ee42dfda1"
+ },
+ "ground_kit": "briar_ground_organic.glb",
+ "ground_nodes": [
+  "ground",
+  "path_underlay",
+  "paths",
+  "path_detail",
+  "stream_banks",
+  "stream",
+  "stream_detail",
+  "dressing",
+  "contact_shadows"
+ ],
+ "tuft_clusters": 210,
+ "fix": "checker-diamond ground and flat slab paths removed; organic jittered facets, curved ribbon paths, worn centres, pebbles, stepping stones, grass/flower patches, contact shadows, curved stream"
+}

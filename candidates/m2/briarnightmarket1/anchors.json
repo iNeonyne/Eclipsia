@@ -1,0 +1,198 @@
+{
+ "nightmarket1_ground": {},
+ "nightmarket1_house_a": {
+  "anchor_door": [
+   -1.05,
+   1.4,
+   -2.25
+  ],
+  "anchor_chimney_smoke": [
+   1.32,
+   6.548,
+   0.3
+  ]
+ },
+ "nightmarket1_house_b": {
+  "anchor_door": [
+   -1.3,
+   1.4,
+   -2.4
+  ],
+  "anchor_chimney_smoke": [
+   1.62,
+   6.5680000000000005,
+   0.3
+  ]
+ },
+ "nightmarket1_house_c": {
+  "anchor_door": [
+   -0.86,
+   1.4,
+   -2.3
+  ],
+  "anchor_chimney_smoke": [
+   1.08,
+   6.712,
+   0.3
+  ]
+ },
+ "nightmarket1_shopfront": {
+  "anchor_door": [
+   -1.25,
+   1.4,
+   -2.45
+  ],
+  "anchor_sign": [
+   -2.35,
+   2.3,
+   -2.5
+  ],
+  "anchor_chimney_smoke": [
+   1.56,
+   7.184,
+   0.3
+  ]
+ },
+ "nightmarket1_stall_produce": {
+  "anchor_counter": [
+   0,
+   0.95,
+   0
+  ],
+  "anchor_vendor": [
+   0,
+   0,
+   0.95
+  ]
+ },
+ "nightmarket1_stall_bread": {
+  "anchor_counter": [
+   0,
+   0.95,
+   0
+  ],
+  "anchor_vendor": [
+   0,
+   0,
+   0.95
+  ]
+ },
+ "nightmarket1_stall_cloth": {
+  "anchor_counter": [
+   0,
+   0.95,
+   0
+  ],
+  "anchor_vendor": [
+   0,
+   0,
+   0.95
+  ]
+ },
+ "nightmarket1_stall_pottery": {
+  "anchor_counter": [
+   0,
+   0.95,
+   0
+  ],
+  "anchor_vendor": [
+   0,
+   0,
+   0.95
+  ]
+ },
+ "nightmarket1_notice_board": {
+  "anchor_notice": [
+   0,
+   1.5,
+   -0.3
+  ],
+  "anchor_lantern": [
+   1.12,
+   1.75,
+   -0.25
+  ]
+ },
+ "nightmarket1_well": {
+  "anchor_bucket": [
+   0,
+   1.38,
+   0
+  ],
+  "anchor_water": [
+   0,
+   0.82,
+   0
+  ]
+ },
+ "nightmarket1_lamp": {
+  "anchor_lantern": [
+   0,
+   2.96,
+   0
+  ]
+ },
+ "nightmarket1_crates_barrels": {},
+ "nightmarket1_bench": {
+  "anchor_sit": [
+   0,
+   0.55,
+   0
+  ]
+ },
+ "nightmarket1_cart": {
+  "anchor_cart_bed": [
+   0,
+   1.0,
+   0
+  ]
+ },
+ "nightmarket1_bunting": {
+  "anchor_string_mid": [
+   0,
+   2.5,
+   0
+  ]
+ },
+ "nightmarket1_tree": {
+  "anchor_canopy": [
+   0,
+   3.4,
+   0
+  ]
+ },
+ "nightmarket1_fence": {},
+ "nightmarket1_signpost": {
+  "anchor_lantern": [
+   0.32,
+   1.87,
+   0
+  ]
+ },
+ "nightmarket1_lantern_string": {
+  "anchor_string_mid": [
+   0,
+   2.45,
+   0
+  ],
+  "anchor_lantern_mid": [
+   0,
+   2.6,
+   0
+  ]
+ },
+ "nightmarket1_lantern_cluster": {
+  "anchor_lantern": [
+   0,
+   2.5,
+   0
+  ]
+ },
+ "nightmarket1_brazier": {
+  "anchor_fire": [
+   0,
+   1.15,
+   0
+  ]
+ }
+}

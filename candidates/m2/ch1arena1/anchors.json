@@ -1,0 +1,379 @@
+{
+ "arena_oak_a": {
+  "footprint_m": [
+   4.172,
+   2.562
+  ],
+  "height_m": 5.22,
+  "lod1": "arena_oak_a_LOD1.glb",
+  "col": "COL_arena_oak_a.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_pine_b": {
+  "footprint_m": [
+   2.3,
+   2.3
+  ],
+  "height_m": 4.8,
+  "lod1": "arena_pine_b_LOD1.glb",
+  "col": "COL_arena_pine_b.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_round_d": {
+  "footprint_m": [
+   2.95,
+   2.182
+  ],
+  "height_m": 3.82,
+  "lod1": "arena_round_d_LOD1.glb",
+  "col": "COL_arena_round_d.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_bush_a": {
+  "footprint_m": [
+   1.713,
+   1.123
+  ],
+  "height_m": 1.19,
+  "lod1": "arena_bush_a_LOD1.glb",
+  "col": "COL_arena_bush_a.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_fern_clump": {
+  "footprint_m": [
+   1.199,
+   1.345
+  ],
+  "height_m": 0.898,
+  "lod1": "arena_fern_clump_LOD1.glb",
+  "col": "COL_arena_fern_clump.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_grass_tuft": {
+  "footprint_m": [
+   1.092,
+   0.863
+  ],
+  "height_m": 0.718,
+  "lod1": "arena_grass_tuft_LOD1.glb",
+  "col": "COL_arena_grass_tuft.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_flower_patch": {
+  "footprint_m": [
+   1.23,
+   0.931
+  ],
+  "height_m": 0.627,
+  "lod1": "arena_flower_patch_LOD1.glb",
+  "col": "COL_arena_flower_patch.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_rock_a": {
+  "footprint_m": [
+   1.582,
+   1.135
+  ],
+  "height_m": 1.06,
+  "lod1": "arena_rock_a_LOD1.glb",
+  "col": "COL_arena_rock_a.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_rock_tall_b": {
+  "footprint_m": [
+   1.259,
+   1.062
+  ],
+  "height_m": 1.9,
+  "lod1": "arena_rock_tall_b_LOD1.glb",
+  "col": "COL_arena_rock_tall_b.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_fallen_log": {
+  "footprint_m": [
+   2.442,
+   0.594
+  ],
+  "height_m": 0.73,
+  "lod1": "arena_fallen_log_LOD1.glb",
+  "col": "COL_arena_fallen_log.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_shrine": {
+  "footprint_m": [
+   1.851,
+   1.169
+  ],
+  "height_m": 2.22,
+  "lod1": "arena_shrine_LOD1.glb",
+  "col": "COL_arena_shrine.glb",
+  "anchors": {
+   "shrine_crystal": [
+    0,
+    1.32,
+    -0.18
+   ],
+   "shrine_lantern_l": [
+    -0.78,
+    0.92,
+    0.42
+   ],
+   "shrine_lantern_r": [
+    0.78,
+    0.92,
+    0.42
+   ]
+  },
+  "y_sort": "base origin y=0"
+ },
+ "arena_lantern_post": {
+  "footprint_m": [
+   0.502,
+   0.442
+  ],
+  "height_m": 2.09,
+  "lod1": "arena_lantern_post_LOD1.glb",
+  "col": "COL_arena_lantern_post.glb",
+  "anchors": {
+   "lantern": [
+    0,
+    1.68,
+    0
+   ]
+  },
+  "y_sort": "base origin y=0"
+ },
+ "arena_fence_segment": {
+  "footprint_m": [
+   2.0,
+   0.2
+  ],
+  "height_m": 1.14,
+  "lod1": "arena_fence_segment_LOD1.glb",
+  "col": "COL_arena_fence_segment.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_telegraph_ring": {
+  "footprint_m": [
+   3.4,
+   3.4
+  ],
+  "height_m": 0.1,
+  "lod1": "arena_telegraph_ring_LOD1.glb",
+  "col": "COL_arena_telegraph_ring.glb",
+  "anchors": {
+   "ring_centre": [
+    0,
+    0.03,
+    0
+   ],
+   "radius_m": 1.7
+  },
+  "y_sort": "base origin y=0"
+ },
+ "arena_telegraph_ring_violet": {
+  "footprint_m": [
+   2.3,
+   2.3
+  ],
+  "height_m": 0.0,
+  "lod1": "arena_telegraph_ring_violet_LOD1.glb",
+  "col": "COL_arena_telegraph_ring_violet.glb",
+  "anchors": {
+   "ring_centre": [
+    0,
+    0.03,
+    0
+   ],
+   "radius_m": 1.15
+  },
+  "y_sort": "base origin y=0"
+ },
+ "arena_telegraph_cone": {
+  "footprint_m": [
+   2.493,
+   2.6
+  ],
+  "height_m": 0.0,
+  "lod1": "arena_telegraph_cone_LOD1.glb",
+  "col": "COL_arena_telegraph_cone.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_telegraph_lane": {
+  "footprint_m": [
+   1.1,
+   3.72
+  ],
+  "height_m": 0.0,
+  "lod1": "arena_telegraph_lane_LOD1.glb",
+  "col": "COL_arena_telegraph_lane.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_crystal_cluster": {
+  "footprint_m": [
+   1.481,
+   1.231
+  ],
+  "height_m": 1.8,
+  "lod1": "arena_crystal_cluster_LOD1.glb",
+  "col": "COL_arena_crystal_cluster.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_crystal_shard": {
+  "footprint_m": [
+   0.596,
+   0.639
+  ],
+  "height_m": 1.4,
+  "lod1": "arena_crystal_shard_LOD1.glb",
+  "col": "COL_arena_crystal_shard.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_cover_rock": {
+  "footprint_m": [
+   2.533,
+   1.364
+  ],
+  "height_m": 1.48,
+  "lod1": "arena_cover_rock_LOD1.glb",
+  "col": "COL_arena_cover_rock.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_broken_pillar": {
+  "footprint_m": [
+   1.689,
+   1.267
+  ],
+  "height_m": 2.06,
+  "lod1": "arena_broken_pillar_LOD1.glb",
+  "col": "COL_arena_broken_pillar.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_banner_post": {
+  "footprint_m": [
+   1.0,
+   0.576
+  ],
+  "height_m": 2.51,
+  "lod1": "arena_banner_post_LOD1.glb",
+  "col": "COL_arena_banner_post.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_brazier": {
+  "footprint_m": [
+   0.84,
+   0.84
+  ],
+  "height_m": 1.59,
+  "lod1": "arena_brazier_LOD1.glb",
+  "col": "COL_arena_brazier.glb",
+  "anchors": {
+   "flame": [
+    0,
+    1.28,
+    0
+   ]
+  },
+  "y_sort": "base origin y=0"
+ },
+ "arena_crate_stack": {
+  "footprint_m": [
+   1.446,
+   0.829
+  ],
+  "height_m": 1.28,
+  "lod1": "arena_crate_stack_LOD1.glb",
+  "col": "COL_arena_crate_stack.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_barrel": {
+  "footprint_m": [
+   0.648,
+   0.64
+  ],
+  "height_m": 0.88,
+  "lod1": "arena_barrel_LOD1.glb",
+  "col": "COL_arena_barrel.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_elyra_silhouette": {
+  "footprint_m": [
+   1.042,
+   0.799
+  ],
+  "height_m": 2.329,
+  "lod1": "arena_elyra_silhouette_LOD1.glb",
+  "col": "COL_arena_elyra_silhouette.glb",
+  "anchors": {
+   "halo_centre": [
+    0,
+    2.08,
+    0
+   ],
+   "blade_tip": [
+    0.52,
+    1.77,
+    0
+   ],
+   "scarf": [
+    0,
+    1.53,
+    0
+   ]
+  },
+  "y_sort": "base origin y=0"
+ },
+ "arena_mob_wolf": {
+  "footprint_m": [
+   0.559,
+   1.713
+  ],
+  "height_m": 1.14,
+  "lod1": "arena_mob_wolf_LOD1.glb",
+  "col": "COL_arena_mob_wolf.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_mob_slime": {
+  "footprint_m": [
+   0.902,
+   0.875
+  ],
+  "height_m": 1.06,
+  "lod1": "arena_mob_slime_LOD1.glb",
+  "col": "COL_arena_mob_slime.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "arena_mob_cultist": {
+  "footprint_m": [
+   0.884,
+   0.84
+  ],
+  "height_m": 2.06,
+  "lod1": "arena_mob_cultist_LOD1.glb",
+  "col": "COL_arena_mob_cultist.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ }
+}

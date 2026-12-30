@@ -1,0 +1,205 @@
+[
+ {
+  "kit": "market_house_a",
+  "x": -5.8,
+  "z": 6.3,
+  "ry": 0.12,
+  "scale": 0.86
+ },
+ {
+  "kit": "market_house_b",
+  "x": 0.2,
+  "z": 6.6,
+  "ry": -0.05,
+  "scale": 0.86
+ },
+ {
+  "kit": "market_house_a",
+  "x": 6.1,
+  "z": 6.4,
+  "ry": -0.14,
+  "scale": 0.82
+ },
+ {
+  "kit": "market_tree",
+  "x": -8.3,
+  "z": 3.4,
+  "ry": 0.4,
+  "scale": 1.0
+ },
+ {
+  "kit": "market_tree",
+  "x": 8.4,
+  "z": 3.2,
+  "ry": -0.5,
+  "scale": 1.05
+ },
+ {
+  "kit": "market_tree",
+  "x": -8.6,
+  "z": -1.8,
+  "ry": 0.9,
+  "scale": 0.9
+ },
+ {
+  "kit": "market_tree",
+  "x": 8.7,
+  "z": -2.0,
+  "ry": 0.2,
+  "scale": 0.92
+ },
+ {
+  "kit": "market_stall_produce",
+  "x": -4.3,
+  "z": 2.9,
+  "ry": 0.55,
+  "scale": 0.95
+ },
+ {
+  "kit": "market_stall_bread",
+  "x": -1.5,
+  "z": 3.6,
+  "ry": 0.18,
+  "scale": 0.95
+ },
+ {
+  "kit": "market_stall_pottery",
+  "x": 1.6,
+  "z": 3.6,
+  "ry": -0.16,
+  "scale": 0.95
+ },
+ {
+  "kit": "market_stall_cloth",
+  "x": 4.4,
+  "z": 2.9,
+  "ry": -0.55,
+  "scale": 0.95
+ },
+ {
+  "kit": "market_stall_bread",
+  "x": -5.6,
+  "z": -0.4,
+  "ry": 1.25,
+  "scale": 0.9
+ },
+ {
+  "kit": "market_stall_produce",
+  "x": 5.7,
+  "z": -0.4,
+  "ry": -1.25,
+  "scale": 0.9
+ },
+ {
+  "kit": "market_fountain",
+  "x": 0,
+  "z": 0.4,
+  "ry": 0.3,
+  "scale": 0.95
+ },
+ {
+  "kit": "market_bunting",
+  "x": 0,
+  "z": -1.9,
+  "ry": 0,
+  "scale": 0.95
+ },
+ {
+  "kit": "market_lamp_post",
+  "x": -2.9,
+  "z": -1.7,
+  "ry": 0.2,
+  "scale": 0.9
+ },
+ {
+  "kit": "market_lamp_post",
+  "x": 2.9,
+  "z": -1.7,
+  "ry": -0.2,
+  "scale": 0.9
+ },
+ {
+  "kit": "market_lamp_post",
+  "x": -3.4,
+  "z": 1.9,
+  "ry": 0.4,
+  "scale": 0.88
+ },
+ {
+  "kit": "market_lamp_post",
+  "x": 3.4,
+  "z": 1.9,
+  "ry": -0.4,
+  "scale": 0.88
+ },
+ {
+  "kit": "market_crate_stack",
+  "x": -3.1,
+  "z": 2.2,
+  "ry": 0.5,
+  "scale": 0.9
+ },
+ {
+  "kit": "market_barrels",
+  "x": 3.2,
+  "z": 2.3,
+  "ry": -0.4,
+  "scale": 0.9
+ },
+ {
+  "kit": "market_crate_stack",
+  "x": 5.0,
+  "z": 0.9,
+  "ry": 1.1,
+  "scale": 0.85
+ },
+ {
+  "kit": "market_barrels",
+  "x": -5.1,
+  "z": 1.0,
+  "ry": 0.7,
+  "scale": 0.85
+ },
+ {
+  "kit": "market_cart",
+  "x": -4.6,
+  "z": -3.1,
+  "ry": 0.65,
+  "scale": 0.9
+ },
+ {
+  "kit": "market_bench",
+  "x": 1.9,
+  "z": -2.6,
+  "ry": -0.25,
+  "scale": 0.9
+ },
+ {
+  "kit": "market_bench",
+  "x": -2.1,
+  "z": -2.7,
+  "ry": 0.3,
+  "scale": 0.9
+ },
+ {
+  "kit": "market_signpost",
+  "x": 4.9,
+  "z": -3.0,
+  "ry": -0.5,
+  "scale": 0.9
+ },
+ {
+  "kit": "market_crate_stack",
+  "x": -1.8,
+  "z": -3.4,
+  "ry": 0.2,
+  "scale": 0.8
+ },
+ {
+  "kit": "market_barrels",
+  "x": -6.3,
+  "z": -2.6,
+  "ry": 0.3,
+  "scale": 0.85
+ }
+]

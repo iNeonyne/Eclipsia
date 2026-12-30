@@ -1,0 +1,366 @@
+[
+ {
+  "name": "env_bush_a",
+  "tris": 224,
+  "size_m": [
+   1.66,
+   0.858,
+   1.207
+  ],
+  "min_y": -0.009,
+  "file": "env_bush_a.glb",
+  "bytes": 30692,
+  "origin": "reused envkit2 verbatim"
+ },
+ {
+  "name": "env_bush_berry_b",
+  "tris": 296,
+  "size_m": [
+   1.662,
+   0.858,
+   1.259
+  ],
+  "min_y": -0.009,
+  "file": "env_bush_berry_b.glb",
+  "bytes": 40212,
+  "origin": "reused envkit2 verbatim"
+ },
+ {
+  "name": "env_grass_dense_c",
+  "tris": 114,
+  "size_m": [
+   0.576,
+   0.445,
+   0.742
+  ],
+  "min_y": 0.0,
+  "file": "env_grass_dense_c.glb",
+  "bytes": 16172,
+  "origin": "reused envkit2 verbatim"
+ },
+ {
+  "name": "env_grass_tall_b",
+  "tris": 66,
+  "size_m": [
+   0.484,
+   0.665,
+   0.711
+  ],
+  "min_y": 0.0,
+  "file": "env_grass_tall_b.glb",
+  "bytes": 9832,
+  "origin": "reused envkit2 verbatim"
+ },
+ {
+  "name": "env_fern_clump",
+  "tris": 84,
+  "size_m": [
+   1.034,
+   0.712,
+   1.107
+  ],
+  "min_y": 0.0,
+  "file": "env_fern_clump.glb",
+  "bytes": 12200,
+  "origin": "reused envkit2 verbatim"
+ },
+ {
+  "name": "env_mushroom_cluster",
+  "tris": 294,
+  "size_m": [
+   0.514,
+   0.36,
+   0.446
+  ],
+  "min_y": 0.0,
+  "file": "env_mushroom_cluster.glb",
+  "bytes": 39940,
+  "origin": "reused envkit2 verbatim"
+ },
+ {
+  "name": "env_flower_cream_a",
+  "tris": 234,
+  "size_m": [
+   0.632,
+   0.532,
+   0.519
+  ],
+  "min_y": 0.0,
+  "file": "env_flower_cream_a.glb",
+  "bytes": 32016,
+  "origin": "reused envkit2 verbatim"
+ },
+ {
+  "name": "env_flower_lilac_d",
+  "tris": 234,
+  "size_m": [
+   0.522,
+   0.568,
+   0.565
+  ],
+  "min_y": 0.0,
+  "file": "env_flower_lilac_d.glb",
+  "bytes": 32016,
+  "origin": "reused envkit2 verbatim"
+ },
+ {
+  "name": "swamp_dead_tree_a",
+  "tris": 422,
+  "size_m": [
+   3.24,
+   3.668,
+   1.546
+  ],
+  "min_y": -0.15,
+  "file": "swamp_dead_tree_a.glb",
+  "bytes": 56848,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_dead_tree_b",
+  "tris": 202,
+  "size_m": [
+   2.767,
+   3.107,
+   1.348
+  ],
+  "min_y": -0.15,
+  "file": "swamp_dead_tree_b.glb",
+  "bytes": 27800,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_mangrove_c",
+  "tris": 402,
+  "size_m": [
+   3.511,
+   3.802,
+   2.4
+  ],
+  "min_y": -0.152,
+  "file": "swamp_mangrove_c.glb",
+  "bytes": 54208,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_willow_d",
+  "tris": 272,
+  "size_m": [
+   3.03,
+   3.67,
+   2.32
+  ],
+  "min_y": -0.15,
+  "file": "swamp_willow_d.glb",
+  "bytes": 37036,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_reeds_a",
+  "tris": 244,
+  "size_m": [
+   1.121,
+   1.515,
+   1.067
+  ],
+  "min_y": -0.11,
+  "file": "swamp_reeds_a.glb",
+  "bytes": 33340,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_reeds_b",
+  "tris": 172,
+  "size_m": [
+   1.043,
+   1.113,
+   0.952
+  ],
+  "min_y": -0.11,
+  "file": "swamp_reeds_b.glb",
+  "bytes": 23836,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_lily_patch",
+  "tris": 384,
+  "size_m": [
+   1.829,
+   0.203,
+   1.483
+  ],
+  "min_y": -0.013,
+  "file": "swamp_lily_patch.glb",
+  "bytes": 51832,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_water_patch",
+  "tris": 120,
+  "size_m": [
+   3.134,
+   0.037,
+   2.276
+  ],
+  "min_y": 0.0103,
+  "file": "swamp_water_patch.glb",
+  "bytes": 16976,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_boardwalk_straight",
+  "tris": 396,
+  "size_m": [
+   1.55,
+   1.588,
+   3.113
+  ],
+  "min_y": -0.25,
+  "file": "swamp_boardwalk_straight.glb",
+  "bytes": 53416,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_boardwalk_corner",
+  "tris": 357,
+  "size_m": [
+   2.975,
+   2.11,
+   2.938
+  ],
+  "min_y": -0.25,
+  "file": "swamp_boardwalk_corner.glb",
+  "bytes": 48264,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_boardwalk_ramp",
+  "tris": 234,
+  "size_m": [
+   1.5,
+   0.975,
+   2.757
+  ],
+  "min_y": -0.25,
+  "file": "swamp_boardwalk_ramp.glb",
+  "bytes": 31988,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_lantern_post",
+  "tris": 108,
+  "size_m": [
+   0.923,
+   2.085,
+   0.515
+  ],
+  "min_y": -0.2,
+  "file": "swamp_lantern_post.glb",
+  "bytes": 15396,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_stilt_hut",
+  "tris": 348,
+  "size_m": [
+   3.285,
+   4.13,
+   3.54
+  ],
+  "min_y": -0.3,
+  "file": "swamp_stilt_hut.glb",
+  "bytes": 47060,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_moss_rock",
+  "tris": 172,
+  "size_m": [
+   1.792,
+   1.02,
+   1.21
+  ],
+  "min_y": -0.14,
+  "file": "swamp_moss_rock.glb",
+  "bytes": 23836,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_stump_shrooms",
+  "tris": 486,
+  "size_m": [
+   1.413,
+   0.985,
+   1.098
+  ],
+  "min_y": -0.1,
+  "file": "swamp_stump_shrooms.glb",
+  "bytes": 65300,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_fallen_log",
+  "tris": 195,
+  "size_m": [
+   2.747,
+   0.953,
+   0.701
+  ],
+  "min_y": 0.0142,
+  "file": "swamp_fallen_log.glb",
+  "bytes": 26876,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_heron",
+  "tris": 242,
+  "size_m": [
+   0.521,
+   1.751,
+   2.316
+  ],
+  "min_y": -0.0006,
+  "file": "swamp_heron.glb",
+  "bytes": 33060,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_fog_wisp",
+  "tris": 192,
+  "size_m": [
+   2.869,
+   0.64,
+   1.283
+  ],
+  "min_y": 0.13,
+  "file": "swamp_fog_wisp.glb",
+  "bytes": 26472,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_shrine_stone",
+  "tris": 145,
+  "size_m": [
+   1.42,
+   2.08,
+   0.965
+  ],
+  "min_y": 0.0,
+  "file": "swamp_shrine_stone.glb",
+  "bytes": 20264,
+  "origin": "new swamp1"
+ },
+ {
+  "name": "swamp_rowboat",
+  "tris": 159,
+  "size_m": [
+   2.099,
+   0.69,
+   3.65
+  ],
+  "min_y": 0.09,
+  "file": "swamp_rowboat.glb",
+  "bytes": 22116,
+  "origin": "new swamp1"
+ }
+]

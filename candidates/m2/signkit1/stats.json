@@ -1,0 +1,302 @@
+{
+ "sign_signpost_multi": {
+  "tris": 704,
+  "lod_tris": 380,
+  "dims": [
+   3.0,
+   3.65,
+   1.2
+  ],
+  "anchors": {
+   "anchor_lantern": [
+    0.38,
+    0.84,
+    0
+   ],
+   "anchor_top": [
+    0,
+    3.5,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "sign_shop_inn": {
+  "tris": 594,
+  "lod_tris": 336,
+  "dims": [
+   2.2,
+   3.2,
+   1.3
+  ],
+  "anchors": {
+   "anchor_sign": [
+    0.05,
+    2.0,
+    0
+   ],
+   "anchor_hang_l": [
+    -0.35,
+    2.9,
+    0
+   ],
+   "anchor_hang_r": [
+    0.45,
+    2.9,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "sign_shop_smith": {
+  "tris": 538,
+  "lod_tris": 280,
+  "dims": [
+   2.2,
+   3.2,
+   1.3
+  ],
+  "anchors": {
+   "anchor_sign": [
+    0.05,
+    2.0,
+    0
+   ],
+   "anchor_hang_l": [
+    -0.35,
+    2.9,
+    0
+   ],
+   "anchor_hang_r": [
+    0.45,
+    2.9,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "sign_shop_alchemist": {
+  "tris": 694,
+  "lod_tris": 436,
+  "dims": [
+   2.2,
+   3.2,
+   1.3
+  ],
+  "anchors": {
+   "anchor_sign": [
+    0.05,
+    2.0,
+    0
+   ],
+   "anchor_hang_l": [
+    -0.35,
+    2.9,
+    0
+   ],
+   "anchor_hang_r": [
+    0.45,
+    2.9,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "sign_notice_board": {
+  "tris": 866,
+  "lod_tris": 476,
+  "dims": [
+   3.3,
+   3.05,
+   1.2
+  ],
+  "anchors": {
+   "anchor_quest_paper": [
+    -0.18,
+    1.55,
+    -0.2
+   ],
+   "anchor_lantern": [
+    -1.35,
+    1.82,
+    -0.25
+   ]
+  },
+  "source": "new"
+ },
+ "sign_banner_pair": {
+  "tris": 848,
+  "lod_tris": 404,
+  "dims": [
+   3.9,
+   4.2,
+   1.1
+  ],
+  "anchors": {
+   "anchor_banner_l": [
+    -0.85,
+    2.6,
+    0
+   ],
+   "anchor_banner_r": [
+    0.85,
+    2.6,
+    0
+   ],
+   "anchor_walk_under": [
+    0,
+    1.6,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "sign_quest_marker_shard": {
+  "tris": 770,
+  "lod_tris": 332,
+  "dims": [
+   1.9,
+   2.85,
+   1.5
+  ],
+  "anchors": {
+   "anchor_marker": [
+    0,
+    2.05,
+    0
+   ],
+   "anchor_float_base": [
+    0,
+    0.93,
+    0
+   ],
+   "anchor_interact": [
+    0,
+    1.2,
+    -0.8
+   ]
+  },
+  "source": "new"
+ },
+ "sign_quest_marker_exclaim": {
+  "tris": 630,
+  "lod_tris": 320,
+  "dims": [
+   1.85,
+   2.8,
+   1.45
+  ],
+  "anchors": {
+   "anchor_marker": [
+    0,
+    2.05,
+    0
+   ],
+   "anchor_interact": [
+    0,
+    1.2,
+    -0.8
+   ]
+  },
+  "source": "new"
+ },
+ "sign_waystone": {
+  "tris": 396,
+  "lod_tris": 140,
+  "dims": [
+   1.8,
+   2.2,
+   1.3
+  ],
+  "anchors": {
+   "anchor_rune": [
+    0,
+    1.35,
+    -0.35
+   ],
+   "anchor_interact": [
+    0,
+    1.0,
+    -0.85
+   ]
+  },
+  "source": "new"
+ },
+ "sign_lamp_banner": {
+  "tris": 414,
+  "lod_tris": 310,
+  "dims": [
+   1.9,
+   4.45,
+   1.1
+  ],
+  "anchors": {
+   "anchor_lantern": [
+    0,
+    3.57,
+    0
+   ],
+   "anchor_banner": [
+    0.62,
+    2.2,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "sign_milestone": {
+  "tris": 336,
+  "lod_tris": 136,
+  "dims": [
+   1.35,
+   1.35,
+   1.05
+  ],
+  "anchors": {
+   "anchor_face": [
+    0,
+    0.65,
+    -0.3
+   ]
+  },
+  "source": "new"
+ },
+ "sign_bunting_string": {
+  "tris": 804,
+  "lod_tris": 392,
+  "dims": [
+   4.9,
+   3.6,
+   1.3
+  ],
+  "anchors": {
+   "anchor_walk_under": [
+    0,
+    1.6,
+    0
+   ],
+   "anchor_lantern_l": [
+    -1.9,
+    2.82,
+    0
+   ],
+   "anchor_lantern_r": [
+    1.9,
+    2.82,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "sign_street_ground": {
+  "tris": 10724,
+  "lod_tris": 6384,
+  "dims": [
+   28,
+   0.35,
+   14.5
+  ],
+  "anchors": {},
+  "source": "new"
+ }
+}

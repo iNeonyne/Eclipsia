@@ -1,0 +1,632 @@
+{
+ "elder_bust_neutral": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "elder_bust_talk": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "elder_bust_smile": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "alba_bust_neutral": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "alba_bust_talk": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "alba_bust_smile": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "smith_bust_neutral": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "smith_bust_talk": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "smith_bust_smile": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "herbalist_bust_neutral": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "herbalist_bust_talk": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "herbalist_bust_smile": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "priest_bust_neutral": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "priest_bust_talk": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ },
+ "priest_bust_smile": {
+  "anchor_head": [
+   0,
+   0.78,
+   0
+  ],
+  "anchor_eye_L": [
+   -0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_eye_R": [
+   0.068,
+   0.8,
+   -0.17
+  ],
+  "anchor_mouth": [
+   0,
+   0.665,
+   -0.16
+  ],
+  "anchor_shoulder_L": [
+   -0.28,
+   0.52,
+   0
+  ],
+  "anchor_shoulder_R": [
+   0.28,
+   0.52,
+   0
+  ],
+  "anchor_nameplate": [
+   0,
+   0.07,
+   -0.29
+  ],
+  "anchor_plinth": [
+   0,
+   0,
+   0
+  ]
+ }
+}

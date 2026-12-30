@@ -1,0 +1,457 @@
+[
+ {
+  "mesh": "cave_gravel_a",
+  "x": -6.0600000000000005,
+  "z": -4.04,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -6.0600000000000005,
+  "z": -2.02,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -6.0600000000000005,
+  "z": 0.0,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -6.0600000000000005,
+  "z": 2.02,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -6.0600000000000005,
+  "z": 4.04,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -4.04,
+  "z": -4.04,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -4.04,
+  "z": -2.02,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -4.04,
+  "z": 0.0,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -4.04,
+  "z": 2.02,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -4.04,
+  "z": 4.04,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -2.02,
+  "z": -4.04,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -2.02,
+  "z": -2.02,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -2.02,
+  "z": 0.0,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -2.02,
+  "z": 2.02,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": -2.02,
+  "z": 4.04,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 0.0,
+  "z": -4.04,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 0.0,
+  "z": -2.02,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 0.0,
+  "z": 0.0,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 0.0,
+  "z": 2.02,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 0.0,
+  "z": 4.04,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 2.02,
+  "z": -4.04,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 2.02,
+  "z": -2.02,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 2.02,
+  "z": 0.0,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 2.02,
+  "z": 2.02,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 2.02,
+  "z": 4.04,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 4.04,
+  "z": -4.04,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 4.04,
+  "z": -2.02,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 4.04,
+  "z": 0.0,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 4.04,
+  "z": 2.02,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 4.04,
+  "z": 4.04,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 6.0600000000000005,
+  "z": -4.04,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 6.0600000000000005,
+  "z": -2.02,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 6.0600000000000005,
+  "z": 0.0,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 6.0600000000000005,
+  "z": 2.02,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_gravel_a",
+  "x": 6.0600000000000005,
+  "z": 4.04,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_mouth_a",
+  "x": 0,
+  "z": -4.5,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_rockwall_vein_a",
+  "x": -5.1,
+  "z": -4.1,
+  "rot_y": 0.25,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_rockwall_b",
+  "x": 5.1,
+  "z": -4.1,
+  "rot_y": -0.25,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_rockwall_b",
+  "x": -6.5,
+  "z": -1.0,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_rockwall_vein_a",
+  "x": 6.5,
+  "z": -1.0,
+  "rot_y": -1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_arch_a",
+  "x": 0,
+  "z": -1.7,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_column_a",
+  "x": -3.1,
+  "z": -2.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_column_b",
+  "x": 3.2,
+  "z": -2.4,
+  "rot_y": 0.7,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_pool_a",
+  "x": -3.4,
+  "z": 1.9,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_pool_b",
+  "x": 3.9,
+  "z": 2.6,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_bridge_a",
+  "x": -0.2,
+  "z": 2.9,
+  "rot_y": 0.12,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_altar_a",
+  "x": 0,
+  "z": 0.4,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_crystal_teal_a",
+  "x": -5.5,
+  "z": 3.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_crystal_purple_b",
+  "x": 5.6,
+  "z": 3.4,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_crystal_amber_c",
+  "x": -2.0,
+  "z": -3.4,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_crystal_teal_a",
+  "x": 2.2,
+  "z": 4.5,
+  "rot_y": 0,
+  "scale": 0.8
+ },
+ {
+  "mesh": "cave_stalagmite_a",
+  "x": -5.8,
+  "z": -2.6,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_stalagmite_a",
+  "x": 5.9,
+  "z": -2.8,
+  "rot_y": 1.1,
+  "scale": 0.9
+ },
+ {
+  "mesh": "cave_mushroom_a",
+  "x": -1.9,
+  "z": 1.5,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_mushroom_a",
+  "x": 2.0,
+  "z": -0.7,
+  "rot_y": 0.8,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_bones_a",
+  "x": 4.6,
+  "z": 0.5,
+  "rot_y": -0.4,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_brazier_a",
+  "x": -1.7,
+  "z": -0.5,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_brazier_a",
+  "x": 1.8,
+  "z": 1.9,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_torch_stand_a",
+  "x": -2.6,
+  "z": 4.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_torch_stand_a",
+  "x": 2.7,
+  "z": -1.5,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_stalactite_a",
+  "x": -3.6,
+  "z": -3.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_stalactite_a",
+  "x": 3.7,
+  "z": -3.4,
+  "rot_y": 0.6,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_stalactite_a",
+  "x": -0.4,
+  "z": 0.9,
+  "rot_y": 0,
+  "scale": 0.85
+ },
+ {
+  "mesh": "cave_stalactite_a",
+  "x": -5.9,
+  "z": 0.8,
+  "rot_y": 1.2,
+  "scale": 1
+ },
+ {
+  "mesh": "cave_stalactite_a",
+  "x": 6.0,
+  "z": 1.0,
+  "rot_y": -0.5,
+  "scale": 1
+ }
+]

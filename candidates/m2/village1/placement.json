@@ -1,0 +1,2721 @@
+{
+ "pack": "m2village1",
+ "candidate": true,
+ "scale": "metres, +Y up, base y=0, kit front -Z",
+ "layout": "bent lane west->square->east, well square centre, houses clustered facing lane/square, tree backdrop/groves, organic ground patches (no grid/checker/slab)",
+ "lane_centreline_xz": [
+  [
+   -24,
+   9
+  ],
+  [
+   -17,
+   6.5
+  ],
+  [
+   -10,
+   4.5
+  ],
+  [
+   -4,
+   3.2
+  ],
+  [
+   1.5,
+   2.6
+  ],
+  [
+   7,
+   1.2
+  ],
+  [
+   12,
+   -0.8
+  ],
+  [
+   17,
+   -3.2
+  ],
+  [
+   23,
+   -6.5
+  ]
+ ],
+ "square_centre_xz": [
+  0.5,
+  1.0
+ ],
+ "ground": "village_ground.glb (meadow patches, cobble square fan, bent lane ribbon, pond)",
+ "kit_assets_used": {
+  "house_inn_alba": 1,
+  "house_smithy": 1,
+  "house_elder": 2,
+  "house_cottage": 4,
+  "briar_well": 1,
+  "briar_market_stall": 1,
+  "briar_crates_barrels": 4,
+  "briar_cart": 3,
+  "briar_signpost": 2,
+  "briar_lamp_post": 5,
+  "briar_bench": 4,
+  "briar_woodpile": 1,
+  "briar_shrine": 1,
+  "briar_bridge_segment": 1,
+  "briar_ford_stones": 1,
+  "env_tree_oak_a": 7,
+  "env_tree_pine_b": 7,
+  "env_tree_birch_c": 6,
+  "env_tree_round_d": 6,
+  "env_bush_a": 14,
+  "env_bush_berry_b": 8,
+  "env_bush_wide_c": 8,
+  "env_bush_small_d": 10,
+  "env_rock_a": 6,
+  "env_rock_flat_c": 5,
+  "env_rock_tall_b": 4,
+  "env_rock_bare_d": 4,
+  "env_grass_a": 16,
+  "env_grass_tall_b": 12,
+  "env_grass_dense_c": 12,
+  "env_grass_sparse_d": 10,
+  "env_flower_cream_a": 6,
+  "env_flower_rose_b": 5,
+  "env_flower_gold_c": 5,
+  "env_flower_lilac_d": 5
+ },
+ "placement_count": 188,
+ "placements": [
+  {
+   "asset": "house_inn_alba",
+   "kind": "kit",
+   "pos": [
+    -2.5,
+    0,
+    -8.5
+   ],
+   "yaw_deg": -164.1,
+   "scale": 1.0,
+   "note": "Alba inn, north of square",
+   "kit_ref": "kit/house_inn_alba.glb",
+   "source": "m2housekit1/house_inn_alba.glb"
+  },
+  {
+   "asset": "house_smithy",
+   "kind": "kit",
+   "pos": [
+    11.5,
+    0,
+    -6.5
+   ],
+   "yaw_deg": 149.0,
+   "scale": 1.0,
+   "note": "smithy east, forge to lane",
+   "kit_ref": "kit/house_smithy.glb",
+   "source": "m2housekit1/house_smithy.glb"
+  },
+  {
+   "asset": "house_elder",
+   "kind": "kit",
+   "pos": [
+    -13.5,
+    0,
+    -4.5
+   ],
+   "yaw_deg": -143.7,
+   "scale": 1.0,
+   "note": "elder house west",
+   "kit_ref": "kit/house_elder.glb",
+   "source": "m2housekit1/house_elder.glb"
+  },
+  {
+   "asset": "house_cottage",
+   "kind": "kit",
+   "pos": [
+    -11.5,
+    0,
+    11.5
+   ],
+   "yaw_deg": -37.4,
+   "scale": 1.0,
+   "note": "cottage SW of square",
+   "kit_ref": "kit/house_cottage.glb",
+   "source": "m2housekit1/house_cottage.glb"
+  },
+  {
+   "asset": "house_cottage",
+   "kind": "kit",
+   "pos": [
+    11.0,
+    0,
+    10.5
+   ],
+   "yaw_deg": 43.3,
+   "scale": 0.92,
+   "note": "cottage SE, smaller",
+   "kit_ref": "kit/house_cottage.glb",
+   "source": "m2housekit1/house_cottage.glb"
+  },
+  {
+   "asset": "house_cottage",
+   "kind": "kit",
+   "pos": [
+    -18.5,
+    0,
+    1.5
+   ],
+   "yaw_deg": -127.9,
+   "scale": 1.05,
+   "note": "cottage west lane",
+   "kit_ref": "kit/house_cottage.glb",
+   "source": "m2housekit1/house_cottage.glb"
+  },
+  {
+   "asset": "house_cottage",
+   "kind": "kit",
+   "pos": [
+    17.5,
+    0,
+    4.5
+   ],
+   "yaw_deg": 39.3,
+   "scale": 0.95,
+   "note": "cottage east lane",
+   "kit_ref": "kit/house_cottage.glb",
+   "source": "m2housekit1/house_cottage.glb"
+  },
+  {
+   "asset": "house_elder",
+   "kind": "kit",
+   "pos": [
+    18.5,
+    0,
+    -9.5
+   ],
+   "yaw_deg": 155.6,
+   "scale": 0.85,
+   "note": "tall house far east, backdrop",
+   "kit_ref": "kit/house_elder.glb",
+   "source": "m2housekit1/house_elder.glb"
+  },
+  {
+   "asset": "briar_well",
+   "kind": "kit",
+   "pos": [
+    0.5,
+    0,
+    1.0
+   ],
+   "yaw_deg": 15,
+   "scale": 1.55,
+   "note": "well, square centre",
+   "kit_ref": "kit/briar_well.glb",
+   "source": "m2props1/briar_well.glb"
+  },
+  {
+   "asset": "briar_market_stall",
+   "kind": "kit",
+   "pos": [
+    -8.5,
+    0,
+    -2.5
+   ],
+   "yaw_deg": -117.9,
+   "scale": 0.9,
+   "note": "",
+   "kit_ref": "kit/briar_market_stall.glb",
+   "source": "m2props1/briar_market_stall.glb"
+  },
+  {
+   "asset": "briar_crates_barrels",
+   "kind": "kit",
+   "pos": [
+    5.6,
+    0,
+    -1.6
+   ],
+   "yaw_deg": 40,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_crates_barrels.glb",
+   "source": "m2props1/briar_crates_barrels.glb"
+  },
+  {
+   "asset": "briar_cart",
+   "kind": "kit",
+   "pos": [
+    -8.5,
+    0,
+    6.8
+   ],
+   "yaw_deg": 65,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_cart.glb",
+   "source": "m2props1/briar_cart.glb"
+  },
+  {
+   "asset": "briar_crates_barrels",
+   "kind": "kit",
+   "pos": [
+    3.8,
+    0,
+    -3.4
+   ],
+   "yaw_deg": 20,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_crates_barrels.glb",
+   "source": "m2props1/briar_crates_barrels.glb"
+  },
+  {
+   "asset": "briar_crates_barrels",
+   "kind": "kit",
+   "pos": [
+    -5.8,
+    0,
+    -3.8
+   ],
+   "yaw_deg": -35,
+   "scale": 0.9,
+   "note": "",
+   "kit_ref": "kit/briar_crates_barrels.glb",
+   "source": "m2props1/briar_crates_barrels.glb"
+  },
+  {
+   "asset": "briar_signpost",
+   "kind": "kit",
+   "pos": [
+    -3.2,
+    0,
+    4.6
+   ],
+   "yaw_deg": 10,
+   "scale": 1.0,
+   "note": "lane fork sign",
+   "kit_ref": "kit/briar_signpost.glb",
+   "source": "m2props1/briar_signpost.glb"
+  },
+  {
+   "asset": "briar_lamp_post",
+   "kind": "kit",
+   "pos": [
+    -2.8,
+    0,
+    3.4
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_lamp_post.glb",
+   "source": "m2props1/briar_lamp_post.glb"
+  },
+  {
+   "asset": "briar_lamp_post",
+   "kind": "kit",
+   "pos": [
+    4.2,
+    0,
+    3.0
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_lamp_post.glb",
+   "source": "m2props1/briar_lamp_post.glb"
+  },
+  {
+   "asset": "briar_lamp_post",
+   "kind": "kit",
+   "pos": [
+    -12.5,
+    0,
+    5.8
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_lamp_post.glb",
+   "source": "m2props1/briar_lamp_post.glb"
+  },
+  {
+   "asset": "briar_lamp_post",
+   "kind": "kit",
+   "pos": [
+    12.8,
+    0,
+    0.6
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_lamp_post.glb",
+   "source": "m2props1/briar_lamp_post.glb"
+  },
+  {
+   "asset": "briar_bench",
+   "kind": "kit",
+   "pos": [
+    2.6,
+    0,
+    4.4
+   ],
+   "yaw_deg": 175,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_bench.glb",
+   "source": "m2props1/briar_bench.glb"
+  },
+  {
+   "asset": "briar_bench",
+   "kind": "kit",
+   "pos": [
+    -1.8,
+    0,
+    -1.6
+   ],
+   "yaw_deg": 8,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_bench.glb",
+   "source": "m2props1/briar_bench.glb"
+  },
+  {
+   "asset": "briar_woodpile",
+   "kind": "kit",
+   "pos": [
+    12.2,
+    0,
+    -6.8
+   ],
+   "yaw_deg": -20,
+   "scale": 1.0,
+   "note": "by smithy",
+   "kit_ref": "kit/briar_woodpile.glb",
+   "source": "m2props1/briar_woodpile.glb"
+  },
+  {
+   "asset": "briar_bench",
+   "kind": "kit",
+   "pos": [
+    -13.5,
+    0,
+    8.5
+   ],
+   "yaw_deg": 78,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_bench.glb",
+   "source": "m2props1/briar_bench.glb"
+  },
+  {
+   "asset": "briar_cart",
+   "kind": "kit",
+   "pos": [
+    11.5,
+    0,
+    6.8
+   ],
+   "yaw_deg": -55,
+   "scale": 0.9,
+   "note": "",
+   "kit_ref": "kit/briar_cart.glb",
+   "source": "m2props1/briar_cart.glb"
+  },
+  {
+   "asset": "briar_shrine",
+   "kind": "kit",
+   "pos": [
+    -19.5,
+    0,
+    -2.5
+   ],
+   "yaw_deg": -142.1,
+   "scale": 1.0,
+   "note": "west shrine",
+   "kit_ref": "kit/briar_shrine.glb",
+   "source": "m2props1/briar_shrine.glb"
+  },
+  {
+   "asset": "briar_bridge_segment",
+   "kind": "kit",
+   "pos": [
+    21.5,
+    0,
+    -10.5
+   ],
+   "yaw_deg": 38,
+   "scale": 1.0,
+   "note": "east ford approach",
+   "kit_ref": "kit/briar_bridge_segment.glb",
+   "source": "m2props1/briar_bridge_segment.glb"
+  },
+  {
+   "asset": "briar_ford_stones",
+   "kind": "kit",
+   "pos": [
+    19.0,
+    0,
+    -12.5
+   ],
+   "yaw_deg": 20,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_ford_stones.glb",
+   "source": "m2props1/briar_ford_stones.glb"
+  },
+  {
+   "asset": "briar_lamp_post",
+   "kind": "kit",
+   "pos": [
+    -1.6,
+    0,
+    8.6
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_lamp_post.glb",
+   "source": "m2props1/briar_lamp_post.glb"
+  },
+  {
+   "asset": "briar_signpost",
+   "kind": "kit",
+   "pos": [
+    1.8,
+    0,
+    6.4
+   ],
+   "yaw_deg": -30,
+   "scale": 0.95,
+   "note": "",
+   "kit_ref": "kit/briar_signpost.glb",
+   "source": "m2props1/briar_signpost.glb"
+  },
+  {
+   "asset": "briar_cart",
+   "kind": "kit",
+   "pos": [
+    3.4,
+    0,
+    10.8
+   ],
+   "yaw_deg": 120,
+   "scale": 0.95,
+   "note": "",
+   "kit_ref": "kit/briar_cart.glb",
+   "source": "m2props1/briar_cart.glb"
+  },
+  {
+   "asset": "briar_crates_barrels",
+   "kind": "kit",
+   "pos": [
+    -4.6,
+    0,
+    12.4
+   ],
+   "yaw_deg": 15,
+   "scale": 0.95,
+   "note": "",
+   "kit_ref": "kit/briar_crates_barrels.glb",
+   "source": "m2props1/briar_crates_barrels.glb"
+  },
+  {
+   "asset": "briar_bench",
+   "kind": "kit",
+   "pos": [
+    -3.4,
+    0,
+    6.8
+   ],
+   "yaw_deg": 160,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/briar_bench.glb",
+   "source": "m2props1/briar_bench.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    -20.67,
+    0,
+    -6.91
+   ],
+   "yaw_deg": 286,
+   "scale": 1.53,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_oak_a.glb",
+   "source": "m2envkit1/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    -17.33,
+    0,
+    -8.75
+   ],
+   "yaw_deg": 234,
+   "scale": 1.4,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_pine_b.glb",
+   "source": "m2envkit1/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    -14.43,
+    0,
+    -8.55
+   ],
+   "yaw_deg": 170,
+   "scale": 1.5,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_birch_c.glb",
+   "source": "m2envkit1/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    -7.54,
+    0,
+    -9.86
+   ],
+   "yaw_deg": 180,
+   "scale": 1.48,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_round_d.glb",
+   "source": "m2envkit1/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    -3.79,
+    0,
+    -11.24
+   ],
+   "yaw_deg": 220,
+   "scale": 1.44,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_oak_a.glb",
+   "source": "m2envkit1/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    2.24,
+    0,
+    -10.67
+   ],
+   "yaw_deg": 219,
+   "scale": 1.31,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_pine_b.glb",
+   "source": "m2envkit1/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    6.51,
+    0,
+    -10.9
+   ],
+   "yaw_deg": 19,
+   "scale": 1.2,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_birch_c.glb",
+   "source": "m2envkit1/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    12.87,
+    0,
+    -9.4
+   ],
+   "yaw_deg": 53,
+   "scale": 1.38,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_round_d.glb",
+   "source": "m2envkit1/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    19.44,
+    0,
+    -3.87
+   ],
+   "yaw_deg": 272,
+   "scale": 1.58,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_oak_a.glb",
+   "source": "m2envkit1/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    21.37,
+    0,
+    0.62
+   ],
+   "yaw_deg": 225,
+   "scale": 1.25,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_pine_b.glb",
+   "source": "m2envkit1/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    -21.37,
+    0,
+    3.0
+   ],
+   "yaw_deg": 5,
+   "scale": 1.21,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_birch_c.glb",
+   "source": "m2envkit1/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    -20.15,
+    0,
+    11.54
+   ],
+   "yaw_deg": 221,
+   "scale": 1.56,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_round_d.glb",
+   "source": "m2envkit1/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    -12.29,
+    0,
+    13.64
+   ],
+   "yaw_deg": 67,
+   "scale": 1.48,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_oak_a.glb",
+   "source": "m2envkit1/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    -1.35,
+    0,
+    12.41
+   ],
+   "yaw_deg": 3,
+   "scale": 1.59,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_pine_b.glb",
+   "source": "m2envkit1/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    4.24,
+    0,
+    12.65
+   ],
+   "yaw_deg": 341,
+   "scale": 1.3,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_birch_c.glb",
+   "source": "m2envkit1/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    11.49,
+    0,
+    9.98
+   ],
+   "yaw_deg": 270,
+   "scale": 1.56,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_round_d.glb",
+   "source": "m2envkit1/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    16.82,
+    0,
+    8.43
+   ],
+   "yaw_deg": 208,
+   "scale": 1.5,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_oak_a.glb",
+   "source": "m2envkit1/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    -8.6,
+    0,
+    -6.08
+   ],
+   "yaw_deg": 168,
+   "scale": 1.44,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_pine_b.glb",
+   "source": "m2envkit1/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    14.9,
+    0,
+    -7.95
+   ],
+   "yaw_deg": 96,
+   "scale": 1.26,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_birch_c.glb",
+   "source": "m2envkit1/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    -18.62,
+    0,
+    -5.35
+   ],
+   "yaw_deg": 35,
+   "scale": 1.25,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_round_d.glb",
+   "source": "m2envkit1/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    -14.86,
+    0,
+    12.6
+   ],
+   "yaw_deg": 52,
+   "scale": 1.51,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_oak_a.glb",
+   "source": "m2envkit1/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    -4.94,
+    0,
+    14.75
+   ],
+   "yaw_deg": 231,
+   "scale": 1.37,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_pine_b.glb",
+   "source": "m2envkit1/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_tree_birch_c",
+   "kind": "kit",
+   "pos": [
+    2.76,
+    0,
+    13.49
+   ],
+   "yaw_deg": 52,
+   "scale": 1.48,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_birch_c.glb",
+   "source": "m2envkit1/env_tree_birch_c.glb"
+  },
+  {
+   "asset": "env_tree_round_d",
+   "kind": "kit",
+   "pos": [
+    14.57,
+    0,
+    13.19
+   ],
+   "yaw_deg": 292,
+   "scale": 1.58,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_round_d.glb",
+   "source": "m2envkit1/env_tree_round_d.glb"
+  },
+  {
+   "asset": "env_tree_oak_a",
+   "kind": "kit",
+   "pos": [
+    -20.59,
+    0,
+    9.36
+   ],
+   "yaw_deg": 346,
+   "scale": 1.23,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_oak_a.glb",
+   "source": "m2envkit1/env_tree_oak_a.glb"
+  },
+  {
+   "asset": "env_tree_pine_b",
+   "kind": "kit",
+   "pos": [
+    19.44,
+    0,
+    8.57
+   ],
+   "yaw_deg": 240,
+   "scale": 1.23,
+   "note": "tree cluster",
+   "kit_ref": "kit/env_tree_pine_b.glb",
+   "source": "m2envkit1/env_tree_pine_b.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    -3.59,
+    0,
+    9.01
+   ],
+   "yaw_deg": 37,
+   "scale": 1.11,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    -16.98,
+    0,
+    -11.68
+   ],
+   "yaw_deg": 274,
+   "scale": 1.05,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    -20.42,
+    0,
+    -10.66
+   ],
+   "yaw_deg": 38,
+   "scale": 0.93,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    -5.57,
+    0,
+    7.86
+   ],
+   "yaw_deg": 11,
+   "scale": 1.17,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    2.39,
+    0,
+    10.62
+   ],
+   "yaw_deg": 135,
+   "scale": 1.08,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    -22.44,
+    0,
+    -11.07
+   ],
+   "yaw_deg": 260,
+   "scale": 1.04,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    0.92,
+    0,
+    9.68
+   ],
+   "yaw_deg": 289,
+   "scale": 1.09,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    22.33,
+    0,
+    12.44
+   ],
+   "yaw_deg": 220,
+   "scale": 1.12,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    -21.05,
+    0,
+    -9.23
+   ],
+   "yaw_deg": 326,
+   "scale": 0.94,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    4.16,
+    0,
+    7.33
+   ],
+   "yaw_deg": 306,
+   "scale": 1.16,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    22.22,
+    0,
+    -0.47
+   ],
+   "yaw_deg": 244,
+   "scale": 1.15,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    -9.42,
+    0,
+    -12.55
+   ],
+   "yaw_deg": 182,
+   "scale": 1.02,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    2.1,
+    0,
+    10.64
+   ],
+   "yaw_deg": 216,
+   "scale": 0.91,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_a",
+   "kind": "kit",
+   "pos": [
+    5.31,
+    0,
+    -7.96
+   ],
+   "yaw_deg": 216,
+   "scale": 1.01,
+   "note": "",
+   "kit_ref": "kit/env_bush_a.glb",
+   "source": "m2envkit1/env_bush_a.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    2.43,
+    0,
+    12.96
+   ],
+   "yaw_deg": 0,
+   "scale": 0.83,
+   "note": "",
+   "kit_ref": "kit/env_bush_berry_b.glb",
+   "source": "m2envkit1/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    5.75,
+    0,
+    7.95
+   ],
+   "yaw_deg": 171,
+   "scale": 1.2,
+   "note": "",
+   "kit_ref": "kit/env_bush_berry_b.glb",
+   "source": "m2envkit1/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    -21.23,
+    0,
+    -8.97
+   ],
+   "yaw_deg": 36,
+   "scale": 0.91,
+   "note": "",
+   "kit_ref": "kit/env_bush_berry_b.glb",
+   "source": "m2envkit1/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    4.61,
+    0,
+    -6.08
+   ],
+   "yaw_deg": 20,
+   "scale": 1.14,
+   "note": "",
+   "kit_ref": "kit/env_bush_berry_b.glb",
+   "source": "m2envkit1/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    2.46,
+    0,
+    -4.69
+   ],
+   "yaw_deg": 294,
+   "scale": 1.13,
+   "note": "",
+   "kit_ref": "kit/env_bush_berry_b.glb",
+   "source": "m2envkit1/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    11.66,
+    0,
+    -12.93
+   ],
+   "yaw_deg": 333,
+   "scale": 0.83,
+   "note": "",
+   "kit_ref": "kit/env_bush_berry_b.glb",
+   "source": "m2envkit1/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    -19.79,
+    0,
+    12.13
+   ],
+   "yaw_deg": 242,
+   "scale": 0.96,
+   "note": "",
+   "kit_ref": "kit/env_bush_berry_b.glb",
+   "source": "m2envkit1/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_berry_b",
+   "kind": "kit",
+   "pos": [
+    11.81,
+    0,
+    -12.85
+   ],
+   "yaw_deg": 51,
+   "scale": 1.11,
+   "note": "",
+   "kit_ref": "kit/env_bush_berry_b.glb",
+   "source": "m2envkit1/env_bush_berry_b.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    -20.2,
+    0,
+    12.17
+   ],
+   "yaw_deg": 246,
+   "scale": 1.06,
+   "note": "",
+   "kit_ref": "kit/env_bush_wide_c.glb",
+   "source": "m2envkit1/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    -19.11,
+    0,
+    12.94
+   ],
+   "yaw_deg": 261,
+   "scale": 1.23,
+   "note": "",
+   "kit_ref": "kit/env_bush_wide_c.glb",
+   "source": "m2envkit1/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    2.48,
+    0,
+    -4.49
+   ],
+   "yaw_deg": 292,
+   "scale": 1.12,
+   "note": "",
+   "kit_ref": "kit/env_bush_wide_c.glb",
+   "source": "m2envkit1/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    -20.98,
+    0,
+    -8.76
+   ],
+   "yaw_deg": 123,
+   "scale": 0.8,
+   "note": "",
+   "kit_ref": "kit/env_bush_wide_c.glb",
+   "source": "m2envkit1/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    -4.58,
+    0,
+    13.74
+   ],
+   "yaw_deg": 303,
+   "scale": 1.22,
+   "note": "",
+   "kit_ref": "kit/env_bush_wide_c.glb",
+   "source": "m2envkit1/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    21.27,
+    0,
+    -0.39
+   ],
+   "yaw_deg": 104,
+   "scale": 1.01,
+   "note": "",
+   "kit_ref": "kit/env_bush_wide_c.glb",
+   "source": "m2envkit1/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    -9.4,
+    0,
+    -10.98
+   ],
+   "yaw_deg": 142,
+   "scale": 1.02,
+   "note": "",
+   "kit_ref": "kit/env_bush_wide_c.glb",
+   "source": "m2envkit1/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_wide_c",
+   "kind": "kit",
+   "pos": [
+    -18.25,
+    0,
+    12.04
+   ],
+   "yaw_deg": 340,
+   "scale": 0.83,
+   "note": "",
+   "kit_ref": "kit/env_bush_wide_c.glb",
+   "source": "m2envkit1/env_bush_wide_c.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    -22.77,
+    0,
+    -12.67
+   ],
+   "yaw_deg": 145,
+   "scale": 0.8,
+   "note": "",
+   "kit_ref": "kit/env_bush_small_d.glb",
+   "source": "m2envkit1/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    -8.26,
+    0,
+    -10.64
+   ],
+   "yaw_deg": 1,
+   "scale": 0.98,
+   "note": "",
+   "kit_ref": "kit/env_bush_small_d.glb",
+   "source": "m2envkit1/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    -18.16,
+    0,
+    -10.11
+   ],
+   "yaw_deg": 108,
+   "scale": 1.01,
+   "note": "",
+   "kit_ref": "kit/env_bush_small_d.glb",
+   "source": "m2envkit1/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    4.68,
+    0,
+    9.77
+   ],
+   "yaw_deg": 179,
+   "scale": 1.05,
+   "note": "",
+   "kit_ref": "kit/env_bush_small_d.glb",
+   "source": "m2envkit1/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    5.7,
+    0,
+    -10.1
+   ],
+   "yaw_deg": 126,
+   "scale": 1.02,
+   "note": "",
+   "kit_ref": "kit/env_bush_small_d.glb",
+   "source": "m2envkit1/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    -20.57,
+    0,
+    13.46
+   ],
+   "yaw_deg": 174,
+   "scale": 0.96,
+   "note": "",
+   "kit_ref": "kit/env_bush_small_d.glb",
+   "source": "m2envkit1/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    2.72,
+    0,
+    13.94
+   ],
+   "yaw_deg": 212,
+   "scale": 0.99,
+   "note": "",
+   "kit_ref": "kit/env_bush_small_d.glb",
+   "source": "m2envkit1/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    -21.7,
+    0,
+    -9.42
+   ],
+   "yaw_deg": 194,
+   "scale": 1.01,
+   "note": "",
+   "kit_ref": "kit/env_bush_small_d.glb",
+   "source": "m2envkit1/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    -2.63,
+    0,
+    6.79
+   ],
+   "yaw_deg": 66,
+   "scale": 0.82,
+   "note": "",
+   "kit_ref": "kit/env_bush_small_d.glb",
+   "source": "m2envkit1/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_bush_small_d",
+   "kind": "kit",
+   "pos": [
+    -16.73,
+    0,
+    -11.62
+   ],
+   "yaw_deg": 156,
+   "scale": 1.12,
+   "note": "",
+   "kit_ref": "kit/env_bush_small_d.glb",
+   "source": "m2envkit1/env_bush_small_d.glb"
+  },
+  {
+   "asset": "env_rock_a",
+   "kind": "kit",
+   "pos": [
+    10.31,
+    0,
+    3.57
+   ],
+   "yaw_deg": 313,
+   "scale": 0.9,
+   "note": "",
+   "kit_ref": "kit/env_rock_a.glb",
+   "source": "m2envkit1/env_rock_a.glb"
+  },
+  {
+   "asset": "env_rock_a",
+   "kind": "kit",
+   "pos": [
+    22.82,
+    0,
+    0.27
+   ],
+   "yaw_deg": 353,
+   "scale": 0.89,
+   "note": "",
+   "kit_ref": "kit/env_rock_a.glb",
+   "source": "m2envkit1/env_rock_a.glb"
+  },
+  {
+   "asset": "env_rock_a",
+   "kind": "kit",
+   "pos": [
+    -21.43,
+    0,
+    -12.05
+   ],
+   "yaw_deg": 239,
+   "scale": 1.17,
+   "note": "",
+   "kit_ref": "kit/env_rock_a.glb",
+   "source": "m2envkit1/env_rock_a.glb"
+  },
+  {
+   "asset": "env_rock_a",
+   "kind": "kit",
+   "pos": [
+    -5.9,
+    0,
+    7.23
+   ],
+   "yaw_deg": 174,
+   "scale": 0.91,
+   "note": "",
+   "kit_ref": "kit/env_rock_a.glb",
+   "source": "m2envkit1/env_rock_a.glb"
+  },
+  {
+   "asset": "env_rock_a",
+   "kind": "kit",
+   "pos": [
+    -6.98,
+    0,
+    -0.21
+   ],
+   "yaw_deg": 327,
+   "scale": 0.81,
+   "note": "",
+   "kit_ref": "kit/env_rock_a.glb",
+   "source": "m2envkit1/env_rock_a.glb"
+  },
+  {
+   "asset": "env_rock_a",
+   "kind": "kit",
+   "pos": [
+    -19.34,
+    0,
+    13.32
+   ],
+   "yaw_deg": 212,
+   "scale": 0.93,
+   "note": "",
+   "kit_ref": "kit/env_rock_a.glb",
+   "source": "m2envkit1/env_rock_a.glb"
+  },
+  {
+   "asset": "env_rock_flat_c",
+   "kind": "kit",
+   "pos": [
+    -9.13,
+    0,
+    -11.27
+   ],
+   "yaw_deg": 36,
+   "scale": 1.21,
+   "note": "",
+   "kit_ref": "kit/env_rock_flat_c.glb",
+   "source": "m2envkit1/env_rock_flat_c.glb"
+  },
+  {
+   "asset": "env_rock_flat_c",
+   "kind": "kit",
+   "pos": [
+    6.16,
+    0,
+    -11.21
+   ],
+   "yaw_deg": 146,
+   "scale": 0.84,
+   "note": "",
+   "kit_ref": "kit/env_rock_flat_c.glb",
+   "source": "m2envkit1/env_rock_flat_c.glb"
+  },
+  {
+   "asset": "env_rock_flat_c",
+   "kind": "kit",
+   "pos": [
+    -21.98,
+    0,
+    -10.5
+   ],
+   "yaw_deg": 190,
+   "scale": 0.91,
+   "note": "",
+   "kit_ref": "kit/env_rock_flat_c.glb",
+   "source": "m2envkit1/env_rock_flat_c.glb"
+  },
+  {
+   "asset": "env_rock_flat_c",
+   "kind": "kit",
+   "pos": [
+    5.47,
+    0,
+    -9.95
+   ],
+   "yaw_deg": 300,
+   "scale": 1.09,
+   "note": "",
+   "kit_ref": "kit/env_rock_flat_c.glb",
+   "source": "m2envkit1/env_rock_flat_c.glb"
+  },
+  {
+   "asset": "env_rock_flat_c",
+   "kind": "kit",
+   "pos": [
+    5.99,
+    0,
+    6.34
+   ],
+   "yaw_deg": 339,
+   "scale": 1.1,
+   "note": "",
+   "kit_ref": "kit/env_rock_flat_c.glb",
+   "source": "m2envkit1/env_rock_flat_c.glb"
+  },
+  {
+   "asset": "env_rock_tall_b",
+   "kind": "kit",
+   "pos": [
+    -19.48,
+    0,
+    -11.06
+   ],
+   "yaw_deg": 23,
+   "scale": 1.03,
+   "note": "",
+   "kit_ref": "kit/env_rock_tall_b.glb",
+   "source": "m2envkit1/env_rock_tall_b.glb"
+  },
+  {
+   "asset": "env_rock_tall_b",
+   "kind": "kit",
+   "pos": [
+    20.68,
+    0,
+    10.56
+   ],
+   "yaw_deg": 132,
+   "scale": 1.14,
+   "note": "",
+   "kit_ref": "kit/env_rock_tall_b.glb",
+   "source": "m2envkit1/env_rock_tall_b.glb"
+  },
+  {
+   "asset": "env_rock_tall_b",
+   "kind": "kit",
+   "pos": [
+    -22.62,
+    0,
+    -11.62
+   ],
+   "yaw_deg": 336,
+   "scale": 0.95,
+   "note": "",
+   "kit_ref": "kit/env_rock_tall_b.glb",
+   "source": "m2envkit1/env_rock_tall_b.glb"
+  },
+  {
+   "asset": "env_rock_tall_b",
+   "kind": "kit",
+   "pos": [
+    -18.37,
+    0,
+    12.81
+   ],
+   "yaw_deg": 317,
+   "scale": 1.15,
+   "note": "",
+   "kit_ref": "kit/env_rock_tall_b.glb",
+   "source": "m2envkit1/env_rock_tall_b.glb"
+  },
+  {
+   "asset": "env_rock_bare_d",
+   "kind": "kit",
+   "pos": [
+    -20.88,
+    0,
+    -8.3
+   ],
+   "yaw_deg": 131,
+   "scale": 1.12,
+   "note": "",
+   "kit_ref": "kit/env_rock_bare_d.glb",
+   "source": "m2envkit1/env_rock_bare_d.glb"
+  },
+  {
+   "asset": "env_rock_bare_d",
+   "kind": "kit",
+   "pos": [
+    5.97,
+    0,
+    -12.89
+   ],
+   "yaw_deg": 329,
+   "scale": 1.14,
+   "note": "",
+   "kit_ref": "kit/env_rock_bare_d.glb",
+   "source": "m2envkit1/env_rock_bare_d.glb"
+  },
+  {
+   "asset": "env_rock_bare_d",
+   "kind": "kit",
+   "pos": [
+    17.59,
+    0,
+    12.42
+   ],
+   "yaw_deg": 96,
+   "scale": 0.99,
+   "note": "",
+   "kit_ref": "kit/env_rock_bare_d.glb",
+   "source": "m2envkit1/env_rock_bare_d.glb"
+  },
+  {
+   "asset": "env_rock_bare_d",
+   "kind": "kit",
+   "pos": [
+    7.41,
+    0,
+    5.25
+   ],
+   "yaw_deg": 340,
+   "scale": 1.21,
+   "note": "",
+   "kit_ref": "kit/env_rock_bare_d.glb",
+   "source": "m2envkit1/env_rock_bare_d.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    8.31,
+    0,
+    -11.65
+   ],
+   "yaw_deg": 335,
+   "scale": 0.95,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -3.33,
+    0,
+    12.95
+   ],
+   "yaw_deg": 203,
+   "scale": 1.02,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -18.98,
+    0,
+    -6.09
+   ],
+   "yaw_deg": 38,
+   "scale": 1.2,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -12.61,
+    0,
+    1.53
+   ],
+   "yaw_deg": 151,
+   "scale": 0.83,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -22.49,
+    0,
+    12.48
+   ],
+   "yaw_deg": 86,
+   "scale": 1.07,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -19.41,
+    0,
+    13.2
+   ],
+   "yaw_deg": 11,
+   "scale": 1.1,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -19.04,
+    0,
+    -8.22
+   ],
+   "yaw_deg": 127,
+   "scale": 1.06,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    7.29,
+    0,
+    3.92
+   ],
+   "yaw_deg": 132,
+   "scale": 0.86,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    13.64,
+    0,
+    -12.82
+   ],
+   "yaw_deg": 260,
+   "scale": 1.06,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    4.92,
+    0,
+    10.7
+   ],
+   "yaw_deg": 238,
+   "scale": 1.23,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -21.67,
+    0,
+    12.27
+   ],
+   "yaw_deg": 247,
+   "scale": 0.82,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -4.03,
+    0,
+    -2.29
+   ],
+   "yaw_deg": 194,
+   "scale": 0.83,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    19.64,
+    0,
+    13.59
+   ],
+   "yaw_deg": 180,
+   "scale": 1.24,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -3.56,
+    0,
+    12.59
+   ],
+   "yaw_deg": 253,
+   "scale": 0.86,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    13.47,
+    0,
+    -12.13
+   ],
+   "yaw_deg": 222,
+   "scale": 0.82,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_a",
+   "kind": "kit",
+   "pos": [
+    -6.31,
+    0,
+    13.6
+   ],
+   "yaw_deg": 137,
+   "scale": 1.12,
+   "note": "",
+   "kit_ref": "kit/env_grass_a.glb",
+   "source": "m2envkit1/env_grass_a.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    -8.34,
+    0,
+    -9.59
+   ],
+   "yaw_deg": 2,
+   "scale": 1.14,
+   "note": "",
+   "kit_ref": "kit/env_grass_tall_b.glb",
+   "source": "m2envkit1/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    -8.54,
+    0,
+    -0.56
+   ],
+   "yaw_deg": 146,
+   "scale": 1.13,
+   "note": "",
+   "kit_ref": "kit/env_grass_tall_b.glb",
+   "source": "m2envkit1/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    1.03,
+    0,
+    7.58
+   ],
+   "yaw_deg": 264,
+   "scale": 1.2,
+   "note": "",
+   "kit_ref": "kit/env_grass_tall_b.glb",
+   "source": "m2envkit1/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    18.41,
+    0,
+    12.99
+   ],
+   "yaw_deg": 9,
+   "scale": 1.19,
+   "note": "",
+   "kit_ref": "kit/env_grass_tall_b.glb",
+   "source": "m2envkit1/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    0.06,
+    0,
+    11.53
+   ],
+   "yaw_deg": 93,
+   "scale": 1.1,
+   "note": "",
+   "kit_ref": "kit/env_grass_tall_b.glb",
+   "source": "m2envkit1/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    -20.03,
+    0,
+    -5.77
+   ],
+   "yaw_deg": 229,
+   "scale": 0.98,
+   "note": "",
+   "kit_ref": "kit/env_grass_tall_b.glb",
+   "source": "m2envkit1/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    20.43,
+    0,
+    12.32
+   ],
+   "yaw_deg": 235,
+   "scale": 1.08,
+   "note": "",
+   "kit_ref": "kit/env_grass_tall_b.glb",
+   "source": "m2envkit1/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    -7.11,
+    0,
+    -0.38
+   ],
+   "yaw_deg": 96,
+   "scale": 0.97,
+   "note": "",
+   "kit_ref": "kit/env_grass_tall_b.glb",
+   "source": "m2envkit1/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    -8.63,
+    0,
+    -11.78
+   ],
+   "yaw_deg": 218,
+   "scale": 1.04,
+   "note": "",
+   "kit_ref": "kit/env_grass_tall_b.glb",
+   "source": "m2envkit1/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    17.26,
+    0,
+    10.27
+   ],
+   "yaw_deg": 149,
+   "scale": 1.18,
+   "note": "",
+   "kit_ref": "kit/env_grass_tall_b.glb",
+   "source": "m2envkit1/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    -20.29,
+    0,
+    12.44
+   ],
+   "yaw_deg": 6,
+   "scale": 0.97,
+   "note": "",
+   "kit_ref": "kit/env_grass_tall_b.glb",
+   "source": "m2envkit1/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_tall_b",
+   "kind": "kit",
+   "pos": [
+    4.58,
+    0,
+    -10.04
+   ],
+   "yaw_deg": 261,
+   "scale": 1.04,
+   "note": "",
+   "kit_ref": "kit/env_grass_tall_b.glb",
+   "source": "m2envkit1/env_grass_tall_b.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    5.54,
+    0,
+    -12.88
+   ],
+   "yaw_deg": 159,
+   "scale": 1.09,
+   "note": "",
+   "kit_ref": "kit/env_grass_dense_c.glb",
+   "source": "m2envkit1/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -3.69,
+    0,
+    10.64
+   ],
+   "yaw_deg": 23,
+   "scale": 1.21,
+   "note": "",
+   "kit_ref": "kit/env_grass_dense_c.glb",
+   "source": "m2envkit1/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    3.75,
+    0,
+    -5.42
+   ],
+   "yaw_deg": 285,
+   "scale": 0.96,
+   "note": "",
+   "kit_ref": "kit/env_grass_dense_c.glb",
+   "source": "m2envkit1/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -9.05,
+    0,
+    -12.94
+   ],
+   "yaw_deg": 197,
+   "scale": 0.81,
+   "note": "",
+   "kit_ref": "kit/env_grass_dense_c.glb",
+   "source": "m2envkit1/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    2.89,
+    0,
+    12.76
+   ],
+   "yaw_deg": 220,
+   "scale": 1.13,
+   "note": "",
+   "kit_ref": "kit/env_grass_dense_c.glb",
+   "source": "m2envkit1/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    15.75,
+    0,
+    13.86
+   ],
+   "yaw_deg": 60,
+   "scale": 0.91,
+   "note": "",
+   "kit_ref": "kit/env_grass_dense_c.glb",
+   "source": "m2envkit1/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    3.67,
+    0,
+    -7.95
+   ],
+   "yaw_deg": 188,
+   "scale": 0.82,
+   "note": "",
+   "kit_ref": "kit/env_grass_dense_c.glb",
+   "source": "m2envkit1/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -8.36,
+    0,
+    -0.5
+   ],
+   "yaw_deg": 170,
+   "scale": 1.04,
+   "note": "",
+   "kit_ref": "kit/env_grass_dense_c.glb",
+   "source": "m2envkit1/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -4.55,
+    0,
+    -3.25
+   ],
+   "yaw_deg": 328,
+   "scale": 0.88,
+   "note": "",
+   "kit_ref": "kit/env_grass_dense_c.glb",
+   "source": "m2envkit1/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -11.97,
+    0,
+    -12.95
+   ],
+   "yaw_deg": 261,
+   "scale": 0.99,
+   "note": "",
+   "kit_ref": "kit/env_grass_dense_c.glb",
+   "source": "m2envkit1/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    -9.57,
+    0,
+    -9.14
+   ],
+   "yaw_deg": 89,
+   "scale": 1.07,
+   "note": "",
+   "kit_ref": "kit/env_grass_dense_c.glb",
+   "source": "m2envkit1/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_dense_c",
+   "kind": "kit",
+   "pos": [
+    3.91,
+    0,
+    8.59
+   ],
+   "yaw_deg": 61,
+   "scale": 1.16,
+   "note": "",
+   "kit_ref": "kit/env_grass_dense_c.glb",
+   "source": "m2envkit1/env_grass_dense_c.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -17.75,
+    0,
+    13.82
+   ],
+   "yaw_deg": 280,
+   "scale": 1.19,
+   "note": "",
+   "kit_ref": "kit/env_grass_sparse_d.glb",
+   "source": "m2envkit1/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -19.41,
+    0,
+    10.4
+   ],
+   "yaw_deg": 167,
+   "scale": 1.12,
+   "note": "",
+   "kit_ref": "kit/env_grass_sparse_d.glb",
+   "source": "m2envkit1/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -10.12,
+    0,
+    -12.15
+   ],
+   "yaw_deg": 334,
+   "scale": 0.87,
+   "note": "",
+   "kit_ref": "kit/env_grass_sparse_d.glb",
+   "source": "m2envkit1/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    1.03,
+    0,
+    13.4
+   ],
+   "yaw_deg": 144,
+   "scale": 0.88,
+   "note": "",
+   "kit_ref": "kit/env_grass_sparse_d.glb",
+   "source": "m2envkit1/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -20.5,
+    0,
+    -10.86
+   ],
+   "yaw_deg": 98,
+   "scale": 0.98,
+   "note": "",
+   "kit_ref": "kit/env_grass_sparse_d.glb",
+   "source": "m2envkit1/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -19.51,
+    0,
+    -12.4
+   ],
+   "yaw_deg": 333,
+   "scale": 1.15,
+   "note": "",
+   "kit_ref": "kit/env_grass_sparse_d.glb",
+   "source": "m2envkit1/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -4.46,
+    0,
+    7.06
+   ],
+   "yaw_deg": 328,
+   "scale": 1.07,
+   "note": "",
+   "kit_ref": "kit/env_grass_sparse_d.glb",
+   "source": "m2envkit1/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    3.74,
+    0,
+    -4.28
+   ],
+   "yaw_deg": 312,
+   "scale": 1.21,
+   "note": "",
+   "kit_ref": "kit/env_grass_sparse_d.glb",
+   "source": "m2envkit1/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    -3.47,
+    0,
+    6.55
+   ],
+   "yaw_deg": 322,
+   "scale": 1.2,
+   "note": "",
+   "kit_ref": "kit/env_grass_sparse_d.glb",
+   "source": "m2envkit1/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_grass_sparse_d",
+   "kind": "kit",
+   "pos": [
+    6.75,
+    0,
+    6.97
+   ],
+   "yaw_deg": 212,
+   "scale": 1.03,
+   "note": "",
+   "kit_ref": "kit/env_grass_sparse_d.glb",
+   "source": "m2envkit1/env_grass_sparse_d.glb"
+  },
+  {
+   "asset": "env_flower_cream_a",
+   "kind": "kit",
+   "pos": [
+    2.87,
+    0,
+    -4.98
+   ],
+   "yaw_deg": 34,
+   "scale": 1.15,
+   "note": "",
+   "kit_ref": "kit/env_flower_cream_a.glb",
+   "source": "m2envkit1/env_flower_cream_a.glb"
+  },
+  {
+   "asset": "env_flower_cream_a",
+   "kind": "kit",
+   "pos": [
+    22.25,
+    0,
+    -0.59
+   ],
+   "yaw_deg": 112,
+   "scale": 1.24,
+   "note": "",
+   "kit_ref": "kit/env_flower_cream_a.glb",
+   "source": "m2envkit1/env_flower_cream_a.glb"
+  },
+  {
+   "asset": "env_flower_cream_a",
+   "kind": "kit",
+   "pos": [
+    22.04,
+    0,
+    -2.7
+   ],
+   "yaw_deg": 312,
+   "scale": 0.88,
+   "note": "",
+   "kit_ref": "kit/env_flower_cream_a.glb",
+   "source": "m2envkit1/env_flower_cream_a.glb"
+  },
+  {
+   "asset": "env_flower_cream_a",
+   "kind": "kit",
+   "pos": [
+    1.83,
+    0,
+    11.6
+   ],
+   "yaw_deg": 210,
+   "scale": 0.88,
+   "note": "",
+   "kit_ref": "kit/env_flower_cream_a.glb",
+   "source": "m2envkit1/env_flower_cream_a.glb"
+  },
+  {
+   "asset": "env_flower_cream_a",
+   "kind": "kit",
+   "pos": [
+    3.08,
+    0,
+    -4.42
+   ],
+   "yaw_deg": 85,
+   "scale": 1.23,
+   "note": "",
+   "kit_ref": "kit/env_flower_cream_a.glb",
+   "source": "m2envkit1/env_flower_cream_a.glb"
+  },
+  {
+   "asset": "env_flower_cream_a",
+   "kind": "kit",
+   "pos": [
+    0.21,
+    0,
+    7.05
+   ],
+   "yaw_deg": 6,
+   "scale": 1.19,
+   "note": "",
+   "kit_ref": "kit/env_flower_cream_a.glb",
+   "source": "m2envkit1/env_flower_cream_a.glb"
+  },
+  {
+   "asset": "env_flower_rose_b",
+   "kind": "kit",
+   "pos": [
+    6.5,
+    0,
+    -10.46
+   ],
+   "yaw_deg": 258,
+   "scale": 0.99,
+   "note": "",
+   "kit_ref": "kit/env_flower_rose_b.glb",
+   "source": "m2envkit1/env_flower_rose_b.glb"
+  },
+  {
+   "asset": "env_flower_rose_b",
+   "kind": "kit",
+   "pos": [
+    -7.05,
+    0,
+    1.06
+   ],
+   "yaw_deg": 59,
+   "scale": 1.23,
+   "note": "",
+   "kit_ref": "kit/env_flower_rose_b.glb",
+   "source": "m2envkit1/env_flower_rose_b.glb"
+  },
+  {
+   "asset": "env_flower_rose_b",
+   "kind": "kit",
+   "pos": [
+    -0.62,
+    0,
+    9.62
+   ],
+   "yaw_deg": 198,
+   "scale": 1.04,
+   "note": "",
+   "kit_ref": "kit/env_flower_rose_b.glb",
+   "source": "m2envkit1/env_flower_rose_b.glb"
+  },
+  {
+   "asset": "env_flower_rose_b",
+   "kind": "kit",
+   "pos": [
+    16.96,
+    0,
+    10.97
+   ],
+   "yaw_deg": 200,
+   "scale": 0.89,
+   "note": "",
+   "kit_ref": "kit/env_flower_rose_b.glb",
+   "source": "m2envkit1/env_flower_rose_b.glb"
+  },
+  {
+   "asset": "env_flower_rose_b",
+   "kind": "kit",
+   "pos": [
+    -2.04,
+    0,
+    6.42
+   ],
+   "yaw_deg": 138,
+   "scale": 1.12,
+   "note": "",
+   "kit_ref": "kit/env_flower_rose_b.glb",
+   "source": "m2envkit1/env_flower_rose_b.glb"
+  },
+  {
+   "asset": "env_flower_gold_c",
+   "kind": "kit",
+   "pos": [
+    20.68,
+    0,
+    11.51
+   ],
+   "yaw_deg": 52,
+   "scale": 1.1,
+   "note": "",
+   "kit_ref": "kit/env_flower_gold_c.glb",
+   "source": "m2envkit1/env_flower_gold_c.glb"
+  },
+  {
+   "asset": "env_flower_gold_c",
+   "kind": "kit",
+   "pos": [
+    -22.33,
+    0,
+    -7.16
+   ],
+   "yaw_deg": 310,
+   "scale": 1.13,
+   "note": "",
+   "kit_ref": "kit/env_flower_gold_c.glb",
+   "source": "m2envkit1/env_flower_gold_c.glb"
+  },
+  {
+   "asset": "env_flower_gold_c",
+   "kind": "kit",
+   "pos": [
+    2.38,
+    0,
+    12.23
+   ],
+   "yaw_deg": 330,
+   "scale": 1.16,
+   "note": "",
+   "kit_ref": "kit/env_flower_gold_c.glb",
+   "source": "m2envkit1/env_flower_gold_c.glb"
+  },
+  {
+   "asset": "env_flower_gold_c",
+   "kind": "kit",
+   "pos": [
+    -2.43,
+    0,
+    6.34
+   ],
+   "yaw_deg": 242,
+   "scale": 0.88,
+   "note": "",
+   "kit_ref": "kit/env_flower_gold_c.glb",
+   "source": "m2envkit1/env_flower_gold_c.glb"
+  },
+  {
+   "asset": "env_flower_gold_c",
+   "kind": "kit",
+   "pos": [
+    3.54,
+    0,
+    -7.77
+   ],
+   "yaw_deg": 322,
+   "scale": 1.09,
+   "note": "",
+   "kit_ref": "kit/env_flower_gold_c.glb",
+   "source": "m2envkit1/env_flower_gold_c.glb"
+  },
+  {
+   "asset": "env_flower_lilac_d",
+   "kind": "kit",
+   "pos": [
+    -8.57,
+    0,
+    -12.17
+   ],
+   "yaw_deg": 325,
+   "scale": 1.0,
+   "note": "",
+   "kit_ref": "kit/env_flower_lilac_d.glb",
+   "source": "m2envkit1/env_flower_lilac_d.glb"
+  },
+  {
+   "asset": "env_flower_lilac_d",
+   "kind": "kit",
+   "pos": [
+    -5.94,
+    0,
+    6.84
+   ],
+   "yaw_deg": 335,
+   "scale": 0.89,
+   "note": "",
+   "kit_ref": "kit/env_flower_lilac_d.glb",
+   "source": "m2envkit1/env_flower_lilac_d.glb"
+  },
+  {
+   "asset": "env_flower_lilac_d",
+   "kind": "kit",
+   "pos": [
+    -19.67,
+    0,
+    -12.42
+   ],
+   "yaw_deg": 352,
+   "scale": 1.13,
+   "note": "",
+   "kit_ref": "kit/env_flower_lilac_d.glb",
+   "source": "m2envkit1/env_flower_lilac_d.glb"
+  },
+  {
+   "asset": "env_flower_lilac_d",
+   "kind": "kit",
+   "pos": [
+    5.41,
+    0,
+    10.3
+   ],
+   "yaw_deg": 63,
+   "scale": 1.11,
+   "note": "",
+   "kit_ref": "kit/env_flower_lilac_d.glb",
+   "source": "m2envkit1/env_flower_lilac_d.glb"
+  },
+  {
+   "asset": "env_flower_lilac_d",
+   "kind": "kit",
+   "pos": [
+    2.93,
+    0,
+    -7.15
+   ],
+   "yaw_deg": 293,
+   "scale": 1.08,
+   "note": "",
+   "kit_ref": "kit/env_flower_lilac_d.glb",
+   "source": "m2envkit1/env_flower_lilac_d.glb"
+  }
+ ]
+}

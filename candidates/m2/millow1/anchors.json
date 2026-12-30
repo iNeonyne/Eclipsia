@@ -1,0 +1,103 @@
+{
+ "collision": "proposals only, untested: house/mill AABB from kit COL; well/cross/lamp cylinder r0.6-1.2; fence/hedge/stall/cart box; trees/rocks cylinder; stream blocked except bridge/ford; lane/square/branch walk surface y=0",
+ "walk_surface_y": 0,
+ "square_centre_xz": [
+  -0.5,
+  0.5
+ ],
+ "lane_centreline_xz": [
+  [
+   -24,
+   8.5
+  ],
+  [
+   -17,
+   6.8
+  ],
+  [
+   -11,
+   5.2
+  ],
+  [
+   -5,
+   4.0
+  ],
+  [
+   0.5,
+   3.2
+  ],
+  [
+   5.5,
+   1.6
+  ],
+  [
+   9.5,
+   -0.6
+  ],
+  [
+   12.5,
+   -3.0
+  ]
+ ],
+ "branch_south_xz": [
+  [
+   -0.5,
+   3.4
+  ],
+  [
+   -1.2,
+   7.0
+  ],
+  [
+   -2.6,
+   11.0
+  ],
+  [
+   -3.4,
+   16.0
+  ]
+ ],
+ "stream_centreline_xz": [
+  [
+   17.5,
+   -16
+  ],
+  [
+   16.2,
+   -10
+  ],
+  [
+   16.8,
+   -4
+  ],
+  [
+   15.6,
+   2
+  ],
+  [
+   16.4,
+   8
+  ],
+  [
+   17.6,
+   15
+  ]
+ ],
+ "mill_wheel_anchor": [
+  15.0,
+  2.15,
+  -6.8
+ ],
+ "mill_door_anchor": [
+  10.6,
+  1.55,
+  -9.2
+ ],
+ "well_anchor": [
+  -0.5,
+  1.2,
+  0.5
+ ],
+ "market_cross_lantern_y": 3.05,
+ "lod1": "kit LOD1/COL nodes carried in reused GLBs, untested in scene; new mill/cross/ground no LOD yet"
+}

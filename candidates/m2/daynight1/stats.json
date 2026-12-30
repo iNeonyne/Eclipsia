@@ -1,0 +1,726 @@
+{
+ "dn_lamp_tall": {
+  "tris": 598,
+  "lod_tris": 542,
+  "dims": [
+   2.3,
+   3.75,
+   0.9
+  ],
+  "anchors": {
+   "anchor_glow_l": [
+    -0.82,
+    2.64,
+    0
+   ],
+   "anchor_glow_r": [
+    0.82,
+    2.64,
+    0
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow_l",
+    "pos": [
+     -0.82,
+     2.64,
+     0
+    ],
+    "kind": "lamp"
+   },
+   {
+    "anchor": "anchor_glow_r",
+    "pos": [
+     0.82,
+     2.64,
+     0
+    ],
+    "kind": "lamp"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_lamp_short": {
+  "tris": 328,
+  "lod_tris": 192,
+  "dims": [
+   1.1,
+   2.15,
+   1.1
+  ],
+  "anchors": {
+   "anchor_glow": [
+    0,
+    1.43,
+    0
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     1.43,
+     0
+    ],
+    "kind": "lamp"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_lamp_wall": {
+  "tris": 280,
+  "lod_tris": 232,
+  "dims": [
+   0.85,
+   2.85,
+   1.35
+  ],
+  "anchors": {
+   "anchor_glow": [
+    0,
+    1.66,
+    -0.55
+   ],
+   "anchor_mount": [
+    0,
+    1.9,
+    0.3
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     1.66,
+     -0.55
+    ],
+    "kind": "lantern"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_lantern_post": {
+  "tris": 460,
+  "lod_tris": 244,
+  "dims": [
+   2.0,
+   3.1,
+   1.2
+  ],
+  "anchors": {
+   "anchor_glow": [
+    0.95,
+    1.78,
+    0
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0.95,
+     1.78,
+     0
+    ],
+    "kind": "lantern"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_lantern_string": {
+  "tris": 1380,
+  "lod_tris": 1080,
+  "dims": [
+   5.9,
+   3.55,
+   1.4
+  ],
+  "anchors": {
+   "anchor_glow_0": [
+    -2.6,
+    2.63,
+    0
+   ],
+   "anchor_glow_1": [
+    -1.73,
+    2.35,
+    0
+   ],
+   "anchor_glow_2": [
+    -0.87,
+    2.15,
+    0
+   ],
+   "anchor_glow_3": [
+    0.0,
+    2.08,
+    0
+   ],
+   "anchor_glow_4": [
+    0.87,
+    2.15,
+    0
+   ],
+   "anchor_glow_5": [
+    1.73,
+    2.35,
+    0
+   ],
+   "anchor_glow_6": [
+    2.6,
+    2.63,
+    0
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow_0",
+    "pos": [
+     -2.6,
+     2.63,
+     0
+    ],
+    "kind": "paper"
+   },
+   {
+    "anchor": "anchor_glow_1",
+    "pos": [
+     -1.73,
+     2.35,
+     0
+    ],
+    "kind": "paper"
+   },
+   {
+    "anchor": "anchor_glow_2",
+    "pos": [
+     -0.87,
+     2.15,
+     0
+    ],
+    "kind": "paper"
+   },
+   {
+    "anchor": "anchor_glow_3",
+    "pos": [
+     0.0,
+     2.08,
+     0
+    ],
+    "kind": "paper"
+   },
+   {
+    "anchor": "anchor_glow_4",
+    "pos": [
+     0.87,
+     2.15,
+     0
+    ],
+    "kind": "paper"
+   },
+   {
+    "anchor": "anchor_glow_5",
+    "pos": [
+     1.73,
+     2.35,
+     0
+    ],
+    "kind": "paper"
+   },
+   {
+    "anchor": "anchor_glow_6",
+    "pos": [
+     2.6,
+     2.63,
+     0
+    ],
+    "kind": "paper"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_brazier_tripod": {
+  "tris": 466,
+  "lod_tris": 346,
+  "dims": [
+   2.2,
+   2.15,
+   1.9
+  ],
+  "anchors": {
+   "anchor_glow": [
+    0,
+    1.65,
+    0
+   ],
+   "anchor_fire": [
+    0,
+    1.35,
+    0
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     1.65,
+     0
+    ],
+    "kind": "fire"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_brazier_stone": {
+  "tris": 520,
+  "lod_tris": 202,
+  "dims": [
+   2.6,
+   1.95,
+   1.9
+  ],
+  "anchors": {
+   "anchor_glow": [
+    0,
+    1.35,
+    0
+   ],
+   "anchor_fire": [
+    0,
+    1.0,
+    0
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     1.35,
+     0
+    ],
+    "kind": "fire"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_torch_post": {
+  "tris": 236,
+  "lod_tris": 202,
+  "dims": [
+   1.15,
+   3.05,
+   1.0
+  ],
+  "anchors": {
+   "anchor_glow": [
+    0,
+    2.6,
+    0
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     2.6,
+     0
+    ],
+    "kind": "fire"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_window_lit": {
+  "tris": 408,
+  "lod_tris": 408,
+  "dims": [
+   2.35,
+   3.2,
+   0.75
+  ],
+  "anchors": {
+   "anchor_glow": [
+    0,
+    1.85,
+    -0.2
+   ],
+   "anchor_mount": [
+    0,
+    1.8,
+    0.15
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     1.85,
+     -0.2
+    ],
+    "kind": "window"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_window_lit_double": {
+  "tris": 504,
+  "lod_tris": 504,
+  "dims": [
+   3.1,
+   3.2,
+   0.75
+  ],
+  "anchors": {
+   "anchor_glow": [
+    0,
+    1.85,
+    -0.2
+   ],
+   "anchor_mount": [
+    0,
+    1.8,
+    0.15
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     1.85,
+     -0.2
+    ],
+    "kind": "window"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_window_dark": {
+  "tris": 336,
+  "lod_tris": 336,
+  "dims": [
+   2.35,
+   3.2,
+   0.75
+  ],
+  "anchors": {
+   "anchor_mount": [
+    0,
+    1.8,
+    0.15
+   ]
+  },
+  "glow": [],
+  "source": "new"
+ },
+ "dn_shop_window_lit": {
+  "tris": 964,
+  "lod_tris": 628,
+  "dims": [
+   3.6,
+   3.65,
+   1.9
+  ],
+  "anchors": {
+   "anchor_glow_window": [
+    -0.25,
+    1.7,
+    -0.25
+   ],
+   "anchor_glow_lantern": [
+    1.28,
+    2.98,
+    -0.35
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow_window",
+    "pos": [
+     -0.25,
+     1.7,
+     -0.25
+    ],
+    "kind": "window"
+   },
+   {
+    "anchor": "anchor_glow_lantern",
+    "pos": [
+     1.28,
+     2.98,
+     -0.35
+    ],
+    "kind": "lantern"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_doorway_lit": {
+  "tris": 604,
+  "lod_tris": 484,
+  "dims": [
+   2.7,
+   3.95,
+   1.7
+  ],
+  "anchors": {
+   "anchor_door": [
+    0,
+    1.5,
+    -0.3
+   ],
+   "anchor_glow_l": [
+    -0.82,
+    2.36,
+    -0.35
+   ],
+   "anchor_glow_r": [
+    0.82,
+    2.36,
+    -0.35
+   ],
+   "anchor_glow_transom": [
+    0,
+    2.99,
+    -0.2
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow_l",
+    "pos": [
+     -0.82,
+     2.36,
+     -0.35
+    ],
+    "kind": "lantern"
+   },
+   {
+    "anchor": "anchor_glow_r",
+    "pos": [
+     0.82,
+     2.36,
+     -0.35
+    ],
+    "kind": "lantern"
+   },
+   {
+    "anchor": "anchor_glow_transom",
+    "pos": [
+     0,
+     2.99,
+     -0.2
+    ],
+    "kind": "window"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_cottage_lit": {
+  "tris": 660,
+  "lod_tris": 492,
+  "dims": [
+   5.2,
+   6.948,
+   4.9
+  ],
+  "anchors": {
+   "anchor_door": [
+    -1.06,
+    1.4,
+    -2.2
+   ],
+   "anchor_glow_lantern": [
+    -0.28,
+    2.16,
+    -2.15
+   ],
+   "anchor_glow_window": [
+    1.19,
+    1.65,
+    -2.0
+   ],
+   "anchor_chimney_smoke": [
+    1.32,
+    6.548,
+    0.3
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow_lantern",
+    "pos": [
+     -0.28,
+     2.16,
+     -2.15
+    ],
+    "kind": "lantern"
+   },
+   {
+    "anchor": "anchor_glow_window",
+    "pos": [
+     1.19,
+     1.65,
+     -2.0
+    ],
+    "kind": "window"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_house_lit": {
+  "tris": 672,
+  "lod_tris": 492,
+  "dims": [
+   6.2,
+   7.968,
+   5.2
+  ],
+  "anchors": {
+   "anchor_door": [
+    -1.3,
+    1.4,
+    -2.35
+   ],
+   "anchor_glow_lantern": [
+    -0.52,
+    2.16,
+    -2.3
+   ],
+   "anchor_glow_window": [
+    1.46,
+    1.65,
+    -2.15
+   ],
+   "anchor_chimney_smoke": [
+    1.62,
+    7.5680000000000005,
+    0.3
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow_lantern",
+    "pos": [
+     -0.52,
+     2.16,
+     -2.3
+    ],
+    "kind": "lantern"
+   },
+   {
+    "anchor": "anchor_glow_window",
+    "pos": [
+     1.46,
+     1.65,
+     -2.15
+    ],
+    "kind": "window"
+   }
+  ],
+  "source": "new"
+ },
+ "dn_street_ground": {
+  "tris": 10404,
+  "lod_tris": 6384,
+  "dims": [
+   28,
+   0.35,
+   14.5
+  ],
+  "anchors": {},
+  "glow": [],
+  "source": "new"
+ },
+ "dn_tree": {
+  "tris": 626,
+  "lod_tris": 244,
+  "dims": [
+   3.6,
+   4.8,
+   3.2
+  ],
+  "anchors": {
+   "anchor_glow_0": [
+    0.95,
+    2.32,
+    0.0
+   ],
+   "anchor_glow_1": [
+    0.25,
+    2.32,
+    0.92
+   ],
+   "anchor_glow_2": [
+    -0.81,
+    2.32,
+    0.49
+   ],
+   "anchor_glow_3": [
+    -0.69,
+    2.32,
+    -0.65
+   ],
+   "anchor_glow_4": [
+    0.45,
+    2.32,
+    -0.84
+   ]
+  },
+  "glow": [
+   {
+    "anchor": "anchor_glow_0",
+    "pos": [
+     0.95,
+     2.32,
+     0.0
+    ],
+    "kind": "paper"
+   },
+   {
+    "anchor": "anchor_glow_1",
+    "pos": [
+     0.25,
+     2.32,
+     0.92
+    ],
+    "kind": "paper"
+   },
+   {
+    "anchor": "anchor_glow_2",
+    "pos": [
+     -0.81,
+     2.32,
+     0.49
+    ],
+    "kind": "paper"
+   },
+   {
+    "anchor": "anchor_glow_3",
+    "pos": [
+     -0.69,
+     2.32,
+     -0.65
+    ],
+    "kind": "paper"
+   },
+   {
+    "anchor": "anchor_glow_4",
+    "pos": [
+     0.45,
+     2.32,
+     -0.84
+    ],
+    "kind": "paper"
+   }
+  ],
+  "source": "new"
+ }
+}

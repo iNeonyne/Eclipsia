@@ -1,0 +1,124 @@
+{
+ "alley_house_left": {
+  "anchor_door": [
+   1.79,
+   1.5,
+   -2.2
+  ],
+  "anchor_lantern": [
+   1.04,
+   2.3,
+   -2.0
+  ],
+  "anchor_chimney_smoke": [
+   -1.92,
+   6.7,
+   0.25
+  ]
+ },
+ "alley_house_right": {
+  "anchor_door": [
+   1.79,
+   1.5,
+   -2.2
+  ],
+  "anchor_lantern": [
+   1.04,
+   2.3,
+   -2.0
+  ],
+  "anchor_chimney_smoke": [
+   -1.92,
+   7.7,
+   0.25
+  ]
+ },
+ "alley_house_far": {
+  "anchor_door": [
+   1.79,
+   1.5,
+   -2.2
+  ],
+  "anchor_chimney_smoke": [
+   -1.92,
+   6.7,
+   0.25
+  ]
+ },
+ "alley_ground": {
+  "anchor_lane_centre": [
+   0,
+   0.1,
+   0
+  ],
+  "anchor_puddle": [
+   -0.3,
+   0.12,
+   4.2
+  ]
+ },
+ "alley_laundry_line": {
+  "anchor_line_left": [
+   -2.6,
+   3.55,
+   0
+  ],
+  "anchor_line_right": [
+   2.6,
+   3.55,
+   0
+  ],
+  "anchor_cloth_centre": [
+   0.05,
+   2.6,
+   0
+  ]
+ },
+ "alley_lantern_string": {
+  "anchor_lantern_mid": [
+   0,
+   2.55,
+   0
+  ]
+ },
+ "alley_crates_barrels": {},
+ "alley_fence_gate": {
+  "anchor_gate": [
+   -0.2,
+   0.6,
+   -0.3
+  ]
+ },
+ "alley_vine_trellis": {
+  "anchor_trellis_top": [
+   0,
+   2.55,
+   0
+  ]
+ },
+ "alley_arch_steps": {
+  "anchor_arch_centre": [
+   0,
+   2.2,
+   0
+  ],
+  "anchor_lantern_l": [
+   -1.55,
+   2.7,
+   -0.62
+  ],
+  "anchor_lantern_r": [
+   1.55,
+   2.7,
+   -0.62
+  ]
+ },
+ "alley_woodpile_pots": {},
+ "alley_wall_lamp": {
+  "anchor_lantern": [
+   0,
+   2.55,
+   -0.42
+  ]
+ }
+}

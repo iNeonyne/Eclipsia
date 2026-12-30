@@ -1,0 +1,266 @@
+[
+ {
+  "name": "crater_spire_big",
+  "tris": 198,
+  "size_m": [
+   1.705,
+   3.639,
+   1.771
+  ],
+  "min_y": 0.0,
+  "file": "crater_spire_big.glb",
+  "bytes": 27252
+ },
+ {
+  "name": "crater_crystal_cluster_a",
+  "tris": 180,
+  "size_m": [
+   1.33,
+   1.903,
+   1.168
+  ],
+  "min_y": 0.0,
+  "file": "crater_crystal_cluster_a.glb",
+  "bytes": 24896
+ },
+ {
+  "name": "crater_crystal_cluster_b",
+  "tris": 180,
+  "size_m": [
+   1.326,
+   1.397,
+   1.269
+  ],
+  "min_y": 0.0,
+  "file": "crater_crystal_cluster_b.glb",
+  "bytes": 24896
+ },
+ {
+  "name": "crater_shards_small",
+  "tris": 90,
+  "size_m": [
+   0.912,
+   0.778,
+   0.779
+  ],
+  "min_y": 0.0,
+  "file": "crater_shards_small.glb",
+  "bytes": 13008
+ },
+ {
+  "name": "crater_shard_leaning",
+  "tris": 144,
+  "size_m": [
+   1.271,
+   2.106,
+   1.452
+  ],
+  "min_y": 0.0,
+  "file": "crater_shard_leaning.glb",
+  "bytes": 20136
+ },
+ {
+  "name": "crater_shard_sprout",
+  "tris": 153,
+  "size_m": [
+   0.804,
+   0.573,
+   0.597
+  ],
+  "min_y": 0.0,
+  "file": "crater_shard_sprout.glb",
+  "bytes": 21324
+ },
+ {
+  "name": "crater_rock_a",
+  "tris": 132,
+  "size_m": [
+   1.107,
+   1.088,
+   0.991
+  ],
+  "min_y": 0.0,
+  "file": "crater_rock_a.glb",
+  "bytes": 18536
+ },
+ {
+  "name": "crater_rock_tall_b",
+  "tris": 132,
+  "size_m": [
+   0.95,
+   1.845,
+   0.794
+  ],
+  "min_y": 0.0,
+  "file": "crater_rock_tall_b.glb",
+  "bytes": 18548
+ },
+ {
+  "name": "crater_rock_flat_c",
+  "tris": 106,
+  "size_m": [
+   1.388,
+   0.6,
+   1.186
+  ],
+  "min_y": 0.0,
+  "file": "crater_rock_flat_c.glb",
+  "bytes": 15116
+ },
+ {
+  "name": "crater_rim_rock",
+  "tris": 166,
+  "size_m": [
+   2.579,
+   2.143,
+   1.574
+  ],
+  "min_y": 0.0,
+  "file": "crater_rim_rock.glb",
+  "bytes": 23028
+ },
+ {
+  "name": "crater_rubble",
+  "tris": 414,
+  "size_m": [
+   1.66,
+   0.533,
+   1.414
+  ],
+  "min_y": 0.0,
+  "file": "crater_rubble.glb",
+  "bytes": 55768
+ },
+ {
+  "name": "crater_dead_tree_a",
+  "tris": 463,
+  "size_m": [
+   3.152,
+   3.888,
+   3.094
+  ],
+  "min_y": 0.0,
+  "file": "crater_dead_tree_a.glb",
+  "bytes": 62244
+ },
+ {
+  "name": "crater_dead_tree_b",
+  "tris": 463,
+  "size_m": [
+   2.912,
+   3.185,
+   2.333
+  ],
+  "min_y": 0.0,
+  "file": "crater_dead_tree_b.glb",
+  "bytes": 62248
+ },
+ {
+  "name": "crater_dead_bush",
+  "tris": 232,
+  "size_m": [
+   1.14,
+   1.056,
+   1.396
+  ],
+  "min_y": 0.0244,
+  "file": "crater_dead_bush.glb",
+  "bytes": 31760
+ },
+ {
+  "name": "crater_bone_ribs",
+  "tris": 344,
+  "size_m": [
+   1.571,
+   1.217,
+   1.58
+  ],
+  "min_y": 0.0,
+  "file": "crater_bone_ribs.glb",
+  "bytes": 46536
+ },
+ {
+  "name": "crater_ground_ash",
+  "tris": 73,
+  "size_m": [
+   2.152,
+   0.06,
+   1.766
+  ],
+  "min_y": 0.01,
+  "file": "crater_ground_ash.glb",
+  "bytes": 10772
+ },
+ {
+  "name": "crater_ground_dead",
+  "tris": 73,
+  "size_m": [
+   2.074,
+   0.06,
+   1.734
+  ],
+  "min_y": 0.01,
+  "file": "crater_ground_dead.glb",
+  "bytes": 10772
+ },
+ {
+  "name": "crater_ground_cracked",
+  "tris": 139,
+  "size_m": [
+   1.954,
+   0.066,
+   1.728
+  ],
+  "min_y": 0.01,
+  "file": "crater_ground_cracked.glb",
+  "bytes": 19496
+ },
+ {
+  "name": "crater_ground_glowcrack",
+  "tris": 139,
+  "size_m": [
+   2.243,
+   0.066,
+   1.638
+  ],
+  "min_y": 0.01,
+  "file": "crater_ground_glowcrack.glb",
+  "bytes": 19500
+ },
+ {
+  "name": "crater_teal_pool",
+  "tris": 423,
+  "size_m": [
+   2.73,
+   0.68,
+   2.05
+  ],
+  "min_y": 0.0,
+  "file": "crater_teal_pool.glb",
+  "bytes": 56964
+ },
+ {
+  "name": "crater_spore_shrooms",
+  "tris": 336,
+  "size_m": [
+   0.84,
+   0.408,
+   0.877
+  ],
+  "min_y": 0.0,
+  "file": "crater_spore_shrooms.glb",
+  "bytes": 45492
+ },
+ {
+  "name": "crater_corrupted_roots",
+  "tris": 270,
+  "size_m": [
+   2.61,
+   1.006,
+   2.757
+  ],
+  "min_y": 0.0,
+  "file": "crater_corrupted_roots.glb",
+  "bytes": 36772
+ }
+]

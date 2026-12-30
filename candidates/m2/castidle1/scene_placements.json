@@ -1,0 +1,50 @@
+[
+ {
+  "asset": "elder_activity2_point",
+  "x": -3.3,
+  "z": -0.45,
+  "scale_px_per_m": 54
+ },
+ {
+  "asset": "alba_innkeeper_activity2_serve",
+  "x": -2.35,
+  "z": -0.1,
+  "scale_px_per_m": 56
+ },
+ {
+  "asset": "smith_activity2_hammer",
+  "x": -1.4,
+  "z": 0.25,
+  "scale_px_per_m": 58
+ },
+ {
+  "asset": "guard_idle1",
+  "x": -0.45,
+  "z": 0.45,
+  "scale_px_per_m": 59
+ },
+ {
+  "asset": "farmer_activity2_hoe",
+  "x": 0.5,
+  "z": 0.3,
+  "scale_px_per_m": 58
+ },
+ {
+  "asset": "merchant_activity2_offer",
+  "x": 1.45,
+  "z": 0.05,
+  "scale_px_per_m": 56
+ },
+ {
+  "asset": "herbalist_activity1_sort_windup",
+  "x": 2.4,
+  "z": -0.25,
+  "scale_px_per_m": 55
+ },
+ {
+  "asset": "priest_activity2_bless",
+  "x": 3.35,
+  "z": -0.5,
+  "scale_px_per_m": 54
+ }
+]

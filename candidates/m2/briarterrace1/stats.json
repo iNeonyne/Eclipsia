@@ -1,0 +1,207 @@
+[
+ {
+  "name": "terrace_street_ground",
+  "tris": 1152,
+  "lod1_tris": 338,
+  "col_tris": 10,
+  "size": [
+   14.233,
+   2.358,
+   10.218
+  ],
+  "height_levels": [
+   0.0,
+   1.4,
+   2.0
+  ]
+ },
+ {
+  "name": "terrace_level_a",
+  "tris": 426,
+  "lod1_tris": 126,
+  "col_tris": 10,
+  "size": [
+   4.569,
+   1.39,
+   1.481
+  ],
+  "height_levels": [
+   0.4,
+   0.8,
+   1.2
+  ]
+ },
+ {
+  "name": "terrace_level_b",
+  "tris": 426,
+  "lod1_tris": 126,
+  "col_tris": 10,
+  "size": [
+   4.587,
+   1.39,
+   1.472
+  ],
+  "height_levels": [
+   0.4,
+   0.8,
+   1.2
+  ]
+ },
+ {
+  "name": "terrace_retaining_stone",
+  "tris": 214,
+  "lod1_tris": 32,
+  "col_tris": 10,
+  "size": [
+   4.4,
+   1.37,
+   1.927
+  ],
+  "height_levels": [
+   1.15
+  ]
+ },
+ {
+  "name": "terrace_retaining_timber",
+  "tris": 224,
+  "lod1_tris": 32,
+  "col_tris": 10,
+  "size": [
+   4.4,
+   1.2,
+   1.779
+  ],
+  "height_levels": [
+   1.0
+  ]
+ },
+ {
+  "name": "terrace_stairs_stone",
+  "tris": 250,
+  "lod1_tris": 140,
+  "col_tris": 10,
+  "size": [
+   3.021,
+   1.55,
+   4.21
+  ],
+  "height_levels": [
+   1.42
+  ]
+ },
+ {
+  "name": "terrace_stairs_timber",
+  "tris": 362,
+  "lod1_tris": 150,
+  "col_tris": 10,
+  "size": [
+   1.606,
+   2.582,
+   3.719
+  ],
+  "height_levels": [
+   1.43
+  ]
+ },
+ {
+  "name": "terrace_ramp_cobble",
+  "tris": 350,
+  "lod1_tris": 60,
+  "col_tris": 10,
+  "size": [
+   2.626,
+   1.21,
+   4.114
+  ],
+  "height_levels": [
+   1.1
+  ]
+ },
+ {
+  "name": "terrace_ramp_switchback",
+  "tris": 294,
+  "lod1_tris": 102,
+  "col_tris": 10,
+  "size": [
+   3.74,
+   1.321,
+   3.62
+  ],
+  "height_levels": [
+   0.67,
+   1.29
+  ]
+ },
+ {
+  "name": "terrace_foundation_a",
+  "tris": 1126,
+  "lod1_tris": 732,
+  "col_tris": 10,
+  "size": [
+   4.024,
+   0.72,
+   4.199
+  ],
+  "height_levels": [
+   0.55
+  ]
+ },
+ {
+  "name": "terrace_foundation_b",
+  "tris": 1136,
+  "lod1_tris": 752,
+  "col_tris": 10,
+  "size": [
+   4.056,
+   1.12,
+   4.809
+  ],
+  "height_levels": [
+   0.95
+  ]
+ },
+ {
+  "name": "terrace_garden_beds",
+  "tris": 724,
+  "lod1_tris": 324,
+  "col_tris": 10,
+  "size": [
+   3.8,
+   1.688,
+   2.789
+  ],
+  "height_levels": [
+   0.4,
+   0.82,
+   1.24
+  ]
+ },
+ {
+  "name": "terrace_drain_channel",
+  "tris": 230,
+  "lod1_tris": 50,
+  "col_tris": 10,
+  "size": [
+   2.199,
+   0.66,
+   3.6
+  ],
+  "height_levels": [
+   0.54
+  ]
+ },
+ {
+  "name": "terrace_landing_plaza",
+  "tris": 334,
+  "lod1_tris": 148,
+  "col_tris": 10,
+  "size": [
+   3.711,
+   0.56,
+   2.969
+  ],
+  "height_levels": [
+   0.14
+  ]
+ }
+]

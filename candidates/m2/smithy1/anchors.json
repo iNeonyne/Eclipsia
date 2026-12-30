@@ -1,0 +1,84 @@
+{
+ "sm_forge": {
+  "anchor_fire": [
+   0,
+   0.7,
+   -0.5
+  ],
+  "anchor_bellows": [
+   1.55,
+   0.95,
+   -0.25
+  ]
+ },
+ "sm_anvil": {
+  "anchor_anvil_top": [
+   0,
+   1.13,
+   0
+  ]
+ },
+ "sm_quench": {
+  "anchor_water": [
+   0,
+   1.03,
+   0
+  ]
+ },
+ "sm_workbench": {
+  "anchor_bench_top": [
+   0,
+   0.96,
+   0
+  ],
+  "anchor_candle": [
+   -1.0,
+   1.18,
+   0.25
+  ]
+ },
+ "sm_tool_rack": {
+  "anchor_tools": [
+   0,
+   1.5,
+   -0.12
+  ]
+ },
+ "sm_weapon_rack": {
+  "anchor_weapons": [
+   0,
+   1.0,
+   0
+  ]
+ },
+ "sm_grindstone": {
+  "anchor_wheel": [
+   0,
+   0.88,
+   0
+  ]
+ },
+ "sm_coal_ingots": {},
+ "sm_armor_stand": {
+  "anchor_helmet": [
+   0,
+   1.9,
+   0
+  ]
+ },
+ "sm_barrels_crates": {},
+ "sm_lamp_stand": {
+  "anchor_lantern": [
+   0,
+   1.77,
+   0
+  ]
+ },
+ "sm_chest": {
+  "anchor_lid": [
+   0,
+   0.76,
+   0
+  ]
+ }
+}

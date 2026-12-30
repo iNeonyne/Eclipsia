@@ -1,0 +1,452 @@
+{
+ "env_bush_a": {
+  "footprint_m": [
+   1.66,
+   1.207
+  ],
+  "height_m": 0.858,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.422,
+   "height_m": 0.858
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "env_bush_berry_b": {
+  "footprint_m": [
+   1.662,
+   1.259
+  ],
+  "height_m": 0.858,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.441,
+   "height_m": 0.858
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "env_grass_dense_c": {
+  "footprint_m": [
+   0.576,
+   0.742
+  ],
+  "height_m": 0.445,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.202,
+   "height_m": 0.445
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "env_grass_tall_b": {
+  "footprint_m": [
+   0.484,
+   0.711
+  ],
+  "height_m": 0.665,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.169,
+   "height_m": 0.665
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "env_fern_clump": {
+  "footprint_m": [
+   1.034,
+   1.107
+  ],
+  "height_m": 0.712,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.362,
+   "height_m": 0.712
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "env_mushroom_cluster": {
+  "footprint_m": [
+   0.514,
+   0.446
+  ],
+  "height_m": 0.36,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.156,
+   "height_m": 0.36
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "env_flower_cream_a": {
+  "footprint_m": [
+   0.632,
+   0.519
+  ],
+  "height_m": 0.532,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.182,
+   "height_m": 0.532
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "env_flower_lilac_d": {
+  "footprint_m": [
+   0.522,
+   0.565
+  ],
+  "height_m": 0.568,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.183,
+   "height_m": 0.568
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_dead_tree_a": {
+  "footprint_m": [
+   3.24,
+   1.546
+  ],
+  "height_m": 3.668,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.232,
+   "height_m": 3.668
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_dead_tree_b": {
+  "footprint_m": [
+   2.767,
+   1.348
+  ],
+  "height_m": 3.107,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.202,
+   "height_m": 3.107
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_mangrove_c": {
+  "footprint_m": [
+   3.511,
+   2.4
+  ],
+  "height_m": 3.802,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.84,
+   "height_m": 3.802
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_willow_d": {
+  "footprint_m": [
+   3.03,
+   2.32
+  ],
+  "height_m": 3.67,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.348,
+   "height_m": 3.67
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_reeds_a": {
+  "footprint_m": [
+   1.121,
+   1.067
+  ],
+  "height_m": 1.515,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.373,
+   "height_m": 1.515
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_reeds_b": {
+  "footprint_m": [
+   1.043,
+   0.952
+  ],
+  "height_m": 1.113,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.333,
+   "height_m": 1.113
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_lily_patch": {
+  "footprint_m": [
+   1.829,
+   1.483
+  ],
+  "height_m": 0.203,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.519,
+   "height_m": 0.203
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_water_patch": {
+  "footprint_m": [
+   3.134,
+   2.276
+  ],
+  "height_m": 0.037,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.797,
+   "height_m": 0.037
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_boardwalk_straight": {
+  "footprint_m": [
+   1.55,
+   3.113
+  ],
+  "height_m": 1.588,
+  "collision": {
+   "type": "walk_surface_deck_y0.66",
+   "radius_m": 0.542,
+   "height_m": 1.588
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_boardwalk_corner": {
+  "footprint_m": [
+   2.975,
+   2.938
+  ],
+  "height_m": 2.11,
+  "collision": {
+   "type": "walk_surface_deck_y0.66",
+   "radius_m": 1.028,
+   "height_m": 2.11
+  },
+  "anchors": {
+   "lantern": [
+    1.35,
+    1.52,
+    -1.35
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_boardwalk_ramp": {
+  "footprint_m": [
+   1.5,
+   2.757
+  ],
+  "height_m": 0.975,
+  "collision": {
+   "type": "walk_surface_deck_y0.66",
+   "radius_m": 0.525,
+   "height_m": 0.975
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_lantern_post": {
+  "footprint_m": [
+   0.923,
+   0.515
+  ],
+  "height_m": 2.085,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.18,
+   "height_m": 2.085
+  },
+  "anchors": {
+   "lantern": [
+    0.42,
+    1.48,
+    0
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_stilt_hut": {
+  "footprint_m": [
+   3.285,
+   3.54
+  ],
+  "height_m": 4.13,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 1.15,
+   "height_m": 4.13
+  },
+  "anchors": {
+   "door": [
+    -0.55,
+    1.82,
+    -0.78
+   ],
+   "window_light": [
+    0.62,
+    2.15,
+    -0.78
+   ],
+   "deck_y": 1.12
+  },
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_moss_rock": {
+  "footprint_m": [
+   1.792,
+   1.21
+  ],
+  "height_m": 1.02,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.423,
+   "height_m": 1.02
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_stump_shrooms": {
+  "footprint_m": [
+   1.413,
+   1.098
+  ],
+  "height_m": 0.985,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.384,
+   "height_m": 0.985
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_fallen_log": {
+  "footprint_m": [
+   2.747,
+   0.701
+  ],
+  "height_m": 0.953,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.245,
+   "height_m": 0.953
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_heron": {
+  "footprint_m": [
+   0.521,
+   2.316
+  ],
+  "height_m": 1.751,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.182,
+   "height_m": 1.751
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_fog_wisp": {
+  "footprint_m": [
+   2.869,
+   1.283
+  ],
+  "height_m": 0.64,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.449,
+   "height_m": 0.64
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_shrine_stone": {
+  "footprint_m": [
+   1.42,
+   0.965
+  ],
+  "height_m": 2.08,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.338,
+   "height_m": 2.08
+  },
+  "anchors": {
+   "crystal": [
+    0,
+    1.72,
+    -0.1
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ },
+ "swamp_rowboat": {
+  "footprint_m": [
+   2.099,
+   3.65
+  ],
+  "height_m": 0.69,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.735,
+   "height_m": 0.69
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss blades/cattails/lily sparkle; reeds -> crossed cards; fog -> billboard",
+  "y_sort": "base origin y=0 (posts/roots extend below for submerged placement)"
+ }
+}

@@ -1,0 +1,362 @@
+{
+ "market2_ground": {
+  "tris": 12716,
+  "lod_tris": 7020,
+  "dims": [
+   28,
+   0.35,
+   15
+  ],
+  "anchors": {},
+  "source": "new"
+ },
+ "market2_house_a": {
+  "tris": 1464,
+  "lod_tris": 1012,
+  "dims": [
+   5.2,
+   6.848000000000001,
+   4.9
+  ],
+  "anchors": {
+   "anchor_door": [
+    -1.05,
+    1.4,
+    -2.25
+   ],
+   "anchor_chimney_smoke": [
+    1.32,
+    6.548,
+    0.3
+   ]
+  },
+  "source": "new"
+ },
+ "market2_house_b": {
+  "tris": 1096,
+  "lod_tris": 604,
+  "dims": [
+   6.2,
+   6.868,
+   5.7
+  ],
+  "anchors": {
+   "anchor_door": [
+    -1.3,
+    1.4,
+    -2.4
+   ],
+   "anchor_chimney_smoke": [
+    1.62,
+    6.5680000000000005,
+    0.3
+   ]
+  },
+  "source": "new"
+ },
+ "market2_house_c": {
+  "tris": 1440,
+  "lod_tris": 1012,
+  "dims": [
+   4.4,
+   7.0120000000000005,
+   4.9
+  ],
+  "anchors": {
+   "anchor_door": [
+    -0.86,
+    1.4,
+    -2.3
+   ],
+   "anchor_chimney_smoke": [
+    1.08,
+    6.712,
+    0.3
+   ]
+  },
+  "source": "new"
+ },
+ "market2_shopfront": {
+  "tris": 1666,
+  "lod_tris": 1084,
+  "dims": [
+   6.0,
+   7.484,
+   5.9
+  ],
+  "anchors": {
+   "anchor_door": [
+    -1.25,
+    1.4,
+    -2.45
+   ],
+   "anchor_sign": [
+    -2.35,
+    2.3,
+    -2.5
+   ],
+   "anchor_chimney_smoke": [
+    1.56,
+    7.184,
+    0.3
+   ]
+  },
+  "source": "new"
+ },
+ "market2_stall_produce": {
+  "tris": 1930,
+  "lod_tris": 252,
+  "dims": [
+   4.1,
+   3.05,
+   2.0
+  ],
+  "anchors": {
+   "anchor_counter": [
+    0,
+    0.95,
+    0
+   ],
+   "anchor_vendor": [
+    0,
+    0,
+    0.95
+   ]
+  },
+  "source": "new"
+ },
+ "market2_stall_bread": {
+  "tris": 1420,
+  "lod_tris": 252,
+  "dims": [
+   4.1,
+   3.05,
+   2.0
+  ],
+  "anchors": {
+   "anchor_counter": [
+    0,
+    0.95,
+    0
+   ],
+   "anchor_vendor": [
+    0,
+    0,
+    0.95
+   ]
+  },
+  "source": "new"
+ },
+ "market2_stall_cloth": {
+  "tris": 810,
+  "lod_tris": 252,
+  "dims": [
+   4.1,
+   3.05,
+   2.0
+  ],
+  "anchors": {
+   "anchor_counter": [
+    0,
+    0.95,
+    0
+   ],
+   "anchor_vendor": [
+    0,
+    0,
+    0.95
+   ]
+  },
+  "source": "new"
+ },
+ "market2_stall_pottery": {
+  "tris": 1410,
+  "lod_tris": 252,
+  "dims": [
+   4.1,
+   3.05,
+   2.0
+  ],
+  "anchors": {
+   "anchor_counter": [
+    0,
+    0.95,
+    0
+   ],
+   "anchor_vendor": [
+    0,
+    0,
+    0.95
+   ]
+  },
+  "source": "new"
+ },
+ "market2_notice_board": {
+  "tris": 508,
+  "lod_tris": 56,
+  "dims": [
+   3.2,
+   2.9,
+   1.2
+  ],
+  "anchors": {
+   "anchor_notice": [
+    0,
+    1.5,
+    -0.3
+   ],
+   "anchor_lantern": [
+    1.12,
+    1.75,
+    -0.25
+   ]
+  },
+  "source": "new"
+ },
+ "market2_well": {
+  "tris": 606,
+  "lod_tris": 132,
+  "dims": [
+   3.0,
+   3.2,
+   2.2
+  ],
+  "anchors": {
+   "anchor_bucket": [
+    0,
+    1.38,
+    0
+   ],
+   "anchor_water": [
+    0,
+    0.82,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "market2_lamp": {
+  "tris": 222,
+  "lod_tris": 198,
+  "dims": [
+   0.95,
+   3.8,
+   0.7
+  ],
+  "anchors": {
+   "anchor_lantern": [
+    0,
+    2.96,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "market2_crates_barrels": {
+  "tris": 682,
+  "lod_tris": 468,
+  "dims": [
+   3.0,
+   1.85,
+   1.5
+  ],
+  "anchors": {},
+  "source": "new"
+ },
+ "market2_bench": {
+  "tris": 162,
+  "lod_tris": 108,
+  "dims": [
+   2.1,
+   1.15,
+   0.85
+  ],
+  "anchors": {
+   "anchor_sit": [
+    0,
+    0.55,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "market2_cart": {
+  "tris": 688,
+  "lod_tris": 228,
+  "dims": [
+   4.1,
+   1.95,
+   1.9
+  ],
+  "anchors": {
+   "anchor_cart_bed": [
+    0,
+    1.0,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "market2_bunting": {
+  "tris": 174,
+  "lod_tris": 164,
+  "dims": [
+   5.6,
+   3.35,
+   0.7
+  ],
+  "anchors": {
+   "anchor_string_mid": [
+    0,
+    2.5,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "market2_tree": {
+  "tris": 658,
+  "lod_tris": 244,
+  "dims": [
+   3.6,
+   4.8,
+   3.2
+  ],
+  "anchors": {
+   "anchor_canopy": [
+    0,
+    3.4,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "market2_fence": {
+  "tris": 538,
+  "lod_tris": 220,
+  "dims": [
+   6.0,
+   1.3,
+   0.8
+  ],
+  "anchors": {},
+  "source": "new"
+ },
+ "market2_signpost": {
+  "tris": 212,
+  "lod_tris": 132,
+  "dims": [
+   2.3,
+   3.2,
+   1.1
+  ],
+  "anchors": {
+   "anchor_lantern": [
+    0.32,
+    1.87,
+    0
+   ]
+  },
+  "source": "new"
+ }
+}

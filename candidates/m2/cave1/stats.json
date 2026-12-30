@@ -1,0 +1,262 @@
+[
+ {
+  "name": "cave_mouth_a",
+  "tris": 1488,
+  "size_m": [
+   6.76,
+   4.104,
+   2.019
+  ],
+  "min_y": -0.0323,
+  "max_y": 4.072,
+  "file": "cave_mouth_a.glb",
+  "bytes": 197552
+ },
+ {
+  "name": "cave_stalactite_a",
+  "tris": 296,
+  "size_m": [
+   1.9,
+   2.08,
+   1.5
+  ],
+  "min_y": -0.04,
+  "max_y": 2.04,
+  "file": "cave_stalactite_a.glb",
+  "bytes": 40184
+ },
+ {
+  "name": "cave_stalagmite_a",
+  "tris": 256,
+  "size_m": [
+   1.921,
+   1.92,
+   1.44
+  ],
+  "min_y": -0.12,
+  "max_y": 1.8,
+  "file": "cave_stalagmite_a.glb",
+  "bytes": 34928
+ },
+ {
+  "name": "cave_column_a",
+  "tris": 189,
+  "size_m": [
+   1.661,
+   3.22,
+   1.253
+  ],
+  "min_y": -0.12,
+  "max_y": 3.1,
+  "file": "cave_column_a.glb",
+  "bytes": 26076
+ },
+ {
+  "name": "cave_crystal_teal_a",
+  "tris": 96,
+  "size_m": [
+   1.845,
+   1.246,
+   1.029
+  ],
+  "min_y": -0.048,
+  "max_y": 1.198,
+  "file": "cave_crystal_teal_a.glb",
+  "bytes": 13796
+ },
+ {
+  "name": "cave_crystal_purple_b",
+  "tris": 96,
+  "size_m": [
+   1.835,
+   1.09,
+   1.308
+  ],
+  "min_y": -0.042,
+  "max_y": 1.048,
+  "file": "cave_crystal_purple_b.glb",
+  "bytes": 13800
+ },
+ {
+  "name": "cave_crystal_amber_c",
+  "tris": 96,
+  "size_m": [
+   1.723,
+   0.987,
+   1.286
+  ],
+  "min_y": -0.038,
+  "max_y": 0.949,
+  "file": "cave_crystal_amber_c.glb",
+  "bytes": 13800
+ },
+ {
+  "name": "cave_pool_a",
+  "tris": 330,
+  "size_m": [
+   3.319,
+   0.675,
+   2.622
+  ],
+  "min_y": -0.0558,
+  "max_y": 0.619,
+  "file": "cave_pool_a.glb",
+  "bytes": 44688
+ },
+ {
+  "name": "cave_pool_b",
+  "tris": 330,
+  "size_m": [
+   2.466,
+   0.682,
+   2.079
+  ],
+  "min_y": -0.0627,
+  "max_y": 0.619,
+  "file": "cave_pool_b.glb",
+  "bytes": 44688
+ },
+ {
+  "name": "cave_torch_stand_a",
+  "tris": 144,
+  "size_m": [
+   1.013,
+   2.375,
+   0.908
+  ],
+  "min_y": -0.0211,
+  "max_y": 2.354,
+  "file": "cave_torch_stand_a.glb",
+  "bytes": 20148
+ },
+ {
+  "name": "cave_brazier_a",
+  "tris": 176,
+  "size_m": [
+   1.487,
+   1.623,
+   1.008
+  ],
+  "min_y": -0.0357,
+  "max_y": 1.587,
+  "file": "cave_brazier_a.glb",
+  "bytes": 24364
+ },
+ {
+  "name": "cave_rockwall_vein_a",
+  "tris": 840,
+  "size_m": [
+   3.36,
+   3.946,
+   1.664
+  ],
+  "min_y": -0.031,
+  "max_y": 3.915,
+  "file": "cave_rockwall_vein_a.glb",
+  "bytes": 112036
+ },
+ {
+  "name": "cave_rockwall_b",
+  "tris": 736,
+  "size_m": [
+   3.36,
+   3.792,
+   1.488
+  ],
+  "min_y": -0.0318,
+  "max_y": 3.76,
+  "file": "cave_rockwall_b.glb",
+  "bytes": 98292
+ },
+ {
+  "name": "cave_arch_a",
+  "tris": 376,
+  "size_m": [
+   3.746,
+   3.443,
+   1.403
+  ],
+  "min_y": -0.054,
+  "max_y": 3.389,
+  "file": "cave_arch_a.glb",
+  "bytes": 50764
+ },
+ {
+  "name": "cave_mushroom_a",
+  "tris": 242,
+  "size_m": [
+   1.4,
+   0.86,
+   1.1
+  ],
+  "min_y": -0.1,
+  "max_y": 0.76,
+  "file": "cave_mushroom_a.glb",
+  "bytes": 33072
+ },
+ {
+  "name": "cave_bones_a",
+  "tris": 144,
+  "size_m": [
+   1.6,
+   0.68,
+   1.29
+  ],
+  "min_y": -0.12,
+  "max_y": 0.56,
+  "file": "cave_bones_a.glb",
+  "bytes": 20132
+ },
+ {
+  "name": "cave_altar_a",
+  "tris": 232,
+  "size_m": [
+   2.309,
+   2.068,
+   1.6
+  ],
+  "min_y": -0.2,
+  "max_y": 1.868,
+  "file": "cave_altar_a.glb",
+  "bytes": 31748
+ },
+ {
+  "name": "cave_gravel_a",
+  "tris": 112,
+  "size_m": [
+   2.402,
+   0.173,
+   2.326
+  ],
+  "min_y": -0.045,
+  "max_y": 0.128,
+  "file": "cave_gravel_a.glb",
+  "bytes": 15912
+ },
+ {
+  "name": "cave_bridge_a",
+  "tris": 360,
+  "size_m": [
+   1.698,
+   1.332,
+   4.2
+  ],
+  "min_y": 0.12,
+  "max_y": 1.452,
+  "file": "cave_bridge_a.glb",
+  "bytes": 48656
+ },
+ {
+  "name": "cave_column_b",
+  "tris": 189,
+  "size_m": [
+   1.636,
+   3.22,
+   1.344
+  ],
+  "min_y": -0.12,
+  "max_y": 3.1,
+  "file": "cave_column_b.glb",
+  "bytes": 26076
+ }
+]

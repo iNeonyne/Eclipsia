@@ -1,0 +1,73 @@
+{
+ "placements": [
+  {
+   "asset": "yard_ground",
+   "x": 0,
+   "z": 0.7,
+   "proof_scale": 43
+  },
+  {
+   "asset": "stable_shell",
+   "x": -1.15,
+   "z": 2.3,
+   "proof_scale": 43
+  },
+  {
+   "asset": "stalls",
+   "x": -1.15,
+   "z": 1.7,
+   "proof_scale": 43
+  },
+  {
+   "asset": "tack_rack",
+   "x": 2.9,
+   "z": 1.9,
+   "proof_scale": 43
+  },
+  {
+   "asset": "hay_bales",
+   "x": -3.9,
+   "z": 0.6,
+   "proof_scale": 43
+  },
+  {
+   "asset": "barrels_crates",
+   "x": 3.7,
+   "z": 0.5,
+   "proof_scale": 43
+  },
+  {
+   "asset": "horse",
+   "x": 1.05,
+   "z": -0.25,
+   "proof_scale": 43
+  },
+  {
+   "asset": "trough",
+   "x": -1.35,
+   "z": -1.0,
+   "proof_scale": 43
+  },
+  {
+   "asset": "cart",
+   "x": 2.95,
+   "z": -1.25,
+   "proof_scale": 43
+  },
+  {
+   "asset": "lantern_stand",
+   "x": -3.35,
+   "z": -1.1,
+   "proof_scale": 43
+  },
+  {
+   "asset": "fence_gate",
+   "x": 0,
+   "z": -2.35,
+   "proof_scale": 43
+  }
+ ],
+ "context": "Briarford stable yard; backdrop houses/trees built in-script, yard assets are pack GLBs",
+ "units": "metres +Y base y=0 facing -Z",
+ "candidate_only": true
+}

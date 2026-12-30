@@ -1,0 +1,495 @@
+[
+ {
+  "name": "arena_oak_a",
+  "tris": 452,
+  "lod1_tris": 240,
+  "col_tris": 24,
+  "size_m": [
+   4.172,
+   5.22,
+   2.562
+  ],
+  "min_y": -0.02,
+  "files": [
+   "arena_oak_a.glb",
+   "arena_oak_a_LOD1.glb",
+   "COL_arena_oak_a.glb"
+  ]
+ },
+ {
+  "name": "arena_pine_b",
+  "tris": 117,
+  "lod1_tris": 75,
+  "col_tris": 24,
+  "size_m": [
+   2.3,
+   4.8,
+   2.3
+  ],
+  "min_y": 0.0,
+  "files": [
+   "arena_pine_b.glb",
+   "arena_pine_b_LOD1.glb",
+   "COL_arena_pine_b.glb"
+  ]
+ },
+ {
+  "name": "arena_round_d",
+  "tris": 260,
+  "lod1_tris": 168,
+  "col_tris": 24,
+  "size_m": [
+   2.95,
+   3.82,
+   2.182
+  ],
+  "min_y": -0.02,
+  "files": [
+   "arena_round_d.glb",
+   "arena_round_d_LOD1.glb",
+   "COL_arena_round_d.glb"
+  ]
+ },
+ {
+  "name": "arena_bush_a",
+  "tris": 168,
+  "lod1_tris": 108,
+  "col_tris": 12,
+  "size_m": [
+   1.713,
+   1.19,
+   1.123
+  ],
+  "min_y": 0.05,
+  "files": [
+   "arena_bush_a.glb",
+   "arena_bush_a_LOD1.glb",
+   "COL_arena_bush_a.glb"
+  ]
+ },
+ {
+  "name": "arena_fern_clump",
+  "tris": 78,
+  "lod1_tris": 42,
+  "col_tris": 12,
+  "size_m": [
+   1.199,
+   0.898,
+   1.345
+  ],
+  "min_y": 0.0,
+  "files": [
+   "arena_fern_clump.glb",
+   "arena_fern_clump_LOD1.glb",
+   "COL_arena_fern_clump.glb"
+  ]
+ },
+ {
+  "name": "arena_grass_tuft",
+  "tris": 120,
+  "lod1_tris": 54,
+  "col_tris": 12,
+  "size_m": [
+   1.092,
+   0.718,
+   0.863
+  ],
+  "min_y": 0.0,
+  "files": [
+   "arena_grass_tuft.glb",
+   "arena_grass_tuft_LOD1.glb",
+   "COL_arena_grass_tuft.glb"
+  ]
+ },
+ {
+  "name": "arena_flower_patch",
+  "tris": 280,
+  "lod1_tris": 140,
+  "col_tris": 12,
+  "size_m": [
+   1.23,
+   0.627,
+   0.931
+  ],
+  "min_y": -0.02,
+  "files": [
+   "arena_flower_patch.glb",
+   "arena_flower_patch_LOD1.glb",
+   "COL_arena_flower_patch.glb"
+  ]
+ },
+ {
+  "name": "arena_rock_a",
+  "tris": 134,
+  "lod1_tris": 36,
+  "col_tris": 12,
+  "size_m": [
+   1.582,
+   1.06,
+   1.135
+  ],
+  "min_y": -0.08,
+  "files": [
+   "arena_rock_a.glb",
+   "arena_rock_a_LOD1.glb",
+   "COL_arena_rock_a.glb"
+  ]
+ },
+ {
+  "name": "arena_rock_tall_b",
+  "tris": 88,
+  "lod1_tris": 48,
+  "col_tris": 12,
+  "size_m": [
+   1.259,
+   1.9,
+   1.062
+  ],
+  "min_y": -0.1,
+  "files": [
+   "arena_rock_tall_b.glb",
+   "arena_rock_tall_b_LOD1.glb",
+   "COL_arena_rock_tall_b.glb"
+  ]
+ },
+ {
+  "name": "arena_fallen_log",
+  "tris": 321,
+  "lod1_tris": 222,
+  "col_tris": 12,
+  "size_m": [
+   2.442,
+   0.73,
+   0.594
+  ],
+  "min_y": -0.01,
+  "files": [
+   "arena_fallen_log.glb",
+   "arena_fallen_log_LOD1.glb",
+   "COL_arena_fallen_log.glb"
+  ]
+ },
+ {
+  "name": "arena_shrine",
+  "tris": 292,
+  "lod1_tris": 224,
+  "col_tris": 12,
+  "size_m": [
+   1.851,
+   2.22,
+   1.169
+  ],
+  "min_y": 0.0,
+  "files": [
+   "arena_shrine.glb",
+   "arena_shrine_LOD1.glb",
+   "COL_arena_shrine.glb"
+  ]
+ },
+ {
+  "name": "arena_lantern_post",
+  "tris": 75,
+  "lod1_tris": 75,
+  "col_tris": 12,
+  "size_m": [
+   0.502,
+   2.09,
+   0.442
+  ],
+  "min_y": -0.01,
+  "files": [
+   "arena_lantern_post.glb",
+   "arena_lantern_post_LOD1.glb",
+   "COL_arena_lantern_post.glb"
+  ]
+ },
+ {
+  "name": "arena_fence_segment",
+  "tris": 120,
+  "lod1_tris": 120,
+  "col_tris": 12,
+  "size_m": [
+   2.0,
+   1.14,
+   0.2
+  ],
+  "min_y": 0.0,
+  "files": [
+   "arena_fence_segment.glb",
+   "arena_fence_segment_LOD1.glb",
+   "COL_arena_fence_segment.glb"
+  ]
+ },
+ {
+  "name": "arena_telegraph_ring",
+  "tris": 120,
+  "lod1_tris": 80,
+  "col_tris": 12,
+  "size_m": [
+   3.4,
+   0.1,
+   3.4
+  ],
+  "min_y": 0.02,
+  "files": [
+   "arena_telegraph_ring.glb",
+   "arena_telegraph_ring_LOD1.glb",
+   "COL_arena_telegraph_ring.glb"
+  ]
+ },
+ {
+  "name": "arena_telegraph_ring_violet",
+  "tris": 96,
+  "lod1_tris": 64,
+  "col_tris": 12,
+  "size_m": [
+   2.3,
+   0.0,
+   2.3
+  ],
+  "min_y": 0.03,
+  "files": [
+   "arena_telegraph_ring_violet.glb",
+   "arena_telegraph_ring_violet_LOD1.glb",
+   "COL_arena_telegraph_ring_violet.glb"
+  ]
+ },
+ {
+  "name": "arena_telegraph_cone",
+  "tris": 16,
+  "lod1_tris": 10,
+  "col_tris": 12,
+  "size_m": [
+   2.493,
+   0.0,
+   2.6
+  ],
+  "min_y": 0.03,
+  "files": [
+   "arena_telegraph_cone.glb",
+   "arena_telegraph_cone_LOD1.glb",
+   "COL_arena_telegraph_cone.glb"
+  ]
+ },
+ {
+  "name": "arena_telegraph_lane",
+  "tris": 14,
+  "lod1_tris": 8,
+  "col_tris": 12,
+  "size_m": [
+   1.1,
+   0.0,
+   3.72
+  ],
+  "min_y": 0.03,
+  "files": [
+   "arena_telegraph_lane.glb",
+   "arena_telegraph_lane_LOD1.glb",
+   "COL_arena_telegraph_lane.glb"
+  ]
+ },
+ {
+  "name": "arena_crystal_cluster",
+  "tris": 182,
+  "lod1_tris": 130,
+  "col_tris": 12,
+  "size_m": [
+   1.481,
+   1.8,
+   1.231
+  ],
+  "min_y": -0.06,
+  "files": [
+   "arena_crystal_cluster.glb",
+   "arena_crystal_cluster_LOD1.glb",
+   "COL_arena_crystal_cluster.glb"
+  ]
+ },
+ {
+  "name": "arena_crystal_shard",
+  "tris": 50,
+  "lod1_tris": 50,
+  "col_tris": 12,
+  "size_m": [
+   0.596,
+   1.4,
+   0.639
+  ],
+  "min_y": -0.03,
+  "files": [
+   "arena_crystal_shard.glb",
+   "arena_crystal_shard_LOD1.glb",
+   "COL_arena_crystal_shard.glb"
+  ]
+ },
+ {
+  "name": "arena_cover_rock",
+  "tris": 158,
+  "lod1_tris": 78,
+  "col_tris": 12,
+  "size_m": [
+   2.533,
+   1.48,
+   1.364
+  ],
+  "min_y": -0.1,
+  "files": [
+   "arena_cover_rock.glb",
+   "arena_cover_rock_LOD1.glb",
+   "COL_arena_cover_rock.glb"
+  ]
+ },
+ {
+  "name": "arena_broken_pillar",
+  "tris": 120,
+  "lod1_tris": 90,
+  "col_tris": 12,
+  "size_m": [
+   1.689,
+   2.06,
+   1.267
+  ],
+  "min_y": -0.02,
+  "files": [
+   "arena_broken_pillar.glb",
+   "arena_broken_pillar_LOD1.glb",
+   "COL_arena_broken_pillar.glb"
+  ]
+ },
+ {
+  "name": "arena_banner_post",
+  "tris": 99,
+  "lod1_tris": 83,
+  "col_tris": 12,
+  "size_m": [
+   1.0,
+   2.51,
+   0.576
+  ],
+  "min_y": -0.01,
+  "files": [
+   "arena_banner_post.glb",
+   "arena_banner_post_LOD1.glb",
+   "COL_arena_banner_post.glb"
+  ]
+ },
+ {
+  "name": "arena_brazier",
+  "tris": 113,
+  "lod1_tris": 97,
+  "col_tris": 12,
+  "size_m": [
+   0.84,
+   1.59,
+   0.84
+  ],
+  "min_y": -0.01,
+  "files": [
+   "arena_brazier.glb",
+   "arena_brazier_LOD1.glb",
+   "COL_arena_brazier.glb"
+  ]
+ },
+ {
+  "name": "arena_crate_stack",
+  "tris": 60,
+  "lod1_tris": 48,
+  "col_tris": 12,
+  "size_m": [
+   1.446,
+   1.28,
+   0.829
+  ],
+  "min_y": 0.0,
+  "files": [
+   "arena_crate_stack.glb",
+   "arena_crate_stack_LOD1.glb",
+   "COL_arena_crate_stack.glb"
+  ]
+ },
+ {
+  "name": "arena_barrel",
+  "tris": 161,
+  "lod1_tris": 155,
+  "col_tris": 12,
+  "size_m": [
+   0.648,
+   0.88,
+   0.64
+  ],
+  "min_y": 0.0,
+  "files": [
+   "arena_barrel.glb",
+   "arena_barrel_LOD1.glb",
+   "COL_arena_barrel.glb"
+  ]
+ },
+ {
+  "name": "arena_elyra_silhouette",
+  "tris": 538,
+  "lod1_tris": 530,
+  "col_tris": 12,
+  "size_m": [
+   1.042,
+   2.329,
+   0.799
+  ],
+  "min_y": 0.0,
+  "files": [
+   "arena_elyra_silhouette.glb",
+   "arena_elyra_silhouette_LOD1.glb",
+   "COL_arena_elyra_silhouette.glb"
+  ]
+ },
+ {
+  "name": "arena_mob_wolf",
+  "tris": 234,
+  "lod1_tris": 210,
+  "col_tris": 12,
+  "size_m": [
+   0.559,
+   1.14,
+   1.713
+  ],
+  "min_y": 0.0,
+  "files": [
+   "arena_mob_wolf.glb",
+   "arena_mob_wolf_LOD1.glb",
+   "COL_arena_mob_wolf.glb"
+  ]
+ },
+ {
+  "name": "arena_mob_slime",
+  "tris": 100,
+  "lod1_tris": 80,
+  "col_tris": 12,
+  "size_m": [
+   0.902,
+   1.06,
+   0.875
+  ],
+  "min_y": -0.04,
+  "files": [
+   "arena_mob_slime.glb",
+   "arena_mob_slime_LOD1.glb",
+   "COL_arena_mob_slime.glb"
+  ]
+ },
+ {
+  "name": "arena_mob_cultist",
+  "tris": 189,
+  "lod1_tris": 189,
+  "col_tris": 12,
+  "size_m": [
+   0.884,
+   2.06,
+   0.84
+  ],
+  "min_y": 0.0,
+  "files": [
+   "arena_mob_cultist.glb",
+   "arena_mob_cultist_LOD1.glb",
+   "COL_arena_mob_cultist.glb"
+  ]
+ }
+]

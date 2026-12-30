@@ -1,0 +1,604 @@
+[
+ {
+  "mesh": "swamp_boardwalk_straight",
+  "x": 0.848,
+  "z": 3.6,
+  "scale": 1.0,
+  "rot": 0.028
+ },
+ {
+  "mesh": "swamp_boardwalk_straight",
+  "x": 0.234,
+  "z": 1.15,
+  "scale": 1.0,
+  "rot": 0.404
+ },
+ {
+  "mesh": "swamp_boardwalk_straight",
+  "x": -0.897,
+  "z": -1.3,
+  "scale": 1.0,
+  "rot": 0.391
+ },
+ {
+  "mesh": "swamp_boardwalk_corner",
+  "x": -1.409,
+  "z": -3.1,
+  "scale": 1.0,
+  "rot": 0.35
+ },
+ {
+  "mesh": "swamp_boardwalk_ramp",
+  "x": 0.612,
+  "z": 5.3,
+  "scale": 1.0,
+  "rot": 2.854
+ },
+ {
+  "mesh": "swamp_stilt_hut",
+  "x": -5.0,
+  "z": -3.1,
+  "scale": 1.08,
+  "rot": -0.55
+ },
+ {
+  "mesh": "swamp_shrine_stone",
+  "x": 2.9,
+  "z": -3.3,
+  "scale": 1.35,
+  "rot": -0.2
+ },
+ {
+  "mesh": "swamp_rowboat",
+  "x": 3.6,
+  "z": -0.6,
+  "scale": 1.0,
+  "rot": 0.7
+ },
+ {
+  "mesh": "swamp_heron",
+  "x": 2.55,
+  "z": 0.75,
+  "scale": 1.0,
+  "rot": -0.5
+ },
+ {
+  "mesh": "swamp_lantern_post",
+  "x": -0.329,
+  "z": 2.6,
+  "scale": 1.0,
+  "rot": 3.14
+ },
+ {
+  "mesh": "swamp_lantern_post",
+  "x": 1.573,
+  "z": 1.9,
+  "scale": 1.0,
+  "rot": 0
+ },
+ {
+  "mesh": "swamp_lantern_post",
+  "x": -1.158,
+  "z": 0.4,
+  "scale": 1.0,
+  "rot": 3.14
+ },
+ {
+  "mesh": "swamp_lantern_post",
+  "x": 0.605,
+  "z": -0.3,
+  "scale": 1.0,
+  "rot": 0
+ },
+ {
+  "mesh": "swamp_lantern_post",
+  "x": -2.173,
+  "z": -1.9,
+  "scale": 1.0,
+  "rot": 3.14
+ },
+ {
+  "mesh": "swamp_lantern_post",
+  "x": -0.248,
+  "z": -2.5,
+  "scale": 1.0,
+  "rot": 0
+ },
+ {
+  "mesh": "swamp_dead_tree_a",
+  "x": -7.6,
+  "z": -3.4,
+  "scale": 1.15,
+  "rot": 0.4
+ },
+ {
+  "mesh": "swamp_mangrove_c",
+  "x": -5.9,
+  "z": -3.9,
+  "scale": 1.05,
+  "rot": 1.2
+ },
+ {
+  "mesh": "swamp_willow_d",
+  "x": -2.6,
+  "z": -4.0,
+  "scale": 1.05,
+  "rot": 2.0
+ },
+ {
+  "mesh": "swamp_dead_tree_b",
+  "x": -0.6,
+  "z": -3.8,
+  "scale": 1.1,
+  "rot": 0.8
+ },
+ {
+  "mesh": "swamp_mangrove_c",
+  "x": 1.4,
+  "z": -4.1,
+  "scale": 1.0,
+  "rot": 2.4
+ },
+ {
+  "mesh": "swamp_dead_tree_a",
+  "x": 4.9,
+  "z": -3.7,
+  "scale": 1.1,
+  "rot": 2.1
+ },
+ {
+  "mesh": "swamp_willow_d",
+  "x": 7.0,
+  "z": -3.5,
+  "scale": 1.0,
+  "rot": 0.6
+ },
+ {
+  "mesh": "swamp_dead_tree_b",
+  "x": 8.6,
+  "z": -2.8,
+  "scale": 1.05,
+  "rot": 1.6
+ },
+ {
+  "mesh": "swamp_mangrove_c",
+  "x": -8.5,
+  "z": -1.5,
+  "scale": 1.0,
+  "rot": 0.9
+ },
+ {
+  "mesh": "swamp_dead_tree_b",
+  "x": -7.4,
+  "z": 0.2,
+  "scale": 1.0,
+  "rot": 2.5
+ },
+ {
+  "mesh": "swamp_willow_d",
+  "x": 8.4,
+  "z": -0.9,
+  "scale": 0.95,
+  "rot": 1.9
+ },
+ {
+  "mesh": "swamp_dead_tree_a",
+  "x": 8.0,
+  "z": 1.1,
+  "scale": 0.95,
+  "rot": 0.3
+ },
+ {
+  "mesh": "swamp_dead_tree_b",
+  "x": -6.4,
+  "z": -5.6,
+  "scale": 1.0,
+  "rot": 0.5
+ },
+ {
+  "mesh": "swamp_mangrove_c",
+  "x": -3.4,
+  "z": -5.8,
+  "scale": 0.95,
+  "rot": 1.7
+ },
+ {
+  "mesh": "swamp_dead_tree_a",
+  "x": 0.2,
+  "z": -5.9,
+  "scale": 1.0,
+  "rot": 2.8
+ },
+ {
+  "mesh": "swamp_willow_d",
+  "x": 3.8,
+  "z": -5.7,
+  "scale": 0.95,
+  "rot": 1.1
+ },
+ {
+  "mesh": "swamp_dead_tree_b",
+  "x": 6.8,
+  "z": -5.5,
+  "scale": 1.0,
+  "rot": 2.2
+ },
+ {
+  "mesh": "swamp_reeds_a",
+  "x": -0.703,
+  "z": 3.9,
+  "scale": 1.0,
+  "rot": 5.07
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": -1.853,
+  "z": 4.35,
+  "scale": 1.1,
+  "rot": 3.9
+ },
+ {
+  "mesh": "swamp_reeds_b",
+  "x": 2.371,
+  "z": 3.2,
+  "scale": 1.0,
+  "rot": 4.16
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": 3.521,
+  "z": 3.65,
+  "scale": 1.1,
+  "rot": 3.2
+ },
+ {
+  "mesh": "swamp_reeds_a",
+  "x": -0.932,
+  "z": 2.2,
+  "scale": 1.0,
+  "rot": 2.86
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": -2.082,
+  "z": 2.65,
+  "scale": 1.1,
+  "rot": 2.2
+ },
+ {
+  "mesh": "swamp_reeds_b",
+  "x": 1.928,
+  "z": 1.5,
+  "scale": 1.0,
+  "rot": 1.95
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": 3.078,
+  "z": 1.95,
+  "scale": 1.1,
+  "rot": 1.5
+ },
+ {
+  "mesh": "swamp_reeds_a",
+  "x": -1.517,
+  "z": 0.7,
+  "scale": 1.0,
+  "rot": 0.91
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": -2.667,
+  "z": 1.15,
+  "scale": 1.1,
+  "rot": 0.7
+ },
+ {
+  "mesh": "swamp_reeds_b",
+  "x": 1.25,
+  "z": 0,
+  "scale": 1.0,
+  "rot": 0.0
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": 2.4,
+  "z": 0.45,
+  "scale": 1.1,
+  "rot": 0
+ },
+ {
+  "mesh": "swamp_reeds_a",
+  "x": -2.274,
+  "z": -0.9,
+  "scale": 1.0,
+  "rot": 1.17
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": -3.424,
+  "z": -0.45,
+  "scale": 1.1,
+  "rot": -0.9
+ },
+ {
+  "mesh": "swamp_reeds_b",
+  "x": 0.534,
+  "z": -1.6,
+  "scale": 1.0,
+  "rot": 2.08
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": 1.684,
+  "z": -1.15,
+  "scale": 1.1,
+  "rot": -1.6
+ },
+ {
+  "mesh": "swamp_reeds_a",
+  "x": -2.871,
+  "z": -2.6,
+  "scale": 1.0,
+  "rot": 3.38
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": -4.021,
+  "z": -2.15,
+  "scale": 1.1,
+  "rot": -2.6
+ },
+ {
+  "mesh": "swamp_reeds_b",
+  "x": 0.12,
+  "z": -3.3,
+  "scale": 1.0,
+  "rot": 4.29
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": 1.27,
+  "z": -2.85,
+  "scale": 1.1,
+  "rot": -3.3
+ },
+ {
+  "mesh": "swamp_reeds_a",
+  "x": -4.4,
+  "z": 0.9,
+  "scale": 1.2,
+  "rot": 0.7
+ },
+ {
+  "mesh": "swamp_reeds_b",
+  "x": -5.6,
+  "z": -0.6,
+  "scale": 1.15,
+  "rot": 1.9
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": -3.6,
+  "z": 2.1,
+  "scale": 1.25,
+  "rot": 0.4
+ },
+ {
+  "mesh": "swamp_water_patch",
+  "x": -4.9,
+  "z": 1.7,
+  "scale": 1.2,
+  "rot": 0.3
+ },
+ {
+  "mesh": "swamp_reeds_a",
+  "x": 5.3,
+  "z": 1.9,
+  "scale": 1.2,
+  "rot": 2.3
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": 4.7,
+  "z": 3.1,
+  "scale": 1.2,
+  "rot": 1.2
+ },
+ {
+  "mesh": "swamp_water_patch",
+  "x": 5.9,
+  "z": 0.4,
+  "scale": 1.15,
+  "rot": 0.9
+ },
+ {
+  "mesh": "swamp_moss_rock",
+  "x": -3.3,
+  "z": -1.2,
+  "scale": 1.1,
+  "rot": 0.8
+ },
+ {
+  "mesh": "swamp_moss_rock",
+  "x": 4.6,
+  "z": -2.1,
+  "scale": 1.0,
+  "rot": 2.0
+ },
+ {
+  "mesh": "swamp_stump_shrooms",
+  "x": -2.5,
+  "z": 0.4,
+  "scale": 1.1,
+  "rot": 0.5
+ },
+ {
+  "mesh": "swamp_fallen_log",
+  "x": -4.2,
+  "z": 3.3,
+  "scale": 1.0,
+  "rot": 0.45
+ },
+ {
+  "mesh": "swamp_fallen_log",
+  "x": 6.1,
+  "z": 2.9,
+  "scale": 0.95,
+  "rot": -0.5
+ },
+ {
+  "mesh": "swamp_stump_shrooms",
+  "x": 5.6,
+  "z": -1.3,
+  "scale": 1.0,
+  "rot": 1.8
+ },
+ {
+  "mesh": "swamp_heron",
+  "x": -5.9,
+  "z": 2.3,
+  "scale": 0.9,
+  "rot": 0.9
+ },
+ {
+  "mesh": "env_bush_berry_b",
+  "x": -6.6,
+  "z": -2.2,
+  "scale": 1.15,
+  "rot": 1.1
+ },
+ {
+  "mesh": "env_bush_a",
+  "x": 6.7,
+  "z": -2.4,
+  "scale": 1.15,
+  "rot": 0.4
+ },
+ {
+  "mesh": "env_fern_clump",
+  "x": -2.1,
+  "z": -2.8,
+  "scale": 1.25,
+  "rot": 0.7
+ },
+ {
+  "mesh": "env_fern_clump",
+  "x": 1.9,
+  "z": -2.6,
+  "scale": 1.25,
+  "rot": 2.0
+ },
+ {
+  "mesh": "env_mushroom_cluster",
+  "x": -3.9,
+  "z": -1.9,
+  "scale": 1.2,
+  "rot": 0
+ },
+ {
+  "mesh": "env_grass_dense_c",
+  "x": -6.1,
+  "z": 0.9,
+  "scale": 1.4,
+  "rot": 0.6
+ },
+ {
+  "mesh": "env_grass_tall_b",
+  "x": 6.4,
+  "z": 0.8,
+  "scale": 1.4,
+  "rot": 0.2
+ },
+ {
+  "mesh": "env_flower_cream_a",
+  "x": -2.9,
+  "z": 1.6,
+  "scale": 1.35,
+  "rot": 0.9
+ },
+ {
+  "mesh": "env_flower_lilac_d",
+  "x": 3.2,
+  "z": 2.2,
+  "scale": 1.35,
+  "rot": 1.7
+ },
+ {
+  "mesh": "swamp_reeds_b",
+  "x": -7.2,
+  "z": 2.6,
+  "scale": 1.15,
+  "rot": 0.3
+ },
+ {
+  "mesh": "swamp_reeds_a",
+  "x": 7.4,
+  "z": 3.4,
+  "scale": 1.15,
+  "rot": 1.4
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": -6.8,
+  "z": 3.8,
+  "scale": 1.15,
+  "rot": 0.8
+ },
+ {
+  "mesh": "swamp_lily_patch",
+  "x": 0.9,
+  "z": 4.3,
+  "scale": 1.1,
+  "rot": 0.2
+ },
+ {
+  "mesh": "swamp_reeds_b",
+  "x": -1.9,
+  "z": 4.5,
+  "scale": 1.1,
+  "rot": 2.1
+ },
+ {
+  "mesh": "swamp_fog_wisp",
+  "x": -4.5,
+  "z": -0.2,
+  "scale": 1.6,
+  "rot": 0.3
+ },
+ {
+  "mesh": "swamp_fog_wisp",
+  "x": 3.9,
+  "z": -1.6,
+  "scale": 1.8,
+  "rot": 0.9
+ },
+ {
+  "mesh": "swamp_fog_wisp",
+  "x": -1.5,
+  "z": -3.0,
+  "scale": 1.7,
+  "rot": 0.1
+ },
+ {
+  "mesh": "swamp_fog_wisp",
+  "x": 5.8,
+  "z": 1.2,
+  "scale": 1.5,
+  "rot": 1.6
+ },
+ {
+  "mesh": "swamp_fog_wisp",
+  "x": -6.2,
+  "z": 1.6,
+  "scale": 1.5,
+  "rot": 0.6
+ },
+ {
+  "mesh": "swamp_fog_wisp",
+  "x": 1.2,
+  "z": 2.9,
+  "scale": 1.4,
+  "rot": 0.4
+ }
+]

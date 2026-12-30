@@ -1,0 +1,278 @@
+[
+ {
+  "name": "farm_barn",
+  "tris": 1396,
+  "size_m": [
+   7.46,
+   5.88,
+   5.445
+  ],
+  "min_y": 0.0,
+  "file": "farm_barn.glb",
+  "bytes": 185372
+ },
+ {
+  "name": "farm_silo",
+  "tris": 308,
+  "size_m": [
+   1.94,
+   6.07,
+   1.97
+  ],
+  "min_y": 0.0,
+  "file": "farm_silo.glb",
+  "bytes": 41748
+ },
+ {
+  "name": "farm_fence_run",
+  "tris": 196,
+  "size_m": [
+   3.741,
+   1.256,
+   0.186
+  ],
+  "min_y": 0.0,
+  "file": "farm_fence_run.glb",
+  "bytes": 26988
+ },
+ {
+  "name": "farm_fence_gate",
+  "tris": 158,
+  "size_m": [
+   2.926,
+   1.69,
+   0.785
+  ],
+  "min_y": 0.0,
+  "file": "farm_fence_gate.glb",
+  "bytes": 21972
+ },
+ {
+  "name": "farm_wheat_patch",
+  "tris": 1116,
+  "size_m": [
+   2.523,
+   0.961,
+   2.136
+  ],
+  "min_y": 0.0,
+  "file": "farm_wheat_patch.glb",
+  "bytes": 148440
+ },
+ {
+  "name": "farm_veg_rows",
+  "tris": 1350,
+  "size_m": [
+   2.595,
+   0.67,
+   2.236
+  ],
+  "min_y": 0.0,
+  "file": "farm_veg_rows.glb",
+  "bytes": 179324
+ },
+ {
+  "name": "farm_pumpkin_patch",
+  "tris": 878,
+  "size_m": [
+   2.569,
+   0.706,
+   1.939
+  ],
+  "min_y": 0.0,
+  "file": "farm_pumpkin_patch.glb",
+  "bytes": 117028
+ },
+ {
+  "name": "farm_scarecrow",
+  "tris": 388,
+  "size_m": [
+   2.12,
+   2.42,
+   0.799
+  ],
+  "min_y": 0.0,
+  "file": "farm_scarecrow.glb",
+  "bytes": 52336
+ },
+ {
+  "name": "farm_hay_bale",
+  "tris": 448,
+  "size_m": [
+   1.691,
+   1.155,
+   1.269
+  ],
+  "min_y": 0.0,
+  "file": "farm_hay_bale.glb",
+  "bytes": 60256
+ },
+ {
+  "name": "farm_hay_stack",
+  "tris": 148,
+  "size_m": [
+   2.4,
+   2.612,
+   2.399
+  ],
+  "min_y": 0.0,
+  "file": "farm_hay_stack.glb",
+  "bytes": 20648
+ },
+ {
+  "name": "farm_well",
+  "tris": 490,
+  "size_m": [
+   2.213,
+   2.68,
+   1.768
+  ],
+  "min_y": 0.0,
+  "file": "farm_well.glb",
+  "bytes": 65776
+ },
+ {
+  "name": "farm_cart",
+  "tris": 854,
+  "size_m": [
+   2.18,
+   1.921,
+   3.803
+  ],
+  "min_y": 0.0,
+  "file": "farm_cart.glb",
+  "bytes": 113840
+ },
+ {
+  "name": "farm_trough",
+  "tris": 204,
+  "size_m": [
+   1.92,
+   0.74,
+   0.68
+  ],
+  "min_y": 0.0,
+  "file": "farm_trough.glb",
+  "bytes": 28036
+ },
+ {
+  "name": "farm_chicken_coop",
+  "tris": 460,
+  "size_m": [
+   2.421,
+   2.39,
+   2.903
+  ],
+  "min_y": 0.0,
+  "file": "farm_chicken_coop.glb",
+  "bytes": 61832
+ },
+ {
+  "name": "farm_chicken_white",
+  "tris": 200,
+  "size_m": [
+   0.413,
+   0.7,
+   0.758
+  ],
+  "min_y": 0.0,
+  "file": "farm_chicken_white.glb",
+  "bytes": 27524
+ },
+ {
+  "name": "farm_chicken_brown",
+  "tris": 200,
+  "size_m": [
+   0.413,
+   0.7,
+   0.758
+  ],
+  "min_y": 0.0,
+  "file": "farm_chicken_brown.glb",
+  "bytes": 27524
+ },
+ {
+  "name": "farm_cow",
+  "tris": 698,
+  "size_m": [
+   1.16,
+   1.748,
+   2.832
+  ],
+  "min_y": 0.0,
+  "file": "farm_cow.glb",
+  "bytes": 93244
+ },
+ {
+  "name": "farm_pig",
+  "tris": 426,
+  "size_m": [
+   1.911,
+   1.201,
+   1.984
+  ],
+  "min_y": 0.0,
+  "file": "farm_pig.glb",
+  "bytes": 57340
+ },
+ {
+  "name": "farm_orchard_tree",
+  "tris": 444,
+  "size_m": [
+   3.33,
+   3.962,
+   2.082
+  ],
+  "min_y": 0.0,
+  "file": "farm_orchard_tree.glb",
+  "bytes": 59732
+ },
+ {
+  "name": "farm_crates_sacks",
+  "tris": 363,
+  "size_m": [
+   2.394,
+   1.54,
+   1.375
+  ],
+  "min_y": 0.0,
+  "file": "farm_crates_sacks.glb",
+  "bytes": 49044
+ },
+ {
+  "name": "farm_beehive",
+  "tris": 144,
+  "size_m": [
+   1.37,
+   1.85,
+   1.2
+  ],
+  "min_y": 0.0,
+  "file": "farm_beehive.glb",
+  "bytes": 20116
+ },
+ {
+  "name": "farm_soil_patch",
+  "tris": 174,
+  "size_m": [
+   2.118,
+   0.32,
+   2.287
+  ],
+  "min_y": 0.0,
+  "file": "farm_soil_patch.glb",
+  "bytes": 24084
+ },
+ {
+  "name": "farm_grass_patch",
+  "tris": 213,
+  "size_m": [
+   2.549,
+   0.548,
+   1.685
+  ],
+  "min_y": 0.0,
+  "file": "farm_grass_patch.glb",
+  "bytes": 29232
+ }
+]

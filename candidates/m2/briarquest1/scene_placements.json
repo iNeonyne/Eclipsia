@@ -1,0 +1,49 @@
+{
+ "placements": [
+  {
+   "asset": "plaza_ground",
+   "x": 0,
+   "z": 0.6,
+   "proof_scale": 68
+  },
+  {
+   "asset": "quest_board",
+   "x": -2.1,
+   "z": 1.15,
+   "proof_scale": 68
+  },
+  {
+   "asset": "shrine_crystal",
+   "x": 2.1,
+   "z": 1.35,
+   "proof_scale": 68
+  },
+  {
+   "asset": "elder_dialogue_point",
+   "x": -0.95,
+   "z": 0.15,
+   "proof_scale": 68
+  },
+  {
+   "asset": "elyra_dialogue_listen",
+   "x": 0.05,
+   "z": -0.55,
+   "proof_scale": 68
+  },
+  {
+   "asset": "alba_dialogue_offer",
+   "x": 1.05,
+   "z": 0.1,
+   "proof_scale": 68
+  },
+  {
+   "asset": "plaza_props",
+   "x": 0.1,
+   "z": 1.9,
+   "proof_scale": 68
+  }
+ ],
+ "context": "Briarford plaza quest scene; backdrop houses/trees/lamps built in-script (street()), plaza_ground/props/board/shrine are pack assets",
+ "units": "metres +Y base y=0 facing -Z",
+ "candidate_only": true
+}

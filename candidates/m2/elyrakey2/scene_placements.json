@@ -1,0 +1,23 @@
+{
+ "placements": [
+  {
+   "pose": "idle",
+   "x": -0.15,
+   "z": -0.35,
+   "scale": 80
+  },
+  {
+   "pose": "walk_contact",
+   "x": 1.55,
+   "z": 0.45,
+   "scale": 80
+  },
+  {
+   "pose": "cast",
+   "x": -1.8,
+   "z": 0.65,
+   "scale": 80
+  }
+ ],
+ "context": "Briarford street backdrop built in-script (houses/trees/lamps/fence/cobbles), not reused GLBs"
+}

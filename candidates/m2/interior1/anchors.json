@@ -1,0 +1,128 @@
+{
+ "int_dining_table": {
+  "anchor_tabletop": [
+   0,
+   0.82,
+   0
+  ],
+  "anchor_candle_l": [
+   -0.82,
+   1.05,
+   0
+  ]
+ },
+ "int_chair": {
+  "anchor_seat": [
+   0,
+   0.55,
+   0
+  ]
+ },
+ "int_bed": {
+  "anchor_sleep": [
+   0,
+   0.75,
+   -0.5
+  ],
+  "anchor_candle": [
+   0.85,
+   0.68,
+   -0.8
+  ]
+ },
+ "int_hearth": {
+  "anchor_fire": [
+   0,
+   0.55,
+   0
+  ],
+  "anchor_mantel": [
+   0,
+   1.8,
+   0
+  ]
+ },
+ "int_bookshelf": {
+  "anchor_candle": [
+   0.58,
+   1.95,
+   -0.05
+  ]
+ },
+ "int_desk": {
+  "anchor_desk_top": [
+   0,
+   0.8,
+   0
+  ],
+  "anchor_candle": [
+   -0.62,
+   1.0,
+   -0.22
+  ]
+ },
+ "int_counter": {
+  "anchor_counter_top": [
+   0,
+   1.02,
+   0
+  ],
+  "anchor_candle": [
+   -0.25,
+   1.22,
+   -0.22
+  ]
+ },
+ "int_barrels_crates": {},
+ "int_rug": {},
+ "int_lamp_stand": {
+  "anchor_lantern": [
+   0,
+   1.71,
+   0
+  ]
+ },
+ "int_wardrobe": {
+  "anchor_door_l": [
+   -0.34,
+   1.1,
+   -0.35
+  ],
+  "anchor_door_r": [
+   0.34,
+   1.1,
+   -0.35
+  ]
+ },
+ "int_kitchen_stove": {
+  "anchor_fire": [
+   0,
+   0.45,
+   -0.45
+  ],
+  "anchor_hob": [
+   -0.3,
+   1.0,
+   -0.18
+  ]
+ },
+ "int_chest": {
+  "anchor_lid": [
+   0,
+   0.75,
+   0
+  ]
+ },
+ "int_wall_decor": {
+  "anchor_tapestry": [
+   -0.42,
+   2.25,
+   -0.02
+  ],
+  "anchor_shelf_candle": [
+   0.72,
+   1.12,
+   -0.12
+  ]
+ }
+}

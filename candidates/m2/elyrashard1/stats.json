@@ -1,0 +1,158 @@
+{
+ "shard_small": {
+  "parts": 5,
+  "tris": 212,
+  "lod1_tris": 80,
+  "ymin": 0.0,
+  "ymax": 0.42,
+  "part_names": [
+   "shard_body",
+   "shard_core",
+   "shard_satellite_a",
+   "shard_satellite_b",
+   "shard_gold_band"
+  ]
+ },
+ "shard_medium": {
+  "parts": 5,
+  "tris": 212,
+  "lod1_tris": 80,
+  "ymin": 0.0,
+  "ymax": 0.72,
+  "part_names": [
+   "shard_body",
+   "shard_core",
+   "shard_satellite_a",
+   "shard_satellite_b",
+   "shard_gold_band"
+  ]
+ },
+ "shard_large": {
+  "parts": 5,
+  "tris": 212,
+  "lod1_tris": 80,
+  "ymin": 0.0,
+  "ymax": 1.15,
+  "part_names": [
+   "shard_body",
+   "shard_core",
+   "shard_satellite_a",
+   "shard_satellite_b",
+   "shard_gold_band"
+  ]
+ },
+ "shard_violet": {
+  "parts": 5,
+  "tris": 212,
+  "lod1_tris": 80,
+  "ymin": 0.0,
+  "ymax": 0.66,
+  "part_names": [
+   "shard_body",
+   "shard_core",
+   "shard_satellite_a",
+   "shard_satellite_b",
+   "shard_gold_band"
+  ]
+ },
+ "crystal_blade": {
+  "parts": 8,
+  "tris": 784,
+  "lod1_tris": 656,
+  "ymin": 0.239,
+  "ymax": 0.954,
+  "part_names": [
+   "blade_crystal",
+   "blade_fuller",
+   "guard",
+   "guard_gems",
+   "grip",
+   "grip_wrap",
+   "pommel",
+   "blade_orbit_shards"
+  ]
+ },
+ "trail_arc": {
+  "parts": 3,
+  "tris": 336,
+  "lod1_tris": 32,
+  "ymin": -0.676,
+  "ymax": 1.696,
+  "part_names": [
+   "trail_ribbon",
+   "trail_core",
+   "trail_motes"
+  ]
+ },
+ "trail_straight": {
+  "parts": 2,
+  "tris": 40,
+  "lod1_tris": 24,
+  "ymin": 0.568,
+  "ymax": 1.01,
+  "part_names": [
+   "trail_ribbon",
+   "trail_core"
+  ]
+ },
+ "impact_burst": {
+  "parts": 4,
+  "tris": 1028,
+  "lod1_tris": 372,
+  "ymin": 0.04,
+  "ymax": 0.92,
+  "part_names": [
+   "impact_core",
+   "impact_spikes",
+   "impact_shards",
+   "impact_ground_ring"
+  ]
+ },
+ "telegraph_ring": {
+  "parts": 3,
+  "tris": 220,
+  "lod1_tris": 36,
+  "ymin": 0.005,
+  "ymax": 0.075,
+  "part_names": [
+   "telegraph_ring",
+   "telegraph_fill",
+   "telegraph_ticks"
+  ]
+ },
+ "telegraph_lane": {
+  "parts": 3,
+  "tris": 72,
+  "lod1_tris": 64,
+  "ymin": 0.0,
+  "ymax": 0.076,
+  "part_names": [
+   "lane_fill",
+   "lane_edges",
+   "lane_chevrons"
+  ]
+ },
+ "telegraph_cone": {
+  "parts": 2,
+  "tris": 60,
+  "lod1_tris": 56,
+  "ymin": 0.0,
+  "ymax": 0.08,
+  "part_names": [
+   "cone_fill",
+   "cone_edge"
+  ]
+ },
+ "charge_orb": {
+  "parts": 3,
+  "tris": 764,
+  "lod1_tris": 572,
+  "ymin": 0.223,
+  "ymax": 0.887,
+  "part_names": [
+   "orb_core",
+   "orb_shards",
+   "orb_halo"
+  ]
+ }
+}

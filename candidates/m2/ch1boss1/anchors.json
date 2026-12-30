@@ -1,0 +1,218 @@
+{
+ "crystal_golem_idle": {
+  "anchor_core": [
+   0,
+   1.52,
+   -0.5
+  ],
+  "anchor_head": [
+   0,
+   2.32,
+   -0.04
+  ],
+  "anchor_fist_R": [
+   0.95,
+   0.64,
+   -0.08
+  ],
+  "anchor_crown": [
+   0,
+   3.02,
+   0.06
+  ],
+  "anchor_telegraph_centre": [
+   0,
+   0.05,
+   0
+  ]
+ },
+ "crystal_golem_attack": {
+  "anchor_core": [
+   0,
+   1.52,
+   -0.5
+  ],
+  "anchor_head": [
+   0,
+   2.32,
+   -0.04
+  ],
+  "anchor_fist_R": [
+   0.88,
+   0.42,
+   -1.05
+  ],
+  "anchor_crown": [
+   0,
+   3.02,
+   0.06
+  ],
+  "anchor_telegraph_centre": [
+   0,
+   0.05,
+   0
+  ]
+ },
+ "crystal_golem_hurt": {
+  "anchor_core": [
+   0,
+   1.52,
+   -0.5
+  ],
+  "anchor_head": [
+   0,
+   2.16,
+   -0.04
+  ],
+  "anchor_fist_R": [
+   0.88,
+   0.5,
+   0.2
+  ],
+  "anchor_crown": [
+   0,
+   2.86,
+   0.06
+  ],
+  "anchor_telegraph_centre": [
+   0,
+   0.05,
+   0
+  ]
+ },
+ "crystal_golem_telegraph": {
+  "anchor_core": [
+   0,
+   1.52,
+   -0.5
+  ],
+  "anchor_head": [
+   0,
+   2.32,
+   -0.04
+  ],
+  "anchor_fist_R": [
+   0.92,
+   3.05,
+   -0.35
+  ],
+  "anchor_crown": [
+   0,
+   3.02,
+   0.06
+  ],
+  "anchor_telegraph_centre": [
+   0,
+   0.05,
+   0
+  ]
+ },
+ "cultist_leader_idle": {
+  "anchor_staff_top": [
+   0.39,
+   2.58,
+   -0.32
+  ],
+  "anchor_head": [
+   0,
+   1.96,
+   -0.0
+  ],
+  "anchor_hand_R": [
+   0.42,
+   1.45,
+   -0.25
+  ],
+  "anchor_hand_L": [
+   -0.35,
+   1.26,
+   -0.18
+  ],
+  "anchor_telegraph_centre": [
+   0,
+   0.05,
+   0
+  ]
+ },
+ "cultist_leader_attack": {
+  "anchor_staff_top": [
+   0.37,
+   2.72,
+   -0.46
+  ],
+  "anchor_head": [
+   0,
+   1.96,
+   -0.0
+  ],
+  "anchor_hand_R": [
+   0.42,
+   1.92,
+   -0.34
+  ],
+  "anchor_hand_L": [
+   -0.37,
+   1.6,
+   -0.37
+  ],
+  "anchor_telegraph_centre": [
+   0,
+   0.05,
+   0
+  ]
+ },
+ "cultist_leader_hurt": {
+  "anchor_staff_top": [
+   0.38,
+   2.18,
+   -0.36
+  ],
+  "anchor_head": [
+   0,
+   1.82,
+   -0.126
+  ],
+  "anchor_hand_R": [
+   0.42,
+   1.12,
+   -0.22
+  ],
+  "anchor_hand_L": [
+   -0.32,
+   1.14,
+   -0.15
+  ],
+  "anchor_telegraph_centre": [
+   0,
+   0.05,
+   0
+  ]
+ },
+ "cultist_leader_telegraph": {
+  "anchor_staff_top": [
+   0.0,
+   2.5,
+   -0.62
+  ],
+  "anchor_head": [
+   0,
+   1.96,
+   -0.0
+  ],
+  "anchor_hand_R": [
+   0.16,
+   1.45,
+   -0.52
+  ],
+  "anchor_hand_L": [
+   -0.16,
+   1.28,
+   -0.52
+  ],
+  "anchor_telegraph_centre": [
+   0,
+   0.05,
+   -0.3
+  ]
+ }
+}

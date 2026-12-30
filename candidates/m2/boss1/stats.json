@@ -1,0 +1,326 @@
+[
+ {
+  "name": "boss_arena_floor",
+  "tris": 769,
+  "size_m": [
+   10.746,
+   0.26,
+   9.969
+  ],
+  "min_y": 0.0,
+  "file": "boss_arena_floor.glb",
+  "bytes": 102632
+ },
+ {
+  "name": "boss_pillar_tall",
+  "tris": 318,
+  "size_m": [
+   1.26,
+   4.36,
+   1.215
+  ],
+  "min_y": 0.0,
+  "file": "boss_pillar_tall.glb",
+  "bytes": 43096
+ },
+ {
+  "name": "boss_pillar_broken",
+  "tris": 442,
+  "size_m": [
+   2.088,
+   2.046,
+   1.27
+  ],
+  "min_y": 0.0,
+  "file": "boss_pillar_broken.glb",
+  "bytes": 59472
+ },
+ {
+  "name": "boss_gate_arch",
+  "tris": 556,
+  "size_m": [
+   4.954,
+   5.079,
+   1.859
+  ],
+  "min_y": 0.0,
+  "file": "boss_gate_arch.glb",
+  "bytes": 74512
+ },
+ {
+  "name": "boss_gate_broken",
+  "tris": 496,
+  "size_m": [
+   4.019,
+   4.279,
+   1.881
+  ],
+  "min_y": 0.0,
+  "file": "boss_gate_broken.glb",
+  "bytes": 66596
+ },
+ {
+  "name": "boss_wall_arc_a",
+  "tris": 276,
+  "size_m": [
+   4.615,
+   2.321,
+   1.57
+  ],
+  "min_y": 0.0,
+  "file": "boss_wall_arc_a.glb",
+  "bytes": 37548
+ },
+ {
+  "name": "boss_wall_arc_b",
+  "tris": 276,
+  "size_m": [
+   4.615,
+   2.431,
+   1.57
+  ],
+  "min_y": 0.0,
+  "file": "boss_wall_arc_b.glb",
+  "bytes": 37548
+ },
+ {
+  "name": "boss_altar",
+  "tris": 153,
+  "size_m": [
+   2.696,
+   2.07,
+   1.821
+  ],
+  "min_y": 0.0,
+  "file": "boss_altar.glb",
+  "bytes": 21300
+ },
+ {
+  "name": "boss_throne_ruin",
+  "tris": 162,
+  "size_m": [
+   1.72,
+   3.633,
+   1.2
+  ],
+  "min_y": 0.0,
+  "file": "boss_throne_ruin.glb",
+  "bytes": 22500
+ },
+ {
+  "name": "boss_statue_warden",
+  "tris": 297,
+  "size_m": [
+   2.312,
+   3.245,
+   1.275
+  ],
+  "min_y": 0.0,
+  "file": "boss_statue_warden.glb",
+  "bytes": 40328
+ },
+ {
+  "name": "boss_brazier_a",
+  "tris": 119,
+  "size_m": [
+   1.091,
+   2.003,
+   0.902
+  ],
+  "min_y": 0.0,
+  "file": "boss_brazier_a.glb",
+  "bytes": 16820
+ },
+ {
+  "name": "boss_banner_pole",
+  "tris": 63,
+  "size_m": [
+   1.022,
+   3.4,
+   0.585
+  ],
+  "min_y": 0.0,
+  "file": "boss_banner_pole.glb",
+  "bytes": 9432
+ },
+ {
+  "name": "boss_stairs_broken",
+  "tris": 246,
+  "size_m": [
+   2.542,
+   1.233,
+   2.323
+  ],
+  "min_y": 0.0,
+  "file": "boss_stairs_broken.glb",
+  "bytes": 33596
+ },
+ {
+  "name": "boss_chain_post",
+  "tris": 147,
+  "size_m": [
+   2.147,
+   1.92,
+   0.681
+  ],
+  "min_y": 0.0,
+  "file": "boss_chain_post.glb",
+  "bytes": 20520
+ },
+ {
+  "name": "boss_crystal_spire",
+  "tris": 180,
+  "size_m": [
+   1.687,
+   3.436,
+   1.709
+  ],
+  "min_y": 0.0,
+  "file": "boss_crystal_spire.glb",
+  "bytes": 24880
+ },
+ {
+  "name": "boss_crystal_cluster_a",
+  "tris": 162,
+  "size_m": [
+   1.33,
+   1.853,
+   1.157
+  ],
+  "min_y": 0.0,
+  "file": "boss_crystal_cluster_a.glb",
+  "bytes": 22512
+ },
+ {
+  "name": "boss_crystal_cluster_b",
+  "tris": 162,
+  "size_m": [
+   1.284,
+   1.346,
+   1.259
+  ],
+  "min_y": 0.0,
+  "file": "boss_crystal_cluster_b.glb",
+  "bytes": 22512
+ },
+ {
+  "name": "boss_shards_small",
+  "tris": 72,
+  "size_m": [
+   0.912,
+   0.759,
+   0.777
+  ],
+  "min_y": 0.0,
+  "file": "boss_shards_small.glb",
+  "bytes": 10620
+ },
+ {
+  "name": "boss_rock_a",
+  "tris": 132,
+  "size_m": [
+   1.107,
+   1.088,
+   0.991
+  ],
+  "min_y": 0.0,
+  "file": "boss_rock_a.glb",
+  "bytes": 18532
+ },
+ {
+  "name": "boss_rock_tall",
+  "tris": 132,
+  "size_m": [
+   0.95,
+   1.845,
+   0.794
+  ],
+  "min_y": 0.0,
+  "file": "boss_rock_tall.glb",
+  "bytes": 18540
+ },
+ {
+  "name": "boss_rim_rock",
+  "tris": 166,
+  "size_m": [
+   2.579,
+   2.143,
+   1.574
+  ],
+  "min_y": 0.0,
+  "file": "boss_rim_rock.glb",
+  "bytes": 23024
+ },
+ {
+  "name": "boss_rubble",
+  "tris": 414,
+  "size_m": [
+   1.66,
+   0.533,
+   1.414
+  ],
+  "min_y": 0.0,
+  "file": "boss_rubble.glb",
+  "bytes": 55764
+ },
+ {
+  "name": "boss_dead_tree_a",
+  "tris": 463,
+  "size_m": [
+   3.056,
+   3.772,
+   2.998
+  ],
+  "min_y": 0.0,
+  "file": "boss_dead_tree_a.glb",
+  "bytes": 62240
+ },
+ {
+  "name": "boss_dead_tree_b",
+  "tris": 463,
+  "size_m": [
+   2.857,
+   3.127,
+   2.288
+  ],
+  "min_y": 0.0,
+  "file": "boss_dead_tree_b.glb",
+  "bytes": 62240
+ },
+ {
+  "name": "boss_dead_bush",
+  "tris": 232,
+  "size_m": [
+   1.14,
+   1.056,
+   1.396
+  ],
+  "min_y": 0.0244,
+  "file": "boss_dead_bush.glb",
+  "bytes": 31752
+ },
+ {
+  "name": "boss_ground_moss",
+  "tris": 73,
+  "size_m": [
+   2.074,
+   0.06,
+   1.734
+  ],
+  "min_y": 0.01,
+  "file": "boss_ground_moss.glb",
+  "bytes": 10768
+ },
+ {
+  "name": "boss_ground_cracked",
+  "tris": 139,
+  "size_m": [
+   1.954,
+   0.066,
+   1.728
+  ],
+  "min_y": 0.01,
+  "file": "boss_ground_cracked.glb",
+  "bytes": 19488
+ }
+]

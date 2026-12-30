@@ -1,12 +1,20 @@
-# HANDOFF — new Muse start here (2026-12-30 11:18 +03, rebuild v1)
+# HANDOFF — new Muse start here (2026-12-30 ~12:01 +03, rebuild v1)
 
-Read `studio/TRUTH.md` first — it replaces every older truth/handoff
+Read `studio/TRUTH.md` first (DRAFT — not frozen without user verdict;
+Blazium 0.9.149, 4.8-based, confirmed) — it replaces every older truth/handoff
 block. Then `studio/CURRENT.md`, then `studio/rebuild-v1/README.md`.
 
 ## Where things are
 
 - `story/` — canon/world/Elyra identity, kept untouched (74 files).
 - `game3d/` — new one-project Blazium pipeline skeleton (candidate).
+- `candidates/` — Mue2 Chapter 1 candidate-pack intake + ledger
+  (arriving/integrating since 11:18; candidate only, independent QC
+  + user verdict owed, in-engine proof in progress; independent QC
+  so far FAILs headline packs 57-68 style blocker, Mue2 claims
+  75-76.7 not corroborated; castidle/briarquest + daynight1 defects,
+  fixes running Mue2-side).
+- `studio/m3/` — Mue3 specs/validators/evidence + trial designs.
 - `studio/skills/` — mirror of the 28 operative custom skills
   (source of truth on the studio machine: `~/workspace/custom-skills/`).
 - `studio/rebuild-v1/` — rebuild audit/pipeline/research/code/GitHub
@@ -31,14 +39,17 @@ block. Then `studio/CURRENT.md`, then `studio/rebuild-v1/README.md`.
   1280×720, non-blank), cleanup, story intact.
 - NOT RUN: POCO install/FPS/touch/thermal, Mobile shader compile on
   device, playtest, listening, user v3/pipeline look verdict, CI.
+- Roles (max parallel, none idle, subagents): Mue1 orchestrator/code/
+  pipeline, Mue2 art/environment incl. Elyra, Mue3 research/QC/
+  acquisition. Hourly GitHub upload manages rebuild work.
 - Direction is a candidate pending the user verdict — not adopted,
   not frozen. Robert-K environment look is the target.
 
 ## Decisions owed (Decision Space)
 
-1. User look verdict on v3 / pipeline proof → freeze TRUTH.md.
-2. Remaining local candidate/tool sweep: archive or keep?
-3. Mue2 art-lane assignment; Mue3 start.
+1. User look verdict on v3 / pipeline proof → freeze TRUTH.md (DRAFT).
+2. Elyra keyframe verdict (Mue2 candidate packs, `candidates/` ledger).
+3. POCO device proof; Git LFS budget before large binaries.
 
 ## Upload rules (hourly, always go through)
 

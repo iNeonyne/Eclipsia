@@ -1,0 +1,12 @@
+[
+ {
+  "asset": "alba_bust_talk",
+  "context": "dialogue_panel_left",
+  "proof": "day"
+ },
+ {
+  "asset": "elder_bust_talk",
+  "context": "dialogue_panel_left",
+  "proof": "night"
+ }
+]

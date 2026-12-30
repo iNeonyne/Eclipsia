@@ -1,0 +1,98 @@
+{
+ "terr_mound_a": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_mound_b": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_patch_moss": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_patch_dry": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_patch_dirt": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_patch_leaf": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_path_curve_a": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_path_curve_b": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_cliff_curve_a": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_cliff_curve_b": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_terrace_curve": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_stairs_wind": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_ramp_curve": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_water_curve": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_rock_cluster": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ },
+ "terr_log_bridge": {
+  "front": "-Z",
+  "base_y": 0,
+  "walk": "see MANIFEST",
+  "col": "proposal only, not engine-tested"
+ }
+}

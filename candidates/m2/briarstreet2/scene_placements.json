@@ -1,0 +1,240 @@
+[
+ {
+  "item": "briar_street_ground",
+  "x": 0,
+  "z": 0,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "briar_house_cottage",
+  "x": -9.4,
+  "z": 5.2,
+  "ry": 0.1,
+  "scale": 1
+ },
+ {
+  "item": "briar_house_tall",
+  "x": -4.2,
+  "z": 5.5,
+  "ry": -0.05,
+  "scale": 1
+ },
+ {
+  "item": "briar_shopfront",
+  "x": 1.6,
+  "z": 5.5,
+  "ry": 0.04,
+  "scale": 1
+ },
+ {
+  "item": "briar_house_narrow",
+  "x": 6.9,
+  "z": 5.3,
+  "ry": -0.07,
+  "scale": 1
+ },
+ {
+  "item": "briar_house_wide",
+  "x": 11.3,
+  "z": 5.6,
+  "ry": 0.06,
+  "scale": 0.95
+ },
+ {
+  "item": "briar_house_narrow",
+  "x": -13.6,
+  "z": 1.8,
+  "ry": 0.62,
+  "scale": 0.9
+ },
+ {
+  "item": "briar_house_cottage",
+  "x": 13.9,
+  "z": 2.0,
+  "ry": -0.58,
+  "scale": 0.88
+ },
+ {
+  "item": "briar_market_stall",
+  "x": -6.8,
+  "z": -3.4,
+  "ry": 0.38,
+  "scale": 1
+ },
+ {
+  "item": "briar_well",
+  "x": 3.9,
+  "z": 2.6,
+  "ry": 0.2,
+  "scale": 0.95
+ },
+ {
+  "item": "briar_signpost",
+  "x": -3.1,
+  "z": 1.7,
+  "ry": 0.4,
+  "scale": 1
+ },
+ {
+  "item": "briar_lamp",
+  "x": -5.6,
+  "z": -1.9,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "briar_lamp",
+  "x": 2.9,
+  "z": 2.3,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "briar_lamp",
+  "x": 8.6,
+  "z": -2.0,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "briar_lamp",
+  "x": -10.8,
+  "z": 2.4,
+  "ry": 0,
+  "scale": 0.95
+ },
+ {
+  "item": "briar_fence_run",
+  "x": -8.9,
+  "z": 2.5,
+  "ry": 0.04,
+  "scale": 1
+ },
+ {
+  "item": "briar_fence_run",
+  "x": 7.2,
+  "z": 2.7,
+  "ry": -0.03,
+  "scale": 1
+ },
+ {
+  "item": "briar_fence_run",
+  "x": -11.6,
+  "z": -4.6,
+  "ry": 0.5,
+  "scale": 0.9
+ },
+ {
+  "item": "briar_fence_run",
+  "x": 11.8,
+  "z": -4.8,
+  "ry": -0.45,
+  "scale": 0.9
+ },
+ {
+  "item": "briar_crates_barrels",
+  "x": 5.6,
+  "z": 2.9,
+  "ry": 0.5,
+  "scale": 1
+ },
+ {
+  "item": "briar_crates_barrels",
+  "x": -9.6,
+  "z": -2.6,
+  "ry": -0.4,
+  "scale": 0.95
+ },
+ {
+  "item": "briar_crates_barrels",
+  "x": 10.4,
+  "z": 1.6,
+  "ry": 0.9,
+  "scale": 0.9
+ },
+ {
+  "item": "briar_cart",
+  "x": 7.4,
+  "z": -3.6,
+  "ry": -0.55,
+  "scale": 1
+ },
+ {
+  "item": "briar_tree",
+  "x": -12.6,
+  "z": 4.6,
+  "ry": 0.3,
+  "scale": 1.05
+ },
+ {
+  "item": "briar_tree",
+  "x": 12.9,
+  "z": -3.4,
+  "ry": -0.2,
+  "scale": 1.0
+ },
+ {
+  "item": "briar_tree",
+  "x": -1.8,
+  "z": 7.2,
+  "ry": 0.8,
+  "scale": 0.9
+ },
+ {
+  "item": "briar_tree",
+  "x": 9.8,
+  "z": 7.0,
+  "ry": 0.1,
+  "scale": 0.85
+ },
+ {
+  "item": "briar_tree",
+  "x": -13.2,
+  "z": -5.6,
+  "ry": 0.5,
+  "scale": 0.9
+ },
+ {
+  "item": "briar_crates_barrels",
+  "x": -2.4,
+  "z": -6.2,
+  "ry": 0.7,
+  "scale": 0.95
+ },
+ {
+  "item": "briar_lamp",
+  "x": -0.6,
+  "z": -5.4,
+  "ry": 0,
+  "scale": 0.95
+ },
+ {
+  "item": "briar_fence_run",
+  "x": -7.5,
+  "z": -7.6,
+  "ry": 0.16,
+  "scale": 0.95
+ },
+ {
+  "item": "briar_fence_run",
+  "x": 6.8,
+  "z": -7.9,
+  "ry": -0.14,
+  "scale": 0.95
+ },
+ {
+  "item": "briar_cart",
+  "x": -10.2,
+  "z": -6.4,
+  "ry": 0.65,
+  "scale": 0.9
+ },
+ {
+  "item": "briar_tree",
+  "x": 13.4,
+  "z": -7.2,
+  "ry": -0.4,
+  "scale": 0.95
+ }
+]

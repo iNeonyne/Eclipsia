@@ -1,0 +1,219 @@
+[
+ {
+  "mesh": "room",
+  "x": 0,
+  "z": 0,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "inn_hearth",
+  "x": -1.6,
+  "z": 3.05,
+  "ry": 0,
+  "scale": 0.95
+ },
+ {
+  "mesh": "inn_chair_arm",
+  "x": -3.15,
+  "z": 2.15,
+  "ry": 0.55,
+  "scale": 1
+ },
+ {
+  "mesh": "inn_lamp_floor",
+  "x": -3.95,
+  "z": 2.9,
+  "ry": 0.3,
+  "scale": 0.95
+ },
+ {
+  "mesh": "inn_quest_board",
+  "x": 0.55,
+  "z": 3.3,
+  "ry": 0,
+  "scale": 0.95
+ },
+ {
+  "mesh": "inn_shelf_tall",
+  "x": 2.35,
+  "z": 3.25,
+  "ry": 0,
+  "scale": 0.92
+ },
+ {
+  "mesh": "inn_sideboard",
+  "x": 3.95,
+  "z": 3.3,
+  "ry": 0,
+  "scale": 0.85
+ },
+ {
+  "mesh": "inn_bar_counter",
+  "x": 3.55,
+  "z": -0.15,
+  "ry": 1.57,
+  "scale": 0.95
+ },
+ {
+  "mesh": "inn_barrel_rack",
+  "x": 4.15,
+  "z": 1.95,
+  "ry": 1.57,
+  "scale": 0.88
+ },
+ {
+  "mesh": "inn_stool",
+  "x": 2.75,
+  "z": -1.25,
+  "ry": 0.3,
+  "scale": 1
+ },
+ {
+  "mesh": "inn_stool",
+  "x": 2.75,
+  "z": -0.15,
+  "ry": -0.2,
+  "scale": 1
+ },
+ {
+  "mesh": "inn_stool",
+  "x": 2.75,
+  "z": 0.95,
+  "ry": 0.5,
+  "scale": 1
+ },
+ {
+  "mesh": "inn_rug_rect",
+  "x": -0.85,
+  "z": -0.45,
+  "ry": 0.04,
+  "scale": 1.15
+ },
+ {
+  "mesh": "inn_table_long",
+  "x": -0.85,
+  "z": -0.45,
+  "ry": 0.04,
+  "scale": 1.05
+ },
+ {
+  "mesh": "inn_bench_long",
+  "x": -0.85,
+  "z": -1.45,
+  "ry": 0.04,
+  "scale": 1
+ },
+ {
+  "mesh": "inn_bench_long",
+  "x": -0.85,
+  "z": 0.58,
+  "ry": 3.18,
+  "scale": 1
+ },
+ {
+  "mesh": "inn_table_long",
+  "x": -0.7,
+  "z": 1.85,
+  "ry": -0.06,
+  "scale": 0.92
+ },
+ {
+  "mesh": "inn_bench_long",
+  "x": -0.7,
+  "z": 1.02,
+  "ry": -0.06,
+  "scale": 0.92
+ },
+ {
+  "mesh": "inn_chandelier",
+  "x": -0.85,
+  "z": -0.45,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "inn_chandelier",
+  "x": -0.7,
+  "z": 1.85,
+  "ry": 0,
+  "scale": 0.9
+ },
+ {
+  "mesh": "inn_stage_lute",
+  "x": -3.55,
+  "z": -0.75,
+  "ry": 1.57,
+  "scale": 0.95
+ },
+ {
+  "mesh": "inn_table_round",
+  "x": 1.35,
+  "z": -2.35,
+  "ry": 0.2,
+  "scale": 0.92
+ },
+ {
+  "mesh": "inn_rug_round",
+  "x": 1.35,
+  "z": -2.35,
+  "ry": 0,
+  "scale": 0.95
+ },
+ {
+  "mesh": "inn_chest",
+  "x": -2.35,
+  "z": -2.85,
+  "ry": 0.3,
+  "scale": 0.9
+ },
+ {
+  "mesh": "inn_guest_beds",
+  "x": -3.15,
+  "z": -2.95,
+  "ry": 0.12,
+  "scale": 0.82
+ },
+ {
+  "mesh": "inn_kitchen_counter",
+  "x": -4.15,
+  "z": -2.2,
+  "ry": 1.57,
+  "scale": 0.8
+ },
+ {
+  "mesh": "inn_shelf_wall",
+  "x": -4.35,
+  "z": 1.55,
+  "ry": 1.57,
+  "scale": 0.95
+ },
+ {
+  "mesh": "inn_bed_bunk",
+  "x": -4.0,
+  "z": 3.0,
+  "ry": 1.57,
+  "scale": 0.8
+ },
+ {
+  "mesh": "inn_lamp_floor",
+  "x": 1.45,
+  "z": 0.9,
+  "ry": -0.4,
+  "scale": 0.92
+ },
+ {
+  "mesh": "inn_stool",
+  "x": 0.55,
+  "z": -2.5,
+  "ry": 0.9,
+  "scale": 0.95
+ },
+ {
+  "mesh": "inn_chair_arm",
+  "x": 0.15,
+  "z": 2.5,
+  "ry": -0.5,
+  "scale": 0.95
+ }
+]

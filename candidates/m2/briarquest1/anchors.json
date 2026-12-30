@@ -1,0 +1,314 @@
+{
+ "elyra_dialogue_listen": {
+  "anchor_head": [
+   0.02,
+   1.62,
+   -0.01
+  ],
+  "anchor_halo": [
+   0.02,
+   1.9000000000000001,
+   0.0
+  ],
+  "anchor_hand_L": [
+   -0.2,
+   0.98,
+   -0.2
+  ],
+  "anchor_hand_R": [
+   0.2,
+   0.98,
+   -0.2
+  ],
+  "anchor_foot_L": [
+   -0.11,
+   0.14,
+   0.0
+  ],
+  "anchor_foot_R": [
+   0.11,
+   0.14,
+   0.0
+  ],
+  "anchor_weapon": [
+   0.2,
+   0.98,
+   -0.2
+  ],
+  "anchor_chest": [
+   0.0,
+   1.34,
+   -0.135
+  ]
+ },
+ "elyra_dialogue_point": {
+  "anchor_head": [
+   0.03,
+   1.6300000000000001,
+   -0.03
+  ],
+  "anchor_halo": [
+   0.03,
+   1.9100000000000001,
+   -0.019999999999999997
+  ],
+  "anchor_hand_L": [
+   -0.3,
+   0.92,
+   0.02
+  ],
+  "anchor_hand_R": [
+   0.34,
+   1.38,
+   -0.52
+  ],
+  "anchor_foot_L": [
+   -0.11,
+   0.14,
+   0.0
+  ],
+  "anchor_foot_R": [
+   0.11,
+   0.14,
+   0.0
+  ],
+  "anchor_weapon": [
+   0.34,
+   1.38,
+   -0.52
+  ],
+  "anchor_chest": [
+   0.0,
+   1.34,
+   -0.135
+  ]
+ },
+ "elyra_dialogue_bow": {
+  "anchor_head": [
+   0.0,
+   1.5,
+   -0.05
+  ],
+  "anchor_halo": [
+   0.0,
+   1.78,
+   -0.04
+  ],
+  "anchor_hand_L": [
+   -0.16,
+   1.02,
+   -0.3
+  ],
+  "anchor_hand_R": [
+   0.16,
+   1.02,
+   -0.3
+  ],
+  "anchor_foot_L": [
+   -0.11,
+   0.14,
+   0.0
+  ],
+  "anchor_foot_R": [
+   0.11,
+   0.14,
+   0.0
+  ],
+  "anchor_weapon": [
+   0.16,
+   1.02,
+   -0.3
+  ],
+  "anchor_chest": [
+   0.0,
+   1.29,
+   -0.135
+  ]
+ },
+ "elder_dialogue_talk": {
+  "anchor_head": [
+   0,
+   1.6,
+   -0.01
+  ],
+  "anchor_hand_L": [
+   -0.3,
+   1.02,
+   -0.34
+  ],
+  "anchor_hand_R": [
+   0.38,
+   1.3,
+   -0.3
+  ],
+  "anchor_staff_top": [
+   -0.24999999999999994,
+   1.94,
+   -0.38
+  ],
+  "anchor_chest": [
+   0,
+   1.28,
+   -0.19
+  ]
+ },
+ "elder_dialogue_point": {
+  "anchor_head": [
+   0,
+   1.6,
+   -0.01
+  ],
+  "anchor_hand_L": [
+   -0.24,
+   0.94,
+   -0.22
+  ],
+  "anchor_hand_R": [
+   0.44,
+   1.42,
+   -0.48
+  ],
+  "anchor_staff_top": [
+   -0.19,
+   1.94,
+   -0.26
+  ],
+  "anchor_chest": [
+   0,
+   1.28,
+   -0.19
+  ]
+ },
+ "alba_dialogue_talk": {
+  "anchor_head": [
+   0,
+   1.62,
+   -0.01
+  ],
+  "anchor_hand_L": [
+   -0.3,
+   0.92,
+   -0.14
+  ],
+  "anchor_hand_R": [
+   0.4,
+   1.34,
+   -0.28
+  ],
+  "anchor_tray": [
+   0.4,
+   1.34,
+   -0.28
+  ],
+  "anchor_chest": [
+   0,
+   1.36,
+   -0.155
+  ]
+ },
+ "alba_dialogue_offer": {
+  "anchor_head": [
+   0,
+   1.62,
+   -0.01
+  ],
+  "anchor_hand_L": [
+   -0.18,
+   1.08,
+   -0.42
+  ],
+  "anchor_hand_R": [
+   0.18,
+   1.08,
+   -0.42
+  ],
+  "anchor_tray": [
+   0,
+   1.14,
+   -0.46
+  ],
+  "anchor_chest": [
+   0,
+   1.36,
+   -0.155
+  ]
+ },
+ "quest_board": {
+  "anchor_board_centre": [
+   0,
+   1.36,
+   -0.12
+  ],
+  "anchor_lantern": [
+   0.92,
+   1.66,
+   -0.3
+  ],
+  "anchor_quest_marker": [
+   0,
+   2.16,
+   -0.16
+  ],
+  "anchor_interact": [
+   0,
+   1.0,
+   -0.8
+  ]
+ },
+ "shrine_crystal": {
+  "anchor_crystal_tip": [
+   0.06,
+   1.95,
+   -0.04
+  ],
+  "anchor_glow": [
+   0,
+   1.35,
+   0
+  ],
+  "anchor_interact": [
+   0,
+   0.9,
+   -1.4
+  ],
+  "anchor_offering": [
+   0,
+   0.35,
+   -0.85
+  ]
+ },
+ "plaza_props": {
+  "anchor_lamp": [
+   1.35,
+   2.2,
+   0.15
+  ],
+  "anchor_bench_sit": [
+   0,
+   0.52,
+   0
+  ],
+  "anchor_sign": [
+   2.05,
+   1.55,
+   -0.55
+  ],
+  "anchor_interact": [
+   0,
+   0.8,
+   -0.9
+  ]
+ },
+ "plaza_ground": {
+  "anchor_plaza_centre": [
+   0,
+   0,
+   -0.2
+  ],
+  "anchor_quest_spot": [
+   0,
+   0,
+   0.4
+  ]
+ }
+}

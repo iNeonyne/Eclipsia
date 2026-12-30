@@ -1,0 +1,113 @@
+{
+ "garden_bed_veg": {
+  "anchor_bed_centre": [
+   0,
+   0.5,
+   0
+  ]
+ },
+ "garden_bed_herb": {
+  "anchor_bed_centre": [
+   0,
+   0.5,
+   0
+  ]
+ },
+ "garden_bed_flower": {
+  "anchor_bed_centre": [
+   0,
+   0.5,
+   0
+  ]
+ },
+ "garden_hedge_run": {},
+ "garden_fence_picket": {},
+ "garden_gate": {
+  "anchor_gate_swing": [
+   -0.62,
+   0.7,
+   0
+  ],
+  "anchor_lantern": [
+   -0.95,
+   0.76,
+   -0.25
+  ]
+ },
+ "garden_fence_wattle": {},
+ "garden_trellis_arch": {
+  "anchor_arch_centre": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "garden_trellis_panel": {},
+ "garden_scarecrow": {
+  "anchor_head": [
+   0,
+   2.0,
+   0
+  ]
+ },
+ "garden_watering_set": {
+  "anchor_barrel_water": [
+   -0.75,
+   1.05,
+   0.15
+  ]
+ },
+ "garden_wheelbarrow": {
+  "anchor_bed": [
+   0,
+   0.95,
+   0
+  ]
+ },
+ "garden_tool_rack": {},
+ "garden_potting_bench": {
+  "anchor_bench_top": [
+   0,
+   0.95,
+   0
+  ]
+ },
+ "garden_compost_bin": {
+  "anchor_bin_top": [
+   0,
+   1.3,
+   0
+  ]
+ },
+ "garden_apple_tree": {
+  "anchor_canopy": [
+   0,
+   3.0,
+   0
+  ]
+ },
+ "garden_cottage": {
+  "anchor_door": [
+   -1.05,
+   1.4,
+   -2.3
+  ],
+  "anchor_chimney_smoke": [
+   1.32,
+   6.048,
+   0.3
+  ]
+ },
+ "garden_ground": {
+  "anchor_path_gate": [
+   0,
+   0.1,
+   6.0
+  ],
+  "anchor_path_door": [
+   -0.4,
+   0.1,
+   -3.0
+  ]
+ }
+}

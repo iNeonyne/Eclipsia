@@ -1,4 +1,6 @@
-# Eclipsia — TRUTH (2026-12-30, Mue Studio rebuild v1)
+# Eclipsia — TRUTH DRAFT (2026-12-30 ~12:01 +03, Mue Studio rebuild v1)
+
+**DRAFT — not frozen/adopted without the user look verdict.**
 
 Status: **Chapter 1 NOT READY · Gate 1A 0/18 · Slice Proof NOT PASSED ·
 strictly-final art 0 · device/FPS/touch/playtest NOT RUN.**
@@ -13,8 +15,9 @@ On conflict: stop, record, escalate — never silently pick a side.
 
 3D pixel art with the Robert-K `godot-3d-pixel-art` environment look as
 target (user likes the environment specifically; proof v3 largely
-closed the earlier blocky gap, verdict still owed). Blazium (Godot
-fork) + GDScript, Android, POCO X6 Pro 5G (12 GB) class first.
+closed the earlier blocky gap, verdict still owed). Blazium 0.9.149
+(4.8-based Godot fork, confirmed 2026-12-30) + GDScript, Android,
+POCO X6 Pro 5G (12 GB) class first.
 One project is the game: `game3d/` pipeline skeleton (texel-snapped
 ortho camera, stepped animation, fake godrays labelled fake,
 inverted-hull outline). Mobile/Compatibility renderer class default;
@@ -63,11 +66,20 @@ Playtest bugs outrank new candidates.
 ## Roles (max parallel, none idle, disjoint write scopes)
 
 - **Mue1** — orchestrator, code, integration, pipeline, QC gates, uploads.
-- **Mue2** (Osama Neonyne's Muse) — art, environment models.
+- **Mue2** (Osama Neonyne's Muse) — art, environment models, incl. Elyra.
+  Chapter 1 candidate packs arriving since 11:18, integrated under
+  `candidates/` with a ledger: candidate only, user verdict owed,
+  in-engine proof in progress. Independent QC so far FAILs headline
+  packs (57-68, style-fit blocker); Mue2 claimed 75-76.7 not
+  corroborated. Known defects: castidle/briarquest boxy torsos /
+  simple faces (castface fix running), daynight1 ground grid
+  (daynight2 fix running, fix-pending).
 - **Mue3** (Bot Muse) — research, independent QC, acquisition;
-  acknowledged, not started yet; lanes covered by subagents meanwhile.
-Decision Space only for genuine user decisions (look, direction,
-spend, publish). Blockers reported immediately; full report on
+  specs/validators/evidence + trial designs in `studio/m3/`.
+Subagents run lanes in parallel under Mue1; none idle.
+Blockers: user look verdict -> freeze this TRUTH; Elyra keyframe
+verdict; POCO proof; LFS budget. Decision Space only for genuine
+user decisions (look, direction, spend, publish). Blockers reported immediately; full report on
 cadence, no spam between.
 
 ## Exclusions & safety floor

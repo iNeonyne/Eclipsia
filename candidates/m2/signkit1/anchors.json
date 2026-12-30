@@ -1,0 +1,172 @@
+{
+ "sign_signpost_multi": {
+  "anchor_lantern": [
+   0.38,
+   0.84,
+   0
+  ],
+  "anchor_top": [
+   0,
+   3.5,
+   0
+  ]
+ },
+ "sign_shop_inn": {
+  "anchor_sign": [
+   0.05,
+   2.0,
+   0
+  ],
+  "anchor_hang_l": [
+   -0.35,
+   2.9,
+   0
+  ],
+  "anchor_hang_r": [
+   0.45,
+   2.9,
+   0
+  ]
+ },
+ "sign_shop_smith": {
+  "anchor_sign": [
+   0.05,
+   2.0,
+   0
+  ],
+  "anchor_hang_l": [
+   -0.35,
+   2.9,
+   0
+  ],
+  "anchor_hang_r": [
+   0.45,
+   2.9,
+   0
+  ]
+ },
+ "sign_shop_alchemist": {
+  "anchor_sign": [
+   0.05,
+   2.0,
+   0
+  ],
+  "anchor_hang_l": [
+   -0.35,
+   2.9,
+   0
+  ],
+  "anchor_hang_r": [
+   0.45,
+   2.9,
+   0
+  ]
+ },
+ "sign_notice_board": {
+  "anchor_quest_paper": [
+   -0.18,
+   1.55,
+   -0.2
+  ],
+  "anchor_lantern": [
+   -1.35,
+   1.82,
+   -0.25
+  ]
+ },
+ "sign_banner_pair": {
+  "anchor_banner_l": [
+   -0.85,
+   2.6,
+   0
+  ],
+  "anchor_banner_r": [
+   0.85,
+   2.6,
+   0
+  ],
+  "anchor_walk_under": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "sign_quest_marker_shard": {
+  "anchor_marker": [
+   0,
+   2.05,
+   0
+  ],
+  "anchor_float_base": [
+   0,
+   0.93,
+   0
+  ],
+  "anchor_interact": [
+   0,
+   1.2,
+   -0.8
+  ]
+ },
+ "sign_quest_marker_exclaim": {
+  "anchor_marker": [
+   0,
+   2.05,
+   0
+  ],
+  "anchor_interact": [
+   0,
+   1.2,
+   -0.8
+  ]
+ },
+ "sign_waystone": {
+  "anchor_rune": [
+   0,
+   1.35,
+   -0.35
+  ],
+  "anchor_interact": [
+   0,
+   1.0,
+   -0.85
+  ]
+ },
+ "sign_lamp_banner": {
+  "anchor_lantern": [
+   0,
+   3.57,
+   0
+  ],
+  "anchor_banner": [
+   0.62,
+   2.2,
+   0
+  ]
+ },
+ "sign_milestone": {
+  "anchor_face": [
+   0,
+   0.65,
+   -0.3
+  ]
+ },
+ "sign_bunting_string": {
+  "anchor_walk_under": [
+   0,
+   1.6,
+   0
+  ],
+  "anchor_lantern_l": [
+   -1.9,
+   2.82,
+   0
+  ],
+  "anchor_lantern_r": [
+   1.9,
+   2.82,
+   0
+  ]
+ },
+ "sign_street_ground": {}
+}

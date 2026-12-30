@@ -1,0 +1,149 @@
+[
+ {
+  "item": "alley_ground",
+  "x": 0,
+  "z": 0,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "alley_house_left",
+  "x": -5.4,
+  "z": -6.2,
+  "ry": 1.571,
+  "scale": 1
+ },
+ {
+  "item": "alley_house_right",
+  "x": 5.4,
+  "z": -3.4,
+  "ry": -1.571,
+  "scale": 1
+ },
+ {
+  "item": "alley_house_far",
+  "x": -5.4,
+  "z": 1.2,
+  "ry": 1.571,
+  "scale": 1
+ },
+ {
+  "item": "alley_house_left",
+  "x": 5.4,
+  "z": 3.8,
+  "ry": -1.571,
+  "scale": 0.96
+ },
+ {
+  "item": "alley_house_right",
+  "x": -5.5,
+  "z": 8.2,
+  "ry": 1.571,
+  "scale": 0.94
+ },
+ {
+  "item": "alley_arch_steps",
+  "x": 0.4,
+  "z": 11.6,
+  "ry": 0.06,
+  "scale": 1
+ },
+ {
+  "item": "alley_laundry_line",
+  "x": 0,
+  "z": -2.4,
+  "ry": 0,
+  "scale": 0.9
+ },
+ {
+  "item": "alley_lantern_string",
+  "x": 0,
+  "z": 0.6,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "alley_laundry_line",
+  "x": 0,
+  "z": 6.2,
+  "ry": 0,
+  "scale": 0.92
+ },
+ {
+  "item": "alley_crates_barrels",
+  "x": -2.7,
+  "z": -8.6,
+  "ry": 0.5,
+  "scale": 1
+ },
+ {
+  "item": "alley_crates_barrels",
+  "x": 2.8,
+  "z": 1.9,
+  "ry": -0.7,
+  "scale": 0.95
+ },
+ {
+  "item": "alley_fence_gate",
+  "x": 3.1,
+  "z": -7.8,
+  "ry": -1.491,
+  "scale": 0.95
+ },
+ {
+  "item": "alley_vine_trellis",
+  "x": -3.15,
+  "z": -1.6,
+  "ry": 1.571,
+  "scale": 1
+ },
+ {
+  "item": "alley_vine_trellis",
+  "x": 3.15,
+  "z": 6.8,
+  "ry": -1.571,
+  "scale": 0.95
+ },
+ {
+  "item": "alley_woodpile_pots",
+  "x": -3.0,
+  "z": 4.6,
+  "ry": 1.571,
+  "scale": 0.95
+ },
+ {
+  "item": "alley_wall_lamp",
+  "x": -3.35,
+  "z": -8.9,
+  "ry": 1.571,
+  "scale": 1
+ },
+ {
+  "item": "alley_wall_lamp",
+  "x": 3.35,
+  "z": -5.9,
+  "ry": -1.571,
+  "scale": 1
+ },
+ {
+  "item": "alley_wall_lamp",
+  "x": -3.35,
+  "z": 2.9,
+  "ry": 1.571,
+  "scale": 0.95
+ },
+ {
+  "item": "alley_crates_barrels",
+  "x": -2.8,
+  "z": 9.3,
+  "ry": 0.9,
+  "scale": 0.9
+ },
+ {
+  "item": "alley_fence_gate",
+  "x": -3.2,
+  "z": -10.6,
+  "ry": 1.511,
+  "scale": 0.9
+ }
+]

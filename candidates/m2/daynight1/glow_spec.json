@@ -1,0 +1,703 @@
+{
+ "kit": "m2daynight1",
+ "candidate_only": true,
+ "engine_lighting": "NOT RUN \u2014 spec for Lane A integration",
+ "units": "metres, +Y up, base y=0, facing -Z; glow pos = local anchor translation in GLB node",
+ "day_night": {
+  "day_ambient": [
+   0.62,
+   0.64,
+   0.6
+  ],
+  "night_ambient": [
+   0.2,
+   0.22,
+   0.34
+  ],
+  "note": "day: glow mostly off, windows read warm; night: ambient down/blue, glow pools on. Transition lerp intensity_day->intensity_night over dusk; no DirectionalLight2D sun assumed."
+ },
+ "kinds": {
+  "lamp": {
+   "color": [
+    1.0,
+    0.74,
+    0.38
+   ],
+   "radius_m": 4.5,
+   "intensity_day": 0.15,
+   "intensity_night": 1.0,
+   "flicker": 0.04,
+   "falloff": "smoothstep"
+  },
+  "lantern": {
+   "color": [
+    1.0,
+    0.78,
+    0.44
+   ],
+   "radius_m": 3.2,
+   "intensity_day": 0.12,
+   "intensity_night": 0.85,
+   "flicker": 0.1,
+   "falloff": "smoothstep"
+  },
+  "window": {
+   "color": [
+    1.0,
+    0.72,
+    0.36
+   ],
+   "radius_m": 2.6,
+   "intensity_day": 0.25,
+   "intensity_night": 0.9,
+   "flicker": 0.02,
+   "falloff": "smoothstep"
+  },
+  "fire": {
+   "color": [
+    1.0,
+    0.52,
+    0.18
+   ],
+   "radius_m": 5.0,
+   "intensity_day": 0.35,
+   "intensity_night": 1.15,
+   "flicker": 0.28,
+   "falloff": "smoothstep"
+  },
+  "paper": {
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "radius_m": 2.0,
+   "intensity_day": 0.08,
+   "intensity_night": 0.6,
+   "flicker": 0.06,
+   "falloff": "smoothstep"
+  }
+ },
+ "props": {
+  "dn_lamp_tall": [
+   {
+    "anchor": "anchor_glow_l",
+    "pos": [
+     -0.82,
+     2.64,
+     0
+    ],
+    "kind": "lamp",
+    "color": [
+     1.0,
+     0.74,
+     0.38
+    ],
+    "radius_m": 4.5,
+    "intensity_day": 0.15,
+    "intensity_night": 1.0,
+    "flicker": 0.04,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_r",
+    "pos": [
+     0.82,
+     2.64,
+     0
+    ],
+    "kind": "lamp",
+    "color": [
+     1.0,
+     0.74,
+     0.38
+    ],
+    "radius_m": 4.5,
+    "intensity_day": 0.15,
+    "intensity_night": 1.0,
+    "flicker": 0.04,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_lamp_short": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     1.43,
+     0
+    ],
+    "kind": "lamp",
+    "color": [
+     1.0,
+     0.74,
+     0.38
+    ],
+    "radius_m": 4.5,
+    "intensity_day": 0.15,
+    "intensity_night": 1.0,
+    "flicker": 0.04,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_lamp_wall": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     1.66,
+     -0.55
+    ],
+    "kind": "lantern",
+    "color": [
+     1.0,
+     0.78,
+     0.44
+    ],
+    "radius_m": 3.2,
+    "intensity_day": 0.12,
+    "intensity_night": 0.85,
+    "flicker": 0.1,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_lantern_post": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0.95,
+     1.78,
+     0
+    ],
+    "kind": "lantern",
+    "color": [
+     1.0,
+     0.78,
+     0.44
+    ],
+    "radius_m": 3.2,
+    "intensity_day": 0.12,
+    "intensity_night": 0.85,
+    "flicker": 0.1,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_lantern_string": [
+   {
+    "anchor": "anchor_glow_0",
+    "pos": [
+     -2.6,
+     2.63,
+     0
+    ],
+    "kind": "paper",
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "radius_m": 2.0,
+    "intensity_day": 0.08,
+    "intensity_night": 0.6,
+    "flicker": 0.06,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_1",
+    "pos": [
+     -1.73,
+     2.35,
+     0
+    ],
+    "kind": "paper",
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "radius_m": 2.0,
+    "intensity_day": 0.08,
+    "intensity_night": 0.6,
+    "flicker": 0.06,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_2",
+    "pos": [
+     -0.87,
+     2.15,
+     0
+    ],
+    "kind": "paper",
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "radius_m": 2.0,
+    "intensity_day": 0.08,
+    "intensity_night": 0.6,
+    "flicker": 0.06,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_3",
+    "pos": [
+     0.0,
+     2.08,
+     0
+    ],
+    "kind": "paper",
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "radius_m": 2.0,
+    "intensity_day": 0.08,
+    "intensity_night": 0.6,
+    "flicker": 0.06,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_4",
+    "pos": [
+     0.87,
+     2.15,
+     0
+    ],
+    "kind": "paper",
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "radius_m": 2.0,
+    "intensity_day": 0.08,
+    "intensity_night": 0.6,
+    "flicker": 0.06,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_5",
+    "pos": [
+     1.73,
+     2.35,
+     0
+    ],
+    "kind": "paper",
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "radius_m": 2.0,
+    "intensity_day": 0.08,
+    "intensity_night": 0.6,
+    "flicker": 0.06,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_6",
+    "pos": [
+     2.6,
+     2.63,
+     0
+    ],
+    "kind": "paper",
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "radius_m": 2.0,
+    "intensity_day": 0.08,
+    "intensity_night": 0.6,
+    "flicker": 0.06,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_brazier_tripod": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     1.65,
+     0
+    ],
+    "kind": "fire",
+    "color": [
+     1.0,
+     0.52,
+     0.18
+    ],
+    "radius_m": 5.0,
+    "intensity_day": 0.35,
+    "intensity_night": 1.15,
+    "flicker": 0.28,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_brazier_stone": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     1.35,
+     0
+    ],
+    "kind": "fire",
+    "color": [
+     1.0,
+     0.52,
+     0.18
+    ],
+    "radius_m": 5.0,
+    "intensity_day": 0.35,
+    "intensity_night": 1.15,
+    "flicker": 0.28,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_torch_post": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     2.6,
+     0
+    ],
+    "kind": "fire",
+    "color": [
+     1.0,
+     0.52,
+     0.18
+    ],
+    "radius_m": 5.0,
+    "intensity_day": 0.35,
+    "intensity_night": 1.15,
+    "flicker": 0.28,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_window_lit": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     1.85,
+     -0.2
+    ],
+    "kind": "window",
+    "color": [
+     1.0,
+     0.72,
+     0.36
+    ],
+    "radius_m": 2.6,
+    "intensity_day": 0.25,
+    "intensity_night": 0.9,
+    "flicker": 0.02,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_window_lit_double": [
+   {
+    "anchor": "anchor_glow",
+    "pos": [
+     0,
+     1.85,
+     -0.2
+    ],
+    "kind": "window",
+    "color": [
+     1.0,
+     0.72,
+     0.36
+    ],
+    "radius_m": 2.6,
+    "intensity_day": 0.25,
+    "intensity_night": 0.9,
+    "flicker": 0.02,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_shop_window_lit": [
+   {
+    "anchor": "anchor_glow_window",
+    "pos": [
+     -0.25,
+     1.7,
+     -0.25
+    ],
+    "kind": "window",
+    "color": [
+     1.0,
+     0.72,
+     0.36
+    ],
+    "radius_m": 2.6,
+    "intensity_day": 0.25,
+    "intensity_night": 0.9,
+    "flicker": 0.02,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_lantern",
+    "pos": [
+     1.28,
+     2.98,
+     -0.35
+    ],
+    "kind": "lantern",
+    "color": [
+     1.0,
+     0.78,
+     0.44
+    ],
+    "radius_m": 3.2,
+    "intensity_day": 0.12,
+    "intensity_night": 0.85,
+    "flicker": 0.1,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_doorway_lit": [
+   {
+    "anchor": "anchor_glow_l",
+    "pos": [
+     -0.82,
+     2.36,
+     -0.35
+    ],
+    "kind": "lantern",
+    "color": [
+     1.0,
+     0.78,
+     0.44
+    ],
+    "radius_m": 3.2,
+    "intensity_day": 0.12,
+    "intensity_night": 0.85,
+    "flicker": 0.1,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_r",
+    "pos": [
+     0.82,
+     2.36,
+     -0.35
+    ],
+    "kind": "lantern",
+    "color": [
+     1.0,
+     0.78,
+     0.44
+    ],
+    "radius_m": 3.2,
+    "intensity_day": 0.12,
+    "intensity_night": 0.85,
+    "flicker": 0.1,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_transom",
+    "pos": [
+     0,
+     2.99,
+     -0.2
+    ],
+    "kind": "window",
+    "color": [
+     1.0,
+     0.72,
+     0.36
+    ],
+    "radius_m": 2.6,
+    "intensity_day": 0.25,
+    "intensity_night": 0.9,
+    "flicker": 0.02,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_cottage_lit": [
+   {
+    "anchor": "anchor_glow_lantern",
+    "pos": [
+     -0.28,
+     2.16,
+     -2.15
+    ],
+    "kind": "lantern",
+    "color": [
+     1.0,
+     0.78,
+     0.44
+    ],
+    "radius_m": 3.2,
+    "intensity_day": 0.12,
+    "intensity_night": 0.85,
+    "flicker": 0.1,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_window",
+    "pos": [
+     1.19,
+     1.65,
+     -2.0
+    ],
+    "kind": "window",
+    "color": [
+     1.0,
+     0.72,
+     0.36
+    ],
+    "radius_m": 2.6,
+    "intensity_day": 0.25,
+    "intensity_night": 0.9,
+    "flicker": 0.02,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_house_lit": [
+   {
+    "anchor": "anchor_glow_lantern",
+    "pos": [
+     -0.52,
+     2.16,
+     -2.3
+    ],
+    "kind": "lantern",
+    "color": [
+     1.0,
+     0.78,
+     0.44
+    ],
+    "radius_m": 3.2,
+    "intensity_day": 0.12,
+    "intensity_night": 0.85,
+    "flicker": 0.1,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_window",
+    "pos": [
+     1.46,
+     1.65,
+     -2.15
+    ],
+    "kind": "window",
+    "color": [
+     1.0,
+     0.72,
+     0.36
+    ],
+    "radius_m": 2.6,
+    "intensity_day": 0.25,
+    "intensity_night": 0.9,
+    "flicker": 0.02,
+    "falloff": "smoothstep"
+   }
+  ],
+  "dn_tree": [
+   {
+    "anchor": "anchor_glow_0",
+    "pos": [
+     0.95,
+     2.32,
+     0.0
+    ],
+    "kind": "paper",
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "radius_m": 2.0,
+    "intensity_day": 0.08,
+    "intensity_night": 0.6,
+    "flicker": 0.06,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_1",
+    "pos": [
+     0.25,
+     2.32,
+     0.92
+    ],
+    "kind": "paper",
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "radius_m": 2.0,
+    "intensity_day": 0.08,
+    "intensity_night": 0.6,
+    "flicker": 0.06,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_2",
+    "pos": [
+     -0.81,
+     2.32,
+     0.49
+    ],
+    "kind": "paper",
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "radius_m": 2.0,
+    "intensity_day": 0.08,
+    "intensity_night": 0.6,
+    "flicker": 0.06,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_3",
+    "pos": [
+     -0.69,
+     2.32,
+     -0.65
+    ],
+    "kind": "paper",
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "radius_m": 2.0,
+    "intensity_day": 0.08,
+    "intensity_night": 0.6,
+    "flicker": 0.06,
+    "falloff": "smoothstep"
+   },
+   {
+    "anchor": "anchor_glow_4",
+    "pos": [
+     0.45,
+     2.32,
+     -0.84
+    ],
+    "kind": "paper",
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "radius_m": 2.0,
+    "intensity_day": 0.08,
+    "intensity_night": 0.6,
+    "flicker": 0.06,
+    "falloff": "smoothstep"
+   }
+  ]
+ },
+ "scene_glow_count": 61
+}

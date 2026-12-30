@@ -1,0 +1,342 @@
+{
+ "cave_mouth_a": {
+  "footprint_m": [
+   6.76,
+   2.019
+  ],
+  "height_m": 4.104,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_stalactite_a": {
+  "footprint_m": [
+   1.9,
+   1.5
+  ],
+  "height_m": 2.08,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_stalagmite_a": {
+  "footprint_m": [
+   1.921,
+   1.44
+  ],
+  "height_m": 1.92,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_column_a": {
+  "footprint_m": [
+   1.661,
+   1.253
+  ],
+  "height_m": 3.22,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_crystal_teal_a": {
+  "footprint_m": [
+   1.845,
+   1.029
+  ],
+  "height_m": 1.246,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_crystal_purple_b": {
+  "footprint_m": [
+   1.835,
+   1.308
+  ],
+  "height_m": 1.09,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_crystal_amber_c": {
+  "footprint_m": [
+   1.723,
+   1.286
+  ],
+  "height_m": 0.987,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_pool_a": {
+  "footprint_m": [
+   3.319,
+   2.622
+  ],
+  "height_m": 0.675,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_pool_b": {
+  "footprint_m": [
+   2.466,
+   2.079
+  ],
+  "height_m": 0.682,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_torch_stand_a": {
+  "footprint_m": [
+   1.013,
+   0.908
+  ],
+  "height_m": 2.375,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_brazier_a": {
+  "footprint_m": [
+   1.487,
+   1.008
+  ],
+  "height_m": 1.623,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_rockwall_vein_a": {
+  "footprint_m": [
+   3.36,
+   1.664
+  ],
+  "height_m": 3.946,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_rockwall_b": {
+  "footprint_m": [
+   3.36,
+   1.488
+  ],
+  "height_m": 3.792,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_arch_a": {
+  "footprint_m": [
+   3.746,
+   1.403
+  ],
+  "height_m": 3.443,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_mushroom_a": {
+  "footprint_m": [
+   1.4,
+   1.1
+  ],
+  "height_m": 0.86,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_bones_a": {
+  "footprint_m": [
+   1.6,
+   1.29
+  ],
+  "height_m": 0.68,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_altar_a": {
+  "footprint_m": [
+   2.309,
+   1.6
+  ],
+  "height_m": 2.068,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_gravel_a": {
+  "footprint_m": [
+   2.402,
+   2.326
+  ],
+  "height_m": 0.173,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_bridge_a": {
+  "footprint_m": [
+   1.698,
+   4.2
+  ],
+  "height_m": 1.332,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ },
+ "cave_column_b": {
+  "footprint_m": [
+   1.636,
+   1.344
+  ],
+  "height_m": 3.22,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, stalactite cluster origin at ceiling attach, scene oy lifts it"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3, stalactite rings drop",
+  "y_sort": "base origin y=0"
+ }
+}

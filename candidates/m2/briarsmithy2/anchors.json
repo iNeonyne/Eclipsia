@@ -1,0 +1,144 @@
+{
+ "bs_smithy_shell": {
+  "anchor_forge_bay": [
+   0,
+   0,
+   -2.6
+  ],
+  "anchor_chimney": [
+   -2.2,
+   6.2,
+   1.5
+  ],
+  "anchor_lantern_l": [
+   -3.1,
+   2.4,
+   -2.88
+  ],
+  "anchor_lantern_r": [
+   3.1,
+   2.4,
+   -2.88
+  ],
+  "anchor_sign": [
+   2.6,
+   2.5,
+   -3.0
+  ]
+ },
+ "bs_forge": {
+  "anchor_fire": [
+   0,
+   1.2,
+   -0.05
+  ],
+  "anchor_flue": [
+   0,
+   4.2,
+   0.55
+  ],
+  "anchor_workpiece": [
+   0,
+   1.05,
+   -0.55
+  ]
+ },
+ "bs_anvil": {
+  "anchor_anvil_face": [
+   0,
+   1.17,
+   0
+  ],
+  "anchor_hammer": [
+   0.5,
+   0.9,
+   0.38
+  ]
+ },
+ "bs_bellows": {
+  "anchor_nozzle": [
+   1.15,
+   1.25,
+   0
+  ],
+  "anchor_handle": [
+   -1.2,
+   1.75,
+   0
+  ]
+ },
+ "bs_quench": {
+  "anchor_water": [
+   0,
+   0.63,
+   0
+  ],
+  "anchor_steam": [
+   0,
+   1.0,
+   0
+  ]
+ },
+ "bs_weapon_rack": {
+  "anchor_rack_centre": [
+   0,
+   1.0,
+   0
+  ]
+ },
+ "bs_workbench": {
+  "anchor_bench_top": [
+   0,
+   0.95,
+   0
+  ],
+  "anchor_vice": [
+   -0.85,
+   1.25,
+   -0.2
+  ]
+ },
+ "bs_grindstone": {
+  "anchor_wheel": [
+   0,
+   1.08,
+   0
+  ]
+ },
+ "bs_coal_pile": {
+  "anchor_coal_top": [
+   0,
+   0.85,
+   0
+  ]
+ },
+ "bs_sign_anvil": {
+  "anchor_sign_board": [
+   1.05,
+   2.05,
+   0
+  ],
+  "anchor_lantern": [
+   1.05,
+   2.87,
+   0
+  ]
+ },
+ "bs_yard": {
+  "anchor_yard_path": [
+   0,
+   0,
+   0
+  ],
+  "anchor_woodpile": [
+   -4.0,
+   0.6,
+   1.55
+  ]
+ },
+ "int_barrels_crates": {},
+ "int_lamp_stand": {},
+ "int_chest": {},
+ "int_chair": {},
+ "int_counter": {}
+}

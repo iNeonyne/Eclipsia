@@ -1,0 +1,261 @@
+[
+ {
+  "item": "nightmarket1_ground",
+  "x": 0,
+  "z": 0,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "nightmarket1_house_a",
+  "x": -9.6,
+  "z": 5.6,
+  "ry": 0.05,
+  "scale": 0.95
+ },
+ {
+  "item": "nightmarket1_shopfront",
+  "x": -4.3,
+  "z": 5.9,
+  "ry": -0.03,
+  "scale": 0.95
+ },
+ {
+  "item": "nightmarket1_house_b",
+  "x": 1.6,
+  "z": 6.0,
+  "ry": 0.03,
+  "scale": 0.92
+ },
+ {
+  "item": "nightmarket1_house_c",
+  "x": 6.9,
+  "z": 5.7,
+  "ry": -0.05,
+  "scale": 0.95
+ },
+ {
+  "item": "nightmarket1_house_a",
+  "x": 11.3,
+  "z": 6.1,
+  "ry": 0.06,
+  "scale": 0.85
+ },
+ {
+  "item": "nightmarket1_stall_produce",
+  "x": -6.4,
+  "z": 1.7,
+  "ry": 0.28,
+  "scale": 1
+ },
+ {
+  "item": "nightmarket1_stall_bread",
+  "x": -2.2,
+  "z": 2.3,
+  "ry": -0.12,
+  "scale": 1
+ },
+ {
+  "item": "nightmarket1_stall_cloth",
+  "x": 2.4,
+  "z": 2.2,
+  "ry": 0.1,
+  "scale": 1
+ },
+ {
+  "item": "nightmarket1_stall_pottery",
+  "x": 6.6,
+  "z": 1.6,
+  "ry": -0.3,
+  "scale": 1
+ },
+ {
+  "item": "nightmarket1_stall_bread",
+  "x": -8.9,
+  "z": -1.4,
+  "ry": 0.85,
+  "scale": 0.92
+ },
+ {
+  "item": "nightmarket1_stall_produce",
+  "x": 9.4,
+  "z": -0.9,
+  "ry": -0.8,
+  "scale": 0.92
+ },
+ {
+  "item": "nightmarket1_well",
+  "x": 7.6,
+  "z": -3.6,
+  "ry": 0.25,
+  "scale": 0.92
+ },
+ {
+  "item": "nightmarket1_notice_board",
+  "x": -7.7,
+  "z": -3.3,
+  "ry": 0.35,
+  "scale": 0.95
+ },
+ {
+  "item": "nightmarket1_signpost",
+  "x": -4.6,
+  "z": -3.9,
+  "ry": -0.3,
+  "scale": 0.9
+ },
+ {
+  "item": "nightmarket1_lamp",
+  "x": -3.9,
+  "z": -1.6,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "nightmarket1_lamp",
+  "x": 4.3,
+  "z": -1.8,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "nightmarket1_lamp",
+  "x": 0.2,
+  "z": 4.0,
+  "ry": 0,
+  "scale": 0.95
+ },
+ {
+  "item": "nightmarket1_crates_barrels",
+  "x": -4.9,
+  "z": 0.4,
+  "ry": 0.5,
+  "scale": 1
+ },
+ {
+  "item": "nightmarket1_crates_barrels",
+  "x": 4.9,
+  "z": 0.2,
+  "ry": -0.4,
+  "scale": 0.95
+ },
+ {
+  "item": "nightmarket1_crates_barrels",
+  "x": -9.8,
+  "z": 3.4,
+  "ry": 0.2,
+  "scale": 0.9
+ },
+ {
+  "item": "nightmarket1_bench",
+  "x": -1.8,
+  "z": -2.6,
+  "ry": 0.15,
+  "scale": 1
+ },
+ {
+  "item": "nightmarket1_bench",
+  "x": 3.2,
+  "z": -3.4,
+  "ry": -0.2,
+  "scale": 1
+ },
+ {
+  "item": "nightmarket1_cart",
+  "x": -10.6,
+  "z": -3.4,
+  "ry": 0.7,
+  "scale": 0.95
+ },
+ {
+  "item": "nightmarket1_bunting",
+  "x": -6.2,
+  "z": 3.6,
+  "ry": 0.12,
+  "scale": 0.95
+ },
+ {
+  "item": "nightmarket1_bunting",
+  "x": 6.4,
+  "z": 3.7,
+  "ry": -0.1,
+  "scale": 0.95
+ },
+ {
+  "item": "nightmarket1_fence",
+  "x": -10.8,
+  "z": 4.1,
+  "ry": 0.04,
+  "scale": 0.9
+ },
+ {
+  "item": "nightmarket1_fence",
+  "x": 10.9,
+  "z": 4.2,
+  "ry": -0.04,
+  "scale": 0.9
+ },
+ {
+  "item": "nightmarket1_tree",
+  "x": -12.6,
+  "z": 2.6,
+  "ry": 0.3,
+  "scale": 1.05
+ },
+ {
+  "item": "nightmarket1_tree",
+  "x": 12.7,
+  "z": 2.2,
+  "ry": -0.2,
+  "scale": 1.1
+ },
+ {
+  "item": "nightmarket1_tree",
+  "x": -12.2,
+  "z": -4.6,
+  "ry": 0.8,
+  "scale": 0.85
+ },
+ {
+  "item": "nightmarket1_lantern_string",
+  "x": -4.4,
+  "z": 3.9,
+  "ry": 0.08,
+  "scale": 0.95
+ },
+ {
+  "item": "nightmarket1_lantern_string",
+  "x": 4.6,
+  "z": 3.95,
+  "ry": -0.06,
+  "scale": 0.95
+ },
+ {
+  "item": "nightmarket1_lantern_cluster",
+  "x": -1.2,
+  "z": -3.1,
+  "ry": 0.15,
+  "scale": 0.92
+ },
+ {
+  "item": "nightmarket1_lantern_cluster",
+  "x": 5.6,
+  "z": -3.2,
+  "ry": -0.2,
+  "scale": 0.9
+ },
+ {
+  "item": "nightmarket1_brazier",
+  "x": 1.8,
+  "z": -2.2,
+  "ry": 0.2,
+  "scale": 1
+ },
+ {
+  "item": "nightmarket1_brazier",
+  "x": -6.1,
+  "z": -2.4,
+  "ry": -0.3,
+  "scale": 0.95
+ }
+]

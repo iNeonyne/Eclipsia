@@ -1,0 +1,257 @@
+{
+ "fence_rail_timber": {
+  "tris": 524,
+  "lod_tris": 236,
+  "dims": [
+   6.1,
+   1.55,
+   0.9
+  ],
+  "anchors": {},
+  "source": "new"
+ },
+ "fence_picket_tall": {
+  "tris": 990,
+  "lod_tris": 552,
+  "dims": [
+   7.0,
+   1.85,
+   1.0
+  ],
+  "anchors": {},
+  "source": "new"
+ },
+ "fence_wattle": {
+  "tris": 932,
+  "lod_tris": 684,
+  "dims": [
+   6.0,
+   1.25,
+   0.9
+  ],
+  "anchors": {},
+  "source": "new"
+ },
+ "wall_stone_dry": {
+  "tris": 1252,
+  "lod_tris": 528,
+  "dims": [
+   6.3,
+   1.55,
+   1.2
+  ],
+  "anchors": {},
+  "source": "new"
+ },
+ "wall_gate_pillars": {
+  "tris": 652,
+  "lod_tris": 412,
+  "dims": [
+   3.4,
+   2.45,
+   1.4
+  ],
+  "anchors": {
+   "anchor_lantern_l": [
+    -0.73,
+    1.45,
+    -0.18
+   ],
+   "anchor_lantern_r": [
+    0.73,
+    1.45,
+    -0.18
+   ],
+   "anchor_gateway": [
+    0,
+    1.2,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "hedge_run_tall": {
+  "tris": 1588,
+  "lod_tris": 616,
+  "dims": [
+   7.0,
+   1.95,
+   1.8
+  ],
+  "anchors": {},
+  "source": "new"
+ },
+ "hedge_topiary": {
+  "tris": 984,
+  "lod_tris": 292,
+  "dims": [
+   4.9,
+   2.45,
+   1.3
+  ],
+  "anchors": {},
+  "source": "new"
+ },
+ "gate_garden_ajar": {
+  "tris": 764,
+  "lod_tris": 328,
+  "dims": [
+   3.0,
+   2.2,
+   1.2
+  ],
+  "anchors": {
+   "anchor_gate_swing": [
+    -0.72,
+    0.75,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "gate_field_fivebar": {
+  "tris": 652,
+  "lod_tris": 188,
+  "dims": [
+   5.6,
+   1.9,
+   1.3
+  ],
+  "anchors": {
+   "anchor_gate_swing": [
+    -1.55,
+    0.8,
+    0
+   ],
+   "anchor_latch": [
+    1.62,
+    1.05,
+    -0.2
+   ]
+  },
+  "source": "new"
+ },
+ "fence_stile": {
+  "tris": 468,
+  "lod_tris": 252,
+  "dims": [
+   5.6,
+   2.05,
+   2.2
+  ],
+  "anchors": {
+   "anchor_stile_top": [
+    0,
+    1.05,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "trellis_arch_rose": {
+  "tris": 1578,
+  "lod_tris": 204,
+  "dims": [
+   2.7,
+   3.35,
+   1.4
+  ],
+  "anchors": {
+   "anchor_arch_centre": [
+    0,
+    1.7,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "trellis_panel_bean": {
+  "tris": 1190,
+  "lod_tris": 156,
+  "dims": [
+   3.1,
+   2.15,
+   0.9
+  ],
+  "anchors": {},
+  "source": "new"
+ },
+ "fence_corner": {
+  "tris": 548,
+  "lod_tris": 298,
+  "dims": [
+   4.4,
+   2.0,
+   4.4
+  ],
+  "anchors": {
+   "anchor_lantern": [
+    0,
+    1.45,
+    -0.22
+   ]
+  },
+  "source": "new"
+ },
+ "fence_broken_gap": {
+  "tris": 590,
+  "lod_tris": 132,
+  "dims": [
+   6.2,
+   1.4,
+   1.6
+  ],
+  "anchors": {
+   "anchor_gap": [
+    0,
+    0.5,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "fence_house_backdrop": {
+  "tris": 1320,
+  "lod_tris": 556,
+  "dims": [
+   5.4,
+   6.532,
+   5.4
+  ],
+  "anchors": {
+   "anchor_door": [
+    -1.1,
+    1.4,
+    -2.35
+   ],
+   "anchor_chimney_smoke": [
+    1.38,
+    6.231999999999999,
+    0.3
+   ]
+  },
+  "source": "new"
+ },
+ "fence_lane_ground": {
+  "tris": 4928,
+  "lod_tris": 2520,
+  "dims": [
+   24,
+   0.35,
+   13.5
+  ],
+  "anchors": {
+   "anchor_lane_front": [
+    0,
+    0.1,
+    -6.5
+   ],
+   "anchor_lane_back": [
+    -0.38331165304024684,
+    0.1,
+    5.0
+   ]
+  },
+  "source": "new"
+ }
+}

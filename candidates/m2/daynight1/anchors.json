@@ -1,0 +1,245 @@
+{
+ "dn_lamp_tall": {
+  "anchor_glow_l": [
+   -0.82,
+   2.64,
+   0
+  ],
+  "anchor_glow_r": [
+   0.82,
+   2.64,
+   0
+  ]
+ },
+ "dn_lamp_short": {
+  "anchor_glow": [
+   0,
+   1.43,
+   0
+  ]
+ },
+ "dn_lamp_wall": {
+  "anchor_glow": [
+   0,
+   1.66,
+   -0.55
+  ],
+  "anchor_mount": [
+   0,
+   1.9,
+   0.3
+  ]
+ },
+ "dn_lantern_post": {
+  "anchor_glow": [
+   0.95,
+   1.78,
+   0
+  ]
+ },
+ "dn_lantern_string": {
+  "anchor_glow_0": [
+   -2.6,
+   2.63,
+   0
+  ],
+  "anchor_glow_1": [
+   -1.73,
+   2.35,
+   0
+  ],
+  "anchor_glow_2": [
+   -0.87,
+   2.15,
+   0
+  ],
+  "anchor_glow_3": [
+   0.0,
+   2.08,
+   0
+  ],
+  "anchor_glow_4": [
+   0.87,
+   2.15,
+   0
+  ],
+  "anchor_glow_5": [
+   1.73,
+   2.35,
+   0
+  ],
+  "anchor_glow_6": [
+   2.6,
+   2.63,
+   0
+  ]
+ },
+ "dn_brazier_tripod": {
+  "anchor_glow": [
+   0,
+   1.65,
+   0
+  ],
+  "anchor_fire": [
+   0,
+   1.35,
+   0
+  ]
+ },
+ "dn_brazier_stone": {
+  "anchor_glow": [
+   0,
+   1.35,
+   0
+  ],
+  "anchor_fire": [
+   0,
+   1.0,
+   0
+  ]
+ },
+ "dn_torch_post": {
+  "anchor_glow": [
+   0,
+   2.6,
+   0
+  ]
+ },
+ "dn_window_lit": {
+  "anchor_glow": [
+   0,
+   1.85,
+   -0.2
+  ],
+  "anchor_mount": [
+   0,
+   1.8,
+   0.15
+  ]
+ },
+ "dn_window_lit_double": {
+  "anchor_glow": [
+   0,
+   1.85,
+   -0.2
+  ],
+  "anchor_mount": [
+   0,
+   1.8,
+   0.15
+  ]
+ },
+ "dn_window_dark": {
+  "anchor_mount": [
+   0,
+   1.8,
+   0.15
+  ]
+ },
+ "dn_shop_window_lit": {
+  "anchor_glow_window": [
+   -0.25,
+   1.7,
+   -0.25
+  ],
+  "anchor_glow_lantern": [
+   1.28,
+   2.98,
+   -0.35
+  ]
+ },
+ "dn_doorway_lit": {
+  "anchor_door": [
+   0,
+   1.5,
+   -0.3
+  ],
+  "anchor_glow_l": [
+   -0.82,
+   2.36,
+   -0.35
+  ],
+  "anchor_glow_r": [
+   0.82,
+   2.36,
+   -0.35
+  ],
+  "anchor_glow_transom": [
+   0,
+   2.99,
+   -0.2
+  ]
+ },
+ "dn_cottage_lit": {
+  "anchor_door": [
+   -1.06,
+   1.4,
+   -2.2
+  ],
+  "anchor_glow_lantern": [
+   -0.28,
+   2.16,
+   -2.15
+  ],
+  "anchor_glow_window": [
+   1.19,
+   1.65,
+   -2.0
+  ],
+  "anchor_chimney_smoke": [
+   1.32,
+   6.548,
+   0.3
+  ]
+ },
+ "dn_house_lit": {
+  "anchor_door": [
+   -1.3,
+   1.4,
+   -2.35
+  ],
+  "anchor_glow_lantern": [
+   -0.52,
+   2.16,
+   -2.3
+  ],
+  "anchor_glow_window": [
+   1.46,
+   1.65,
+   -2.15
+  ],
+  "anchor_chimney_smoke": [
+   1.62,
+   7.5680000000000005,
+   0.3
+  ]
+ },
+ "dn_street_ground": {},
+ "dn_tree": {
+  "anchor_glow_0": [
+   0.95,
+   2.32,
+   0.0
+  ],
+  "anchor_glow_1": [
+   0.25,
+   2.32,
+   0.92
+  ],
+  "anchor_glow_2": [
+   -0.81,
+   2.32,
+   0.49
+  ],
+  "anchor_glow_3": [
+   -0.69,
+   2.32,
+   -0.65
+  ],
+  "anchor_glow_4": [
+   0.45,
+   2.32,
+   -0.84
+  ]
+ }
+}

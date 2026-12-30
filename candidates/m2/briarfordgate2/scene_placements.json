@@ -1,0 +1,625 @@
+[
+ {
+  "mesh": "env_tree_pine_b",
+  "x": -8.3,
+  "z": -3.4,
+  "scale": 1.15,
+  "rot": 0.4
+ },
+ {
+  "mesh": "env_tree_oak_a",
+  "x": -6.2,
+  "z": -4.1,
+  "scale": 1.0,
+  "rot": 0.3
+ },
+ {
+  "mesh": "env_tree_pine_b",
+  "x": 6.4,
+  "z": -4.0,
+  "scale": 1.2,
+  "rot": 1.0
+ },
+ {
+  "mesh": "env_tree_round_d",
+  "x": 8.4,
+  "z": -3.3,
+  "scale": 0.95,
+  "rot": 2.1
+ },
+ {
+  "mesh": "env_tree_pine_b",
+  "x": -8.7,
+  "z": -1.2,
+  "scale": 1.05,
+  "rot": 0.8
+ },
+ {
+  "mesh": "env_tree_oak_a",
+  "x": 8.8,
+  "z": -1.0,
+  "scale": 0.9,
+  "rot": 0.9
+ },
+ {
+  "mesh": "env_tree_pine_b",
+  "x": -7.6,
+  "z": 1.2,
+  "scale": 1.05,
+  "rot": 2.4
+ },
+ {
+  "mesh": "env_tree_pine_b",
+  "x": 7.9,
+  "z": 1.4,
+  "scale": 1.05,
+  "rot": 0.6
+ },
+ {
+  "mesh": "env_tree_pine_b",
+  "x": -5.6,
+  "z": -6.0,
+  "scale": 1.05,
+  "rot": 0.3
+ },
+ {
+  "mesh": "env_tree_oak_a",
+  "x": -0.4,
+  "z": -6.2,
+  "scale": 0.95,
+  "rot": 1.6
+ },
+ {
+  "mesh": "env_tree_pine_b",
+  "x": 3.6,
+  "z": -6.0,
+  "scale": 1.05,
+  "rot": 0.7
+ },
+ {
+  "mesh": "env_tree_pine_b",
+  "x": 7.0,
+  "z": -5.8,
+  "scale": 1.0,
+  "rot": 2.0
+ },
+ {
+  "mesh": "env_tree_round_d",
+  "x": -3.9,
+  "z": -5.9,
+  "scale": 0.9,
+  "rot": 0.8
+ },
+ {
+  "mesh": "env_tree_pine_b",
+  "x": -8.9,
+  "z": 3.2,
+  "scale": 0.95,
+  "rot": 1.7
+ },
+ {
+  "mesh": "env_tree_oak_a",
+  "x": 8.9,
+  "z": 3.4,
+  "scale": 0.9,
+  "rot": 0.2
+ },
+ {
+  "mesh": "bg_gatehouse_a",
+  "x": -0.326,
+  "z": -1.7,
+  "scale": 0.88,
+  "rot": 3.142
+ },
+ {
+  "mesh": "bg_wall_run_b",
+  "x": -4.35,
+  "z": -2.05,
+  "scale": 0.92,
+  "rot": 3.142
+ },
+ {
+  "mesh": "bg_wall_run_b",
+  "x": 4.65,
+  "z": -2.15,
+  "scale": 0.92,
+  "rot": 3.142
+ },
+ {
+  "mesh": "bg_wall_broken_c",
+  "x": -8.15,
+  "z": -1.55,
+  "scale": 0.9,
+  "rot": 2.75
+ },
+ {
+  "mesh": "bg_wall_broken_c",
+  "x": 8.35,
+  "z": -1.75,
+  "scale": 0.9,
+  "rot": -2.75
+ },
+ {
+  "mesh": "bg_cottage_m",
+  "x": -4.2,
+  "z": -5.0,
+  "scale": 0.95,
+  "rot": 3.05
+ },
+ {
+  "mesh": "bg_cottage_m",
+  "x": 4.4,
+  "z": -5.1,
+  "scale": 0.9,
+  "rot": 3.25
+ },
+ {
+  "mesh": "bg_cottage_m",
+  "x": 0.2,
+  "z": -5.15,
+  "scale": 0.78,
+  "rot": 3.14
+ },
+ {
+  "mesh": "bg_wall_stairs_h",
+  "x": -2.35,
+  "z": -2.95,
+  "scale": 0.82,
+  "rot": 3.14
+ },
+ {
+  "mesh": "bg_guard_post_d",
+  "x": -2.55,
+  "z": 0.35,
+  "scale": 0.95,
+  "rot": 3.3
+ },
+ {
+  "mesh": "bg_guard_post_d",
+  "x": 2.75,
+  "z": 0.15,
+  "scale": 0.95,
+  "rot": 2.95
+ },
+ {
+  "mesh": "bg_market_stall_j",
+  "x": -6.1,
+  "z": 1.4,
+  "scale": 0.9,
+  "rot": 3.35
+ },
+ {
+  "mesh": "bg_cart_k",
+  "x": 6.2,
+  "z": 1.5,
+  "scale": 0.9,
+  "rot": 2.65
+ },
+ {
+  "mesh": "bg_well_n",
+  "x": -3.35,
+  "z": -0.75,
+  "scale": 0.95,
+  "rot": 3.14
+ },
+ {
+  "mesh": "bg_crates_barrels_l",
+  "x": 3.55,
+  "z": -0.85,
+  "scale": 1.0,
+  "rot": -0.4
+ },
+ {
+  "mesh": "bg_crates_barrels_l",
+  "x": -5.9,
+  "z": 0.35,
+  "scale": 0.9,
+  "rot": 0.8
+ },
+ {
+  "mesh": "bg_barricade_i",
+  "x": 6.35,
+  "z": 0.55,
+  "scale": 0.9,
+  "rot": 2.8
+ },
+ {
+  "mesh": "bg_signpost_f",
+  "x": 2.42,
+  "z": 2.55,
+  "scale": 1.0,
+  "rot": 0
+ },
+ {
+  "mesh": "bg_lantern_pair_g",
+  "x": 0.494,
+  "z": 1.55,
+  "scale": 0.95,
+  "rot": 3.14
+ },
+ {
+  "mesh": "bg_fence_run_o",
+  "x": -2.451,
+  "z": 3.6,
+  "scale": 0.85,
+  "rot": 1.35
+ },
+ {
+  "mesh": "bg_fence_run_o",
+  "x": 3.949,
+  "z": 3.6,
+  "scale": 0.85,
+  "rot": 1.8
+ },
+ {
+  "mesh": "bg_fence_run_o",
+  "x": -2.286,
+  "z": 1.2,
+  "scale": 0.9,
+  "rot": 1.5
+ },
+ {
+  "mesh": "bg_fence_run_o",
+  "x": 3.114,
+  "z": 1.2,
+  "scale": 0.9,
+  "rot": 1.65
+ },
+ {
+  "mesh": "bg_banner_post_e",
+  "x": -1.95,
+  "z": -0.35,
+  "scale": 0.92,
+  "rot": 3.14
+ },
+ {
+  "mesh": "bg_banner_post_e",
+  "x": 2.15,
+  "z": -0.5,
+  "scale": 0.92,
+  "rot": 3.14
+ },
+ {
+  "mesh": "bg_banner_post_e",
+  "x": -4.15,
+  "z": 2.85,
+  "scale": 0.92,
+  "rot": 3.3
+ },
+ {
+  "mesh": "bg_banner_post_e",
+  "x": 4.3,
+  "z": 3.15,
+  "scale": 0.92,
+  "rot": 3.0
+ },
+ {
+  "mesh": "env_path_stones",
+  "x": -0.062,
+  "z": -0.6,
+  "scale": 0.85,
+  "rot": 0.258
+ },
+ {
+  "mesh": "env_path_stones",
+  "x": 0.34,
+  "z": 0.9,
+  "scale": 0.85,
+  "rot": 0.248
+ },
+ {
+  "mesh": "env_path_stones",
+  "x": 0.65,
+  "z": 2.4,
+  "scale": 0.85,
+  "rot": 0.145
+ },
+ {
+  "mesh": "env_path_stones",
+  "x": 0.743,
+  "z": 4.1,
+  "scale": 0.85,
+  "rot": -0.041
+ },
+ {
+  "mesh": "env_bush_wide_c",
+  "x": -6.7,
+  "z": 2.2,
+  "scale": 1.1,
+  "rot": 0.9
+ },
+ {
+  "mesh": "env_bush_a",
+  "x": 6.9,
+  "z": 2.5,
+  "scale": 1.1,
+  "rot": 2.2
+ },
+ {
+  "mesh": "env_fern_clump",
+  "x": -3.2,
+  "z": -3.2,
+  "scale": 1.2,
+  "rot": 0.7
+ },
+ {
+  "mesh": "env_fern_clump",
+  "x": 1.6,
+  "z": -3.4,
+  "scale": 1.2,
+  "rot": 1.9
+ },
+ {
+  "mesh": "env_mushroom_cluster",
+  "x": -6.1,
+  "z": -0.9,
+  "scale": 1.2,
+  "rot": 0
+ },
+ {
+  "mesh": "env_rock_tall_b",
+  "x": 6.2,
+  "z": -2.7,
+  "scale": 1.1,
+  "rot": 1.0
+ },
+ {
+  "mesh": "env_stump",
+  "x": -6.4,
+  "z": -3.0,
+  "scale": 1.0,
+  "rot": 0.5
+ },
+ {
+  "mesh": "env_fallen_log",
+  "x": 6.4,
+  "z": -1.5,
+  "scale": 1.0,
+  "rot": 0.5
+ },
+ {
+  "mesh": "env_rock_a",
+  "x": -7.2,
+  "z": -2.9,
+  "scale": 1.0,
+  "rot": 1.4
+ },
+ {
+  "mesh": "env_rock_flat_c",
+  "x": 7.4,
+  "z": -3.0,
+  "scale": 1.0,
+  "rot": 0.4
+ },
+ {
+  "mesh": "env_bush_berry_b",
+  "x": -7.9,
+  "z": 0.7,
+  "scale": 1.1,
+  "rot": 1.4
+ },
+ {
+  "mesh": "env_bush_berry_b",
+  "x": 8.0,
+  "z": 0.9,
+  "scale": 1.1,
+  "rot": 0.4
+ },
+ {
+  "mesh": "env_leaf_litter",
+  "x": -3.0,
+  "z": 0.9,
+  "scale": 1.3,
+  "rot": 0.6
+ },
+ {
+  "mesh": "env_leaf_litter",
+  "x": 5.5,
+  "z": 1.1,
+  "scale": 1.25,
+  "rot": 1.8
+ },
+ {
+  "mesh": "env_ground_moss",
+  "x": -2.5,
+  "z": 2.7,
+  "scale": 1.2,
+  "rot": 0.3
+ },
+ {
+  "mesh": "env_ground_moss",
+  "x": 3.0,
+  "z": 2.8,
+  "scale": 1.15,
+  "rot": 1.2
+ },
+ {
+  "mesh": "env_ground_drygrass",
+  "x": -5.5,
+  "z": -3.2,
+  "scale": 1.2,
+  "rot": 0.8
+ },
+ {
+  "mesh": "env_ground_drygrass",
+  "x": 5.7,
+  "z": -3.3,
+  "scale": 1.2,
+  "rot": 1.6
+ },
+ {
+  "mesh": "env_ground_dirt",
+  "x": -4.9,
+  "z": 3.3,
+  "scale": 1.1,
+  "rot": 0.4
+ },
+ {
+  "mesh": "env_ground_dirt",
+  "x": 5.2,
+  "z": 3.4,
+  "scale": 1.1,
+  "rot": 1.3
+ },
+ {
+  "mesh": "env_bush_small_d",
+  "x": -1.3,
+  "z": -3.7,
+  "scale": 1.2,
+  "rot": 0.5
+ },
+ {
+  "mesh": "env_bush_wide_c",
+  "x": 3.3,
+  "z": -3.6,
+  "scale": 1.15,
+  "rot": 1.5
+ },
+ {
+  "mesh": "env_grass_dense_c",
+  "x": -1.896,
+  "z": -1.8,
+  "scale": 1.35,
+  "rot": 1.8
+ },
+ {
+  "mesh": "env_grass_tall_b",
+  "x": -2.596,
+  "z": -1.5,
+  "scale": 0.95,
+  "rot": -1.8
+ },
+ {
+  "mesh": "env_grass_a",
+  "x": 1.336,
+  "z": -1.2,
+  "scale": 1.35,
+  "rot": 1.2
+ },
+ {
+  "mesh": "env_grass_tall_b",
+  "x": 2.036,
+  "z": -0.9,
+  "scale": 0.95,
+  "rot": -1.2
+ },
+ {
+  "mesh": "env_grass_dense_c",
+  "x": -1.505,
+  "z": -0.2,
+  "scale": 1.35,
+  "rot": 0.2
+ },
+ {
+  "mesh": "env_grass_tall_b",
+  "x": -2.205,
+  "z": 0.1,
+  "scale": 0.95,
+  "rot": -0.2
+ },
+ {
+  "mesh": "env_grass_a",
+  "x": 1.812,
+  "z": 0.6,
+  "scale": 1.35,
+  "rot": 0.6
+ },
+ {
+  "mesh": "env_grass_tall_b",
+  "x": 2.512,
+  "z": 0.9,
+  "scale": 0.95,
+  "rot": 0.6
+ },
+ {
+  "mesh": "env_grass_dense_c",
+  "x": -0.985,
+  "z": 1.9,
+  "scale": 1.35,
+  "rot": 1.9
+ },
+ {
+  "mesh": "env_fern_clump",
+  "x": -1.685,
+  "z": 2.2,
+  "scale": 0.95,
+  "rot": 1.9
+ },
+ {
+  "mesh": "env_grass_a",
+  "x": 2.185,
+  "z": 2.3,
+  "scale": 1.35,
+  "rot": 2.3
+ },
+ {
+  "mesh": "env_fern_clump",
+  "x": 2.885,
+  "z": 2.6,
+  "scale": 0.95,
+  "rot": 2.3
+ },
+ {
+  "mesh": "env_grass_dense_c",
+  "x": -0.807,
+  "z": 3.4,
+  "scale": 1.35,
+  "rot": 3.4
+ },
+ {
+  "mesh": "env_grass_tall_b",
+  "x": -1.507,
+  "z": 3.7,
+  "scale": 0.95,
+  "rot": 3.4
+ },
+ {
+  "mesh": "env_grass_a",
+  "x": 2.299,
+  "z": 3.6,
+  "scale": 1.35,
+  "rot": 3.6
+ },
+ {
+  "mesh": "env_grass_tall_b",
+  "x": 2.999,
+  "z": 3.9,
+  "scale": 0.95,
+  "rot": 3.6
+ },
+ {
+  "mesh": "env_flower_cream_a",
+  "x": -1.788,
+  "z": -0.7,
+  "scale": 1.4,
+  "rot": 1.4
+ },
+ {
+  "mesh": "env_flower_gold_c",
+  "x": 1.718,
+  "z": -0.3,
+  "scale": 1.4,
+  "rot": 0.6
+ },
+ {
+  "mesh": "env_flower_rose_b",
+  "x": 2.09,
+  "z": 1.1,
+  "scale": 1.4,
+  "rot": 2.2
+ },
+ {
+  "mesh": "env_flower_cream_a",
+  "x": -1.036,
+  "z": 2.5,
+  "scale": 1.4,
+  "rot": 5.0
+ },
+ {
+  "mesh": "env_flower_gold_c",
+  "x": 2.45,
+  "z": 3.8,
+  "scale": 1.4,
+  "rot": 7.6
+ }
+]

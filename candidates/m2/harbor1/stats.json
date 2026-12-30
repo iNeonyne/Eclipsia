@@ -1,0 +1,326 @@
+[
+ {
+  "name": "harbor_warehouse_a",
+  "tris": 396,
+  "size_m": [
+   4.2,
+   4.3,
+   3.985
+  ],
+  "min_y": 0.0,
+  "file": "harbor_warehouse_a.glb",
+  "bytes": 53400
+ },
+ {
+  "name": "harbor_warehouse_b",
+  "tris": 396,
+  "size_m": [
+   4.2,
+   4.3,
+   3.985
+  ],
+  "min_y": 0.0,
+  "file": "harbor_warehouse_b.glb",
+  "bytes": 53400
+ },
+ {
+  "name": "harbor_house",
+  "tris": 540,
+  "size_m": [
+   4.2,
+   4.3,
+   3.985
+  ],
+  "min_y": 0.0,
+  "file": "harbor_house.glb",
+  "bytes": 72396
+ },
+ {
+  "name": "harbor_crane",
+  "tris": 230,
+  "size_m": [
+   3.694,
+   4.433,
+   2.118
+  ],
+  "min_y": 0.0,
+  "file": "harbor_crane.glb",
+  "bytes": 31468
+ },
+ {
+  "name": "harbor_quay_wall",
+  "tris": 522,
+  "size_m": [
+   6.0,
+   1.05,
+   1.258
+  ],
+  "min_y": 0.0,
+  "file": "harbor_quay_wall.glb",
+  "bytes": 70000
+ },
+ {
+  "name": "harbor_cargo_pile",
+  "tris": 448,
+  "size_m": [
+   2.421,
+   1.25,
+   1.87
+  ],
+  "min_y": 0.0,
+  "file": "harbor_cargo_pile.glb",
+  "bytes": 60248
+ },
+ {
+  "name": "coast_dock_pier",
+  "tris": 629,
+  "size_m": [
+   1.744,
+   1.87,
+   5.448
+  ],
+  "min_y": 0.0,
+  "file": "coast_dock_pier.glb",
+  "bytes": 84152
+ },
+ {
+  "name": "coast_boat_row",
+  "tris": 197,
+  "size_m": [
+   2.884,
+   0.676,
+   3.0
+  ],
+  "min_y": 0.0,
+  "file": "coast_boat_row.glb",
+  "bytes": 27088
+ },
+ {
+  "name": "coast_boat_sail",
+  "tris": 155,
+  "size_m": [
+   1.4,
+   3.1,
+   3.8
+  ],
+  "min_y": 0.0,
+  "file": "coast_boat_sail.glb",
+  "bytes": 21572
+ },
+ {
+  "name": "coast_crates_stack",
+  "tris": 144,
+  "size_m": [
+   1.642,
+   1.196,
+   1.371
+  ],
+  "min_y": 0.0,
+  "file": "coast_crates_stack.glb",
+  "bytes": 20132
+ },
+ {
+  "name": "coast_barrels_group",
+  "tris": 405,
+  "size_m": [
+   1.343,
+   0.9,
+   1.284
+  ],
+  "min_y": 0.0,
+  "file": "coast_barrels_group.glb",
+  "bytes": 54592
+ },
+ {
+  "name": "coast_net_rack",
+  "tris": 518,
+  "size_m": [
+   2.952,
+   1.728,
+   0.635
+  ],
+  "min_y": 0.0,
+  "file": "coast_net_rack.glb",
+  "bytes": 69496
+ },
+ {
+  "name": "coast_harbor_lamp",
+  "tris": 101,
+  "size_m": [
+   0.453,
+   3.15,
+   0.453
+  ],
+  "min_y": 0.0,
+  "file": "coast_harbor_lamp.glb",
+  "bytes": 14456
+ },
+ {
+  "name": "coast_bollard_rope",
+  "tris": 264,
+  "size_m": [
+   2.52,
+   0.62,
+   0.32
+  ],
+  "min_y": 0.0,
+  "file": "coast_bollard_rope.glb",
+  "bytes": 35972
+ },
+ {
+  "name": "coast_rock_shore_a",
+  "tris": 230,
+  "size_m": [
+   2.312,
+   1.02,
+   1.534
+  ],
+  "min_y": 0.0,
+  "file": "coast_rock_shore_a.glb",
+  "bytes": 31484
+ },
+ {
+  "name": "coast_rock_shore_b",
+  "tris": 230,
+  "size_m": [
+   2.314,
+   1.9,
+   1.584
+  ],
+  "min_y": 0.0,
+  "file": "coast_rock_shore_b.glb",
+  "bytes": 31484
+ },
+ {
+  "name": "coast_gull_standing",
+  "tris": 234,
+  "size_m": [
+   0.311,
+   0.665,
+   1.039
+  ],
+  "min_y": 0.0,
+  "file": "coast_gull_standing.glb",
+  "bytes": 32016
+ },
+ {
+  "name": "coast_gull_flying",
+  "tris": 146,
+  "size_m": [
+   2.7,
+   0.65,
+   1.058
+  ],
+  "min_y": 0.0,
+  "file": "coast_gull_flying.glb",
+  "bytes": 20388
+ },
+ {
+  "name": "coast_foam_edge",
+  "tris": 484,
+  "size_m": [
+   4.363,
+   0.052,
+   1.19
+  ],
+  "min_y": 0.0,
+  "file": "coast_foam_edge.glb",
+  "bytes": 65012
+ },
+ {
+  "name": "coast_sand_patch",
+  "tris": 113,
+  "size_m": [
+   2.524,
+   0.068,
+   1.637
+  ],
+  "min_y": 0.0,
+  "file": "coast_sand_patch.glb",
+  "bytes": 16032
+ },
+ {
+  "name": "coast_dune_grass",
+  "tris": 129,
+  "size_m": [
+   1.843,
+   0.716,
+   1.553
+  ],
+  "min_y": 0.0,
+  "file": "coast_dune_grass.glb",
+  "bytes": 18144
+ },
+ {
+  "name": "coast_buoy",
+  "tris": 107,
+  "size_m": [
+   0.659,
+   1.41,
+   0.67
+  ],
+  "min_y": 0.0,
+  "file": "coast_buoy.glb",
+  "bytes": 15232
+ },
+ {
+  "name": "coast_fish_stall",
+  "tris": 420,
+  "size_m": [
+   3.6,
+   2.12,
+   1.6
+  ],
+  "min_y": 0.0,
+  "file": "coast_fish_stall.glb",
+  "bytes": 56548
+ },
+ {
+  "name": "coast_anchor_prop",
+  "tris": 162,
+  "size_m": [
+   1.275,
+   1.876,
+   0.594
+  ],
+  "min_y": 0.0,
+  "file": "coast_anchor_prop.glb",
+  "bytes": 22508
+ },
+ {
+  "name": "coast_lighthouse_small",
+  "tris": 352,
+  "size_m": [
+   2.3,
+   6.29,
+   2.187
+  ],
+  "min_y": 0.0,
+  "file": "coast_lighthouse_small.glb",
+  "bytes": 47596
+ },
+ {
+  "name": "coast_water_patch",
+  "tris": 288,
+  "size_m": [
+   3.312,
+   0.07,
+   2.147
+  ],
+  "min_y": 0.0,
+  "file": "coast_water_patch.glb",
+  "bytes": 39140
+ },
+ {
+  "name": "coast_pine_windbent",
+  "tris": 237,
+  "size_m": [
+   3.072,
+   3.22,
+   1.563
+  ],
+  "min_y": 0.0,
+  "file": "coast_pine_windbent.glb",
+  "bytes": 32408
+ }
+]

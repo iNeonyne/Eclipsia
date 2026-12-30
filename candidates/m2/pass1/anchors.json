@@ -1,0 +1,700 @@
+{
+ "env_bush_a": {
+  "footprint_m": [
+   1.66,
+   1.207
+  ],
+  "height_m": 0.858,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.453,
+   "height_m": 0.858
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_bush_berry_b": {
+  "footprint_m": [
+   1.662,
+   1.259
+  ],
+  "height_m": 0.858,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.472,
+   "height_m": 0.858
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_bush_small_d": {
+  "footprint_m": [
+   1.377,
+   1.261
+  ],
+  "height_m": 0.712,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.473,
+   "height_m": 0.712
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_bush_wide_c": {
+  "footprint_m": [
+   1.942,
+   1.305
+  ],
+  "height_m": 1.158,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.489,
+   "height_m": 1.158
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_fallen_log": {
+  "footprint_m": [
+   1.9,
+   0.6
+  ],
+  "height_m": 0.54,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.225,
+   "height_m": 0.54
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_fern_clump": {
+  "footprint_m": [
+   1.034,
+   1.107
+  ],
+  "height_m": 0.712,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.388,
+   "height_m": 0.712
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_flower_cream_a": {
+  "footprint_m": [
+   0.632,
+   0.519
+  ],
+  "height_m": 0.532,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.195,
+   "height_m": 0.532
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_flower_gold_c": {
+  "footprint_m": [
+   0.539,
+   0.727
+  ],
+  "height_m": 0.543,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.202,
+   "height_m": 0.543
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_flower_lilac_d": {
+  "footprint_m": [
+   0.522,
+   0.565
+  ],
+  "height_m": 0.568,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.196,
+   "height_m": 0.568
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_flower_rose_b": {
+  "footprint_m": [
+   0.657,
+   0.616
+  ],
+  "height_m": 0.587,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.231,
+   "height_m": 0.587
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_grass_a": {
+  "footprint_m": [
+   0.59,
+   0.527
+  ],
+  "height_m": 0.499,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.198,
+   "height_m": 0.499
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_grass_dense_c": {
+  "footprint_m": [
+   0.576,
+   0.742
+  ],
+  "height_m": 0.445,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.216,
+   "height_m": 0.445
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_grass_sparse_d": {
+  "footprint_m": [
+   0.649,
+   0.513
+  ],
+  "height_m": 0.553,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.192,
+   "height_m": 0.553
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_grass_tall_b": {
+  "footprint_m": [
+   0.484,
+   0.711
+  ],
+  "height_m": 0.665,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.181,
+   "height_m": 0.665
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_ground_dirt": {
+  "footprint_m": [
+   1.514,
+   1.463
+  ],
+  "height_m": 0.04,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.549,
+   "height_m": 0.04
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_ground_drygrass": {
+  "footprint_m": [
+   2.106,
+   1.436
+  ],
+  "height_m": 0.04,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.538,
+   "height_m": 0.04
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_ground_moss": {
+  "footprint_m": [
+   1.958,
+   1.486
+  ],
+  "height_m": 0.04,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.557,
+   "height_m": 0.04
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_leaf_litter": {
+  "footprint_m": [
+   1.694,
+   1.361
+  ],
+  "height_m": 0.058,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.51,
+   "height_m": 0.058
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_mushroom_cluster": {
+  "footprint_m": [
+   0.514,
+   0.446
+  ],
+  "height_m": 0.36,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.167,
+   "height_m": 0.36
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_path_pebbles": {
+  "footprint_m": [
+   1.362,
+   2.138
+  ],
+  "height_m": 0.09,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.511,
+   "height_m": 0.09
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_path_stones": {
+  "footprint_m": [
+   0.744,
+   2.048
+  ],
+  "height_m": 0.11,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.279,
+   "height_m": 0.11
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_rock_a": {
+  "footprint_m": [
+   1.327,
+   0.999
+  ],
+  "height_m": 0.96,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.375,
+   "height_m": 0.96
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_rock_bare_d": {
+  "footprint_m": [
+   1.259,
+   1.106
+  ],
+  "height_m": 1.1,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.415,
+   "height_m": 1.1
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_rock_flat_c": {
+  "footprint_m": [
+   1.628,
+   1.269
+  ],
+  "height_m": 0.6,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.476,
+   "height_m": 0.6
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_rock_tall_b": {
+  "footprint_m": [
+   0.827,
+   0.711
+  ],
+  "height_m": 1.56,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.267,
+   "height_m": 1.56
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_stump": {
+  "footprint_m": [
+   0.97,
+   0.815
+  ],
+  "height_m": 0.52,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.306,
+   "height_m": 0.52
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_tree_birch_c": {
+  "footprint_m": [
+   2.453,
+   1.629
+  ],
+  "height_m": 3.8,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.261,
+   "height_m": 3.8
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_tree_oak_a": {
+  "footprint_m": [
+   3.243,
+   2.565
+  ],
+  "height_m": 4.15,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.41,
+   "height_m": 4.15
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_tree_pine_b": {
+  "footprint_m": [
+   2.099,
+   2.099
+  ],
+  "height_m": 3.7,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.336,
+   "height_m": 3.7
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "env_tree_round_d": {
+  "footprint_m": [
+   3.126,
+   2.457
+  ],
+  "height_m": 2.95,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.393,
+   "height_m": 2.95
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_cliff_a": {
+  "footprint_m": [
+   2.908,
+   2.582
+  ],
+  "height_m": 3.699,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.968,
+   "height_m": 3.699
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_cliff_b": {
+  "footprint_m": [
+   2.225,
+   2.103
+  ],
+  "height_m": 2.829,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.789,
+   "height_m": 2.829
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_boulder_c": {
+  "footprint_m": [
+   2.102,
+   1.244
+  ],
+  "height_m": 1.31,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.467,
+   "height_m": 1.31
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_pine_tall_d": {
+  "footprint_m": [
+   2.545,
+   2.517
+  ],
+  "height_m": 4.43,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.403,
+   "height_m": 4.43
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_pine_wind_e": {
+  "footprint_m": [
+   2.259,
+   1.647
+  ],
+  "height_m": 3.352,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.264,
+   "height_m": 3.352
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_shrine_f": {
+  "footprint_m": [
+   3.36,
+   3.05
+  ],
+  "height_m": 3.59,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 1.144,
+   "height_m": 3.59
+  },
+  "anchors": {
+   "crystal": [
+    0,
+    1.85,
+    0.1
+   ],
+   "lantern_l": [
+    -0.85,
+    1.86,
+    -0.75
+   ],
+   "lantern_r": [
+    0.85,
+    1.86,
+    -0.75
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_bridge_g": {
+  "footprint_m": [
+   2.2,
+   4.22
+  ],
+  "height_m": 1.925,
+  "collision": {
+   "type": "walk_surface",
+   "radius_m": 0.825,
+   "height_m": 1.925
+  },
+  "anchors": {
+   "deck_centre": [
+    0,
+    1.05,
+    0
+   ],
+   "lantern_a": [
+    -0.78,
+    1.62,
+    -1.85
+   ],
+   "lantern_b": [
+    0.78,
+    1.62,
+    1.85
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_cairn_h": {
+  "footprint_m": [
+   1.385,
+   1.223
+  ],
+  "height_m": 2.185,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.459,
+   "height_m": 2.185
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_signpost_i": {
+  "footprint_m": [
+   2.01,
+   0.847
+  ],
+  "height_m": 2.09,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.318,
+   "height_m": 2.09
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_rope_fence_j": {
+  "footprint_m": [
+   2.966,
+   0.392
+  ],
+  "height_m": 0.97,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.147,
+   "height_m": 0.97
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_retaining_wall_k": {
+  "footprint_m": [
+   2.999,
+   0.817
+  ],
+  "height_m": 1.211,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.306,
+   "height_m": 1.211
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_lantern_post_l": {
+  "footprint_m": [
+   0.728,
+   0.606
+  ],
+  "height_m": 2.43,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.227,
+   "height_m": 2.43
+  },
+  "anchors": {
+   "lantern": [
+    0,
+    1.78,
+    0
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_steps_m": {
+  "footprint_m": [
+   2.488,
+   2.196
+  ],
+  "height_m": 1.176,
+  "collision": {
+   "type": "walk_surface",
+   "radius_m": 0.824,
+   "height_m": 1.176
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ },
+ "pass_ground_switchback": {
+  "footprint_m": [
+   23.0,
+   14.0
+  ],
+  "height_m": 7.845,
+  "collision": {
+   "type": "walk_surface",
+   "radius_m": 5.25,
+   "height_m": 7.845
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop moss/flowers/grass blades; pine tiers 4->2; cliff strata merge; terrain step .5->1.0",
+  "y_sort": "base origin y=0 (terrain mesh world-baked, place at 0,0,0)"
+ }
+}

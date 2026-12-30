@@ -1,0 +1,162 @@
+[
+ {
+  "name": "terr_mound_a",
+  "tris": 160,
+  "size": [
+   2.87,
+   0.531,
+   2.572
+  ],
+  "bytes": 22248
+ },
+ {
+  "name": "terr_mound_b",
+  "tris": 160,
+  "size": [
+   3.61,
+   0.443,
+   3.097
+  ],
+  "bytes": 22244
+ },
+ {
+  "name": "terr_patch_moss",
+  "tris": 89,
+  "size": [
+   1.828,
+   0.16,
+   1.568
+  ],
+  "bytes": 12864
+ },
+ {
+  "name": "terr_patch_dry",
+  "tris": 89,
+  "size": [
+   2.054,
+   0.16,
+   1.685
+  ],
+  "bytes": 12864
+ },
+ {
+  "name": "terr_patch_dirt",
+  "tris": 89,
+  "size": [
+   1.871,
+   0.16,
+   1.928
+  ],
+  "bytes": 12864
+ },
+ {
+  "name": "terr_patch_leaf",
+  "tris": 89,
+  "size": [
+   2.134,
+   0.16,
+   1.591
+  ],
+  "bytes": 12864
+ },
+ {
+  "name": "terr_path_curve_a",
+  "tris": 174,
+  "size": [
+   2.199,
+   0.16,
+   3.2
+  ],
+  "bytes": 24088
+ },
+ {
+  "name": "terr_path_curve_b",
+  "tris": 174,
+  "size": [
+   2.236,
+   0.16,
+   3.255
+  ],
+  "bytes": 24088
+ },
+ {
+  "name": "terr_cliff_curve_a",
+  "tris": 258,
+  "size": [
+   4.014,
+   2.158,
+   2.824
+  ],
+  "bytes": 35168
+ },
+ {
+  "name": "terr_cliff_curve_b",
+  "tris": 258,
+  "size": [
+   4.072,
+   1.748,
+   2.853
+  ],
+  "bytes": 35184
+ },
+ {
+  "name": "terr_terrace_curve",
+  "tris": 240,
+  "size": [
+   4.102,
+   1.32,
+   1.219
+  ],
+  "bytes": 32804
+ },
+ {
+  "name": "terr_stairs_wind",
+  "tris": 168,
+  "size": [
+   3.337,
+   1.3,
+   3.012
+  ],
+  "bytes": 23312
+ },
+ {
+  "name": "terr_ramp_curve",
+  "tris": 48,
+  "size": [
+   2.5,
+   1.2,
+   3.0
+  ],
+  "bytes": 7420
+ },
+ {
+  "name": "terr_water_curve",
+  "tris": 108,
+  "size": [
+   4.4,
+   0.12,
+   2.9
+  ],
+  "bytes": 15388
+ },
+ {
+  "name": "terr_rock_cluster",
+  "tris": 83,
+  "size": [
+   2.423,
+   0.845,
+   1.939
+  ],
+  "bytes": 12092
+ },
+ {
+  "name": "terr_log_bridge",
+  "tris": 152,
+  "size": [
+   1.282,
+   0.502,
+   3.1
+  ],
+  "bytes": 21184
+ }
+]

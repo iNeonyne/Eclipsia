@@ -1,0 +1,146 @@
+{
+ "elder_walk1_contact_L": {
+  "height_m": 1.79,
+  "parts": 36,
+  "tris": 4760,
+  "phase": "walk1_contact_L"
+ },
+ "elder_walk2_pass_L": {
+  "height_m": 1.825,
+  "parts": 36,
+  "tris": 4760,
+  "phase": "walk2_pass_L"
+ },
+ "elder_walk3_contact_R": {
+  "height_m": 1.79,
+  "parts": 36,
+  "tris": 4760,
+  "phase": "walk3_contact_R"
+ },
+ "elder_walk4_pass_R": {
+  "height_m": 1.825,
+  "parts": 36,
+  "tris": 4760,
+  "phase": "walk4_pass_R"
+ },
+ "alba_innkeeper_walk1_contact_L": {
+  "height_m": 1.79,
+  "parts": 43,
+  "tris": 5224,
+  "phase": "walk1_contact_L"
+ },
+ "alba_innkeeper_walk2_pass_L": {
+  "height_m": 1.825,
+  "parts": 43,
+  "tris": 5224,
+  "phase": "walk2_pass_L"
+ },
+ "alba_innkeeper_walk3_contact_R": {
+  "height_m": 1.79,
+  "parts": 43,
+  "tris": 5224,
+  "phase": "walk3_contact_R"
+ },
+ "alba_innkeeper_walk4_pass_R": {
+  "height_m": 1.825,
+  "parts": 43,
+  "tris": 5224,
+  "phase": "walk4_pass_R"
+ },
+ "smith_walk1_contact_L": {
+  "height_m": 2.1,
+  "parts": 35,
+  "tris": 3896,
+  "phase": "walk1_contact_L"
+ },
+ "smith_walk2_pass_L": {
+  "height_m": 2.135,
+  "parts": 35,
+  "tris": 3896,
+  "phase": "walk2_pass_L"
+ },
+ "smith_walk3_contact_R": {
+  "height_m": 2.1,
+  "parts": 35,
+  "tris": 3896,
+  "phase": "walk3_contact_R"
+ },
+ "smith_walk4_pass_R": {
+  "height_m": 2.135,
+  "parts": 35,
+  "tris": 3896,
+  "phase": "walk4_pass_R"
+ },
+ "guard_walk1_contact_L": {
+  "height_m": 2.18,
+  "parts": 40,
+  "tris": 4418,
+  "phase": "walk1_contact_L"
+ },
+ "guard_walk2_pass_L": {
+  "height_m": 2.215,
+  "parts": 40,
+  "tris": 4418,
+  "phase": "walk2_pass_L"
+ },
+ "guard_walk3_contact_R": {
+  "height_m": 2.18,
+  "parts": 40,
+  "tris": 4418,
+  "phase": "walk3_contact_R"
+ },
+ "guard_walk4_pass_R": {
+  "height_m": 2.215,
+  "parts": 40,
+  "tris": 4418,
+  "phase": "walk4_pass_R"
+ },
+ "farmer_walk1_contact_L": {
+  "height_m": 1.81,
+  "parts": 36,
+  "tris": 4392,
+  "phase": "walk1_contact_L"
+ },
+ "farmer_walk2_pass_L": {
+  "height_m": 1.845,
+  "parts": 36,
+  "tris": 4392,
+  "phase": "walk2_pass_L"
+ },
+ "farmer_walk3_contact_R": {
+  "height_m": 1.81,
+  "parts": 36,
+  "tris": 4392,
+  "phase": "walk3_contact_R"
+ },
+ "farmer_walk4_pass_R": {
+  "height_m": 1.845,
+  "parts": 36,
+  "tris": 4392,
+  "phase": "walk4_pass_R"
+ },
+ "merchant_walk1_contact_L": {
+  "height_m": 1.79,
+  "parts": 41,
+  "tris": 5476,
+  "phase": "walk1_contact_L"
+ },
+ "merchant_walk2_pass_L": {
+  "height_m": 1.825,
+  "parts": 41,
+  "tris": 5476,
+  "phase": "walk2_pass_L"
+ },
+ "merchant_walk3_contact_R": {
+  "height_m": 1.79,
+  "parts": 41,
+  "tris": 5476,
+  "phase": "walk3_contact_R"
+ },
+ "merchant_walk4_pass_R": {
+  "height_m": 1.825,
+  "parts": 41,
+  "tris": 5476,
+  "phase": "walk4_pass_R"
+ }
+}

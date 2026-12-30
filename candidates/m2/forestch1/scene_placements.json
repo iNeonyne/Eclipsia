@@ -1,0 +1,562 @@
+[
+ {
+  "mesh": "forestch_pine_b",
+  "x": -6.8,
+  "z": -3.6,
+  "scale": 1.1,
+  "rot": 0.4
+ },
+ {
+  "mesh": "forestch_oak_a",
+  "x": -4.7,
+  "z": -3.3,
+  "scale": 1.0,
+  "rot": 0.3
+ },
+ {
+  "mesh": "forestch_oak_a",
+  "x": -2.7,
+  "z": -3.7,
+  "scale": 1.05,
+  "rot": 1.2
+ },
+ {
+  "mesh": "forestch_birch_c",
+  "x": -1.0,
+  "z": -3.5,
+  "scale": 0.95,
+  "rot": 2.0
+ },
+ {
+  "mesh": "forestch_pine_b",
+  "x": 0.9,
+  "z": -3.8,
+  "scale": 1.15,
+  "rot": 1.0
+ },
+ {
+  "mesh": "forestch_oak_a",
+  "x": 2.8,
+  "z": -3.4,
+  "scale": 0.95,
+  "rot": 2.2
+ },
+ {
+  "mesh": "forestch_birch_c",
+  "x": 4.6,
+  "z": -3.6,
+  "scale": 1.0,
+  "rot": 0.8
+ },
+ {
+  "mesh": "forestch_pine_b",
+  "x": 6.4,
+  "z": -3.4,
+  "scale": 1.05,
+  "rot": 1.8
+ },
+ {
+  "mesh": "forestch_round_d",
+  "x": 7.9,
+  "z": -2.9,
+  "scale": 0.95,
+  "rot": 1.4
+ },
+ {
+  "mesh": "forestch_oak_a",
+  "x": -8.2,
+  "z": -2.7,
+  "scale": 0.9,
+  "rot": 1.7
+ },
+ {
+  "mesh": "forestch_birch_c",
+  "x": -6.9,
+  "z": -1.6,
+  "scale": 0.9,
+  "rot": 0.6
+ },
+ {
+  "mesh": "forestch_pine_b",
+  "x": -7.6,
+  "z": -0.4,
+  "scale": 1.0,
+  "rot": 2.4
+ },
+ {
+  "mesh": "forestch_oak_a",
+  "x": 7.8,
+  "z": -1.8,
+  "scale": 0.88,
+  "rot": 2.6
+ },
+ {
+  "mesh": "forestch_round_d",
+  "x": 8.1,
+  "z": -0.3,
+  "scale": 0.95,
+  "rot": 0.9
+ },
+ {
+  "mesh": "forestch_pine_b",
+  "x": -6.5,
+  "z": -5.4,
+  "scale": 0.95,
+  "rot": 0.3
+ },
+ {
+  "mesh": "forestch_oak_a",
+  "x": -3.8,
+  "z": -5.6,
+  "scale": 0.9,
+  "rot": 1.1
+ },
+ {
+  "mesh": "forestch_round_d",
+  "x": -0.8,
+  "z": -5.7,
+  "scale": 0.9,
+  "rot": 2.0
+ },
+ {
+  "mesh": "forestch_pine_b",
+  "x": 2.2,
+  "z": -5.6,
+  "scale": 0.95,
+  "rot": 0.7
+ },
+ {
+  "mesh": "forestch_birch_c",
+  "x": 5.2,
+  "z": -5.5,
+  "scale": 0.9,
+  "rot": 1.5
+ },
+ {
+  "mesh": "forestch_pine_b",
+  "x": 7.6,
+  "z": -5.3,
+  "scale": 0.95,
+  "rot": 2.3
+ },
+ {
+  "mesh": "forestch_shrine",
+  "x": 0.35,
+  "z": -2.05,
+  "scale": 1.5,
+  "rot": 0
+ },
+ {
+  "mesh": "forestch_lantern_post",
+  "x": -0.99,
+  "z": -0.6,
+  "scale": 1.0,
+  "rot": 0
+ },
+ {
+  "mesh": "forestch_lantern_post",
+  "x": 2.043,
+  "z": 1.6,
+  "scale": 1.0,
+  "rot": 0
+ },
+ {
+  "mesh": "forestch_signpost_briarford",
+  "x": 2.429,
+  "z": 2.6,
+  "scale": 1.0,
+  "rot": -0.3
+ },
+ {
+  "mesh": "forestch_fence_segment",
+  "x": -3.4,
+  "z": 2.9,
+  "scale": 1.0,
+  "rot": 0.25
+ },
+ {
+  "mesh": "forestch_fence_segment",
+  "x": -5.2,
+  "z": 2.5,
+  "scale": 1.0,
+  "rot": 0.25
+ },
+ {
+  "mesh": "forestch_fence_segment",
+  "x": 4.6,
+  "z": 2.8,
+  "scale": 1.0,
+  "rot": -0.2
+ },
+ {
+  "mesh": "forestch_fern_clump",
+  "x": -2.6,
+  "z": -1.6,
+  "scale": 1.1,
+  "rot": 0.4
+ },
+ {
+  "mesh": "forestch_rock_a",
+  "x": -3.6,
+  "z": -0.9,
+  "scale": 1.0,
+  "rot": 0.9
+ },
+ {
+  "mesh": "forestch_bush_a",
+  "x": -2.9,
+  "z": -0.3,
+  "scale": 1.0,
+  "rot": 1.6
+ },
+ {
+  "mesh": "forestch_sapling_e",
+  "x": -3.3,
+  "z": -2.3,
+  "scale": 1.0,
+  "rot": 0.2
+ },
+ {
+  "mesh": "forestch_mushroom_cluster",
+  "x": -2.2,
+  "z": -0.9,
+  "scale": 1.2,
+  "rot": 0
+ },
+ {
+  "mesh": "forestch_fern_clump",
+  "x": 3.1,
+  "z": -1.7,
+  "scale": 1.1,
+  "rot": 2.2
+ },
+ {
+  "mesh": "forestch_rock_tall_b",
+  "x": 4.1,
+  "z": -1.0,
+  "scale": 1.0,
+  "rot": 2.0
+ },
+ {
+  "mesh": "forestch_bush_a",
+  "x": 3.4,
+  "z": -0.3,
+  "scale": 1.0,
+  "rot": 0.5
+ },
+ {
+  "mesh": "forestch_sapling_e",
+  "x": 2.6,
+  "z": -2.5,
+  "scale": 1.05,
+  "rot": 1.1
+ },
+ {
+  "mesh": "forestch_bush_berry_b",
+  "x": 4.5,
+  "z": -2.2,
+  "scale": 1.1,
+  "rot": 1.7
+ },
+ {
+  "mesh": "forestch_fallen_log",
+  "x": 4.8,
+  "z": 0.1,
+  "scale": 1.0,
+  "rot": 0.5
+ },
+ {
+  "mesh": "forestch_stump",
+  "x": -4.5,
+  "z": 0.2,
+  "scale": 1.0,
+  "rot": 0.5
+ },
+ {
+  "mesh": "forestch_rock_tall_b",
+  "x": -5.2,
+  "z": -1.7,
+  "scale": 1.0,
+  "rot": 1.4
+ },
+ {
+  "mesh": "forestch_bush_berry_b",
+  "x": -5.6,
+  "z": 0.6,
+  "scale": 1.1,
+  "rot": 0.8
+ },
+ {
+  "mesh": "forestch_bush_a",
+  "x": 5.7,
+  "z": 0.7,
+  "scale": 1.1,
+  "rot": 2.1
+ },
+ {
+  "mesh": "forestch_sapling_e",
+  "x": -4.9,
+  "z": 1.5,
+  "scale": 1.1,
+  "rot": 0.8
+ },
+ {
+  "mesh": "forestch_sapling_e",
+  "x": 5.1,
+  "z": 1.7,
+  "scale": 1.1,
+  "rot": 2.4
+ },
+ {
+  "mesh": "forestch_path_stones",
+  "x": -0.402,
+  "z": -2.2,
+  "scale": 0.9,
+  "rot": 0.219
+ },
+ {
+  "mesh": "forestch_path_stones",
+  "x": 0.149,
+  "z": -0.5,
+  "scale": 0.9,
+  "rot": 0.376
+ },
+ {
+  "mesh": "forestch_path_stones",
+  "x": 0.813,
+  "z": 1.2,
+  "scale": 0.9,
+  "rot": 0.334
+ },
+ {
+  "mesh": "forestch_path_stones",
+  "x": 1.218,
+  "z": 2.9,
+  "scale": 0.9,
+  "rot": 0.106
+ },
+ {
+  "mesh": "forestch_grass_tuft",
+  "x": -1.652,
+  "z": -1.8,
+  "scale": 1.35,
+  "rot": 1.8
+ },
+ {
+  "mesh": "forestch_fern_clump",
+  "x": -2.252,
+  "z": -1.5,
+  "scale": 0.95,
+  "rot": -1.8
+ },
+ {
+  "mesh": "forestch_grass_tuft",
+  "x": 1.138,
+  "z": -1.5,
+  "scale": 1.35,
+  "rot": 1.5
+ },
+ {
+  "mesh": "forestch_fern_clump",
+  "x": 1.738,
+  "z": -1.2,
+  "scale": 0.95,
+  "rot": -1.5
+ },
+ {
+  "mesh": "forestch_grass_tuft",
+  "x": -1.161,
+  "z": -0.4,
+  "scale": 1.35,
+  "rot": 0.4
+ },
+ {
+  "mesh": "forestch_fern_clump",
+  "x": -1.761,
+  "z": -0.1,
+  "scale": 0.95,
+  "rot": -0.4
+ },
+ {
+  "mesh": "forestch_grass_tuft",
+  "x": 1.7,
+  "z": 0,
+  "scale": 1.35,
+  "rot": 0
+ },
+ {
+  "mesh": "forestch_fern_clump",
+  "x": 2.3,
+  "z": 0.3,
+  "scale": 0.95,
+  "rot": 0
+ },
+ {
+  "mesh": "forestch_grass_tuft",
+  "x": -0.47,
+  "z": 1.4,
+  "scale": 1.35,
+  "rot": 1.4
+ },
+ {
+  "mesh": "forestch_fern_clump",
+  "x": -1.07,
+  "z": 1.7,
+  "scale": 0.95,
+  "rot": 1.4
+ },
+ {
+  "mesh": "forestch_grass_tuft",
+  "x": 2.352,
+  "z": 1.8,
+  "scale": 1.35,
+  "rot": 1.8
+ },
+ {
+  "mesh": "forestch_fern_clump",
+  "x": 2.952,
+  "z": 2.1,
+  "scale": 0.95,
+  "rot": 1.8
+ },
+ {
+  "mesh": "forestch_grass_tuft",
+  "x": -0.156,
+  "z": 2.7,
+  "scale": 1.35,
+  "rot": 2.7
+ },
+ {
+  "mesh": "forestch_fern_clump",
+  "x": -0.756,
+  "z": 3.0,
+  "scale": 0.95,
+  "rot": 2.7
+ },
+ {
+  "mesh": "forestch_grass_tuft",
+  "x": 2.586,
+  "z": 3.1,
+  "scale": 1.35,
+  "rot": 3.1
+ },
+ {
+  "mesh": "forestch_fern_clump",
+  "x": 3.186,
+  "z": 3.4,
+  "scale": 0.95,
+  "rot": 3.1
+ },
+ {
+  "mesh": "forestch_flower_patch",
+  "x": -1.578,
+  "z": -1.1,
+  "scale": 1.3,
+  "rot": 2.2
+ },
+ {
+  "mesh": "forestch_flower_patch",
+  "x": 1.533,
+  "z": -0.8,
+  "scale": 1.3,
+  "rot": 1.6
+ },
+ {
+  "mesh": "forestch_flower_patch",
+  "x": 2.051,
+  "z": 0.5,
+  "scale": 1.3,
+  "rot": 1.0
+ },
+ {
+  "mesh": "forestch_flower_patch",
+  "x": -0.471,
+  "z": 1.9,
+  "scale": 1.3,
+  "rot": 3.8
+ },
+ {
+  "mesh": "forestch_flower_patch",
+  "x": 2.728,
+  "z": 3.0,
+  "scale": 1.3,
+  "rot": 6.0
+ },
+ {
+  "mesh": "forestch_bush_a",
+  "x": -6.2,
+  "z": -0.7,
+  "scale": 1.1,
+  "rot": 0.3
+ },
+ {
+  "mesh": "forestch_bush_a",
+  "x": 6.3,
+  "z": -0.6,
+  "scale": 1.1,
+  "rot": 1.9
+ },
+ {
+  "mesh": "forestch_grass_tuft",
+  "x": -3.8,
+  "z": 2.6,
+  "scale": 1.5,
+  "rot": 0.6
+ },
+ {
+  "mesh": "forestch_flower_patch",
+  "x": -4.8,
+  "z": 3.4,
+  "scale": 1.4,
+  "rot": 0.4
+ },
+ {
+  "mesh": "forestch_grass_tuft",
+  "x": 4.2,
+  "z": 3.2,
+  "scale": 1.4,
+  "rot": 0.2
+ },
+ {
+  "mesh": "forestch_bush_a",
+  "x": -7.8,
+  "z": 0.9,
+  "scale": 1.1,
+  "rot": 1.4
+ },
+ {
+  "mesh": "forestch_bush_berry_b",
+  "x": 7.9,
+  "z": 1.0,
+  "scale": 1.1,
+  "rot": 0.4
+ },
+ {
+  "mesh": "forestch_fern_clump",
+  "x": -8.3,
+  "z": 2.6,
+  "scale": 1.1,
+  "rot": 0.2
+ },
+ {
+  "mesh": "forestch_fern_clump",
+  "x": 8.4,
+  "z": 2.7,
+  "scale": 1.1,
+  "rot": 1.6
+ },
+ {
+  "mesh": "forestch_rock_a",
+  "x": -6.4,
+  "z": 1.8,
+  "scale": 0.9,
+  "rot": 2.0
+ },
+ {
+  "mesh": "forestch_rock_a",
+  "x": 6.6,
+  "z": 2.0,
+  "scale": 0.9,
+  "rot": 0.7
+ }
+]

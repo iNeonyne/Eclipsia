@@ -1,0 +1,471 @@
+[
+ {
+  "mesh": "arena_pine_b",
+  "x": -7.2,
+  "z": -4.7,
+  "scale": 1.1,
+  "rot": 0.4
+ },
+ {
+  "mesh": "arena_oak_a",
+  "x": -5.0,
+  "z": -4.5,
+  "scale": 1.0,
+  "rot": 0.3
+ },
+ {
+  "mesh": "arena_oak_a",
+  "x": -3.0,
+  "z": -4.8,
+  "scale": 1.05,
+  "rot": 1.2
+ },
+ {
+  "mesh": "arena_pine_b",
+  "x": -1.1,
+  "z": -4.7,
+  "scale": 1.1,
+  "rot": 2.0
+ },
+ {
+  "mesh": "arena_oak_a",
+  "x": 1.2,
+  "z": -4.8,
+  "scale": 1.0,
+  "rot": 1.0
+ },
+ {
+  "mesh": "arena_pine_b",
+  "x": 3.2,
+  "z": -4.6,
+  "scale": 1.1,
+  "rot": 2.2
+ },
+ {
+  "mesh": "arena_oak_a",
+  "x": 5.1,
+  "z": -4.7,
+  "scale": 0.95,
+  "rot": 0.8
+ },
+ {
+  "mesh": "arena_pine_b",
+  "x": 7.0,
+  "z": -4.5,
+  "scale": 1.05,
+  "rot": 1.8
+ },
+ {
+  "mesh": "arena_round_d",
+  "x": 8.6,
+  "z": -3.6,
+  "scale": 0.95,
+  "rot": 1.4
+ },
+ {
+  "mesh": "arena_oak_a",
+  "x": -8.7,
+  "z": -3.2,
+  "scale": 0.9,
+  "rot": 1.7
+ },
+ {
+  "mesh": "arena_pine_b",
+  "x": -8.2,
+  "z": -1.4,
+  "scale": 1.0,
+  "rot": 0.6
+ },
+ {
+  "mesh": "arena_oak_a",
+  "x": 8.5,
+  "z": -1.8,
+  "scale": 0.9,
+  "rot": 2.6
+ },
+ {
+  "mesh": "arena_round_d",
+  "x": 8.8,
+  "z": -0.2,
+  "scale": 0.95,
+  "rot": 0.9
+ },
+ {
+  "mesh": "arena_pine_b",
+  "x": -6.6,
+  "z": -5.5,
+  "scale": 0.95,
+  "rot": 0.3
+ },
+ {
+  "mesh": "arena_oak_a",
+  "x": -3.9,
+  "z": -5.7,
+  "scale": 0.9,
+  "rot": 1.1
+ },
+ {
+  "mesh": "arena_round_d",
+  "x": -0.8,
+  "z": -5.8,
+  "scale": 0.9,
+  "rot": 2.0
+ },
+ {
+  "mesh": "arena_pine_b",
+  "x": 2.3,
+  "z": -5.7,
+  "scale": 0.95,
+  "rot": 0.7
+ },
+ {
+  "mesh": "arena_oak_a",
+  "x": 5.3,
+  "z": -5.6,
+  "scale": 0.9,
+  "rot": 1.5
+ },
+ {
+  "mesh": "arena_pine_b",
+  "x": 7.7,
+  "z": -5.4,
+  "scale": 0.95,
+  "rot": 2.3
+ },
+ {
+  "mesh": "arena_shrine",
+  "x": 0,
+  "z": -3.05,
+  "scale": 1.45,
+  "rot": 0
+ },
+ {
+  "mesh": "arena_banner_post",
+  "x": -3.9,
+  "z": -2.6,
+  "scale": 1.0,
+  "rot": 0.15
+ },
+ {
+  "mesh": "arena_banner_post",
+  "x": 3.9,
+  "z": -2.6,
+  "scale": 1.0,
+  "rot": -0.15
+ },
+ {
+  "mesh": "arena_brazier",
+  "x": -3.3,
+  "z": -1.7,
+  "scale": 1.0,
+  "rot": 0
+ },
+ {
+  "mesh": "arena_brazier",
+  "x": 3.3,
+  "z": -1.7,
+  "scale": 1.0,
+  "rot": 0
+ },
+ {
+  "mesh": "arena_lantern_post",
+  "x": -4.6,
+  "z": 0.6,
+  "scale": 1.0,
+  "rot": 0
+ },
+ {
+  "mesh": "arena_lantern_post",
+  "x": 4.6,
+  "z": 0.6,
+  "scale": 1.0,
+  "rot": 0
+ },
+ {
+  "mesh": "arena_telegraph_ring",
+  "x": 1.75,
+  "z": -0.45,
+  "scale": 1.05,
+  "rot": 0.3
+ },
+ {
+  "mesh": "arena_telegraph_ring_violet",
+  "x": -1.9,
+  "z": 0.5,
+  "scale": 1.0,
+  "rot": 1.1
+ },
+ {
+  "mesh": "arena_telegraph_cone",
+  "x": -0.2,
+  "z": -1.5,
+  "scale": 1.0,
+  "rot": 0.5
+ },
+ {
+  "mesh": "arena_telegraph_lane",
+  "x": 2.6,
+  "z": 0.9,
+  "scale": 1.0,
+  "rot": -0.7
+ },
+ {
+  "mesh": "arena_crystal_cluster",
+  "x": -3.1,
+  "z": -2.2,
+  "scale": 1.1,
+  "rot": 0.4
+ },
+ {
+  "mesh": "arena_crystal_cluster",
+  "x": 3.2,
+  "z": -2.4,
+  "scale": 0.95,
+  "rot": 2.1
+ },
+ {
+  "mesh": "arena_crystal_shard",
+  "x": -2.7,
+  "z": 1.3,
+  "scale": 1.0,
+  "rot": 0.7
+ },
+ {
+  "mesh": "arena_crystal_shard",
+  "x": 2.9,
+  "z": 1.9,
+  "scale": 0.85,
+  "rot": 2.4
+ },
+ {
+  "mesh": "arena_crystal_shard",
+  "x": -4.3,
+  "z": -0.5,
+  "scale": 0.8,
+  "rot": 1.5
+ },
+ {
+  "mesh": "arena_crystal_shard",
+  "x": 4.4,
+  "z": -0.7,
+  "scale": 0.9,
+  "rot": 0.2
+ },
+ {
+  "mesh": "arena_cover_rock",
+  "x": -3.4,
+  "z": -0.8,
+  "scale": 1.0,
+  "rot": 0.5
+ },
+ {
+  "mesh": "arena_cover_rock",
+  "x": 3.5,
+  "z": -0.1,
+  "scale": 0.9,
+  "rot": 2.3
+ },
+ {
+  "mesh": "arena_broken_pillar",
+  "x": -4.1,
+  "z": 1.6,
+  "scale": 1.0,
+  "rot": 0.3
+ },
+ {
+  "mesh": "arena_broken_pillar",
+  "x": 4.2,
+  "z": 2.0,
+  "scale": 0.85,
+  "rot": 1.9
+ },
+ {
+  "mesh": "arena_rock_a",
+  "x": -5.3,
+  "z": 0.9,
+  "scale": 0.95,
+  "rot": 1.2
+ },
+ {
+  "mesh": "arena_rock_tall_b",
+  "x": 5.5,
+  "z": 0.8,
+  "scale": 1.0,
+  "rot": 2.0
+ },
+ {
+  "mesh": "arena_fallen_log",
+  "x": -3.6,
+  "z": 2.7,
+  "scale": 1.0,
+  "rot": 0.45
+ },
+ {
+  "mesh": "arena_crate_stack",
+  "x": 3.7,
+  "z": 3.0,
+  "scale": 1.0,
+  "rot": 0.2
+ },
+ {
+  "mesh": "arena_barrel",
+  "x": 4.45,
+  "z": 2.75,
+  "scale": 1.0,
+  "rot": 0
+ },
+ {
+  "mesh": "arena_barrel",
+  "x": -4.5,
+  "z": 2.5,
+  "scale": 0.95,
+  "rot": 0
+ },
+ {
+  "mesh": "arena_fence_segment",
+  "x": -3.2,
+  "z": 3.6,
+  "scale": 1.0,
+  "rot": 0.18
+ },
+ {
+  "mesh": "arena_fence_segment",
+  "x": -5.1,
+  "z": 3.3,
+  "scale": 1.0,
+  "rot": 0.18
+ },
+ {
+  "mesh": "arena_fence_segment",
+  "x": 3.4,
+  "z": 3.6,
+  "scale": 1.0,
+  "rot": -0.18
+ },
+ {
+  "mesh": "arena_fence_segment",
+  "x": 5.3,
+  "z": 3.3,
+  "scale": 1.0,
+  "rot": -0.18
+ },
+ {
+  "mesh": "arena_elyra_silhouette",
+  "x": -0.55,
+  "z": 0.55,
+  "scale": 1.18,
+  "rot": -0.35
+ },
+ {
+  "mesh": "arena_mob_wolf",
+  "x": 1.75,
+  "z": -0.75,
+  "scale": 1.0,
+  "rot": 2.6
+ },
+ {
+  "mesh": "arena_mob_slime",
+  "x": -1.95,
+  "z": 0.55,
+  "scale": 1.0,
+  "rot": 0.4
+ },
+ {
+  "mesh": "arena_mob_cultist",
+  "x": 0.55,
+  "z": -1.85,
+  "scale": 1.0,
+  "rot": 0.25
+ },
+ {
+  "mesh": "arena_mob_wolf",
+  "x": -1.3,
+  "z": -1.6,
+  "scale": 0.9,
+  "rot": 1.8
+ },
+ {
+  "mesh": "arena_bush_a",
+  "x": -5.8,
+  "z": -2.0,
+  "scale": 1.1,
+  "rot": 0.3
+ },
+ {
+  "mesh": "arena_bush_a",
+  "x": 5.9,
+  "z": -1.9,
+  "scale": 1.1,
+  "rot": 1.9
+ },
+ {
+  "mesh": "arena_fern_clump",
+  "x": -5.6,
+  "z": 0.2,
+  "scale": 1.05,
+  "rot": 0.6
+ },
+ {
+  "mesh": "arena_fern_clump",
+  "x": 5.8,
+  "z": 0.1,
+  "scale": 1.05,
+  "rot": 1.6
+ },
+ {
+  "mesh": "arena_grass_tuft",
+  "x": -4.7,
+  "z": 2.9,
+  "scale": 1.4,
+  "rot": 0.6
+ },
+ {
+  "mesh": "arena_flower_patch",
+  "x": -5.9,
+  "z": 2.6,
+  "scale": 1.3,
+  "rot": 0.4
+ },
+ {
+  "mesh": "arena_grass_tuft",
+  "x": 4.9,
+  "z": 3.1,
+  "scale": 1.4,
+  "rot": 0.2
+ },
+ {
+  "mesh": "arena_flower_patch",
+  "x": 6.0,
+  "z": 2.5,
+  "scale": 1.3,
+  "rot": 1.1
+ },
+ {
+  "mesh": "arena_bush_a",
+  "x": -7.0,
+  "z": 0.9,
+  "scale": 1.1,
+  "rot": 1.4
+ },
+ {
+  "mesh": "arena_bush_a",
+  "x": 7.1,
+  "z": 1.0,
+  "scale": 1.1,
+  "rot": 0.4
+ },
+ {
+  "mesh": "arena_grass_tuft",
+  "x": -3.4,
+  "z": -3.0,
+  "scale": 1.3,
+  "rot": 0.9
+ },
+ {
+  "mesh": "arena_grass_tuft",
+  "x": 3.5,
+  "z": -3.1,
+  "scale": 1.3,
+  "rot": 0.3
+ }
+]

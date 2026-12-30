@@ -1,0 +1,380 @@
+{
+ "boss_arena_floor": {
+  "footprint_m": [
+   10.746,
+   9.969
+  ],
+  "height_m": 0.26,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 3.489,
+   "height_m": 0.26
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_pillar_tall": {
+  "footprint_m": [
+   1.26,
+   1.215
+  ],
+  "height_m": 4.36,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.425,
+   "height_m": 4.36
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_pillar_broken": {
+  "footprint_m": [
+   2.088,
+   1.27
+  ],
+  "height_m": 2.046,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.444,
+   "height_m": 2.046
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_gate_arch": {
+  "footprint_m": [
+   4.954,
+   1.859
+  ],
+  "height_m": 5.079,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.651,
+   "height_m": 5.079
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_gate_broken": {
+  "footprint_m": [
+   4.019,
+   1.881
+  ],
+  "height_m": 4.279,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.658,
+   "height_m": 4.279
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_wall_arc_a": {
+  "footprint_m": [
+   4.615,
+   1.57
+  ],
+  "height_m": 2.321,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.549,
+   "height_m": 2.321
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_wall_arc_b": {
+  "footprint_m": [
+   4.615,
+   1.57
+  ],
+  "height_m": 2.431,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.549,
+   "height_m": 2.431
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_altar": {
+  "footprint_m": [
+   2.696,
+   1.821
+  ],
+  "height_m": 2.07,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.637,
+   "height_m": 2.07
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_throne_ruin": {
+  "footprint_m": [
+   1.72,
+   1.2
+  ],
+  "height_m": 3.633,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.42,
+   "height_m": 3.633
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_statue_warden": {
+  "footprint_m": [
+   2.312,
+   1.275
+  ],
+  "height_m": 3.245,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.446,
+   "height_m": 3.245
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_brazier_a": {
+  "footprint_m": [
+   1.091,
+   0.902
+  ],
+  "height_m": 2.003,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.316,
+   "height_m": 2.003
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_banner_pole": {
+  "footprint_m": [
+   1.022,
+   0.585
+  ],
+  "height_m": 3.4,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.205,
+   "height_m": 3.4
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_stairs_broken": {
+  "footprint_m": [
+   2.542,
+   2.323
+  ],
+  "height_m": 1.233,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.813,
+   "height_m": 1.233
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_chain_post": {
+  "footprint_m": [
+   2.147,
+   0.681
+  ],
+  "height_m": 1.92,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.238,
+   "height_m": 1.92
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_crystal_spire": {
+  "footprint_m": [
+   1.687,
+   1.709
+  ],
+  "height_m": 3.436,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.59,
+   "height_m": 3.436
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_crystal_cluster_a": {
+  "footprint_m": [
+   1.33,
+   1.157
+  ],
+  "height_m": 1.853,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.405,
+   "height_m": 1.853
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_crystal_cluster_b": {
+  "footprint_m": [
+   1.284,
+   1.259
+  ],
+  "height_m": 1.346,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.441,
+   "height_m": 1.346
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_shards_small": {
+  "footprint_m": [
+   0.912,
+   0.777
+  ],
+  "height_m": 0.759,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.272,
+   "height_m": 0.759
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_rock_a": {
+  "footprint_m": [
+   1.107,
+   0.991
+  ],
+  "height_m": 1.088,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.347,
+   "height_m": 1.088
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_rock_tall": {
+  "footprint_m": [
+   0.95,
+   0.794
+  ],
+  "height_m": 1.845,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.278,
+   "height_m": 1.845
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_rim_rock": {
+  "footprint_m": [
+   2.579,
+   1.574
+  ],
+  "height_m": 2.143,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.551,
+   "height_m": 2.143
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_rubble": {
+  "footprint_m": [
+   1.66,
+   1.414
+  ],
+  "height_m": 0.533,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.495,
+   "height_m": 0.533
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_dead_tree_a": {
+  "footprint_m": [
+   3.056,
+   2.998
+  ],
+  "height_m": 3.772,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 1.049,
+   "height_m": 3.772
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_dead_tree_b": {
+  "footprint_m": [
+   2.857,
+   2.288
+  ],
+  "height_m": 3.127,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.801,
+   "height_m": 3.127
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_dead_bush": {
+  "footprint_m": [
+   1.14,
+   1.396
+  ],
+  "height_m": 1.056,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.399,
+   "height_m": 1.056
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_ground_moss": {
+  "footprint_m": [
+   2.074,
+   1.734
+  ],
+  "height_m": 0.06,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.607,
+   "height_m": 0.06
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ },
+ "boss_ground_cracked": {
+  "footprint_m": [
+   1.954,
+   1.728
+  ],
+  "height_m": 0.066,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.605,
+   "height_m": 0.066
+  },
+  "lod1": "halve crystal sides 6->4, drop small shards/sprouts/pebbles; dead tree twigs depth-1; floor/ground -> decal + ring stones",
+  "y_sort": "base origin y=0; proof lifts placements by arena ground_h, engine must snap to terrain"
+ }
+}

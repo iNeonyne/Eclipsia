@@ -1,0 +1,215 @@
+{
+ "land_shrine": {
+  "tris": 830,
+  "lod_tris": 438,
+  "dims": [
+   3.7,
+   4.05,
+   3.1
+  ],
+  "anchors": {
+   "anchor_crystal": [
+    0,
+    1.9,
+    0.35
+   ],
+   "anchor_banner_l": [
+    -1.45,
+    2.25,
+    -0.9
+   ],
+   "anchor_banner_r": [
+    1.45,
+    2.25,
+    -0.9
+   ],
+   "anchor_altar": [
+    0,
+    1.15,
+    -0.55
+   ]
+  }
+ },
+ "land_tower": {
+  "tris": 932,
+  "lod_tris": 508,
+  "dims": [
+   3.4,
+   7.0,
+   3.4
+  ],
+  "anchors": {
+   "anchor_door": [
+    0,
+    1.2,
+    -1.3
+   ],
+   "anchor_lantern": [
+    1.05,
+    4.5,
+    -0.75
+   ],
+   "anchor_flag": [
+    0.28,
+    6.77,
+    0
+   ],
+   "anchor_beacon": [
+    0,
+    5.2,
+    0
+   ]
+  }
+ },
+ "land_windmill": {
+  "tris": 714,
+  "lod_tris": 320,
+  "dims": [
+   4.6,
+   6.1,
+   3.4
+  ],
+  "anchors": {
+   "anchor_sail_hub": [
+    0,
+    3.55,
+    -1.5
+   ],
+   "anchor_door": [
+    0,
+    1.2,
+    -1.35
+   ]
+  }
+ },
+ "land_bridge": {
+  "tris": 700,
+  "lod_tris": 492,
+  "dims": [
+   8.4,
+   2.7,
+   3.2
+  ],
+  "anchors": {
+   "anchor_lantern_l": [
+    -3.7,
+    2.23,
+    -1.15
+   ],
+   "anchor_lantern_r": [
+    3.7,
+    2.23,
+    -1.15
+   ],
+   "anchor_deck": [
+    0,
+    1.9,
+    0
+   ]
+  }
+ },
+ "land_gate": {
+  "tris": 840,
+  "lod_tris": 564,
+  "dims": [
+   7.6,
+   4.95,
+   2.2
+  ],
+  "anchors": {
+   "anchor_gate_l": [
+    -1.05,
+    1.2,
+    0
+   ],
+   "anchor_gate_r": [
+    1.05,
+    1.2,
+    0
+   ],
+   "anchor_crest": [
+    0,
+    3.83,
+    -0.62
+   ],
+   "anchor_banner_l": [
+    -1.9,
+    2.1,
+    -0.95
+   ],
+   "anchor_banner_r": [
+    1.9,
+    2.1,
+    -0.95
+   ]
+  }
+ },
+ "land_crystal_spire": {
+  "tris": 766,
+  "lod_tris": 290,
+  "dims": [
+   4.4,
+   4.4,
+   4.0
+  ],
+  "anchors": {
+   "anchor_crystal_tip": [
+    0,
+    4.35,
+    0
+   ],
+   "anchor_lantern_l": [
+    -1.5,
+    1.36,
+    -1.15
+   ],
+   "anchor_lantern_r": [
+    1.5,
+    1.36,
+    -1.15
+   ]
+  }
+ },
+ "land_well": {
+  "tris": 926,
+  "lod_tris": 404,
+  "dims": [
+   3.2,
+   3.75,
+   2.6
+  ],
+  "anchors": {
+   "anchor_bucket": [
+    0,
+    2.3,
+    0
+   ],
+   "anchor_sign": [
+    1.35,
+    1.72,
+    -0.85
+   ]
+  }
+ },
+ "land_monument": {
+  "tris": 746,
+  "lod_tris": 372,
+  "dims": [
+   3.4,
+   4.75,
+   3.4
+  ],
+  "anchors": {
+   "anchor_crystal": [
+    0,
+    4.5,
+    0
+   ],
+   "anchor_plaque": [
+    0,
+    2.0,
+    -0.56
+   ]
+  }
+ }
+}

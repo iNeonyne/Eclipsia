@@ -1,0 +1,192 @@
+[
+ {
+  "name": "height_terrace_a",
+  "tris": 426,
+  "lod1_tris": 126,
+  "col_tris": 10,
+  "size": [
+   4.554,
+   1.39,
+   1.342
+  ],
+  "height_levels": [
+   0.4,
+   0.8,
+   1.2
+  ]
+ },
+ {
+  "name": "height_terrace_b",
+  "tris": 426,
+  "lod1_tris": 126,
+  "col_tris": 10,
+  "size": [
+   4.52,
+   1.39,
+   1.338
+  ],
+  "height_levels": [
+   0.4,
+   0.8,
+   1.2
+  ]
+ },
+ {
+  "name": "height_retaining_curve",
+  "tris": 214,
+  "lod1_tris": 32,
+  "col_tris": 10,
+  "size": [
+   4.4,
+   1.37,
+   1.897
+  ],
+  "height_levels": [
+   1.15
+  ]
+ },
+ {
+  "name": "height_stairs_stone",
+  "tris": 250,
+  "lod1_tris": 140,
+  "col_tris": 10,
+  "size": [
+   3.021,
+   1.55,
+   4.21
+  ],
+  "height_levels": [
+   1.42
+  ]
+ },
+ {
+  "name": "height_stairs_timber",
+  "tris": 362,
+  "lod1_tris": 150,
+  "col_tris": 10,
+  "size": [
+   1.606,
+   2.582,
+   3.719
+  ],
+  "height_levels": [
+   1.43
+  ]
+ },
+ {
+  "name": "height_ramp_switchback",
+  "tris": 294,
+  "lod1_tris": 102,
+  "col_tris": 10,
+  "size": [
+   3.74,
+   1.321,
+   3.62
+  ],
+  "height_levels": [
+   0.67,
+   1.29
+  ]
+ },
+ {
+  "name": "height_cliff_a",
+  "tris": 284,
+  "lod1_tris": 66,
+  "col_tris": 10,
+  "size": [
+   4.219,
+   2.249,
+   2.947
+  ],
+  "height_levels": [
+   2.0
+  ]
+ },
+ {
+  "name": "height_cliff_b",
+  "tris": 284,
+  "lod1_tris": 66,
+  "col_tris": 10,
+  "size": [
+   4.257,
+   1.761,
+   2.932
+  ],
+  "height_levels": [
+   1.5
+  ]
+ },
+ {
+  "name": "height_foundation_a",
+  "tris": 1136,
+  "lod1_tris": 762,
+  "col_tris": 10,
+  "size": [
+   4.0,
+   0.72,
+   4.208
+  ],
+  "height_levels": [
+   0.55
+  ]
+ },
+ {
+  "name": "height_foundation_b",
+  "tris": 1166,
+  "lod1_tris": 772,
+  "col_tris": 10,
+  "size": [
+   4.0,
+   1.12,
+   4.801
+  ],
+  "height_levels": [
+   0.95
+  ]
+ },
+ {
+  "name": "height_bridge_abutments",
+  "tris": 614,
+  "lod1_tris": 294,
+  "col_tris": 10,
+  "size": [
+   2.3,
+   2.096,
+   5.8
+  ],
+  "height_levels": [
+   1.17,
+   1.5
+  ]
+ },
+ {
+  "name": "height_path_switchback",
+  "tris": 186,
+  "lod1_tris": 36,
+  "col_tris": 10,
+  "size": [
+   4.342,
+   1.425,
+   3.932
+  ],
+  "height_levels": [
+   1.41
+  ]
+ },
+ {
+  "name": "height_hillside_ground",
+  "tris": 1152,
+  "lod1_tris": 338,
+  "col_tris": 10,
+  "size": [
+   14.225,
+   2.373,
+   10.235
+  ],
+  "height_levels": [
+   0.0,
+   1.4,
+   2.0
+  ]
+ }
+]

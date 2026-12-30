@@ -1,0 +1,342 @@
+[
+ {
+  "name": "forestch_oak_a",
+  "tris": 452,
+  "lod1_tris": 240,
+  "col_tris": 24,
+  "size_m": [
+   4.172,
+   5.22,
+   2.562
+  ],
+  "min_y": -0.02,
+  "files": [
+   "forestch_oak_a.glb",
+   "forestch_oak_a_LOD1.glb",
+   "COL_forestch_oak_a.glb"
+  ]
+ },
+ {
+  "name": "forestch_pine_b",
+  "tris": 117,
+  "lod1_tris": 75,
+  "col_tris": 24,
+  "size_m": [
+   2.3,
+   4.8,
+   2.3
+  ],
+  "min_y": 0.0,
+  "files": [
+   "forestch_pine_b.glb",
+   "forestch_pine_b_LOD1.glb",
+   "COL_forestch_pine_b.glb"
+  ]
+ },
+ {
+  "name": "forestch_birch_c",
+  "tris": 387,
+  "lod1_tris": 204,
+  "col_tris": 24,
+  "size_m": [
+   2.706,
+   4.67,
+   1.656
+  ],
+  "min_y": -0.02,
+  "files": [
+   "forestch_birch_c.glb",
+   "forestch_birch_c_LOD1.glb",
+   "COL_forestch_birch_c.glb"
+  ]
+ },
+ {
+  "name": "forestch_round_d",
+  "tris": 260,
+  "lod1_tris": 168,
+  "col_tris": 24,
+  "size_m": [
+   2.95,
+   3.82,
+   2.182
+  ],
+  "min_y": -0.02,
+  "files": [
+   "forestch_round_d.glb",
+   "forestch_round_d_LOD1.glb",
+   "COL_forestch_round_d.glb"
+  ]
+ },
+ {
+  "name": "forestch_sapling_e",
+  "tris": 204,
+  "lod1_tris": 168,
+  "col_tris": 24,
+  "size_m": [
+   1.188,
+   2.05,
+   0.791
+  ],
+  "min_y": -0.02,
+  "files": [
+   "forestch_sapling_e.glb",
+   "forestch_sapling_e_LOD1.glb",
+   "COL_forestch_sapling_e.glb"
+  ]
+ },
+ {
+  "name": "forestch_bush_a",
+  "tris": 168,
+  "lod1_tris": 108,
+  "col_tris": 12,
+  "size_m": [
+   1.713,
+   1.19,
+   1.123
+  ],
+  "min_y": 0.05,
+  "files": [
+   "forestch_bush_a.glb",
+   "forestch_bush_a_LOD1.glb",
+   "COL_forestch_bush_a.glb"
+  ]
+ },
+ {
+  "name": "forestch_bush_berry_b",
+  "tris": 280,
+  "lod1_tris": 148,
+  "col_tris": 12,
+  "size_m": [
+   1.713,
+   1.19,
+   1.123
+  ],
+  "min_y": 0.05,
+  "files": [
+   "forestch_bush_berry_b.glb",
+   "forestch_bush_berry_b_LOD1.glb",
+   "COL_forestch_bush_berry_b.glb"
+  ]
+ },
+ {
+  "name": "forestch_fern_clump",
+  "tris": 78,
+  "lod1_tris": 42,
+  "col_tris": 12,
+  "size_m": [
+   1.199,
+   0.898,
+   1.345
+  ],
+  "min_y": 0.0,
+  "files": [
+   "forestch_fern_clump.glb",
+   "forestch_fern_clump_LOD1.glb",
+   "COL_forestch_fern_clump.glb"
+  ]
+ },
+ {
+  "name": "forestch_grass_tuft",
+  "tris": 120,
+  "lod1_tris": 54,
+  "col_tris": 12,
+  "size_m": [
+   1.092,
+   0.718,
+   0.863
+  ],
+  "min_y": 0.0,
+  "files": [
+   "forestch_grass_tuft.glb",
+   "forestch_grass_tuft_LOD1.glb",
+   "COL_forestch_grass_tuft.glb"
+  ]
+ },
+ {
+  "name": "forestch_flower_patch",
+  "tris": 280,
+  "lod1_tris": 140,
+  "col_tris": 12,
+  "size_m": [
+   1.23,
+   0.627,
+   0.931
+  ],
+  "min_y": -0.02,
+  "files": [
+   "forestch_flower_patch.glb",
+   "forestch_flower_patch_LOD1.glb",
+   "COL_forestch_flower_patch.glb"
+  ]
+ },
+ {
+  "name": "forestch_rock_a",
+  "tris": 134,
+  "lod1_tris": 36,
+  "col_tris": 12,
+  "size_m": [
+   1.582,
+   1.06,
+   1.135
+  ],
+  "min_y": -0.08,
+  "files": [
+   "forestch_rock_a.glb",
+   "forestch_rock_a_LOD1.glb",
+   "COL_forestch_rock_a.glb"
+  ]
+ },
+ {
+  "name": "forestch_rock_tall_b",
+  "tris": 88,
+  "lod1_tris": 48,
+  "col_tris": 12,
+  "size_m": [
+   1.259,
+   1.9,
+   1.062
+  ],
+  "min_y": -0.1,
+  "files": [
+   "forestch_rock_tall_b.glb",
+   "forestch_rock_tall_b_LOD1.glb",
+   "COL_forestch_rock_tall_b.glb"
+  ]
+ },
+ {
+  "name": "forestch_fallen_log",
+  "tris": 321,
+  "lod1_tris": 222,
+  "col_tris": 12,
+  "size_m": [
+   2.442,
+   0.73,
+   0.594
+  ],
+  "min_y": -0.01,
+  "files": [
+   "forestch_fallen_log.glb",
+   "forestch_fallen_log_LOD1.glb",
+   "COL_forestch_fallen_log.glb"
+  ]
+ },
+ {
+  "name": "forestch_stump",
+  "tris": 215,
+  "lod1_tris": 125,
+  "col_tris": 12,
+  "size_m": [
+   1.361,
+   0.64,
+   1.048
+  ],
+  "min_y": -0.02,
+  "files": [
+   "forestch_stump.glb",
+   "forestch_stump_LOD1.glb",
+   "COL_forestch_stump.glb"
+  ]
+ },
+ {
+  "name": "forestch_mushroom_cluster",
+  "tris": 336,
+  "lod1_tris": 168,
+  "col_tris": 12,
+  "size_m": [
+   1.002,
+   0.538,
+   0.875
+  ],
+  "min_y": 0.0,
+  "files": [
+   "forestch_mushroom_cluster.glb",
+   "forestch_mushroom_cluster_LOD1.glb",
+   "COL_forestch_mushroom_cluster.glb"
+  ]
+ },
+ {
+  "name": "forestch_shrine",
+  "tris": 292,
+  "lod1_tris": 224,
+  "col_tris": 12,
+  "size_m": [
+   1.851,
+   2.22,
+   1.169
+  ],
+  "min_y": 0.0,
+  "files": [
+   "forestch_shrine.glb",
+   "forestch_shrine_LOD1.glb",
+   "COL_forestch_shrine.glb"
+  ]
+ },
+ {
+  "name": "forestch_lantern_post",
+  "tris": 75,
+  "lod1_tris": 75,
+  "col_tris": 12,
+  "size_m": [
+   0.502,
+   2.09,
+   0.442
+  ],
+  "min_y": -0.01,
+  "files": [
+   "forestch_lantern_post.glb",
+   "forestch_lantern_post_LOD1.glb",
+   "COL_forestch_lantern_post.glb"
+  ]
+ },
+ {
+  "name": "forestch_fence_segment",
+  "tris": 120,
+  "lod1_tris": 120,
+  "col_tris": 12,
+  "size_m": [
+   2.0,
+   1.14,
+   0.2
+  ],
+  "min_y": 0.0,
+  "files": [
+   "forestch_fence_segment.glb",
+   "forestch_fence_segment_LOD1.glb",
+   "COL_forestch_fence_segment.glb"
+  ]
+ },
+ {
+  "name": "forestch_signpost_briarford",
+  "tris": 87,
+  "lod1_tris": 87,
+  "col_tris": 12,
+  "size_m": [
+   1.437,
+   1.91,
+   0.43
+  ],
+  "min_y": -0.01,
+  "files": [
+   "forestch_signpost_briarford.glb",
+   "forestch_signpost_briarford_LOD1.glb",
+   "COL_forestch_signpost_briarford.glb"
+  ]
+ },
+ {
+  "name": "forestch_path_stones",
+  "tris": 216,
+  "lod1_tris": 120,
+  "col_tris": 12,
+  "size_m": [
+   1.071,
+   0.1,
+   2.011
+  ],
+  "min_y": -0.005,
+  "files": [
+   "forestch_path_stones.glb",
+   "forestch_path_stones_LOD1.glb",
+   "COL_forestch_path_stones.glb"
+  ]
+ }
+]

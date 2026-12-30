@@ -1,0 +1,62 @@
+[
+ {
+  "asset": "elder_idle",
+  "x": -2.9,
+  "z": -0.85,
+  "scale_px_per_m": 62
+ },
+ {
+  "asset": "alba_innkeeper_idle",
+  "x": -1.85,
+  "z": -0.95,
+  "scale_px_per_m": 63
+ },
+ {
+  "asset": "merchant_walk",
+  "x": -0.55,
+  "z": 0.15,
+  "scale_px_per_m": 70
+ },
+ {
+  "asset": "child_walk",
+  "x": 0.3,
+  "z": 0.45,
+  "scale_px_per_m": 72
+ },
+ {
+  "asset": "herbalist_idle",
+  "x": 1.75,
+  "z": -0.7,
+  "scale_px_per_m": 64
+ },
+ {
+  "asset": "guard_idle",
+  "x": 2.55,
+  "z": -0.85,
+  "scale_px_per_m": 63
+ },
+ {
+  "asset": "farmer_walk",
+  "x": -2.15,
+  "z": 0.5,
+  "scale_px_per_m": 68
+ },
+ {
+  "asset": "fisher_idle",
+  "x": 3.35,
+  "z": -0.1,
+  "scale_px_per_m": 66
+ },
+ {
+  "asset": "smith_idle",
+  "x": -3.3,
+  "z": -0.25,
+  "scale_px_per_m": 64
+ },
+ {
+  "asset": "priest_walk",
+  "x": 0.95,
+  "z": 0.55,
+  "scale_px_per_m": 68
+ }
+]

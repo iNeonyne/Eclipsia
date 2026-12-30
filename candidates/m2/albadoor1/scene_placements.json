@@ -1,0 +1,247 @@
+[
+ {
+  "mesh": "ground",
+  "x": 0,
+  "z": 0,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "ad_alba_inn_shell",
+  "x": -3.9,
+  "z": 1.7,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "ad_elder_house_shell",
+  "x": 4.1,
+  "z": 1.9,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "ad_porch_alba",
+  "x": -3.9,
+  "z": -0.75,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "ad_porch_elder",
+  "x": 4.1,
+  "z": -0.35,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "ad_door_alba",
+  "x": -3.9,
+  "z": -0.8,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "ad_door_elder",
+  "x": 4.1,
+  "z": -0.3,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "ad_threshold_steps",
+  "x": -3.9,
+  "z": -1.55,
+  "ry": 0,
+  "scale": 0.95
+ },
+ {
+  "mesh": "ad_threshold_steps",
+  "x": 4.1,
+  "z": -1.05,
+  "ry": 0,
+  "scale": 0.9
+ },
+ {
+  "mesh": "ad_sign_alba",
+  "x": -1.15,
+  "z": -2.15,
+  "ry": 0.25,
+  "scale": 1
+ },
+ {
+  "mesh": "ad_sign_elder",
+  "x": 2.05,
+  "z": -1.95,
+  "ry": 3.35,
+  "scale": 1
+ },
+ {
+  "mesh": "ad_lane_link",
+  "x": 0.1,
+  "z": -3.35,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "int_hearth",
+  "x": -6.15,
+  "z": 3.55,
+  "ry": 0,
+  "scale": 1.25
+ },
+ {
+  "mesh": "int_rug",
+  "x": -3.9,
+  "z": 1.35,
+  "ry": 0.03,
+  "scale": 1.5
+ },
+ {
+  "mesh": "int_dining_table",
+  "x": -4.7,
+  "z": 1.15,
+  "ry": 0.06,
+  "scale": 1.15
+ },
+ {
+  "mesh": "int_dining_table",
+  "x": -2.85,
+  "z": 2.25,
+  "ry": -0.1,
+  "scale": 1.05
+ },
+ {
+  "mesh": "int_chair",
+  "x": -5.55,
+  "z": 0.55,
+  "ry": 2.9,
+  "scale": 1.1
+ },
+ {
+  "mesh": "int_chair",
+  "x": -3.95,
+  "z": 1.8,
+  "ry": 0.2,
+  "scale": 1.1
+ },
+ {
+  "mesh": "int_chair",
+  "x": -2.1,
+  "z": 1.55,
+  "ry": -2.7,
+  "scale": 1.1
+ },
+ {
+  "mesh": "int_chair",
+  "x": -5.9,
+  "z": 2.2,
+  "ry": 1.5,
+  "scale": 1.1
+ },
+ {
+  "mesh": "int_counter",
+  "x": -1.35,
+  "z": 3.6,
+  "ry": 0,
+  "scale": 1.05
+ },
+ {
+  "mesh": "int_barrels_crates",
+  "x": -6.7,
+  "z": 0.35,
+  "ry": 0.5,
+  "scale": 0.95
+ },
+ {
+  "mesh": "int_lamp_stand",
+  "x": -1.5,
+  "z": 0.6,
+  "ry": 0,
+  "scale": 1.0
+ },
+ {
+  "mesh": "int_bookshelf",
+  "x": -6.85,
+  "z": 3.9,
+  "ry": 1.57,
+  "scale": 0.95
+ },
+ {
+  "mesh": "int_desk",
+  "x": 5.35,
+  "z": 3.35,
+  "ry": 0,
+  "scale": 1.1
+ },
+ {
+  "mesh": "int_bookshelf",
+  "x": 6.35,
+  "z": 3.75,
+  "ry": 0,
+  "scale": 1.0
+ },
+ {
+  "mesh": "int_bookshelf",
+  "x": 2.35,
+  "z": 3.8,
+  "ry": 0,
+  "scale": 0.95
+ },
+ {
+  "mesh": "int_rug",
+  "x": 4.1,
+  "z": 1.7,
+  "ry": -0.04,
+  "scale": 1.25
+ },
+ {
+  "mesh": "int_bed",
+  "x": 2.55,
+  "z": 1.55,
+  "ry": 1.57,
+  "scale": 0.95
+ },
+ {
+  "mesh": "int_wardrobe",
+  "x": 6.15,
+  "z": 1.2,
+  "ry": -1.57,
+  "scale": 0.95
+ },
+ {
+  "mesh": "int_chair",
+  "x": 4.55,
+  "z": 2.45,
+  "ry": 3.1,
+  "scale": 1.05
+ },
+ {
+  "mesh": "int_lamp_stand",
+  "x": 5.95,
+  "z": 2.9,
+  "ry": 0,
+  "scale": 0.95
+ },
+ {
+  "mesh": "int_chest",
+  "x": 3.35,
+  "z": 3.75,
+  "ry": 0.1,
+  "scale": 0.95
+ },
+ {
+  "mesh": "int_barrels_crates",
+  "x": 6.9,
+  "z": -0.15,
+  "ry": 0.9,
+  "scale": 0.85
+ },
+ {
+  "mesh": "int_barrels_crates",
+  "x": -7.35,
+  "z": -1.15,
+  "ry": 0.3,
+  "scale": 0.9
+ }
+]

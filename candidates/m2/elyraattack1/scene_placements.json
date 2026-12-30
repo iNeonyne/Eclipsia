@@ -1,0 +1,33 @@
+{
+ "placements": [
+  {
+   "pose": "attack2_strike",
+   "x": -0.15,
+   "z": -0.35,
+   "scale": 80
+  },
+  {
+   "pose": "cast2_release",
+   "x": 1.55,
+   "z": 0.45,
+   "scale": 80
+  },
+  {
+   "pose": "attack1_windup",
+   "x": -1.8,
+   "z": 0.65,
+   "scale": 80
+  }
+ ],
+ "keyframe_order": [
+  "attack1_windup",
+  "attack2_strike",
+  "attack3_recover",
+  "cast1_charge",
+  "cast2_release",
+  "hurt1_recoil",
+  "hurt2_stagger"
+ ],
+ "loop_note": "7 separate keyframe GLBs + LOD1 + COL each, no rig/animation; interpolate in engine NOT RUN",
+ "context": "Briarford outskirts backdrop built in-script (houses glimpse/trees/lamps/fence/organic cobbles/crystal shards/rocks), not reused GLBs"
+}

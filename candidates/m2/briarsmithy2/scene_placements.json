@@ -1,0 +1,128 @@
+[
+ {
+  "mesh": "ground",
+  "x": 0,
+  "z": 0,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "bs_yard",
+  "x": 0,
+  "z": -3.4,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "bs_smithy_shell",
+  "x": 0,
+  "z": 1.6,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "bs_forge",
+  "x": -2.2,
+  "z": 2.6,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "bs_bellows",
+  "x": -0.55,
+  "z": 2.75,
+  "ry": 0.35,
+  "scale": 0.95
+ },
+ {
+  "mesh": "bs_anvil",
+  "x": 0.15,
+  "z": 0.35,
+  "ry": 0.2,
+  "scale": 1.15
+ },
+ {
+  "mesh": "bs_quench",
+  "x": 1.85,
+  "z": 0.75,
+  "ry": -0.15,
+  "scale": 1
+ },
+ {
+  "mesh": "bs_weapon_rack",
+  "x": 2.55,
+  "z": 3.35,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "bs_workbench",
+  "x": 0.55,
+  "z": 3.55,
+  "ry": 0,
+  "scale": 0.95
+ },
+ {
+  "mesh": "bs_grindstone",
+  "x": 3.6,
+  "z": -1.7,
+  "ry": 0.5,
+  "scale": 1
+ },
+ {
+  "mesh": "bs_coal_pile",
+  "x": -3.9,
+  "z": -1.85,
+  "ry": 0.3,
+  "scale": 1
+ },
+ {
+  "mesh": "bs_sign_anvil",
+  "x": 2.75,
+  "z": -3.3,
+  "ry": 0.3,
+  "scale": 1
+ },
+ {
+  "mesh": "int_counter",
+  "x": -3.05,
+  "z": 0.15,
+  "ry": 1.57,
+  "scale": 0.95
+ },
+ {
+  "mesh": "int_barrels_crates",
+  "x": 3.35,
+  "z": 0.1,
+  "ry": 0.6,
+  "scale": 0.9
+ },
+ {
+  "mesh": "int_barrels_crates",
+  "x": -4.6,
+  "z": -3.5,
+  "ry": 0.2,
+  "scale": 0.9
+ },
+ {
+  "mesh": "int_chest",
+  "x": -1.55,
+  "z": 3.7,
+  "ry": 0.1,
+  "scale": 0.95
+ },
+ {
+  "mesh": "int_chair",
+  "x": -2.9,
+  "z": -0.95,
+  "ry": 2.8,
+  "scale": 1.0
+ },
+ {
+  "mesh": "int_lamp_stand",
+  "x": 1.35,
+  "z": -1.15,
+  "ry": 0,
+  "scale": 1.0
+ }
+]

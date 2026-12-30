@@ -1,0 +1,420 @@
+{
+ "hi_bed_single": {
+  "tris": 300,
+  "lod_tris": 228,
+  "dims": [
+   1.5,
+   1.4,
+   2.3
+  ],
+  "anchors": {
+   "anchor_sleep": [
+    0,
+    0.7,
+    -0.6
+   ],
+   "anchor_head": [
+    0,
+    0.8,
+    -0.85
+   ]
+  }
+ },
+ "hi_bed_double": {
+  "tris": 372,
+  "lod_tris": 192,
+  "dims": [
+   2.5,
+   1.75,
+   2.35
+  ],
+  "anchors": {
+   "anchor_sleep_l": [
+    -0.42,
+    0.75,
+    -0.6
+   ],
+   "anchor_sleep_r": [
+    0.42,
+    0.75,
+    -0.6
+   ]
+  }
+ },
+ "hi_bed_bunk": {
+  "tris": 302,
+  "lod_tris": 192,
+  "dims": [
+   1.55,
+   2.05,
+   2.3
+  ],
+  "anchors": {
+   "anchor_sleep_low": [
+    0,
+    0.65,
+    -0.6
+   ],
+   "anchor_sleep_high": [
+    0,
+    1.68,
+    -0.6
+   ],
+   "anchor_ladder": [
+    0.68,
+    0.9,
+    0.55
+   ]
+  }
+ },
+ "hi_table_long": {
+  "tris": 724,
+  "lod_tris": 132,
+  "dims": [
+   2.5,
+   1.2,
+   1.15
+  ],
+  "anchors": {
+   "anchor_tabletop": [
+    0,
+    0.86,
+    0
+   ],
+   "anchor_candle": [
+    -1.08,
+    1.1,
+    0
+   ]
+  }
+ },
+ "hi_table_round": {
+  "tris": 486,
+  "lod_tris": 176,
+  "dims": [
+   1.65,
+   1.25,
+   1.65
+  ],
+  "anchors": {
+   "anchor_tabletop": [
+    0,
+    0.83,
+    0
+   ]
+  }
+ },
+ "hi_bench_long": {
+  "tris": 132,
+  "lod_tris": 84,
+  "dims": [
+   2.2,
+   1.0,
+   0.6
+  ],
+  "anchors": {
+   "anchor_seat": [
+    0,
+    0.62,
+    0
+   ]
+  }
+ },
+ "hi_chair_arm": {
+  "tris": 260,
+  "lod_tris": 176,
+  "dims": [
+   1.55,
+   1.5,
+   0.95
+  ],
+  "anchors": {
+   "anchor_seat": [
+    0,
+    0.8,
+    0
+   ]
+  }
+ },
+ "hi_stool": {
+  "tris": 182,
+  "lod_tris": 124,
+  "dims": [
+   1.35,
+   0.65,
+   0.95
+  ],
+  "anchors": {
+   "anchor_seat": [
+    0,
+    0.56,
+    0
+   ]
+  }
+ },
+ "hi_hearth": {
+  "tris": 726,
+  "lod_tris": 192,
+  "dims": [
+   2.6,
+   3.55,
+   1.5
+  ],
+  "anchors": {
+   "anchor_fire": [
+    0,
+    0.6,
+    -0.2
+   ],
+   "anchor_mantel": [
+    0,
+    1.5,
+    -0.28
+   ]
+  }
+ },
+ "hi_shelf_tall": {
+  "tris": 822,
+  "lod_tris": 96,
+  "dims": [
+   1.75,
+   2.85,
+   0.65
+  ],
+  "anchors": {
+   "anchor_shelf": [
+    0,
+    1.4,
+    -0.1
+   ]
+  }
+ },
+ "hi_shelf_wall": {
+  "tris": 736,
+  "lod_tris": 72,
+  "dims": [
+   2.0,
+   2.3,
+   0.55
+  ],
+  "anchors": {
+   "anchor_shelf": [
+    0,
+    1.6,
+    0
+   ]
+  }
+ },
+ "hi_rug_rect": {
+  "tris": 360,
+  "lod_tris": 48,
+  "dims": [
+   3.25,
+   0.16,
+   2.1
+  ],
+  "anchors": {
+   "anchor_centre": [
+    0,
+    0.1,
+    0
+   ]
+  }
+ },
+ "hi_rug_round": {
+  "tris": 376,
+  "lod_tris": 232,
+  "dims": [
+   2.2,
+   0.16,
+   2.2
+  ],
+  "anchors": {
+   "anchor_centre": [
+    0,
+    0.1,
+    0
+   ]
+  }
+ },
+ "hi_lamp_floor": {
+  "tris": 234,
+  "lod_tris": 140,
+  "dims": [
+   1.4,
+   2.4,
+   1.0
+  ],
+  "anchors": {
+   "anchor_lamp": [
+    0,
+    1.76,
+    0
+   ]
+  }
+ },
+ "hi_kitchen_counter": {
+  "tris": 948,
+  "lod_tris": 196,
+  "dims": [
+   2.7,
+   2.4,
+   1.0
+  ],
+  "anchors": {
+   "anchor_sink": [
+    -0.65,
+    1.0,
+    -0.05
+   ],
+   "anchor_counter": [
+    0.5,
+    0.98,
+    0
+   ]
+  }
+ },
+ "hi_kitchen_stove": {
+  "tris": 452,
+  "lod_tris": 132,
+  "dims": [
+   2.1,
+   2.75,
+   1.1
+  ],
+  "anchors": {
+   "anchor_hob": [
+    -0.3,
+    1.2,
+    -0.12
+   ],
+   "anchor_firebox": [
+    0,
+    0.6,
+    -0.47
+   ]
+  }
+ },
+ "hi_wardrobe": {
+  "tris": 228,
+  "lod_tris": 144,
+  "dims": [
+   2.75,
+   2.85,
+   0.95
+  ],
+  "anchors": {
+   "anchor_doors": [
+    0,
+    1.2,
+    -0.45
+   ]
+  }
+ },
+ "hi_desk": {
+  "tris": 316,
+  "lod_tris": 96,
+  "dims": [
+   1.85,
+   1.25,
+   2.0
+  ],
+  "anchors": {
+   "anchor_desk": [
+    0.15,
+    0.88,
+    0
+   ],
+   "anchor_seat": [
+    0,
+    0.55,
+    -0.85
+   ]
+  }
+ },
+ "hi_chest": {
+  "tris": 192,
+  "lod_tris": 100,
+  "dims": [
+   2.15,
+   1.1,
+   0.95
+  ],
+  "anchors": {
+   "anchor_lid": [
+    0,
+    0.95,
+    0
+   ]
+  }
+ },
+ "hi_cradle": {
+  "tris": 304,
+  "lod_tris": 264,
+  "dims": [
+   1.45,
+   1.25,
+   1.65
+  ],
+  "anchors": {
+   "anchor_cradle": [
+    0,
+    0.95,
+    -0.2
+   ]
+  }
+ },
+ "hi_screen": {
+  "tris": 186,
+  "lod_tris": 108,
+  "dims": [
+   2.6,
+   1.95,
+   0.85
+  ],
+  "anchors": {
+   "anchor_screen": [
+    0,
+    1.0,
+    0
+   ]
+  }
+ },
+ "hi_sideboard": {
+  "tris": 558,
+  "lod_tris": 180,
+  "dims": [
+   2.3,
+   2.55,
+   0.9
+  ],
+  "anchors": {
+   "anchor_top": [
+    0,
+    1.12,
+    0
+   ]
+  }
+ },
+ "hi_washstand": {
+  "tris": 456,
+  "lod_tris": 216,
+  "dims": [
+   1.45,
+   2.35,
+   0.85
+  ],
+  "anchors": {
+   "anchor_basin": [
+    -0.28,
+    1.05,
+    0
+   ],
+   "anchor_mirror": [
+    0,
+    1.8,
+    0.25
+   ]
+  }
+ }
+}

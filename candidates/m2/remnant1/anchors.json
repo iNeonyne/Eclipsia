@@ -1,0 +1,703 @@
+{
+ "env_bush_a": {
+  "footprint_m": [
+   1.66,
+   1.207
+  ],
+  "height_m": 0.858,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.435,
+   "height_m": 0.858
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_bush_berry_b": {
+  "footprint_m": [
+   1.662,
+   1.259
+  ],
+  "height_m": 0.858,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.453,
+   "height_m": 0.858
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_bush_small_d": {
+  "footprint_m": [
+   1.377,
+   1.261
+  ],
+  "height_m": 0.712,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.454,
+   "height_m": 0.712
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_bush_wide_c": {
+  "footprint_m": [
+   1.942,
+   1.305
+  ],
+  "height_m": 1.158,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.47,
+   "height_m": 1.158
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_fallen_log": {
+  "footprint_m": [
+   1.9,
+   0.6
+  ],
+  "height_m": 0.54,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.216,
+   "height_m": 0.54
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_fern_clump": {
+  "footprint_m": [
+   1.034,
+   1.107
+  ],
+  "height_m": 0.712,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.372,
+   "height_m": 0.712
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_flower_cream_a": {
+  "footprint_m": [
+   0.632,
+   0.519
+  ],
+  "height_m": 0.532,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.187,
+   "height_m": 0.532
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_flower_gold_c": {
+  "footprint_m": [
+   0.539,
+   0.727
+  ],
+  "height_m": 0.543,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.194,
+   "height_m": 0.543
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_flower_lilac_d": {
+  "footprint_m": [
+   0.522,
+   0.565
+  ],
+  "height_m": 0.568,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.188,
+   "height_m": 0.568
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_flower_rose_b": {
+  "footprint_m": [
+   0.657,
+   0.616
+  ],
+  "height_m": 0.587,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.222,
+   "height_m": 0.587
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_grass_a": {
+  "footprint_m": [
+   0.59,
+   0.527
+  ],
+  "height_m": 0.499,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.19,
+   "height_m": 0.499
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_grass_dense_c": {
+  "footprint_m": [
+   0.576,
+   0.742
+  ],
+  "height_m": 0.445,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.207,
+   "height_m": 0.445
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_grass_sparse_d": {
+  "footprint_m": [
+   0.649,
+   0.513
+  ],
+  "height_m": 0.553,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.185,
+   "height_m": 0.553
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_grass_tall_b": {
+  "footprint_m": [
+   0.484,
+   0.711
+  ],
+  "height_m": 0.665,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.174,
+   "height_m": 0.665
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_ground_dirt": {
+  "footprint_m": [
+   1.514,
+   1.463
+  ],
+  "height_m": 0.04,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.527,
+   "height_m": 0.04
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_ground_drygrass": {
+  "footprint_m": [
+   2.106,
+   1.436
+  ],
+  "height_m": 0.04,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.517,
+   "height_m": 0.04
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_ground_moss": {
+  "footprint_m": [
+   1.958,
+   1.486
+  ],
+  "height_m": 0.04,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.535,
+   "height_m": 0.04
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_leaf_litter": {
+  "footprint_m": [
+   1.694,
+   1.361
+  ],
+  "height_m": 0.058,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.49,
+   "height_m": 0.058
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_mushroom_cluster": {
+  "footprint_m": [
+   0.514,
+   0.446
+  ],
+  "height_m": 0.36,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.161,
+   "height_m": 0.36
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_path_pebbles": {
+  "footprint_m": [
+   1.362,
+   2.138
+  ],
+  "height_m": 0.09,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.49,
+   "height_m": 0.09
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_path_stones": {
+  "footprint_m": [
+   0.744,
+   2.048
+  ],
+  "height_m": 0.11,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.268,
+   "height_m": 0.11
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_rock_a": {
+  "footprint_m": [
+   1.327,
+   0.999
+  ],
+  "height_m": 0.96,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.36,
+   "height_m": 0.96
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_rock_bare_d": {
+  "footprint_m": [
+   1.259,
+   1.106
+  ],
+  "height_m": 1.1,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.398,
+   "height_m": 1.1
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_rock_flat_c": {
+  "footprint_m": [
+   1.628,
+   1.269
+  ],
+  "height_m": 0.6,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.457,
+   "height_m": 0.6
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_rock_tall_b": {
+  "footprint_m": [
+   0.827,
+   0.711
+  ],
+  "height_m": 1.56,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.256,
+   "height_m": 1.56
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_stump": {
+  "footprint_m": [
+   0.97,
+   0.815
+  ],
+  "height_m": 0.52,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.293,
+   "height_m": 0.52
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_tree_birch_c": {
+  "footprint_m": [
+   2.453,
+   1.629
+  ],
+  "height_m": 3.8,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.261,
+   "height_m": 3.8
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_tree_oak_a": {
+  "footprint_m": [
+   3.243,
+   2.565
+  ],
+  "height_m": 4.15,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.41,
+   "height_m": 4.15
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_tree_pine_b": {
+  "footprint_m": [
+   2.099,
+   2.099
+  ],
+  "height_m": 3.7,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.336,
+   "height_m": 3.7
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "env_tree_round_d": {
+  "footprint_m": [
+   3.126,
+   2.457
+  ],
+  "height_m": 2.95,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.393,
+   "height_m": 2.95
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_gate_broken": {
+  "footprint_m": [
+   3.968,
+   2.271
+  ],
+  "height_m": 3.668,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.818,
+   "height_m": 3.668
+  },
+  "anchors": {
+   "crystal": [
+    0,
+    3.05,
+    -0.1
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_pillar_tall": {
+  "footprint_m": [
+   1.77,
+   1.427
+  ],
+  "height_m": 3.874,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.514,
+   "height_m": 3.874
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_pillar_short": {
+  "footprint_m": [
+   1.437,
+   1.229
+  ],
+  "height_m": 1.906,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.442,
+   "height_m": 1.906
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_pillar_pair_broken": {
+  "footprint_m": [
+   3.057,
+   1.363
+  ],
+  "height_m": 3.177,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.491,
+   "height_m": 3.177
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_statue_warden": {
+  "footprint_m": [
+   2.157,
+   1.523
+  ],
+  "height_m": 3.389,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.548,
+   "height_m": 3.389
+  },
+  "anchors": {
+   "crystal_chest": [
+    0,
+    2.44,
+    -0.34
+   ],
+   "crystal_staff": [
+    -0.62,
+    2.8,
+    -0.11
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_statue_pair": {
+  "footprint_m": [
+   3.17,
+   1.022
+  ],
+  "height_m": 2.76,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.368,
+   "height_m": 2.76
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_statue_fallen": {
+  "footprint_m": [
+   3.257,
+   2.1
+  ],
+  "height_m": 0.93,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.756,
+   "height_m": 0.93
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_arch_ruin": {
+  "footprint_m": [
+   3.717,
+   1.755
+  ],
+  "height_m": 3.724,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.632,
+   "height_m": 3.724
+  },
+  "anchors": {
+   "crystal": [
+    0,
+    3.45,
+    0
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_altar_broken": {
+  "footprint_m": [
+   3.023,
+   1.768
+  ],
+  "height_m": 1.841,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.636,
+   "height_m": 1.841
+  },
+  "anchors": {
+   "crystal": [
+    0,
+    1.25,
+    -0.15
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_crystal_spire": {
+  "footprint_m": [
+   2.395,
+   1.806
+  ],
+  "height_m": 2.463,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.65,
+   "height_m": 2.463
+  },
+  "anchors": {
+   "crystal_core": [
+    0,
+    1.2,
+    0
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_crystal_shards": {
+  "footprint_m": [
+   2.03,
+   0.934
+  ],
+  "height_m": 1.314,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.336,
+   "height_m": 1.314
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_wall_ruin": {
+  "footprint_m": [
+   3.535,
+   2.197
+  ],
+  "height_m": 1.813,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.791,
+   "height_m": 1.813
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_dome_ruin": {
+  "footprint_m": [
+   3.44,
+   2.991
+  ],
+  "height_m": 3.703,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 1.077,
+   "height_m": 3.703
+  },
+  "anchors": {
+   "crystal": [
+    0,
+    3.35,
+    0
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ },
+ "remnant_rubble_pile": {
+  "footprint_m": [
+   2.312,
+   1.777
+  ],
+  "height_m": 0.848,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.64,
+   "height_m": 0.848
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop vines/flowers/pebbles; fern/grass -> crossed cards; canopy -> 2 blobs; pillar drums -> single frustum",
+  "y_sort": "base origin y=0"
+ }
+}

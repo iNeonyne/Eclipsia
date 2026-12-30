@@ -1,0 +1,32 @@
+{
+ "placements": [
+  {
+   "pose": "walk1_contact_L",
+   "x": -0.15,
+   "z": -0.35,
+   "scale": 80
+  },
+  {
+   "pose": "walk3_pass_L",
+   "x": 1.55,
+   "z": 0.45,
+   "scale": 80
+  },
+  {
+   "pose": "walk4_contact_R",
+   "x": -1.8,
+   "z": 0.65,
+   "scale": 80
+  }
+ ],
+ "walk_cycle_order": [
+  "walk1_contact_L",
+  "walk2_down_L",
+  "walk3_pass_L",
+  "walk4_contact_R",
+  "walk5_down_R",
+  "walk6_pass_R"
+ ],
+ "loop_note": "6 separate keyframe GLBs, no rig/animation; interpolate in engine, stride/foot-slide NOT RUN",
+ "context": "Briarford street backdrop built in-script (houses/trees/lamps/fence/cobbles), not reused GLBs"
+}

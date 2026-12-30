@@ -1,0 +1,133 @@
+{
+ "alba_great_hearth": {
+  "anchor_fire": [
+   0,
+   0.6,
+   -0.2
+  ],
+  "anchor_mantel": [
+   0,
+   2.35,
+   -0.1
+  ],
+  "anchor_cauldron": [
+   -0.35,
+   1.0,
+   -0.42
+  ],
+  "anchor_inglenook_l": [
+   -2.15,
+   0.62,
+   -0.15
+  ],
+  "anchor_inglenook_r": [
+   2.15,
+   0.62,
+   -0.15
+  ]
+ },
+ "alba_long_table": {
+  "anchor_tabletop": [
+   0,
+   0.86,
+   0
+  ],
+  "anchor_candle_mid": [
+   0.05,
+   1.1,
+   -0.05
+  ],
+  "anchor_bench_n": [
+   0,
+   0.56,
+   -0.95
+  ],
+  "anchor_bench_s": [
+   0,
+   0.56,
+   0.95
+  ]
+ },
+ "alba_serving_counter": {
+  "anchor_counter_top": [
+   0,
+   1.15,
+   0
+  ],
+  "anchor_candle": [
+   1.45,
+   1.38,
+   -0.15
+  ],
+  "anchor_shelf": [
+   0,
+   1.63,
+   0.6
+  ]
+ },
+ "alba_bed_alcove": {
+  "anchor_sleep": [
+   0,
+   0.8,
+   -0.5
+  ],
+  "anchor_candle": [
+   0.85,
+   0.68,
+   -0.95
+  ],
+  "anchor_curtain": [
+   0,
+   2.4,
+   -1.25
+  ]
+ },
+ "alba_armchair": {
+  "anchor_seat": [
+   0,
+   0.72,
+   0
+  ]
+ },
+ "alba_pot_rack": {
+  "anchor_rack": [
+   0,
+   2.1,
+   0
+  ]
+ },
+ "alba_guest_chests": {
+  "anchor_candle": [
+   1.35,
+   0.97,
+   -0.1
+  ]
+ },
+ "alba_loft_stair": {
+  "anchor_loft": [
+   1.85,
+   2.2,
+   0
+  ],
+  "anchor_candle": [
+   2.35,
+   2.42,
+   -0.4
+  ]
+ },
+ "alba_wood_store": {
+  "anchor_stump": [
+   1.65,
+   0.55,
+   -0.35
+  ]
+ },
+ "int_chair": {},
+ "int_bed": {},
+ "int_barrels_crates": {},
+ "int_rug": {},
+ "int_lamp_stand": {},
+ "int_bookshelf": {},
+ "int_chest": {},
+ "int_dining_table": {}
+}

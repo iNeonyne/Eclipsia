@@ -1,0 +1,642 @@
+[
+ {
+  "mesh": "boss_arena_floor",
+  "x": 0,
+  "z": -0.75,
+  "scale": 1.0,
+  "rot": 0.15,
+  "ground_y": -0.143
+ },
+ {
+  "mesh": "boss_gate_arch",
+  "x": 0,
+  "z": -5.9,
+  "scale": 1.12,
+  "rot": 0.0,
+  "ground_y": 0.052
+ },
+ {
+  "mesh": "boss_stairs_broken",
+  "x": 0,
+  "z": -3.55,
+  "scale": 1.05,
+  "rot": 0.0,
+  "ground_y": -0.103
+ },
+ {
+  "mesh": "boss_throne_ruin",
+  "x": 0,
+  "z": -4.55,
+  "scale": 1.05,
+  "rot": 0.0,
+  "ground_y": -0.052
+ },
+ {
+  "mesh": "boss_altar",
+  "x": 0,
+  "z": -2.55,
+  "scale": 1.0,
+  "rot": 0.0,
+  "ground_y": -0.143
+ },
+ {
+  "mesh": "boss_statue_warden",
+  "x": -3.15,
+  "z": -4.35,
+  "scale": 1.0,
+  "rot": 0.35,
+  "ground_y": -0.072
+ },
+ {
+  "mesh": "boss_statue_warden",
+  "x": 3.15,
+  "z": -4.35,
+  "scale": 1.0,
+  "rot": -0.35,
+  "ground_y": -0.048
+ },
+ {
+  "mesh": "boss_pillar_tall",
+  "x": -4.85,
+  "z": -3.35,
+  "scale": 1.0,
+  "rot": 0.4,
+  "ground_y": -0.061
+ },
+ {
+  "mesh": "boss_pillar_tall",
+  "x": 4.85,
+  "z": -3.35,
+  "scale": 1.0,
+  "rot": 2.2,
+  "ground_y": -0.003
+ },
+ {
+  "mesh": "boss_pillar_tall",
+  "x": -5.55,
+  "z": -0.55,
+  "scale": 1.0,
+  "rot": 1.1,
+  "ground_y": -0.046
+ },
+ {
+  "mesh": "boss_pillar_tall",
+  "x": 5.55,
+  "z": -0.55,
+  "scale": 1.0,
+  "rot": 2.9,
+  "ground_y": -0.059
+ },
+ {
+  "mesh": "boss_pillar_broken",
+  "x": -4.7,
+  "z": 2.35,
+  "scale": 1.0,
+  "rot": 0.7,
+  "ground_y": -0.003
+ },
+ {
+  "mesh": "boss_pillar_broken",
+  "x": 4.7,
+  "z": 2.35,
+  "scale": 1.0,
+  "rot": 2.4,
+  "ground_y": 0.019
+ },
+ {
+  "mesh": "boss_pillar_tall",
+  "x": -2.55,
+  "z": -5.35,
+  "scale": 1.0,
+  "rot": 1.7,
+  "ground_y": -0.026
+ },
+ {
+  "mesh": "boss_pillar_tall",
+  "x": 2.55,
+  "z": -5.35,
+  "scale": 1.0,
+  "rot": 0.2,
+  "ground_y": -0.037
+ },
+ {
+  "mesh": "boss_wall_arc_a",
+  "x": -6.35,
+  "z": -3.9,
+  "scale": 1.05,
+  "rot": 0.85,
+  "ground_y": 0.302
+ },
+ {
+  "mesh": "boss_wall_arc_b",
+  "x": 6.35,
+  "z": -3.9,
+  "scale": 1.05,
+  "rot": -0.85,
+  "ground_y": 0.251
+ },
+ {
+  "mesh": "boss_gate_broken",
+  "x": -7.15,
+  "z": 0.75,
+  "scale": 0.95,
+  "rot": 1.25,
+  "ground_y": 0.235
+ },
+ {
+  "mesh": "boss_gate_broken",
+  "x": 7.15,
+  "z": 0.75,
+  "scale": 0.95,
+  "rot": -1.25,
+  "ground_y": 0.301
+ },
+ {
+  "mesh": "boss_brazier_a",
+  "x": -1.85,
+  "z": -1.75,
+  "scale": 1.1,
+  "rot": 0.4,
+  "ground_y": -0.095
+ },
+ {
+  "mesh": "boss_brazier_a",
+  "x": 1.85,
+  "z": -1.75,
+  "scale": 1.1,
+  "rot": 2.2,
+  "ground_y": -0.083
+ },
+ {
+  "mesh": "boss_brazier_a",
+  "x": -2.25,
+  "z": 2.75,
+  "scale": 1.05,
+  "rot": 1.2,
+  "ground_y": -0.08
+ },
+ {
+  "mesh": "boss_brazier_a",
+  "x": 2.25,
+  "z": 2.75,
+  "scale": 1.05,
+  "rot": 2.8,
+  "ground_y": -0.109
+ },
+ {
+  "mesh": "boss_banner_pole",
+  "x": -3.55,
+  "z": -2.5,
+  "scale": 1.0,
+  "rot": 0.25,
+  "ground_y": -0.064
+ },
+ {
+  "mesh": "boss_banner_pole",
+  "x": 3.55,
+  "z": -2.5,
+  "scale": 1.0,
+  "rot": -0.25,
+  "ground_y": -0.041
+ },
+ {
+  "mesh": "boss_banner_pole",
+  "x": -3.75,
+  "z": 1.55,
+  "scale": 0.95,
+  "rot": 0.5,
+  "ground_y": -0.08
+ },
+ {
+  "mesh": "boss_banner_pole",
+  "x": 3.75,
+  "z": 1.55,
+  "scale": 0.95,
+  "rot": -0.5,
+  "ground_y": -0.102
+ },
+ {
+  "mesh": "boss_chain_post",
+  "x": -4.35,
+  "z": 3.35,
+  "scale": 1.0,
+  "rot": 0.5,
+  "ground_y": 0.025
+ },
+ {
+  "mesh": "boss_chain_post",
+  "x": 4.35,
+  "z": 3.35,
+  "scale": 1.0,
+  "rot": 2.65,
+  "ground_y": 0.097
+ },
+ {
+  "mesh": "boss_crystal_spire",
+  "x": -6.55,
+  "z": -5.35,
+  "scale": 1.05,
+  "rot": 0.5,
+  "ground_y": 0.559
+ },
+ {
+  "mesh": "boss_crystal_spire",
+  "x": 6.55,
+  "z": -5.35,
+  "scale": 1.0,
+  "rot": 2.6,
+  "ground_y": 0.533
+ },
+ {
+  "mesh": "boss_crystal_cluster_a",
+  "x": -4.15,
+  "z": -4.95,
+  "scale": 1.05,
+  "rot": 1.2,
+  "ground_y": 0.036
+ },
+ {
+  "mesh": "boss_crystal_cluster_b",
+  "x": 4.15,
+  "z": -4.95,
+  "scale": 1.05,
+  "rot": 2.7,
+  "ground_y": 0.09
+ },
+ {
+  "mesh": "boss_crystal_cluster_b",
+  "x": -6.25,
+  "z": 2.65,
+  "scale": 1.05,
+  "rot": 0.8,
+  "ground_y": 0.319
+ },
+ {
+  "mesh": "boss_crystal_cluster_a",
+  "x": 6.25,
+  "z": 2.65,
+  "scale": 1.05,
+  "rot": 2.4,
+  "ground_y": 0.296
+ },
+ {
+  "mesh": "boss_crystal_cluster_a",
+  "x": -2.9,
+  "z": 0.55,
+  "scale": 0.72,
+  "rot": 1.9,
+  "ground_y": -0.108
+ },
+ {
+  "mesh": "boss_crystal_cluster_b",
+  "x": 2.9,
+  "z": 0.55,
+  "scale": 0.72,
+  "rot": 0.6,
+  "ground_y": -0.112
+ },
+ {
+  "mesh": "boss_shards_small",
+  "x": -1.35,
+  "z": 0.85,
+  "scale": 1.35,
+  "rot": 0.4,
+  "ground_y": -0.135
+ },
+ {
+  "mesh": "boss_shards_small",
+  "x": 1.45,
+  "z": 0.7,
+  "scale": 1.3,
+  "rot": 1.8,
+  "ground_y": -0.073
+ },
+ {
+  "mesh": "boss_shards_small",
+  "x": -3.15,
+  "z": 3.65,
+  "scale": 1.45,
+  "rot": 1.1,
+  "ground_y": -0.021
+ },
+ {
+  "mesh": "boss_shards_small",
+  "x": 3.25,
+  "z": 3.7,
+  "scale": 1.4,
+  "rot": 2.3,
+  "ground_y": 0.022
+ },
+ {
+  "mesh": "boss_shards_small",
+  "x": 0.15,
+  "z": 3.95,
+  "scale": 1.25,
+  "rot": 0.9,
+  "ground_y": -0.048
+ },
+ {
+  "mesh": "boss_rubble",
+  "x": -2.05,
+  "z": -3.5,
+  "scale": 1.25,
+  "rot": 0.8,
+  "ground_y": -0.046
+ },
+ {
+  "mesh": "boss_rubble",
+  "x": 2.1,
+  "z": -3.45,
+  "scale": 1.2,
+  "rot": 2.3,
+  "ground_y": -0.101
+ },
+ {
+  "mesh": "boss_rubble",
+  "x": -5.15,
+  "z": 1.15,
+  "scale": 1.2,
+  "rot": 1.6,
+  "ground_y": 0.006
+ },
+ {
+  "mesh": "boss_rubble",
+  "x": 5.15,
+  "z": 1.15,
+  "scale": 1.15,
+  "rot": 0.3,
+  "ground_y": -0.022
+ },
+ {
+  "mesh": "boss_rubble",
+  "x": -1.15,
+  "z": 2.25,
+  "scale": 1.15,
+  "rot": 2.0,
+  "ground_y": -0.066
+ },
+ {
+  "mesh": "boss_rubble",
+  "x": 1.2,
+  "z": 2.35,
+  "scale": 1.1,
+  "rot": 0.6,
+  "ground_y": -0.087
+ },
+ {
+  "mesh": "boss_rock_a",
+  "x": -6.9,
+  "z": -1.85,
+  "scale": 1.15,
+  "rot": 0.7,
+  "ground_y": 0.169
+ },
+ {
+  "mesh": "boss_rock_tall",
+  "x": 6.9,
+  "z": -1.85,
+  "scale": 1.1,
+  "rot": 2.1,
+  "ground_y": 0.176
+ },
+ {
+  "mesh": "boss_rock_tall",
+  "x": -5.85,
+  "z": 3.95,
+  "scale": 1.0,
+  "rot": 1.5,
+  "ground_y": 0.449
+ },
+ {
+  "mesh": "boss_rock_a",
+  "x": 5.85,
+  "z": 3.95,
+  "scale": 1.05,
+  "rot": 2.8,
+  "ground_y": 0.437
+ },
+ {
+  "mesh": "boss_rim_rock",
+  "x": -3.6,
+  "z": -6.55,
+  "scale": 1.15,
+  "rot": 0.5,
+  "ground_y": 0.375
+ },
+ {
+  "mesh": "boss_rim_rock",
+  "x": 3.6,
+  "z": -6.55,
+  "scale": 1.2,
+  "rot": 2.5,
+  "ground_y": 0.345
+ },
+ {
+  "mesh": "boss_rim_rock",
+  "x": -8.15,
+  "z": -3.7,
+  "scale": 1.1,
+  "rot": 1.2,
+  "ground_y": 0.55
+ },
+ {
+  "mesh": "boss_rim_rock",
+  "x": 8.15,
+  "z": -3.7,
+  "scale": 1.15,
+  "rot": 2.9,
+  "ground_y": 0.516
+ },
+ {
+  "mesh": "boss_dead_tree_a",
+  "x": -7.75,
+  "z": -5.15,
+  "scale": 0.95,
+  "rot": 0.6,
+  "ground_y": 0.462
+ },
+ {
+  "mesh": "boss_dead_tree_b",
+  "x": 7.75,
+  "z": -5.15,
+  "scale": 1.0,
+  "rot": 2.2,
+  "ground_y": 0.427
+ },
+ {
+  "mesh": "boss_dead_tree_b",
+  "x": -8.35,
+  "z": 2.35,
+  "scale": 0.9,
+  "rot": 1.4,
+  "ground_y": 0.474
+ },
+ {
+  "mesh": "boss_dead_tree_a",
+  "x": 8.35,
+  "z": 2.35,
+  "scale": 0.88,
+  "rot": 2.8,
+  "ground_y": 0.468
+ },
+ {
+  "mesh": "boss_dead_bush",
+  "x": -5.95,
+  "z": -2.15,
+  "scale": 1.2,
+  "rot": 0.4,
+  "ground_y": -0.016
+ },
+ {
+  "mesh": "boss_dead_bush",
+  "x": 5.95,
+  "z": -2.15,
+  "scale": 1.15,
+  "rot": 1.9,
+  "ground_y": -0.019
+ },
+ {
+  "mesh": "boss_dead_bush",
+  "x": -4.45,
+  "z": 4.25,
+  "scale": 1.2,
+  "rot": 0.9,
+  "ground_y": 0.222
+ },
+ {
+  "mesh": "boss_dead_bush",
+  "x": 4.45,
+  "z": 4.25,
+  "scale": 1.15,
+  "rot": 2.4,
+  "ground_y": 0.298
+ },
+ {
+  "mesh": "boss_ground_moss",
+  "x": -6.15,
+  "z": 0.95,
+  "scale": 1.35,
+  "rot": 0.6,
+  "ground_y": 0.07
+ },
+ {
+  "mesh": "boss_ground_moss",
+  "x": 6.15,
+  "z": 0.95,
+  "scale": 1.3,
+  "rot": 1.8,
+  "ground_y": 0.097
+ },
+ {
+  "mesh": "boss_ground_cracked",
+  "x": -2.65,
+  "z": 4.35,
+  "scale": 1.35,
+  "rot": 1.1,
+  "ground_y": 0.09
+ },
+ {
+  "mesh": "boss_ground_cracked",
+  "x": 2.7,
+  "z": 4.4,
+  "scale": 1.3,
+  "rot": 0.4,
+  "ground_y": 0.09
+ },
+ {
+  "mesh": "boss_ground_moss",
+  "x": -1.65,
+  "z": -5.95,
+  "scale": 1.25,
+  "rot": 0.8,
+  "ground_y": 0.039
+ },
+ {
+  "mesh": "boss_ground_moss",
+  "x": 1.7,
+  "z": -5.95,
+  "scale": 1.2,
+  "rot": 2.1,
+  "ground_y": 0.042
+ },
+ {
+  "mesh": "boss_ground_moss",
+  "x": -7.6,
+  "z": 3.9,
+  "scale": 1.5,
+  "rot": 0.3,
+  "ground_y": 0.504
+ },
+ {
+  "mesh": "boss_ground_moss",
+  "x": 7.6,
+  "z": 3.9,
+  "scale": 1.45,
+  "rot": 1.9,
+  "ground_y": 0.434
+ },
+ {
+  "mesh": "boss_ground_cracked",
+  "x": -8.2,
+  "z": -0.9,
+  "scale": 1.4,
+  "rot": 0.7,
+  "ground_y": 0.495
+ },
+ {
+  "mesh": "boss_ground_cracked",
+  "x": 8.2,
+  "z": -0.9,
+  "scale": 1.35,
+  "rot": 2.2,
+  "ground_y": 0.519
+ },
+ {
+  "mesh": "boss_rubble",
+  "x": -7.4,
+  "z": 4.6,
+  "scale": 1.25,
+  "rot": 0.5,
+  "ground_y": 0.43
+ },
+ {
+  "mesh": "boss_rubble",
+  "x": 7.4,
+  "z": 4.6,
+  "scale": 1.2,
+  "rot": 2.0,
+  "ground_y": 0.364
+ },
+ {
+  "mesh": "boss_shards_small",
+  "x": -6.6,
+  "z": 4.7,
+  "scale": 1.5,
+  "rot": 1.3,
+  "ground_y": 0.512
+ },
+ {
+  "mesh": "boss_shards_small",
+  "x": 6.6,
+  "z": 4.7,
+  "scale": 1.45,
+  "rot": 2.6,
+  "ground_y": 0.458
+ },
+ {
+  "mesh": "boss_dead_bush",
+  "x": -8.6,
+  "z": 0.9,
+  "scale": 1.25,
+  "rot": 0.2,
+  "ground_y": 0.504
+ },
+ {
+  "mesh": "boss_dead_bush",
+  "x": 8.6,
+  "z": 0.9,
+  "scale": 1.2,
+  "rot": 1.7,
+  "ground_y": 0.502
+ }
+]

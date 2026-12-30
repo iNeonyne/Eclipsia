@@ -1,0 +1,270 @@
+{
+ "inn_bed_single": {
+  "anchor_sleep": [
+   0,
+   0.7,
+   -0.6
+  ],
+  "anchor_head": [
+   0,
+   0.8,
+   -0.85
+  ]
+ },
+ "inn_bed_double": {
+  "anchor_sleep_l": [
+   -0.42,
+   0.75,
+   -0.6
+  ],
+  "anchor_sleep_r": [
+   0.42,
+   0.75,
+   -0.6
+  ]
+ },
+ "inn_bed_bunk": {
+  "anchor_sleep_low": [
+   0,
+   0.65,
+   -0.6
+  ],
+  "anchor_sleep_high": [
+   0,
+   1.68,
+   -0.6
+  ],
+  "anchor_ladder": [
+   0.68,
+   0.9,
+   0.55
+  ]
+ },
+ "inn_table_long": {
+  "anchor_tabletop": [
+   0,
+   0.86,
+   0
+  ],
+  "anchor_candle": [
+   -1.08,
+   1.1,
+   0
+  ]
+ },
+ "inn_table_round": {
+  "anchor_tabletop": [
+   0,
+   0.83,
+   0
+  ]
+ },
+ "inn_bench_long": {
+  "anchor_seat": [
+   0,
+   0.62,
+   0
+  ]
+ },
+ "inn_chair_arm": {
+  "anchor_seat": [
+   0,
+   0.8,
+   0
+  ]
+ },
+ "inn_stool": {
+  "anchor_seat": [
+   0,
+   0.56,
+   0
+  ]
+ },
+ "inn_hearth": {
+  "anchor_fire": [
+   0,
+   0.6,
+   -0.2
+  ],
+  "anchor_mantel": [
+   0,
+   1.5,
+   -0.28
+  ]
+ },
+ "inn_shelf_tall": {
+  "anchor_shelf": [
+   0,
+   1.4,
+   -0.1
+  ]
+ },
+ "inn_shelf_wall": {
+  "anchor_shelf": [
+   0,
+   1.6,
+   0
+  ]
+ },
+ "inn_rug_rect": {
+  "anchor_centre": [
+   0,
+   0.1,
+   0
+  ]
+ },
+ "inn_rug_round": {
+  "anchor_centre": [
+   0,
+   0.1,
+   0
+  ]
+ },
+ "inn_lamp_floor": {
+  "anchor_lamp": [
+   0,
+   1.76,
+   0
+  ]
+ },
+ "inn_kitchen_counter": {
+  "anchor_sink": [
+   -0.65,
+   1.0,
+   -0.05
+  ],
+  "anchor_counter": [
+   0.5,
+   0.98,
+   0
+  ]
+ },
+ "inn_kitchen_stove": {
+  "anchor_hob": [
+   -0.3,
+   1.2,
+   -0.12
+  ],
+  "anchor_firebox": [
+   0,
+   0.6,
+   -0.47
+  ]
+ },
+ "inn_wardrobe": {
+  "anchor_doors": [
+   0,
+   1.2,
+   -0.45
+  ]
+ },
+ "inn_desk": {
+  "anchor_desk": [
+   0.15,
+   0.88,
+   0
+  ],
+  "anchor_seat": [
+   0,
+   0.55,
+   -0.85
+  ]
+ },
+ "inn_chest": {
+  "anchor_lid": [
+   0,
+   0.95,
+   0
+  ]
+ },
+ "inn_cradle": {
+  "anchor_cradle": [
+   0,
+   0.95,
+   -0.2
+  ]
+ },
+ "inn_screen": {
+  "anchor_screen": [
+   0,
+   1.0,
+   0
+  ]
+ },
+ "inn_sideboard": {
+  "anchor_top": [
+   0,
+   1.12,
+   0
+  ]
+ },
+ "inn_washstand": {
+  "anchor_basin": [
+   -0.28,
+   1.05,
+   0
+  ],
+  "anchor_mirror": [
+   0,
+   1.8,
+   0.25
+  ]
+ },
+ "inn_bar_counter": {
+  "anchor_bar_top": [
+   0,
+   1.22,
+   0
+  ],
+  "anchor_tap": [
+   -1.1,
+   1.5,
+   0.1
+  ]
+ },
+ "inn_barrel_rack": {
+  "anchor_tap_row": [
+   0,
+   0.55,
+   -0.4
+  ]
+ },
+ "inn_chandelier": {
+  "anchor_lamp": [
+   0,
+   2.55,
+   0
+  ]
+ },
+ "inn_quest_board": {
+  "anchor_board": [
+   0,
+   1.5,
+   0
+  ]
+ },
+ "inn_stage_lute": {
+  "anchor_stage": [
+   0,
+   0.45,
+   0
+  ],
+  "anchor_seat": [
+   -0.55,
+   0.9,
+   0.1
+  ]
+ },
+ "inn_guest_beds": {
+  "anchor_sleep_l": [
+   -0.95,
+   0.78,
+   -0.6
+  ],
+  "anchor_sleep_r": [
+   0.95,
+   0.78,
+   -0.6
+  ]
+ }
+}

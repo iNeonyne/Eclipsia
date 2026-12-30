@@ -1,0 +1,327 @@
+{
+ "cave_cliff_a": {
+  "footprint_m": [
+   3.843,
+   2.203
+  ],
+  "height_m": 5.5,
+  "lod1": "cave_cliff_a_LOD1.glb",
+  "col": "COL_cave_cliff_a.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_cliff_b": {
+  "footprint_m": [
+   3.843,
+   2.203
+  ],
+  "height_m": 5.5,
+  "lod1": "cave_cliff_b_LOD1.glb",
+  "col": "COL_cave_cliff_b.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_mouth": {
+  "footprint_m": [
+   3.455,
+   1.674
+  ],
+  "height_m": 3.44,
+  "lod1": "cave_mouth_LOD1.glb",
+  "col": "COL_cave_mouth.glb",
+  "anchors": {
+   "mouth_centre": [
+    0,
+    1.8,
+    0
+   ],
+   "threshold": [
+    0,
+    0,
+    0.6
+   ],
+   "inner_crystal": [
+    0,
+    0.85,
+    -0.42
+   ]
+  },
+  "y_sort": "base origin y=0"
+ },
+ "cave_torch_post": {
+  "footprint_m": [
+   0.627,
+   0.464
+  ],
+  "height_m": 2.34,
+  "lod1": "cave_torch_post_LOD1.glb",
+  "col": "COL_cave_torch_post.glb",
+  "anchors": {
+   "flame": [
+    0,
+    2.05,
+    0
+   ]
+  },
+  "y_sort": "base origin y=0"
+ },
+ "cave_warning_sign": {
+  "footprint_m": [
+   0.95,
+   0.514
+  ],
+  "height_m": 1.86,
+  "lod1": "cave_warning_sign_LOD1.glb",
+  "col": "COL_cave_warning_sign.glb",
+  "anchors": {
+   "sign_face": [
+    0,
+    1.32,
+    0.07
+   ]
+  },
+  "y_sort": "base origin y=0"
+ },
+ "cave_rubble_pile": {
+  "footprint_m": [
+   2.102,
+   1.462
+  ],
+  "height_m": 0.544,
+  "lod1": "cave_rubble_pile_LOD1.glb",
+  "col": "COL_cave_rubble_pile.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_path_stones": {
+  "footprint_m": [
+   1.311,
+   2.197
+  ],
+  "height_m": 0.1,
+  "lod1": "cave_path_stones_LOD1.glb",
+  "col": "COL_cave_path_stones.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_rope_fence": {
+  "footprint_m": [
+   2.28,
+   0.177
+  ],
+  "height_m": 0.94,
+  "lod1": "cave_rope_fence_LOD1.glb",
+  "col": "COL_cave_rope_fence.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_mine_cart": {
+  "footprint_m": [
+   1.35,
+   0.9
+  ],
+  "height_m": 1.38,
+  "lod1": "cave_mine_cart_LOD1.glb",
+  "col": "COL_cave_mine_cart.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_crystal_cluster": {
+  "footprint_m": [
+   1.481,
+   1.231
+  ],
+  "height_m": 1.8,
+  "lod1": "cave_crystal_cluster_LOD1.glb",
+  "col": "COL_cave_crystal_cluster.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_crystal_shard": {
+  "footprint_m": [
+   0.596,
+   0.639
+  ],
+  "height_m": 1.4,
+  "lod1": "cave_crystal_shard_LOD1.glb",
+  "col": "COL_cave_crystal_shard.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_oak_a": {
+  "footprint_m": [
+   4.172,
+   2.562
+  ],
+  "height_m": 5.22,
+  "lod1": "cave_oak_a_LOD1.glb",
+  "col": "COL_cave_oak_a.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_pine_b": {
+  "footprint_m": [
+   2.3,
+   2.3
+  ],
+  "height_m": 4.8,
+  "lod1": "cave_pine_b_LOD1.glb",
+  "col": "COL_cave_pine_b.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_bush_a": {
+  "footprint_m": [
+   1.713,
+   1.123
+  ],
+  "height_m": 1.19,
+  "lod1": "cave_bush_a_LOD1.glb",
+  "col": "COL_cave_bush_a.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_fern_clump": {
+  "footprint_m": [
+   1.199,
+   1.345
+  ],
+  "height_m": 0.898,
+  "lod1": "cave_fern_clump_LOD1.glb",
+  "col": "COL_cave_fern_clump.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_grass_tuft": {
+  "footprint_m": [
+   1.092,
+   0.863
+  ],
+  "height_m": 0.718,
+  "lod1": "cave_grass_tuft_LOD1.glb",
+  "col": "COL_cave_grass_tuft.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_flower_patch": {
+  "footprint_m": [
+   1.23,
+   0.931
+  ],
+  "height_m": 0.627,
+  "lod1": "cave_flower_patch_LOD1.glb",
+  "col": "COL_cave_flower_patch.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_rock_a": {
+  "footprint_m": [
+   1.582,
+   1.135
+  ],
+  "height_m": 1.06,
+  "lod1": "cave_rock_a_LOD1.glb",
+  "col": "COL_cave_rock_a.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_rock_tall_b": {
+  "footprint_m": [
+   1.259,
+   1.062
+  ],
+  "height_m": 1.9,
+  "lod1": "cave_rock_tall_b_LOD1.glb",
+  "col": "COL_cave_rock_tall_b.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_fallen_log": {
+  "footprint_m": [
+   2.442,
+   0.594
+  ],
+  "height_m": 0.73,
+  "lod1": "cave_fallen_log_LOD1.glb",
+  "col": "COL_cave_fallen_log.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_brazier": {
+  "footprint_m": [
+   0.84,
+   0.84
+  ],
+  "height_m": 1.59,
+  "lod1": "cave_brazier_LOD1.glb",
+  "col": "COL_cave_brazier.glb",
+  "anchors": {
+   "flame": [
+    0,
+    1.28,
+    0
+   ]
+  },
+  "y_sort": "base origin y=0"
+ },
+ "cave_crate_stack": {
+  "footprint_m": [
+   1.446,
+   0.829
+  ],
+  "height_m": 1.28,
+  "lod1": "cave_crate_stack_LOD1.glb",
+  "col": "COL_cave_crate_stack.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_barrel": {
+  "footprint_m": [
+   0.648,
+   0.64
+  ],
+  "height_m": 0.88,
+  "lod1": "cave_barrel_LOD1.glb",
+  "col": "COL_cave_barrel.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_fence_segment": {
+  "footprint_m": [
+   2.0,
+   0.2
+  ],
+  "height_m": 1.14,
+  "lod1": "cave_fence_segment_LOD1.glb",
+  "col": "COL_cave_fence_segment.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "cave_elyra_silhouette": {
+  "footprint_m": [
+   1.042,
+   0.799
+  ],
+  "height_m": 2.329,
+  "lod1": "cave_elyra_silhouette_LOD1.glb",
+  "col": "COL_cave_elyra_silhouette.glb",
+  "anchors": {
+   "halo_centre": [
+    0,
+    2.08,
+    0
+   ],
+   "blade_tip": [
+    0.52,
+    1.77,
+    0
+   ],
+   "scarf": [
+    0,
+    1.53,
+    0
+   ]
+  },
+  "y_sort": "base origin y=0"
+ }
+}

@@ -1,0 +1,1186 @@
+{
+ "elder_idle1": {
+  "anchor_hand_R": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.274,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.006,
+   1.6,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.114,
+   0.021,
+   -0.067
+  ],
+  "anchor_foot_R": [
+   0.126,
+   0.019,
+   -0.033
+  ],
+  "anchor_hip": [
+   0.006,
+   0.88,
+   0
+  ]
+ },
+ "elder_idle2_breath": {
+  "anchor_hand_R": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.288,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.008,
+   1.612,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.128,
+   0.031,
+   -0.033
+  ],
+  "anchor_foot_R": [
+   0.112,
+   0.033,
+   -0.067
+  ],
+  "anchor_hip": [
+   -0.008,
+   0.892,
+   0
+  ]
+ },
+ "elder_activity1_point_windup": {
+  "anchor_hand_R": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.27,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.01,
+   1.606,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.11,
+   0.03,
+   -0.093
+  ],
+  "anchor_foot_R": [
+   0.13,
+   0.025,
+   -0.016
+  ],
+  "anchor_hip": [
+   0.01,
+   0.886,
+   0
+  ]
+ },
+ "elder_activity2_point": {
+  "anchor_hand_R": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.292,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.012,
+   1.59,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.132,
+   0.009,
+   -0.016
+  ],
+  "anchor_foot_R": [
+   0.108,
+   0.015,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.012,
+   0.87,
+   0
+  ]
+ },
+ "alba_innkeeper_idle1": {
+  "anchor_hand_R": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.274,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.006,
+   1.6,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.114,
+   0.021,
+   -0.067
+  ],
+  "anchor_foot_R": [
+   0.126,
+   0.019,
+   -0.033
+  ],
+  "anchor_hip": [
+   0.006,
+   0.88,
+   0
+  ]
+ },
+ "alba_innkeeper_idle2_breath": {
+  "anchor_hand_R": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.288,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.008,
+   1.612,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.128,
+   0.031,
+   -0.033
+  ],
+  "anchor_foot_R": [
+   0.112,
+   0.033,
+   -0.067
+  ],
+  "anchor_hip": [
+   -0.008,
+   0.892,
+   0
+  ]
+ },
+ "alba_innkeeper_activity1_serve_windup": {
+  "anchor_hand_R": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.27,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.01,
+   1.606,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.11,
+   0.03,
+   -0.093
+  ],
+  "anchor_foot_R": [
+   0.13,
+   0.025,
+   -0.016
+  ],
+  "anchor_hip": [
+   0.01,
+   0.886,
+   0
+  ]
+ },
+ "alba_innkeeper_activity2_serve": {
+  "anchor_hand_R": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.292,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.012,
+   1.59,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.132,
+   0.009,
+   -0.016
+  ],
+  "anchor_foot_R": [
+   0.108,
+   0.015,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.012,
+   0.87,
+   0
+  ]
+ },
+ "smith_idle1": {
+  "anchor_hand_R": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.274,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.006,
+   1.91,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.114,
+   0.021,
+   -0.067
+  ],
+  "anchor_foot_R": [
+   0.126,
+   0.019,
+   -0.033
+  ],
+  "anchor_hip": [
+   0.006,
+   0.88,
+   0
+  ]
+ },
+ "smith_idle2_breath": {
+  "anchor_hand_R": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.288,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.008,
+   1.922,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.128,
+   0.031,
+   -0.033
+  ],
+  "anchor_foot_R": [
+   0.112,
+   0.033,
+   -0.067
+  ],
+  "anchor_hip": [
+   -0.008,
+   0.892,
+   0
+  ]
+ },
+ "smith_activity1_hammer_windup": {
+  "anchor_hand_R": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.27,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.01,
+   1.916,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.11,
+   0.03,
+   -0.093
+  ],
+  "anchor_foot_R": [
+   0.13,
+   0.025,
+   -0.016
+  ],
+  "anchor_hip": [
+   0.01,
+   0.886,
+   0
+  ]
+ },
+ "smith_activity2_hammer": {
+  "anchor_hand_R": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.292,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.012,
+   1.9,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.132,
+   0.009,
+   -0.016
+  ],
+  "anchor_foot_R": [
+   0.108,
+   0.015,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.012,
+   0.87,
+   0
+  ]
+ },
+ "guard_idle1": {
+  "anchor_hand_R": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.274,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.006,
+   1.99,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.114,
+   0.021,
+   -0.067
+  ],
+  "anchor_foot_R": [
+   0.126,
+   0.019,
+   -0.033
+  ],
+  "anchor_hip": [
+   0.006,
+   0.88,
+   0
+  ]
+ },
+ "guard_idle2_breath": {
+  "anchor_hand_R": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.288,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.008,
+   2.002,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.128,
+   0.031,
+   -0.033
+  ],
+  "anchor_foot_R": [
+   0.112,
+   0.033,
+   -0.067
+  ],
+  "anchor_hip": [
+   -0.008,
+   0.892,
+   0
+  ]
+ },
+ "guard_activity1_salute_windup": {
+  "anchor_hand_R": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.27,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.01,
+   1.996,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.11,
+   0.03,
+   -0.093
+  ],
+  "anchor_foot_R": [
+   0.13,
+   0.025,
+   -0.016
+  ],
+  "anchor_hip": [
+   0.01,
+   0.886,
+   0
+  ]
+ },
+ "guard_activity2_salute": {
+  "anchor_hand_R": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.292,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.012,
+   1.98,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.132,
+   0.009,
+   -0.016
+  ],
+  "anchor_foot_R": [
+   0.108,
+   0.015,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.012,
+   0.87,
+   0
+  ]
+ },
+ "farmer_idle1": {
+  "anchor_hand_R": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.274,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.006,
+   1.62,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.114,
+   0.021,
+   -0.067
+  ],
+  "anchor_foot_R": [
+   0.126,
+   0.019,
+   -0.033
+  ],
+  "anchor_hip": [
+   0.006,
+   0.88,
+   0
+  ]
+ },
+ "farmer_idle2_breath": {
+  "anchor_hand_R": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.288,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.008,
+   1.632,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.128,
+   0.031,
+   -0.033
+  ],
+  "anchor_foot_R": [
+   0.112,
+   0.033,
+   -0.067
+  ],
+  "anchor_hip": [
+   -0.008,
+   0.892,
+   0
+  ]
+ },
+ "farmer_activity1_hoe_windup": {
+  "anchor_hand_R": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.27,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.01,
+   1.626,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.11,
+   0.03,
+   -0.093
+  ],
+  "anchor_foot_R": [
+   0.13,
+   0.025,
+   -0.016
+  ],
+  "anchor_hip": [
+   0.01,
+   0.886,
+   0
+  ]
+ },
+ "farmer_activity2_hoe": {
+  "anchor_hand_R": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.292,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.012,
+   1.61,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.132,
+   0.009,
+   -0.016
+  ],
+  "anchor_foot_R": [
+   0.108,
+   0.015,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.012,
+   0.87,
+   0
+  ]
+ },
+ "merchant_idle1": {
+  "anchor_hand_R": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.274,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.006,
+   1.6,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.114,
+   0.021,
+   -0.067
+  ],
+  "anchor_foot_R": [
+   0.126,
+   0.019,
+   -0.033
+  ],
+  "anchor_hip": [
+   0.006,
+   0.88,
+   0
+  ]
+ },
+ "merchant_idle2_breath": {
+  "anchor_hand_R": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.288,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.008,
+   1.612,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.128,
+   0.031,
+   -0.033
+  ],
+  "anchor_foot_R": [
+   0.112,
+   0.033,
+   -0.067
+  ],
+  "anchor_hip": [
+   -0.008,
+   0.892,
+   0
+  ]
+ },
+ "merchant_activity1_offer_windup": {
+  "anchor_hand_R": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.27,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.01,
+   1.606,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.11,
+   0.03,
+   -0.093
+  ],
+  "anchor_foot_R": [
+   0.13,
+   0.025,
+   -0.016
+  ],
+  "anchor_hip": [
+   0.01,
+   0.886,
+   0
+  ]
+ },
+ "merchant_activity2_offer": {
+  "anchor_hand_R": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.292,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.012,
+   1.59,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.132,
+   0.009,
+   -0.016
+  ],
+  "anchor_foot_R": [
+   0.108,
+   0.015,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.012,
+   0.87,
+   0
+  ]
+ },
+ "herbalist_idle1": {
+  "anchor_hand_R": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.274,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.006,
+   1.61,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.114,
+   0.021,
+   -0.067
+  ],
+  "anchor_foot_R": [
+   0.126,
+   0.019,
+   -0.033
+  ],
+  "anchor_hip": [
+   0.006,
+   0.88,
+   0
+  ]
+ },
+ "herbalist_idle2_breath": {
+  "anchor_hand_R": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.288,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.008,
+   1.622,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.128,
+   0.031,
+   -0.033
+  ],
+  "anchor_foot_R": [
+   0.112,
+   0.033,
+   -0.067
+  ],
+  "anchor_hip": [
+   -0.008,
+   0.892,
+   0
+  ]
+ },
+ "herbalist_activity1_sort_windup": {
+  "anchor_hand_R": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.27,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.01,
+   1.616,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.11,
+   0.03,
+   -0.093
+  ],
+  "anchor_foot_R": [
+   0.13,
+   0.025,
+   -0.016
+  ],
+  "anchor_hip": [
+   0.01,
+   0.886,
+   0
+  ]
+ },
+ "herbalist_activity2_sort": {
+  "anchor_hand_R": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.292,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.012,
+   1.6,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.132,
+   0.009,
+   -0.016
+  ],
+  "anchor_foot_R": [
+   0.108,
+   0.015,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.012,
+   0.87,
+   0
+  ]
+ },
+ "priest_idle1": {
+  "anchor_hand_R": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.274,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.006,
+   1.6,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.286,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.114,
+   0.021,
+   -0.067
+  ],
+  "anchor_foot_R": [
+   0.126,
+   0.019,
+   -0.033
+  ],
+  "anchor_hip": [
+   0.006,
+   0.88,
+   0
+  ]
+ },
+ "priest_idle2_breath": {
+  "anchor_hand_R": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.288,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.008,
+   1.612,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.272,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.128,
+   0.031,
+   -0.033
+  ],
+  "anchor_foot_R": [
+   0.112,
+   0.033,
+   -0.067
+  ],
+  "anchor_hip": [
+   -0.008,
+   0.892,
+   0
+  ]
+ },
+ "priest_activity1_bless_windup": {
+  "anchor_hand_R": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.27,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.01,
+   1.606,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.29,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.11,
+   0.03,
+   -0.093
+  ],
+  "anchor_foot_R": [
+   0.13,
+   0.025,
+   -0.016
+  ],
+  "anchor_hip": [
+   0.01,
+   0.886,
+   0
+  ]
+ },
+ "priest_activity2_bless": {
+  "anchor_hand_R": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.292,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.012,
+   1.59,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.268,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.132,
+   0.009,
+   -0.016
+  ],
+  "anchor_foot_R": [
+   0.108,
+   0.015,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.012,
+   0.87,
+   0
+  ]
+ }
+}

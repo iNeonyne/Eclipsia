@@ -1,0 +1,242 @@
+{
+ "height_terrace_a": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   0.4,
+   0.8,
+   1.2
+  ],
+  "door_anchor": null,
+  "stair_top": null,
+  "path_entry": [
+   0,
+   0,
+   -0.46
+  ],
+  "col": "COL_height_terrace_a.glb single-box proxy, not engine-tested",
+  "lod1": "height_terrace_a_LOD1.glb"
+ },
+ "height_terrace_b": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   0.4,
+   0.8,
+   1.2
+  ],
+  "door_anchor": null,
+  "stair_top": null,
+  "path_entry": [
+   0,
+   0,
+   -0.45
+  ],
+  "col": "COL_height_terrace_b.glb single-box proxy, not engine-tested",
+  "lod1": "height_terrace_b_LOD1.glb"
+ },
+ "height_retaining_curve": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   1.15
+  ],
+  "door_anchor": null,
+  "stair_top": null,
+  "path_entry": [
+   0,
+   0,
+   -0.4
+  ],
+  "col": "COL_height_retaining_curve.glb single-box proxy, not engine-tested",
+  "lod1": "height_retaining_curve_LOD1.glb"
+ },
+ "height_stairs_stone": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   1.42
+  ],
+  "door_anchor": null,
+  "stair_top": [
+   0,
+   1.42,
+   2.25
+  ],
+  "path_entry": [
+   0,
+   0,
+   -1.96
+  ],
+  "col": "COL_height_stairs_stone.glb single-box proxy, not engine-tested",
+  "lod1": "height_stairs_stone_LOD1.glb"
+ },
+ "height_stairs_timber": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   1.43
+  ],
+  "door_anchor": null,
+  "stair_top": [
+   0,
+   1.43,
+   1.78
+  ],
+  "path_entry": [
+   0,
+   0,
+   -1.93
+  ],
+  "col": "COL_height_stairs_timber.glb single-box proxy, not engine-tested",
+  "lod1": "height_stairs_timber_LOD1.glb"
+ },
+ "height_ramp_switchback": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   0.67,
+   1.29
+  ],
+  "door_anchor": null,
+  "stair_top": [
+   0,
+   1.29,
+   2.12
+  ],
+  "path_entry": [
+   0,
+   0,
+   -1.5
+  ],
+  "col": "COL_height_ramp_switchback.glb single-box proxy, not engine-tested",
+  "lod1": "height_ramp_switchback_LOD1.glb"
+ },
+ "height_cliff_a": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   2.0
+  ],
+  "door_anchor": null,
+  "stair_top": null,
+  "path_entry": [
+   0,
+   0,
+   -1.6
+  ],
+  "col": "COL_height_cliff_a.glb single-box proxy, not engine-tested",
+  "lod1": "height_cliff_a_LOD1.glb"
+ },
+ "height_cliff_b": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   1.5
+  ],
+  "door_anchor": null,
+  "stair_top": null,
+  "path_entry": [
+   0,
+   0,
+   -1.58
+  ],
+  "col": "COL_height_cliff_b.glb single-box proxy, not engine-tested",
+  "lod1": "height_cliff_b_LOD1.glb"
+ },
+ "height_foundation_a": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   0.55
+  ],
+  "door_anchor": [
+   0,
+   0.55,
+   -2.59
+  ],
+  "stair_top": null,
+  "path_entry": [
+   0,
+   0,
+   -2.59
+  ],
+  "col": "COL_height_foundation_a.glb single-box proxy, not engine-tested",
+  "lod1": "height_foundation_a_LOD1.glb"
+ },
+ "height_foundation_b": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   0.95
+  ],
+  "door_anchor": [
+   0,
+   0.95,
+   -3.19
+  ],
+  "stair_top": null,
+  "path_entry": [
+   0,
+   0,
+   -3.19
+  ],
+  "col": "COL_height_foundation_b.glb single-box proxy, not engine-tested",
+  "lod1": "height_foundation_b_LOD1.glb"
+ },
+ "height_bridge_abutments": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   1.17,
+   1.5
+  ],
+  "door_anchor": null,
+  "stair_top": null,
+  "path_entry": [
+   0,
+   0,
+   -2.9
+  ],
+  "col": "COL_height_bridge_abutments.glb single-box proxy, not engine-tested",
+  "lod1": "height_bridge_abutments_LOD1.glb"
+ },
+ "height_path_switchback": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   1.41
+  ],
+  "door_anchor": null,
+  "stair_top": [
+   0,
+   1.41,
+   1.92
+  ],
+  "path_entry": [
+   0,
+   0,
+   -2.01
+  ],
+  "col": "COL_height_path_switchback.glb single-box proxy, not engine-tested",
+  "lod1": "height_path_switchback_LOD1.glb"
+ },
+ "height_hillside_ground": {
+  "front": "-Z",
+  "base_y": 0,
+  "height_levels": [
+   0.0,
+   1.4,
+   2.0
+  ],
+  "door_anchor": null,
+  "stair_top": null,
+  "path_entry": [
+   0,
+   0,
+   -5.12
+  ],
+  "col": "COL_height_hillside_ground.glb single-box proxy, not engine-tested",
+  "lod1": "height_hillside_ground_LOD1.glb"
+ }
+}

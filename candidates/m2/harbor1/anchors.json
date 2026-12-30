@@ -1,0 +1,432 @@
+{
+ "harbor_warehouse_a": {
+  "footprint_m": [
+   4.2,
+   3.985
+  ],
+  "height_m": 4.3,
+  "collision": {
+   "type": "box",
+   "radius_m": null,
+   "height_m": 4.3
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "harbor_warehouse_b": {
+  "footprint_m": [
+   4.2,
+   3.985
+  ],
+  "height_m": 4.3,
+  "collision": {
+   "type": "box",
+   "radius_m": null,
+   "height_m": 4.3
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "harbor_house": {
+  "footprint_m": [
+   4.2,
+   3.985
+  ],
+  "height_m": 4.3,
+  "collision": {
+   "type": "box",
+   "radius_m": null,
+   "height_m": 4.3
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "harbor_crane": {
+  "footprint_m": [
+   3.694,
+   2.118
+  ],
+  "height_m": 4.433,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.6,
+   "height_m": 4.433
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "harbor_quay_wall": {
+  "footprint_m": [
+   6.0,
+   1.258
+  ],
+  "height_m": 1.05,
+  "collision": {
+   "type": "box_wall",
+   "radius_m": null,
+   "height_m": 1.05
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "harbor_cargo_pile": {
+  "footprint_m": [
+   2.421,
+   1.87
+  ],
+  "height_m": 1.25,
+  "collision": {
+   "type": "box",
+   "radius_m": null,
+   "height_m": 1.25
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_dock_pier": {
+  "footprint_m": [
+   1.744,
+   5.448
+  ],
+  "height_m": 1.87,
+  "collision": {
+   "type": "box_walkable_deck",
+   "radius_m": null,
+   "height_m": 1.87
+  },
+  "anchors": {
+   "mooring": [
+    0.72,
+    1.75,
+    -2.4
+   ],
+   "deck_y": 1.12,
+   "submerged_posts_below_deck_m": 1.12
+  },
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_boat_row": {
+  "footprint_m": [
+   2.884,
+   3.0
+  ],
+  "height_m": 0.676,
+  "collision": {
+   "type": "capsule",
+   "radius_m": 0.55,
+   "height_m": 0.676
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_boat_sail": {
+  "footprint_m": [
+   1.4,
+   3.8
+  ],
+  "height_m": 3.1,
+  "collision": {
+   "type": "capsule",
+   "radius_m": 0.7,
+   "height_m": 3.1
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_crates_stack": {
+  "footprint_m": [
+   1.642,
+   1.371
+  ],
+  "height_m": 1.196,
+  "collision": {
+   "type": "box",
+   "radius_m": null,
+   "height_m": 1.196
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_barrels_group": {
+  "footprint_m": [
+   1.343,
+   1.284
+  ],
+  "height_m": 0.9,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.65,
+   "height_m": 0.9
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_net_rack": {
+  "footprint_m": [
+   2.952,
+   0.635
+  ],
+  "height_m": 1.728,
+  "collision": {
+   "type": "box_thin",
+   "radius_m": null,
+   "height_m": 1.728
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_harbor_lamp": {
+  "footprint_m": [
+   0.453,
+   0.453
+  ],
+  "height_m": 3.15,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.16,
+   "height_m": 3.15
+  },
+  "anchors": {
+   "lamp_light": [
+    0,
+    2.52,
+    0
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_bollard_rope": {
+  "footprint_m": [
+   2.52,
+   0.32
+  ],
+  "height_m": 0.62,
+  "collision": {
+   "type": "cylinder_row",
+   "radius_m": 0.15,
+   "height_m": 0.62
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_rock_shore_a": {
+  "footprint_m": [
+   2.312,
+   1.534
+  ],
+  "height_m": 1.02,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.85,
+   "height_m": 1.02
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_rock_shore_b": {
+  "footprint_m": [
+   2.314,
+   1.584
+  ],
+  "height_m": 1.9,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.85,
+   "height_m": 1.9
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_gull_standing": {
+  "footprint_m": [
+   0.311,
+   1.039
+  ],
+  "height_m": 0.665,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.665
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_gull_flying": {
+  "footprint_m": [
+   2.7,
+   1.058
+  ],
+  "height_m": 0.65,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.65
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_foam_edge": {
+  "footprint_m": [
+   4.363,
+   1.19
+  ],
+  "height_m": 0.052,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.052
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_sand_patch": {
+  "footprint_m": [
+   2.524,
+   1.637
+  ],
+  "height_m": 0.068,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.068
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_dune_grass": {
+  "footprint_m": [
+   1.843,
+   1.553
+  ],
+  "height_m": 0.716,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.716
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_buoy": {
+  "footprint_m": [
+   0.659,
+   0.67
+  ],
+  "height_m": 1.41,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 1.41
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_fish_stall": {
+  "footprint_m": [
+   3.6,
+   1.6
+  ],
+  "height_m": 2.12,
+  "collision": {
+   "type": "box",
+   "radius_m": null,
+   "height_m": 2.12
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_anchor_prop": {
+  "footprint_m": [
+   1.275,
+   0.594
+  ],
+  "height_m": 1.876,
+  "collision": {
+   "type": "box_thin",
+   "radius_m": null,
+   "height_m": 1.876
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_lighthouse_small": {
+  "footprint_m": [
+   2.3,
+   2.187
+  ],
+  "height_m": 6.29,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.95,
+   "height_m": 6.29
+  },
+  "anchors": {
+   "lamp_light": [
+    0,
+    5.25,
+    0
+   ],
+   "door": [
+    0,
+    0.95,
+    -0.95
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_water_patch": {
+  "footprint_m": [
+   3.312,
+   2.147
+  ],
+  "height_m": 0.07,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.07
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ },
+ "coast_pine_windbent": {
+  "footprint_m": [
+   3.072,
+   1.563
+  ],
+  "height_m": 3.22,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.2,
+   "height_m": 3.22
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop net cords/gull detail/foam scallops; crates/barrels merge",
+  "y_sort": "base origin y=0"
+ }
+}

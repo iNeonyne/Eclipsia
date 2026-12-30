@@ -1,0 +1,376 @@
+{
+ "mine_mouth_a": {
+  "footprint_m": [
+   6.36,
+   1.944
+  ],
+  "height_m": 4.045,
+  "collision": {
+   "type": "blocked_rock_tunnel_mouth_interact",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_support_a": {
+  "footprint_m": [
+   3.023,
+   1.187
+  ],
+  "height_m": 3.066,
+  "collision": {
+   "type": "pass_through_frame_posts_blocked",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_rockwall_vein_a": {
+  "footprint_m": [
+   3.228,
+   1.787
+  ],
+  "height_m": 3.893,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_rockwall_b": {
+  "footprint_m": [
+   3.188,
+   1.708
+  ],
+  "height_m": 3.369,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_rails_straight_a": {
+  "footprint_m": [
+   2.04,
+   3.8
+  ],
+  "height_m": 0.315,
+  "collision": {
+   "type": "flat_walkable_rails",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_rails_curve_b": {
+  "footprint_m": [
+   2.005,
+   3.8
+  ],
+  "height_m": 0.315,
+  "collision": {
+   "type": "flat_walkable_rails",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_cart_loaded_a": {
+  "footprint_m": [
+   1.24,
+   1.84
+  ],
+  "height_m": 1.567,
+  "collision": {
+   "type": "blocked_cart_on_rails",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_cart_empty_b": {
+  "footprint_m": [
+   1.24,
+   1.84
+  ],
+  "height_m": 1.22,
+  "collision": {
+   "type": "blocked_cart",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_crystal_teal_a": {
+  "footprint_m": [
+   1.65,
+   1.239
+  ],
+  "height_m": 1.194,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_crystal_amber_b": {
+  "footprint_m": [
+   1.671,
+   1.164
+  ],
+  "height_m": 1.038,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_ore_pile_a": {
+  "footprint_m": [
+   2.035,
+   1.484
+  ],
+  "height_m": 0.935,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_torch_stand_a": {
+  "footprint_m": [
+   1.097,
+   0.894
+  ],
+  "height_m": 2.298,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_lantern_a": {
+  "footprint_m": [
+   0.48,
+   0.95
+  ],
+  "height_m": 2.248,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_scaffold_a": {
+  "footprint_m": [
+   2.2,
+   1.69
+  ],
+  "height_m": 3.137,
+  "collision": {
+   "type": "blocked_legs_deck_walkable_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_winch_a": {
+  "footprint_m": [
+   2.576,
+   1.456
+  ],
+  "height_m": 1.569,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_barrels_a": {
+  "footprint_m": [
+   2.165,
+   1.299
+  ],
+  "height_m": 1.913,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_powder_a": {
+  "footprint_m": [
+   1.989,
+   1.612
+  ],
+  "height_m": 0.739,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_stalagmite_a": {
+  "footprint_m": [
+   1.831,
+   1.4
+  ],
+  "height_m": 1.82,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_pool_a": {
+  "footprint_m": [
+   2.72,
+   2.03
+  ],
+  "height_m": 0.653,
+  "collision": {
+   "type": "water_blocked_centre",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_gravel_a": {
+  "footprint_m": [
+   2.284,
+   2.258
+  ],
+  "height_m": 0.132,
+  "collision": {
+   "type": "flat_walkable",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_toolrack_a": {
+  "footprint_m": [
+   2.269,
+   0.947
+  ],
+  "height_m": 2.182,
+  "collision": {
+   "type": "blocked_cylinder_or_box_proposal",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ },
+ "mine_shaft_a": {
+  "footprint_m": [
+   2.43,
+   2.14
+  ],
+  "height_m": 2.672,
+  "collision": {
+   "type": "pit_blocked_centre",
+   "note": "proposal only, not engine-tested; front -Z, base y=0, rail gauge 0.76m centres"
+  },
+  "anchors": {
+   "torch_light": "where flame mesh sits (see MANIFEST)",
+   "interact": "front -Z centre"
+  },
+  "lod1": "merge rock rows; drop rubble/sleepers detail; crystals 5->3",
+  "y_sort": "base origin y=0"
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "stable_shell": {
+  "anchor_door": [
+   -2.0,
+   0.9,
+   -0.7
+  ],
+  "anchor_lantern_L": [
+   -1.7,
+   2.22,
+   -0.72
+  ],
+  "anchor_lantern_R": [
+   1.7,
+   2.22,
+   -0.72
+  ],
+  "anchor_loft": [
+   1.7,
+   2.2,
+   1.0
+  ],
+  "anchor_interact": [
+   0,
+   1.0,
+   -1.2
+  ]
+ },
+ "stalls": {
+  "anchor_stall_0": [
+   -1.7,
+   0.8,
+   -0.7
+  ],
+  "anchor_stall_1": [
+   0,
+   0.8,
+   -0.7
+  ],
+  "anchor_stall_2": [
+   1.7,
+   0.8,
+   -0.7
+  ],
+  "anchor_interact": [
+   0,
+   0.9,
+   -1.3
+  ]
+ },
+ "hay_bales": {
+  "anchor_hay_top": [
+   -0.15,
+   1.95,
+   0.18
+  ],
+  "anchor_interact": [
+   0,
+   0.8,
+   -1.0
+  ]
+ },
+ "trough": {
+  "anchor_water": [
+   0,
+   0.66,
+   0
+  ],
+  "anchor_pump": [
+   1.25,
+   1.15,
+   0.1
+  ],
+  "anchor_interact": [
+   0,
+   0.7,
+   -1.0
+  ]
+ },
+ "cart": {
+  "anchor_bed": [
+   0,
+   0.95,
+   0
+  ],
+  "anchor_shaft": [
+   2.02,
+   0.4,
+   0
+  ],
+  "anchor_lantern": [
+   -1.18,
+   1.12,
+   -0.62
+  ],
+  "anchor_interact": [
+   0,
+   0.9,
+   -1.1
+  ]
+ },
+ "fence_gate": {
+  "anchor_gate": [
+   0,
+   0.8,
+   -0.4
+  ],
+  "anchor_lantern_L": [
+   -0.85,
+   1.28,
+   -0.22
+  ],
+  "anchor_lantern_R": [
+   0.85,
+   1.28,
+   -0.22
+  ],
+  "anchor_interact": [
+   0,
+   0.8,
+   -1.0
+  ]
+ },
+ "barrels_crates": {
+  "anchor_top_crate": [
+   1.27,
+   1.02,
+   0.05
+  ],
+  "anchor_interact": [
+   0,
+   0.7,
+   -1.0
+  ]
+ },
+ "tack_rack": {
+  "anchor_saddle_mid": [
+   0,
+   1.42,
+   0.02
+  ],
+  "anchor_interact": [
+   0,
+   1.0,
+   -1.0
+  ]
+ },
+ "lantern_stand": {
+  "anchor_lantern_0": [
+   -0.43,
+   1.83,
+   -0.18
+  ],
+  "anchor_lantern_1": [
+   0.43,
+   1.53,
+   0.07
+  ],
+  "anchor_sign": [
+   0,
+   1.31,
+   -0.1
+  ]
+ },
+ "horse": {
+  "anchor_head": [
+   -1.5,
+   1.8,
+   -0.08
+  ],
+  "anchor_saddle": [
+   0,
+   1.72,
+   0
+  ],
+  "anchor_bridle": [
+   -1.6,
+   1.7,
+   -0.1
+  ],
+  "anchor_interact": [
+   -0.6,
+   1.2,
+   -0.9
+  ]
+ },
+ "yard_ground": {
+  "anchor_yard_centre": [
+   0,
+   0,
+   0
+  ],
+  "anchor_gate_path": [
+   0,
+   0,
+   -2.2
+  ]
+ }
+}

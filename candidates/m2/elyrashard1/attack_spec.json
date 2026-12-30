@@ -1,0 +1,52 @@
+{
+ "status": "PROPOSAL candidate only, not gameplay-approved, timings untested in engine",
+ "ch1_ruling": "one crystal blade in Ch1, shard attacks only, forms later (A-114 partial)",
+ "sequence": [
+  {
+   "phase": "telegraph",
+   "mesh": "telegraph_ring/lane/cone",
+   "t_s": [
+    0.0,
+    0.45
+   ],
+   "note": "fill alpha/scale-in engine-side; mesh is static"
+  },
+  {
+   "phase": "charge",
+   "mesh": "charge_orb + shard_small orbit",
+   "t_s": [
+    0.0,
+    0.35
+   ]
+  },
+  {
+   "phase": "strike",
+   "mesh": "crystal_blade + trail_arc",
+   "t_s": [
+    0.45,
+    0.62
+   ],
+   "note": "trail fade/scale engine-side"
+  },
+  {
+   "phase": "projectile",
+   "mesh": "shard_medium (trail_straight behind)",
+   "t_s": [
+    0.5,
+    0.9
+   ],
+   "speed_mps_proposal": 14
+  },
+  {
+   "phase": "impact",
+   "mesh": "impact_burst",
+   "t_s": [
+    0.9,
+    1.15
+   ],
+   "note": "spike scale-out + fade engine-side"
+  }
+ ],
+ "anchors": "see anchors.json per asset; COL_proxy = trigger volume proposal, hide_in_game",
+ "lod": "_LOD1 = fewer facets/spikes/segments, same anchors"
+}

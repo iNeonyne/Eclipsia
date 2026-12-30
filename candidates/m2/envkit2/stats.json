@@ -1,0 +1,392 @@
+[
+ {
+  "name": "env_bush_a",
+  "tris": 224,
+  "size_m": [
+   1.66,
+   0.858,
+   1.207
+  ],
+  "min_y": -0.009,
+  "file": "env_bush_a.glb",
+  "bytes": 30692,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_bush_berry_b",
+  "tris": 296,
+  "size_m": [
+   1.662,
+   0.858,
+   1.259
+  ],
+  "min_y": -0.009,
+  "file": "env_bush_berry_b.glb",
+  "bytes": 40212,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_bush_small_d",
+  "tris": 224,
+  "size_m": [
+   1.377,
+   0.712,
+   1.261
+  ],
+  "min_y": 0.008,
+  "file": "env_bush_small_d.glb",
+  "bytes": 30704,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_bush_wide_c",
+  "tris": 224,
+  "size_m": [
+   1.942,
+   1.158,
+   1.305
+  ],
+  "min_y": -0.1592,
+  "file": "env_bush_wide_c.glb",
+  "bytes": 30704,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_flower_cream_a",
+  "tris": 234,
+  "size_m": [
+   0.632,
+   0.532,
+   0.519
+  ],
+  "min_y": 0.0,
+  "file": "env_flower_cream_a.glb",
+  "bytes": 32016,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_flower_gold_c",
+  "tris": 234,
+  "size_m": [
+   0.539,
+   0.543,
+   0.727
+  ],
+  "min_y": 0.0,
+  "file": "env_flower_gold_c.glb",
+  "bytes": 32012,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_flower_lilac_d",
+  "tris": 234,
+  "size_m": [
+   0.522,
+   0.568,
+   0.565
+  ],
+  "min_y": 0.0,
+  "file": "env_flower_lilac_d.glb",
+  "bytes": 32016,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_flower_rose_b",
+  "tris": 234,
+  "size_m": [
+   0.657,
+   0.587,
+   0.616
+  ],
+  "min_y": 0.0,
+  "file": "env_flower_rose_b.glb",
+  "bytes": 32008,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_grass_a",
+  "tris": 78,
+  "size_m": [
+   0.59,
+   0.499,
+   0.527
+  ],
+  "min_y": 0.0,
+  "file": "env_grass_a.glb",
+  "bytes": 11404,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_grass_dense_c",
+  "tris": 114,
+  "size_m": [
+   0.576,
+   0.445,
+   0.742
+  ],
+  "min_y": 0.0,
+  "file": "env_grass_dense_c.glb",
+  "bytes": 16172,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_grass_sparse_d",
+  "tris": 42,
+  "size_m": [
+   0.649,
+   0.553,
+   0.513
+  ],
+  "min_y": 0.0,
+  "file": "env_grass_sparse_d.glb",
+  "bytes": 6664,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_grass_tall_b",
+  "tris": 66,
+  "size_m": [
+   0.484,
+   0.665,
+   0.711
+  ],
+  "min_y": 0.0,
+  "file": "env_grass_tall_b.glb",
+  "bytes": 9832,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_rock_a",
+  "tris": 148,
+  "size_m": [
+   1.327,
+   0.96,
+   0.999
+  ],
+  "min_y": 0.0,
+  "file": "env_rock_a.glb",
+  "bytes": 20640,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_rock_bare_d",
+  "tris": 106,
+  "size_m": [
+   1.259,
+   1.1,
+   1.106
+  ],
+  "min_y": 0.0,
+  "file": "env_rock_bare_d.glb",
+  "bytes": 15104,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_rock_flat_c",
+  "tris": 148,
+  "size_m": [
+   1.628,
+   0.6,
+   1.269
+  ],
+  "min_y": 0.0,
+  "file": "env_rock_flat_c.glb",
+  "bytes": 20652,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_rock_tall_b",
+  "tris": 148,
+  "size_m": [
+   0.827,
+   1.56,
+   0.711
+  ],
+  "min_y": 0.0,
+  "file": "env_rock_tall_b.glb",
+  "bytes": 20652,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_tree_birch_c",
+  "tris": 252,
+  "size_m": [
+   2.453,
+   3.8,
+   1.629
+  ],
+  "min_y": 0.0,
+  "file": "env_tree_birch_c.glb",
+  "bytes": 34384,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_tree_oak_a",
+  "tris": 346,
+  "size_m": [
+   3.243,
+   4.15,
+   2.565
+  ],
+  "min_y": 0.0,
+  "file": "env_tree_oak_a.glb",
+  "bytes": 46796,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_tree_pine_b",
+  "tris": 93,
+  "size_m": [
+   2.099,
+   3.7,
+   2.099
+  ],
+  "min_y": 0.0,
+  "file": "env_tree_pine_b.glb",
+  "bytes": 13392,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_tree_round_d",
+  "tris": 213,
+  "size_m": [
+   3.126,
+   2.95,
+   2.457
+  ],
+  "min_y": 0.0,
+  "file": "env_tree_round_d.glb",
+  "bytes": 29232,
+  "origin": "reused envkit1 verbatim"
+ },
+ {
+  "name": "env_ground_moss",
+  "tris": 30,
+  "size_m": [
+   1.958,
+   0.04,
+   1.486
+  ],
+  "min_y": 0.012,
+  "file": "env_ground_moss.glb",
+  "bytes": 5088,
+  "origin": "new envkit2"
+ },
+ {
+  "name": "env_ground_dirt",
+  "tris": 30,
+  "size_m": [
+   1.514,
+   0.04,
+   1.463
+  ],
+  "min_y": 0.012,
+  "file": "env_ground_dirt.glb",
+  "bytes": 5088,
+  "origin": "new envkit2"
+ },
+ {
+  "name": "env_ground_drygrass",
+  "tris": 30,
+  "size_m": [
+   2.106,
+   0.04,
+   1.436
+  ],
+  "min_y": 0.012,
+  "file": "env_ground_drygrass.glb",
+  "bytes": 5096,
+  "origin": "new envkit2"
+ },
+ {
+  "name": "env_leaf_litter",
+  "tris": 142,
+  "size_m": [
+   1.694,
+   0.058,
+   1.361
+  ],
+  "min_y": 0.012,
+  "file": "env_leaf_litter.glb",
+  "bytes": 19880,
+  "origin": "new envkit2"
+ },
+ {
+  "name": "env_path_stones",
+  "tris": 240,
+  "size_m": [
+   0.744,
+   0.11,
+   2.048
+  ],
+  "min_y": 0.0,
+  "file": "env_path_stones.glb",
+  "bytes": 32800,
+  "origin": "new envkit2"
+ },
+ {
+  "name": "env_path_pebbles",
+  "tris": 128,
+  "size_m": [
+   1.362,
+   0.09,
+   2.138
+  ],
+  "min_y": 0.0,
+  "file": "env_path_pebbles.glb",
+  "bytes": 18012,
+  "origin": "new envkit2"
+ },
+ {
+  "name": "env_fern_clump",
+  "tris": 84,
+  "size_m": [
+   1.034,
+   0.712,
+   1.107
+  ],
+  "min_y": 0.0,
+  "file": "env_fern_clump.glb",
+  "bytes": 12200,
+  "origin": "new envkit2"
+ },
+ {
+  "name": "env_stump",
+  "tris": 192,
+  "size_m": [
+   0.97,
+   0.52,
+   0.815
+  ],
+  "min_y": -0.03,
+  "file": "env_stump.glb",
+  "bytes": 26468,
+  "origin": "new envkit2"
+ },
+ {
+  "name": "env_fallen_log",
+  "tris": 132,
+  "size_m": [
+   1.9,
+   0.54,
+   0.6
+  ],
+  "min_y": 0.0,
+  "file": "env_fallen_log.glb",
+  "bytes": 18536,
+  "origin": "new envkit2"
+ },
+ {
+  "name": "env_mushroom_cluster",
+  "tris": 294,
+  "size_m": [
+   0.514,
+   0.36,
+   0.446
+  ],
+  "min_y": 0.0,
+  "file": "env_mushroom_cluster.glb",
+  "bytes": 39940,
+  "origin": "new envkit2"
+ }
+]

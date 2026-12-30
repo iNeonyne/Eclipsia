@@ -1,0 +1,272 @@
+{
+ "shrine_crystal_shrine": {
+  "footprint_m": [
+   3.344,
+   2.514
+  ],
+  "height_m": 2.72,
+  "lod1": "shrine_crystal_shrine_LOD1.glb",
+  "col": "COL_shrine_crystal_shrine.glb",
+  "anchors": {
+   "crystal_tip": [
+    0,
+    2.51,
+    -0.1
+   ],
+   "crystal_core": [
+    0,
+    1.55,
+    0.18
+   ],
+   "offering_ledge": [
+    0,
+    0.72,
+    0.62
+   ],
+   "lantern_l": [
+    -1.05,
+    1.02,
+    0.82
+   ],
+   "lantern_r": [
+    1.05,
+    1.02,
+    0.82
+   ],
+   "quest_interact": [
+    0,
+    0.9,
+    0.95
+   ]
+  },
+  "y_sort": "base origin y=0"
+ },
+ "shrine_stone_circle": {
+  "footprint_m": [
+   4.928,
+   4.834
+  ],
+  "height_m": 1.533,
+  "lod1": "shrine_stone_circle_LOD1.glb",
+  "col": "COL_shrine_stone_circle.glb",
+  "anchors": {
+   "circle_centre": [
+    0,
+    0,
+    0
+   ],
+   "circle_radius_m": 1.9
+  },
+  "y_sort": "base origin y=0"
+ },
+ "shrine_standing_stone": {
+  "footprint_m": [
+   1.39,
+   0.947
+  ],
+  "height_m": 2.0,
+  "lod1": "shrine_standing_stone_LOD1.glb",
+  "col": "COL_shrine_standing_stone.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_offering_bowl": {
+  "footprint_m": [
+   1.13,
+   0.906
+  ],
+  "height_m": 0.77,
+  "lod1": "shrine_offering_bowl_LOD1.glb",
+  "col": "COL_shrine_offering_bowl.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_banner_post": {
+  "footprint_m": [
+   1.045,
+   0.516
+  ],
+  "height_m": 2.83,
+  "lod1": "shrine_banner_post_LOD1.glb",
+  "col": "COL_shrine_banner_post.glb",
+  "anchors": {
+   "banner": [
+    0.34,
+    1.92,
+    0
+   ]
+  },
+  "y_sort": "base origin y=0"
+ },
+ "shrine_lantern_post": {
+  "footprint_m": [
+   0.519,
+   0.44
+  ],
+  "height_m": 2.09,
+  "lod1": "shrine_lantern_post_LOD1.glb",
+  "col": "COL_shrine_lantern_post.glb",
+  "anchors": {
+   "lantern": [
+    0,
+    1.68,
+    0
+   ]
+  },
+  "y_sort": "base origin y=0"
+ },
+ "shrine_crystal_cluster": {
+  "footprint_m": [
+   1.151,
+   1.04
+  ],
+  "height_m": 1.51,
+  "lod1": "shrine_crystal_cluster_LOD1.glb",
+  "col": "COL_shrine_crystal_cluster.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_prayer_cairn": {
+  "footprint_m": [
+   1.28,
+   0.766
+  ],
+  "height_m": 2.02,
+  "lod1": "shrine_prayer_cairn_LOD1.glb",
+  "col": "COL_shrine_prayer_cairn.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_rope_barrier": {
+  "footprint_m": [
+   2.4,
+   0.2
+  ],
+  "height_m": 0.98,
+  "lod1": "shrine_rope_barrier_LOD1.glb",
+  "col": "COL_shrine_rope_barrier.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_altar_table": {
+  "footprint_m": [
+   2.158,
+   1.142
+  ],
+  "height_m": 1.39,
+  "lod1": "shrine_altar_table_LOD1.glb",
+  "col": "COL_shrine_altar_table.glb",
+  "anchors": {
+   "altar_top": [
+    0,
+    0.9,
+    0
+   ],
+   "crystal": [
+    0,
+    1.18,
+    0
+   ]
+  },
+  "y_sort": "base origin y=0"
+ },
+ "shrine_oak_a": {
+  "footprint_m": [
+   4.172,
+   2.562
+  ],
+  "height_m": 5.22,
+  "lod1": "shrine_oak_a_LOD1.glb",
+  "col": "COL_shrine_oak_a.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_pine_b": {
+  "footprint_m": [
+   2.3,
+   2.3
+  ],
+  "height_m": 4.8,
+  "lod1": "shrine_pine_b_LOD1.glb",
+  "col": "COL_shrine_pine_b.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_bush_a": {
+  "footprint_m": [
+   1.713,
+   1.123
+  ],
+  "height_m": 1.19,
+  "lod1": "shrine_bush_a_LOD1.glb",
+  "col": "COL_shrine_bush_a.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_fern_clump": {
+  "footprint_m": [
+   1.199,
+   1.345
+  ],
+  "height_m": 0.898,
+  "lod1": "shrine_fern_clump_LOD1.glb",
+  "col": "COL_shrine_fern_clump.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_grass_tuft": {
+  "footprint_m": [
+   1.092,
+   0.863
+  ],
+  "height_m": 0.718,
+  "lod1": "shrine_grass_tuft_LOD1.glb",
+  "col": "COL_shrine_grass_tuft.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_flower_patch": {
+  "footprint_m": [
+   1.23,
+   0.931
+  ],
+  "height_m": 0.627,
+  "lod1": "shrine_flower_patch_LOD1.glb",
+  "col": "COL_shrine_flower_patch.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_rock_a": {
+  "footprint_m": [
+   1.582,
+   1.135
+  ],
+  "height_m": 1.06,
+  "lod1": "shrine_rock_a_LOD1.glb",
+  "col": "COL_shrine_rock_a.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_path_stones": {
+  "footprint_m": [
+   1.071,
+   2.011
+  ],
+  "height_m": 0.1,
+  "lod1": "shrine_path_stones_LOD1.glb",
+  "col": "COL_shrine_path_stones.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ },
+ "shrine_signpost_briarford": {
+  "footprint_m": [
+   1.437,
+   0.43
+  ],
+  "height_m": 1.91,
+  "lod1": "shrine_signpost_briarford_LOD1.glb",
+  "col": "COL_shrine_signpost_briarford.glb",
+  "anchors": {},
+  "y_sort": "base origin y=0"
+ }
+}

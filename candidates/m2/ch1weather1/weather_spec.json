@@ -1,0 +1,76 @@
+{
+ "pack": "m2ch1weather1",
+ "units": "metres, +Y up, base y=0, facing -Z",
+ "note": "Static candidate meshes + anchors only. No particle system, alpha material, or engine weather made; engine must apply transparency/fade/scroll. Vertex colours opaque in GLB.",
+ "wind": {
+  "dir_xz": [
+   0.8,
+   0.15
+  ],
+  "strength_m_s": {
+   "calm": 0.6,
+   "breeze": 2.2,
+   "storm": 5.5
+  }
+ },
+ "rain": {
+  "mesh": "weather_rain_streaks",
+  "tile_m": [
+   5.8,
+   3.4
+  ],
+  "fall_speed_m_s": 9.0,
+  "slant_rad": 0.22,
+  "respawn": "wrap y 4.2->0 at anchor_spawn_top",
+  "density_per_tile": {
+   "light": 22,
+   "steady": 46,
+   "storm": 92
+  },
+  "splash_mesh": "weather_splash_rings",
+  "drip_mesh": "weather_rain_sheet_edge"
+ },
+ "snow": {
+  "drift_meshes": [
+   "weather_snow_drift_large",
+   "weather_snow_drift_small"
+  ],
+  "roof_overlay": "weather_snow_roof_cap",
+  "icicles": "weather_icicle_row",
+  "fall_speed_m_s": 1.1,
+  "sway_rad": 0.35,
+  "accumulate": "swap drift scale 0.6->1.0 over storm, melt reverse"
+ },
+ "fog": {
+  "bank": "weather_fog_bank_low",
+  "wisp": "weather_fog_wisp_tall",
+  "ring": "weather_mist_ring_shrine",
+  "drift_speed_m_s": 0.35,
+  "engine_alpha_suggested": 0.35,
+  "fade_near_m": 3.0
+ },
+ "puddles": {
+  "meshes": [
+   "weather_puddle_large",
+   "weather_puddle_small"
+  ],
+  "ripple_period_s": 1.6,
+  "reflect_anchor": "anchor_reflect",
+  "grow_shrink": "scale xz 0.7 dry -> 1.15 after rain"
+ },
+ "leaves": {
+  "pile": "weather_leaf_pile",
+  "scatter": "weather_leaf_scatter",
+  "swirl_speed_rad_s": 1.2,
+  "gust_lift_m": 0.8
+ },
+ "day_night": "same meshes both proofs; night lamp glow is proof composite, not engine light",
+ "collision": "COL_ single box per GLB; weather volumes should be non-colliding in engine except snow drifts (walk-block anchor) and shrine stone",
+ "not_run": [
+  "in-engine",
+  "Robert-K pipeline",
+  "particle/alpha behaviour",
+  "device",
+  "beside-real"
+ ]
+}

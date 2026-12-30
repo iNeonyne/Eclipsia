@@ -1,0 +1,234 @@
+[
+ {
+  "asset": "terrace_street_ground",
+  "x": 0,
+  "z": 0,
+  "scale": 1,
+  "rot_y": 0,
+  "y": -0.05
+ },
+ {
+  "asset": "terrace_level_a",
+  "x": -5.0,
+  "z": -1.6,
+  "scale": 1.05,
+  "rot_y": 2.75,
+  "y": 0.3
+ },
+ {
+  "asset": "terrace_level_b",
+  "x": 5.2,
+  "z": -2.0,
+  "scale": 0.95,
+  "rot_y": 2.35,
+  "y": 0.45
+ },
+ {
+  "asset": "terrace_retaining_stone",
+  "x": 0.2,
+  "z": -3.4,
+  "scale": 1.0,
+  "rot_y": 3.14,
+  "y": 0.9
+ },
+ {
+  "asset": "terrace_retaining_timber",
+  "x": -4.4,
+  "z": 1.6,
+  "scale": 0.9,
+  "rot_y": 0.5,
+  "y": 0.05
+ },
+ {
+  "asset": "terrace_foundation_a",
+  "x": -3.0,
+  "z": -2.9,
+  "scale": 0.85,
+  "rot_y": 0.2,
+  "y": 0.95
+ },
+ {
+  "asset": "reuse_house_cottage",
+  "x": -3.0,
+  "z": -2.9,
+  "scale": 0.72,
+  "rot_y": 0.2,
+  "y": 1.42
+ },
+ {
+  "asset": "terrace_foundation_b",
+  "x": 2.9,
+  "z": -3.3,
+  "scale": 0.8,
+  "rot_y": -0.18,
+  "y": 1.2
+ },
+ {
+  "asset": "reuse_house_tall",
+  "x": 2.9,
+  "z": -3.3,
+  "scale": 0.66,
+  "rot_y": -0.18,
+  "y": 2.0
+ },
+ {
+  "asset": "reuse_house_wide",
+  "x": -6.1,
+  "z": -3.2,
+  "scale": 0.62,
+  "rot_y": 0.45,
+  "y": 1.35
+ },
+ {
+  "asset": "reuse_house_narrow",
+  "x": 6.2,
+  "z": -3.4,
+  "scale": 0.62,
+  "rot_y": -0.4,
+  "y": 1.5
+ },
+ {
+  "asset": "terrace_stairs_stone",
+  "x": -0.8,
+  "z": -1.5,
+  "scale": 0.95,
+  "rot_y": 3.2,
+  "y": 0.3
+ },
+ {
+  "asset": "terrace_stairs_timber",
+  "x": 4.6,
+  "z": 0.7,
+  "scale": 0.9,
+  "rot_y": 2.85,
+  "y": 0.08
+ },
+ {
+  "asset": "terrace_ramp_cobble",
+  "x": 1.4,
+  "z": 1.6,
+  "scale": 0.95,
+  "rot_y": 0.15,
+  "y": 0.02
+ },
+ {
+  "asset": "terrace_ramp_switchback",
+  "x": -4.7,
+  "z": 3.0,
+  "scale": 0.9,
+  "rot_y": 0.4,
+  "y": 0.0
+ },
+ {
+  "asset": "terrace_garden_beds",
+  "x": 5.0,
+  "z": 2.6,
+  "scale": 0.9,
+  "rot_y": -0.35,
+  "y": 0.02
+ },
+ {
+  "asset": "terrace_drain_channel",
+  "x": -1.9,
+  "z": 2.4,
+  "scale": 0.9,
+  "rot_y": 0.25,
+  "y": 0.02
+ },
+ {
+  "asset": "terrace_landing_plaza",
+  "x": 0.2,
+  "z": 3.6,
+  "scale": 1.0,
+  "rot_y": 0.1,
+  "y": 0.02
+ },
+ {
+  "asset": "reuse_briar_tree",
+  "x": -6.4,
+  "z": -0.6,
+  "scale": 1.05,
+  "rot_y": 0.4,
+  "y": 0.55
+ },
+ {
+  "asset": "reuse_briar_tree",
+  "x": 6.5,
+  "z": -0.9,
+  "scale": 1.1,
+  "rot_y": 1.2,
+  "y": 0.7
+ },
+ {
+  "asset": "reuse_briar_tree",
+  "x": -1.7,
+  "z": -4.5,
+  "scale": 0.9,
+  "rot_y": 2.0,
+  "y": 1.65
+ },
+ {
+  "asset": "reuse_briar_lamp",
+  "x": -1.7,
+  "z": 0.7,
+  "scale": 1.0,
+  "rot_y": 0.3,
+  "y": 0.3
+ },
+ {
+  "asset": "reuse_briar_lamp",
+  "x": 2.4,
+  "z": -0.9,
+  "scale": 1.0,
+  "rot_y": -0.4,
+  "y": 0.7
+ },
+ {
+  "asset": "reuse_briar_lamp",
+  "x": -0.6,
+  "z": 3.5,
+  "scale": 1.0,
+  "rot_y": 0.1,
+  "y": 0.12
+ },
+ {
+  "asset": "reuse_briar_fence_run",
+  "x": -3.4,
+  "z": 0.9,
+  "scale": 0.95,
+  "rot_y": 0.7,
+  "y": 0.22
+ },
+ {
+  "asset": "reuse_env_bush_a",
+  "x": -2.1,
+  "z": -1.1,
+  "scale": 1.1,
+  "rot_y": 0.5,
+  "y": 0.45
+ },
+ {
+  "asset": "reuse_env_bush_a",
+  "x": 3.6,
+  "z": -1.5,
+  "scale": 1.1,
+  "rot_y": 1.8,
+  "y": 0.75
+ },
+ {
+  "asset": "reuse_env_bush_a",
+  "x": 5.8,
+  "z": 1.4,
+  "scale": 1.0,
+  "rot_y": 0.9,
+  "y": 0.12
+ },
+ {
+  "asset": "reuse_briar_bench",
+  "x": 1.3,
+  "z": 3.3,
+  "scale": 1.0,
+  "rot_y": -0.5,
+  "y": 0.12
+ }
+]

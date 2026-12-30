@@ -1,0 +1,443 @@
+[
+ {
+  "mesh": "mine_gravel_a",
+  "x": -6.0600000000000005,
+  "z": -4.04,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -6.0600000000000005,
+  "z": -2.02,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -6.0600000000000005,
+  "z": 0.0,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -6.0600000000000005,
+  "z": 2.02,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -6.0600000000000005,
+  "z": 4.04,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -4.04,
+  "z": -4.04,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -4.04,
+  "z": -2.02,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -4.04,
+  "z": 0.0,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -4.04,
+  "z": 2.02,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -4.04,
+  "z": 4.04,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -2.02,
+  "z": -4.04,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -2.02,
+  "z": -2.02,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -2.02,
+  "z": 0.0,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -2.02,
+  "z": 2.02,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": -2.02,
+  "z": 4.04,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 0.0,
+  "z": -4.04,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 0.0,
+  "z": -2.02,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 0.0,
+  "z": 0.0,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 0.0,
+  "z": 2.02,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 0.0,
+  "z": 4.04,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 2.02,
+  "z": -4.04,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 2.02,
+  "z": -2.02,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 2.02,
+  "z": 0.0,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 2.02,
+  "z": 2.02,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 2.02,
+  "z": 4.04,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 4.04,
+  "z": -4.04,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 4.04,
+  "z": -2.02,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 4.04,
+  "z": 0.0,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 4.04,
+  "z": 2.02,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 4.04,
+  "z": 4.04,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 6.0600000000000005,
+  "z": -4.04,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 6.0600000000000005,
+  "z": -2.02,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 6.0600000000000005,
+  "z": 0.0,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 6.0600000000000005,
+  "z": 2.02,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_gravel_a",
+  "x": 6.0600000000000005,
+  "z": 4.04,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_mouth_a",
+  "x": 0,
+  "z": -4.4,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_rockwall_vein_a",
+  "x": -4.9,
+  "z": -4.0,
+  "rot_y": 0.25,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_rockwall_b",
+  "x": 4.9,
+  "z": -4.0,
+  "rot_y": -0.25,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_rockwall_b",
+  "x": -6.3,
+  "z": -1.2,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_rockwall_vein_a",
+  "x": 6.3,
+  "z": -1.2,
+  "rot_y": -1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_rails_straight_a",
+  "x": 0,
+  "z": -2.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_rails_straight_a",
+  "x": 0,
+  "z": 1.0,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_rails_curve_b",
+  "x": 0.35,
+  "z": 4.1,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_cart_loaded_a",
+  "x": 0,
+  "z": 0.6,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_cart_empty_b",
+  "x": 2.9,
+  "z": 3.4,
+  "rot_y": 0.5,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_support_a",
+  "x": -2.6,
+  "z": -1.6,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_support_a",
+  "x": 2.6,
+  "z": -1.6,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_scaffold_a",
+  "x": -4.3,
+  "z": 0.6,
+  "rot_y": 0.3,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_shaft_a",
+  "x": 4.4,
+  "z": 0.9,
+  "rot_y": -0.2,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_ore_pile_a",
+  "x": -2.3,
+  "z": 1.7,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_ore_pile_a",
+  "x": 2.4,
+  "z": -3.1,
+  "rot_y": 1.2,
+  "scale": 0.85
+ },
+ {
+  "mesh": "mine_crystal_teal_a",
+  "x": -5.3,
+  "z": 3.0,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_crystal_amber_b",
+  "x": 5.4,
+  "z": 3.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_stalagmite_a",
+  "x": -5.6,
+  "z": -2.9,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_pool_a",
+  "x": 4.9,
+  "z": -2.7,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_barrels_a",
+  "x": -3.6,
+  "z": 3.6,
+  "rot_y": 0.4,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_powder_a",
+  "x": 3.7,
+  "z": 4.3,
+  "rot_y": -0.3,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_winch_a",
+  "x": -1.9,
+  "z": -3.3,
+  "rot_y": 0.2,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_toolrack_a",
+  "x": 2.0,
+  "z": 2.3,
+  "rot_y": -0.4,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_torch_stand_a",
+  "x": -1.6,
+  "z": 3.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_torch_stand_a",
+  "x": 1.7,
+  "z": -0.9,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_lantern_a",
+  "x": -3.4,
+  "z": -3.4,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "mine_lantern_a",
+  "x": 3.4,
+  "z": 1.8,
+  "rot_y": 0.6,
+  "scale": 1
+ }
+]

@@ -1,0 +1,308 @@
+[
+ {
+  "name": "path_dirt_straight",
+  "tris": 280,
+  "lod1_tris": 76,
+  "col_tris": 12,
+  "size_m": [
+   2.96,
+   0.537,
+   4.42
+  ],
+  "min_y": -0.02,
+  "files": [
+   "path_dirt_straight.glb",
+   "path_dirt_straight_LOD1.glb",
+   "COL_path_dirt_straight.glb"
+  ]
+ },
+ {
+  "name": "path_dirt_bend",
+  "tris": 268,
+  "lod1_tris": 100,
+  "col_tris": 12,
+  "size_m": [
+   4.748,
+   0.535,
+   4.906
+  ],
+  "min_y": -0.02,
+  "files": [
+   "path_dirt_bend.glb",
+   "path_dirt_bend_LOD1.glb",
+   "COL_path_dirt_bend.glb"
+  ]
+ },
+ {
+  "name": "path_cobble_straight",
+  "tris": 1904,
+  "lod1_tris": 668,
+  "col_tris": 12,
+  "size_m": [
+   2.663,
+   0.402,
+   4.443
+  ],
+  "min_y": -0.02,
+  "files": [
+   "path_cobble_straight.glb",
+   "path_cobble_straight_LOD1.glb",
+   "COL_path_cobble_straight.glb"
+  ]
+ },
+ {
+  "name": "path_cobble_bend",
+  "tris": 1478,
+  "lod1_tris": 632,
+  "col_tris": 12,
+  "size_m": [
+   4.732,
+   0.398,
+   4.814
+  ],
+  "min_y": 0.0,
+  "files": [
+   "path_cobble_bend.glb",
+   "path_cobble_bend_LOD1.glb",
+   "COL_path_cobble_bend.glb"
+  ]
+ },
+ {
+  "name": "path_cobble_junction",
+  "tris": 2114,
+  "lod1_tris": 968,
+  "col_tris": 12,
+  "size_m": [
+   5.052,
+   2.22,
+   5.2
+  ],
+  "min_y": 0.0,
+  "files": [
+   "path_cobble_junction.glb",
+   "path_cobble_junction_LOD1.glb",
+   "COL_path_cobble_junction.glb"
+  ]
+ },
+ {
+  "name": "path_dirt_junction",
+  "tris": 245,
+  "lod1_tris": 119,
+  "col_tris": 12,
+  "size_m": [
+   5.146,
+   0.534,
+   5.303
+  ],
+  "min_y": -0.02,
+  "files": [
+   "path_dirt_junction.glb",
+   "path_dirt_junction_LOD1.glb",
+   "COL_path_dirt_junction.glb"
+  ]
+ },
+ {
+  "name": "path_forest_straight",
+  "tris": 742,
+  "lod1_tris": 376,
+  "col_tris": 12,
+  "size_m": [
+   2.921,
+   0.634,
+   4.47
+  ],
+  "min_y": -0.01,
+  "files": [
+   "path_forest_straight.glb",
+   "path_forest_straight_LOD1.glb",
+   "COL_path_forest_straight.glb"
+  ]
+ },
+ {
+  "name": "path_grass_trail",
+  "tris": 388,
+  "lod1_tris": 100,
+  "col_tris": 12,
+  "size_m": [
+   2.87,
+   0.534,
+   4.526
+  ],
+  "min_y": 0.0,
+  "files": [
+   "path_grass_trail.glb",
+   "path_grass_trail_LOD1.glb",
+   "COL_path_grass_trail.glb"
+  ]
+ },
+ {
+  "name": "transition_dirt_cobble",
+  "tris": 1124,
+  "lod1_tris": 362,
+  "col_tris": 12,
+  "size_m": [
+   2.721,
+   0.451,
+   4.573
+  ],
+  "min_y": -0.02,
+  "files": [
+   "transition_dirt_cobble.glb",
+   "transition_dirt_cobble_LOD1.glb",
+   "COL_transition_dirt_cobble.glb"
+  ]
+ },
+ {
+  "name": "transition_grass_dirt",
+  "tris": 184,
+  "lod1_tris": 100,
+  "col_tris": 12,
+  "size_m": [
+   3.154,
+   0.567,
+   4.696
+  ],
+  "min_y": 0.0,
+  "files": [
+   "transition_grass_dirt.glb",
+   "transition_grass_dirt_LOD1.glb",
+   "COL_transition_grass_dirt.glb"
+  ]
+ },
+ {
+  "name": "transition_forest_grass",
+  "tris": 278,
+  "lod1_tris": 110,
+  "col_tris": 12,
+  "size_m": [
+   3.588,
+   0.84,
+   5.426
+  ],
+  "min_y": -0.07,
+  "files": [
+   "transition_forest_grass.glb",
+   "transition_forest_grass_LOD1.glb",
+   "COL_transition_forest_grass.glb"
+  ]
+ },
+ {
+  "name": "path_steps_stone",
+  "tris": 1338,
+  "lod1_tris": 942,
+  "col_tris": 12,
+  "size_m": [
+   3.05,
+   1.36,
+   5.02
+  ],
+  "min_y": -0.16,
+  "files": [
+   "path_steps_stone.glb",
+   "path_steps_stone_LOD1.glb",
+   "COL_path_steps_stone.glb"
+  ]
+ },
+ {
+  "name": "path_steps_timber",
+  "tris": 537,
+  "lod1_tris": 501,
+  "col_tris": 12,
+  "size_m": [
+   3.147,
+   2.16,
+   4.283
+  ],
+  "min_y": -0.09,
+  "files": [
+   "path_steps_timber.glb",
+   "path_steps_timber_LOD1.glb",
+   "COL_path_steps_timber.glb"
+  ]
+ },
+ {
+  "name": "path_ford_stones",
+  "tris": 894,
+  "lod1_tris": 504,
+  "col_tris": 12,
+  "size_m": [
+   5.663,
+   0.714,
+   5.874
+  ],
+  "min_y": -0.12,
+  "files": [
+   "path_ford_stones.glb",
+   "path_ford_stones_LOD1.glb",
+   "COL_path_ford_stones.glb"
+  ]
+ },
+ {
+  "name": "path_ford_plank_crossing",
+  "tris": 519,
+  "lod1_tris": 423,
+  "col_tris": 12,
+  "size_m": [
+   5.237,
+   0.995,
+   6.054
+  ],
+  "min_y": -0.02,
+  "files": [
+   "path_ford_plank_crossing.glb",
+   "path_ford_plank_crossing_LOD1.glb",
+   "COL_path_ford_plank_crossing.glb"
+  ]
+ },
+ {
+  "name": "path_edge_stones_row",
+  "tris": 1244,
+  "lod1_tris": 626,
+  "col_tris": 12,
+  "size_m": [
+   2.828,
+   0.441,
+   4.563
+  ],
+  "min_y": -0.01,
+  "files": [
+   "path_edge_stones_row.glb",
+   "path_edge_stones_row_LOD1.glb",
+   "COL_path_edge_stones_row.glb"
+  ]
+ },
+ {
+  "name": "path_mud_puddle_patch",
+  "tris": 230,
+  "lod1_tris": 68,
+  "col_tris": 12,
+  "size_m": [
+   2.647,
+   0.517,
+   4.166
+  ],
+  "min_y": 0.0,
+  "files": [
+   "path_mud_puddle_patch.glb",
+   "path_mud_puddle_patch_LOD1.glb",
+   "COL_path_mud_puddle_patch.glb"
+  ]
+ },
+ {
+  "name": "path_ramp_dirt_bank",
+  "tris": 705,
+  "lod1_tris": 429,
+  "col_tris": 12,
+  "size_m": [
+   3.241,
+   1.378,
+   4.959
+  ],
+  "min_y": -0.158,
+  "files": [
+   "path_ramp_dirt_bank.glb",
+   "path_ramp_dirt_bank_LOD1.glb",
+   "COL_path_ramp_dirt_bank.glb"
+  ]
+ }
+]

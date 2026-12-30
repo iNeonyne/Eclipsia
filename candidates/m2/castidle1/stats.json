@@ -1,0 +1,194 @@
+{
+ "elder_idle1": {
+  "height_m": 1.78,
+  "parts": 36,
+  "tris": 4760,
+  "phase": "idle1"
+ },
+ "elder_idle2_breath": {
+  "height_m": 1.792,
+  "parts": 36,
+  "tris": 4760,
+  "phase": "idle2_breath"
+ },
+ "elder_activity1_point_windup": {
+  "height_m": 1.786,
+  "parts": 36,
+  "tris": 4760,
+  "phase": "activity1_point_windup"
+ },
+ "elder_activity2_point": {
+  "height_m": 1.77,
+  "parts": 36,
+  "tris": 4760,
+  "phase": "activity2_point"
+ },
+ "alba_innkeeper_idle1": {
+  "height_m": 1.78,
+  "parts": 43,
+  "tris": 5224,
+  "phase": "idle1"
+ },
+ "alba_innkeeper_idle2_breath": {
+  "height_m": 1.792,
+  "parts": 43,
+  "tris": 5224,
+  "phase": "idle2_breath"
+ },
+ "alba_innkeeper_activity1_serve_windup": {
+  "height_m": 1.786,
+  "parts": 43,
+  "tris": 5224,
+  "phase": "activity1_serve_windup"
+ },
+ "alba_innkeeper_activity2_serve": {
+  "height_m": 1.77,
+  "parts": 43,
+  "tris": 5224,
+  "phase": "activity2_serve"
+ },
+ "smith_idle1": {
+  "height_m": 2.09,
+  "parts": 35,
+  "tris": 3896,
+  "phase": "idle1"
+ },
+ "smith_idle2_breath": {
+  "height_m": 2.102,
+  "parts": 35,
+  "tris": 3896,
+  "phase": "idle2_breath"
+ },
+ "smith_activity1_hammer_windup": {
+  "height_m": 2.096,
+  "parts": 35,
+  "tris": 3896,
+  "phase": "activity1_hammer_windup"
+ },
+ "smith_activity2_hammer": {
+  "height_m": 2.08,
+  "parts": 35,
+  "tris": 3896,
+  "phase": "activity2_hammer"
+ },
+ "guard_idle1": {
+  "height_m": 2.17,
+  "parts": 40,
+  "tris": 4418,
+  "phase": "idle1"
+ },
+ "guard_idle2_breath": {
+  "height_m": 2.182,
+  "parts": 40,
+  "tris": 4418,
+  "phase": "idle2_breath"
+ },
+ "guard_activity1_salute_windup": {
+  "height_m": 2.176,
+  "parts": 40,
+  "tris": 4418,
+  "phase": "activity1_salute_windup"
+ },
+ "guard_activity2_salute": {
+  "height_m": 2.16,
+  "parts": 40,
+  "tris": 4418,
+  "phase": "activity2_salute"
+ },
+ "farmer_idle1": {
+  "height_m": 1.8,
+  "parts": 36,
+  "tris": 4392,
+  "phase": "idle1"
+ },
+ "farmer_idle2_breath": {
+  "height_m": 1.812,
+  "parts": 36,
+  "tris": 4392,
+  "phase": "idle2_breath"
+ },
+ "farmer_activity1_hoe_windup": {
+  "height_m": 1.806,
+  "parts": 36,
+  "tris": 4392,
+  "phase": "activity1_hoe_windup"
+ },
+ "farmer_activity2_hoe": {
+  "height_m": 1.79,
+  "parts": 36,
+  "tris": 4392,
+  "phase": "activity2_hoe"
+ },
+ "merchant_idle1": {
+  "height_m": 1.78,
+  "parts": 41,
+  "tris": 5476,
+  "phase": "idle1"
+ },
+ "merchant_idle2_breath": {
+  "height_m": 1.792,
+  "parts": 41,
+  "tris": 5476,
+  "phase": "idle2_breath"
+ },
+ "merchant_activity1_offer_windup": {
+  "height_m": 1.786,
+  "parts": 41,
+  "tris": 5476,
+  "phase": "activity1_offer_windup"
+ },
+ "merchant_activity2_offer": {
+  "height_m": 1.77,
+  "parts": 41,
+  "tris": 5476,
+  "phase": "activity2_offer"
+ },
+ "herbalist_idle1": {
+  "height_m": 1.79,
+  "parts": 41,
+  "tris": 5900,
+  "phase": "idle1"
+ },
+ "herbalist_idle2_breath": {
+  "height_m": 1.802,
+  "parts": 41,
+  "tris": 5900,
+  "phase": "idle2_breath"
+ },
+ "herbalist_activity1_sort_windup": {
+  "height_m": 1.796,
+  "parts": 41,
+  "tris": 5900,
+  "phase": "activity1_sort_windup"
+ },
+ "herbalist_activity2_sort": {
+  "height_m": 1.78,
+  "parts": 41,
+  "tris": 5900,
+  "phase": "activity2_sort"
+ },
+ "priest_idle1": {
+  "height_m": 1.78,
+  "parts": 40,
+  "tris": 4736,
+  "phase": "idle1"
+ },
+ "priest_idle2_breath": {
+  "height_m": 1.792,
+  "parts": 40,
+  "tris": 4736,
+  "phase": "idle2_breath"
+ },
+ "priest_activity1_bless_windup": {
+  "height_m": 1.786,
+  "parts": 40,
+  "tris": 4736,
+  "phase": "activity1_bless_windup"
+ },
+ "priest_activity2_bless": {
+  "height_m": 1.77,
+  "parts": 40,
+  "tris": 4736,
+  "phase": "activity2_bless"
+ }
+}

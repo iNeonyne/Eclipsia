@@ -1,0 +1,422 @@
+{
+ "env_bush_a": {
+  "footprint_m": [
+   1.66,
+   1.207
+  ],
+  "height_m": 0.858,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.483,
+   "height_m": 0.858
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_bush_berry_b": {
+  "footprint_m": [
+   1.662,
+   1.259
+  ],
+  "height_m": 0.858,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.504,
+   "height_m": 0.858
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_bush_small_d": {
+  "footprint_m": [
+   1.377,
+   1.261
+  ],
+  "height_m": 0.712,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.504,
+   "height_m": 0.712
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_bush_wide_c": {
+  "footprint_m": [
+   1.942,
+   1.305
+  ],
+  "height_m": 1.158,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.522,
+   "height_m": 1.158
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_flower_cream_a": {
+  "footprint_m": [
+   0.632,
+   0.519
+  ],
+  "height_m": 0.532,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.208,
+   "height_m": 0.532
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_flower_gold_c": {
+  "footprint_m": [
+   0.539,
+   0.727
+  ],
+  "height_m": 0.543,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.216,
+   "height_m": 0.543
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_flower_lilac_d": {
+  "footprint_m": [
+   0.522,
+   0.565
+  ],
+  "height_m": 0.568,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.209,
+   "height_m": 0.568
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_flower_rose_b": {
+  "footprint_m": [
+   0.657,
+   0.616
+  ],
+  "height_m": 0.587,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.246,
+   "height_m": 0.587
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_grass_a": {
+  "footprint_m": [
+   0.59,
+   0.527
+  ],
+  "height_m": 0.499,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.211,
+   "height_m": 0.499
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_grass_dense_c": {
+  "footprint_m": [
+   0.576,
+   0.742
+  ],
+  "height_m": 0.445,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.23,
+   "height_m": 0.445
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_grass_sparse_d": {
+  "footprint_m": [
+   0.649,
+   0.513
+  ],
+  "height_m": 0.553,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.205,
+   "height_m": 0.553
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_grass_tall_b": {
+  "footprint_m": [
+   0.484,
+   0.711
+  ],
+  "height_m": 0.665,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.194,
+   "height_m": 0.665
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_rock_a": {
+  "footprint_m": [
+   1.327,
+   0.999
+  ],
+  "height_m": 0.96,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.4,
+   "height_m": 0.96
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_rock_bare_d": {
+  "footprint_m": [
+   1.259,
+   1.106
+  ],
+  "height_m": 1.1,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.442,
+   "height_m": 1.1
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_rock_flat_c": {
+  "footprint_m": [
+   1.628,
+   1.269
+  ],
+  "height_m": 0.6,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.508,
+   "height_m": 0.6
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_rock_tall_b": {
+  "footprint_m": [
+   0.827,
+   0.711
+  ],
+  "height_m": 1.56,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.284,
+   "height_m": 1.56
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_tree_birch_c": {
+  "footprint_m": [
+   2.453,
+   1.629
+  ],
+  "height_m": 3.8,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.285,
+   "height_m": 3.8
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_tree_oak_a": {
+  "footprint_m": [
+   3.243,
+   2.565
+  ],
+  "height_m": 4.15,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.449,
+   "height_m": 4.15
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_tree_pine_b": {
+  "footprint_m": [
+   2.099,
+   2.099
+  ],
+  "height_m": 3.7,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.367,
+   "height_m": 3.7
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_tree_round_d": {
+  "footprint_m": [
+   3.126,
+   2.457
+  ],
+  "height_m": 2.95,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.43,
+   "height_m": 2.95
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_ground_moss": {
+  "footprint_m": [
+   1.958,
+   1.486
+  ],
+  "height_m": 0.04,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.594,
+   "height_m": 0.04
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_ground_dirt": {
+  "footprint_m": [
+   1.514,
+   1.463
+  ],
+  "height_m": 0.04,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.585,
+   "height_m": 0.04
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_ground_drygrass": {
+  "footprint_m": [
+   2.106,
+   1.436
+  ],
+  "height_m": 0.04,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.574,
+   "height_m": 0.04
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_leaf_litter": {
+  "footprint_m": [
+   1.694,
+   1.361
+  ],
+  "height_m": 0.058,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.544,
+   "height_m": 0.058
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_path_stones": {
+  "footprint_m": [
+   0.744,
+   2.048
+  ],
+  "height_m": 0.11,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.298,
+   "height_m": 0.11
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_path_pebbles": {
+  "footprint_m": [
+   1.362,
+   2.138
+  ],
+  "height_m": 0.09,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.545,
+   "height_m": 0.09
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_fern_clump": {
+  "footprint_m": [
+   1.034,
+   1.107
+  ],
+  "height_m": 0.712,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.414,
+   "height_m": 0.712
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_stump": {
+  "footprint_m": [
+   0.97,
+   0.815
+  ],
+  "height_m": 0.52,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.326,
+   "height_m": 0.52
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_fallen_log": {
+  "footprint_m": [
+   1.9,
+   0.6
+  ],
+  "height_m": 0.54,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.24,
+   "height_m": 0.54
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ },
+ "env_mushroom_cluster": {
+  "footprint_m": [
+   0.514,
+   0.446
+  ],
+  "height_m": 0.36,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": 0.178,
+   "height_m": 0.36
+  },
+  "lod1": "halve blob rings/segments; drop berries/petals/pebbles; grass/flower/fern -> crossed cards; ground patches -> decal",
+  "y_sort": "base origin y=0"
+ }
+}

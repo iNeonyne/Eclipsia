@@ -1,0 +1,890 @@
+{
+ "elder_walk1_contact_L": {
+  "anchor_hand_R": [
+   0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.018,
+   1.61,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.138,
+   0.142,
+   -0.427
+  ],
+  "anchor_foot_R": [
+   0.102,
+   0.078,
+   0.289
+  ],
+  "anchor_hip": [
+   -0.018,
+   0.89,
+   0
+  ]
+ },
+ "elder_walk2_pass_L": {
+  "anchor_hand_R": [
+   0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.02,
+   1.645,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.1,
+   0.07,
+   -0.101
+  ],
+  "anchor_foot_R": [
+   0.14,
+   0.064,
+   0.036
+  ],
+  "anchor_hip": [
+   0.02,
+   0.925,
+   0
+  ]
+ },
+ "elder_walk3_contact_R": {
+  "anchor_hand_R": [
+   0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.018,
+   1.61,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.102,
+   0.078,
+   0.289
+  ],
+  "anchor_foot_R": [
+   0.138,
+   0.142,
+   -0.427
+  ],
+  "anchor_hip": [
+   0.018,
+   0.89,
+   0
+  ]
+ },
+ "elder_walk4_pass_R": {
+  "anchor_hand_R": [
+   0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.02,
+   1.645,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.14,
+   0.064,
+   0.036
+  ],
+  "anchor_foot_R": [
+   0.1,
+   0.07,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.02,
+   0.925,
+   0
+  ]
+ },
+ "alba_innkeeper_walk1_contact_L": {
+  "anchor_hand_R": [
+   0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.018,
+   1.61,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.138,
+   0.142,
+   -0.427
+  ],
+  "anchor_foot_R": [
+   0.102,
+   0.078,
+   0.289
+  ],
+  "anchor_hip": [
+   -0.018,
+   0.89,
+   0
+  ]
+ },
+ "alba_innkeeper_walk2_pass_L": {
+  "anchor_hand_R": [
+   0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.02,
+   1.645,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.1,
+   0.07,
+   -0.101
+  ],
+  "anchor_foot_R": [
+   0.14,
+   0.064,
+   0.036
+  ],
+  "anchor_hip": [
+   0.02,
+   0.925,
+   0
+  ]
+ },
+ "alba_innkeeper_walk3_contact_R": {
+  "anchor_hand_R": [
+   0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.018,
+   1.61,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.102,
+   0.078,
+   0.289
+  ],
+  "anchor_foot_R": [
+   0.138,
+   0.142,
+   -0.427
+  ],
+  "anchor_hip": [
+   0.018,
+   0.89,
+   0
+  ]
+ },
+ "alba_innkeeper_walk4_pass_R": {
+  "anchor_hand_R": [
+   0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.02,
+   1.645,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.14,
+   0.064,
+   0.036
+  ],
+  "anchor_foot_R": [
+   0.1,
+   0.07,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.02,
+   0.925,
+   0
+  ]
+ },
+ "smith_walk1_contact_L": {
+  "anchor_hand_R": [
+   0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.018,
+   1.92,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.138,
+   0.142,
+   -0.427
+  ],
+  "anchor_foot_R": [
+   0.102,
+   0.078,
+   0.289
+  ],
+  "anchor_hip": [
+   -0.018,
+   0.89,
+   0
+  ]
+ },
+ "smith_walk2_pass_L": {
+  "anchor_hand_R": [
+   0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.02,
+   1.955,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.1,
+   0.07,
+   -0.101
+  ],
+  "anchor_foot_R": [
+   0.14,
+   0.064,
+   0.036
+  ],
+  "anchor_hip": [
+   0.02,
+   0.925,
+   0
+  ]
+ },
+ "smith_walk3_contact_R": {
+  "anchor_hand_R": [
+   0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.018,
+   1.92,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.102,
+   0.078,
+   0.289
+  ],
+  "anchor_foot_R": [
+   0.138,
+   0.142,
+   -0.427
+  ],
+  "anchor_hip": [
+   0.018,
+   0.89,
+   0
+  ]
+ },
+ "smith_walk4_pass_R": {
+  "anchor_hand_R": [
+   0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.02,
+   1.955,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.14,
+   0.064,
+   0.036
+  ],
+  "anchor_foot_R": [
+   0.1,
+   0.07,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.02,
+   0.925,
+   0
+  ]
+ },
+ "guard_walk1_contact_L": {
+  "anchor_hand_R": [
+   0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.018,
+   2.0,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.138,
+   0.142,
+   -0.427
+  ],
+  "anchor_foot_R": [
+   0.102,
+   0.078,
+   0.289
+  ],
+  "anchor_hip": [
+   -0.018,
+   0.89,
+   0
+  ]
+ },
+ "guard_walk2_pass_L": {
+  "anchor_hand_R": [
+   0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.02,
+   2.035,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.1,
+   0.07,
+   -0.101
+  ],
+  "anchor_foot_R": [
+   0.14,
+   0.064,
+   0.036
+  ],
+  "anchor_hip": [
+   0.02,
+   0.925,
+   0
+  ]
+ },
+ "guard_walk3_contact_R": {
+  "anchor_hand_R": [
+   0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.018,
+   2.0,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.102,
+   0.078,
+   0.289
+  ],
+  "anchor_foot_R": [
+   0.138,
+   0.142,
+   -0.427
+  ],
+  "anchor_hip": [
+   0.018,
+   0.89,
+   0
+  ]
+ },
+ "guard_walk4_pass_R": {
+  "anchor_hand_R": [
+   0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.02,
+   2.035,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.14,
+   0.064,
+   0.036
+  ],
+  "anchor_foot_R": [
+   0.1,
+   0.07,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.02,
+   0.925,
+   0
+  ]
+ },
+ "farmer_walk1_contact_L": {
+  "anchor_hand_R": [
+   0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.018,
+   1.63,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.138,
+   0.142,
+   -0.427
+  ],
+  "anchor_foot_R": [
+   0.102,
+   0.078,
+   0.289
+  ],
+  "anchor_hip": [
+   -0.018,
+   0.89,
+   0
+  ]
+ },
+ "farmer_walk2_pass_L": {
+  "anchor_hand_R": [
+   0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.02,
+   1.665,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.1,
+   0.07,
+   -0.101
+  ],
+  "anchor_foot_R": [
+   0.14,
+   0.064,
+   0.036
+  ],
+  "anchor_hip": [
+   0.02,
+   0.925,
+   0
+  ]
+ },
+ "farmer_walk3_contact_R": {
+  "anchor_hand_R": [
+   0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.018,
+   1.63,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.102,
+   0.078,
+   0.289
+  ],
+  "anchor_foot_R": [
+   0.138,
+   0.142,
+   -0.427
+  ],
+  "anchor_hip": [
+   0.018,
+   0.89,
+   0
+  ]
+ },
+ "farmer_walk4_pass_R": {
+  "anchor_hand_R": [
+   0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.02,
+   1.665,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.14,
+   0.064,
+   0.036
+  ],
+  "anchor_foot_R": [
+   0.1,
+   0.07,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.02,
+   0.925,
+   0
+  ]
+ },
+ "merchant_walk1_contact_L": {
+  "anchor_hand_R": [
+   0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.018,
+   1.61,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.138,
+   0.142,
+   -0.427
+  ],
+  "anchor_foot_R": [
+   0.102,
+   0.078,
+   0.289
+  ],
+  "anchor_hip": [
+   -0.018,
+   0.89,
+   0
+  ]
+ },
+ "merchant_walk2_pass_L": {
+  "anchor_hand_R": [
+   0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.02,
+   1.645,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.1,
+   0.07,
+   -0.101
+  ],
+  "anchor_foot_R": [
+   0.14,
+   0.064,
+   0.036
+  ],
+  "anchor_hip": [
+   0.02,
+   0.925,
+   0
+  ]
+ },
+ "merchant_walk3_contact_R": {
+  "anchor_hand_R": [
+   0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.262,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   0.018,
+   1.61,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.298,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.102,
+   0.078,
+   0.289
+  ],
+  "anchor_foot_R": [
+   0.138,
+   0.142,
+   -0.427
+  ],
+  "anchor_hip": [
+   0.018,
+   0.89,
+   0
+  ]
+ },
+ "merchant_walk4_pass_R": {
+  "anchor_hand_R": [
+   0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_hand_L": [
+   -0.3,
+   0.87,
+   -0.1
+  ],
+  "anchor_head": [
+   -0.02,
+   1.645,
+   -0.08
+  ],
+  "anchor_tool": [
+   0.26,
+   0.87,
+   -0.1
+  ],
+  "anchor_foot_L": [
+   -0.14,
+   0.064,
+   0.036
+  ],
+  "anchor_foot_R": [
+   0.1,
+   0.07,
+   -0.101
+  ],
+  "anchor_hip": [
+   -0.02,
+   0.925,
+   0
+  ]
+ }
+}

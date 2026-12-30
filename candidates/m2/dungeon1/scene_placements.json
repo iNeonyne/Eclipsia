@@ -1,0 +1,387 @@
+[
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -6.0600000000000005,
+  "z": -4.04,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -6.0600000000000005,
+  "z": -2.02,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -6.0600000000000005,
+  "z": 0.0,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -6.0600000000000005,
+  "z": 2.02,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -6.0600000000000005,
+  "z": 4.04,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -4.04,
+  "z": -4.04,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -4.04,
+  "z": -2.02,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -4.04,
+  "z": 0.0,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -4.04,
+  "z": 2.02,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -4.04,
+  "z": 4.04,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -2.02,
+  "z": -4.04,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -2.02,
+  "z": -2.02,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -2.02,
+  "z": 0.0,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -2.02,
+  "z": 2.02,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": -2.02,
+  "z": 4.04,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 0.0,
+  "z": -4.04,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 0.0,
+  "z": -2.02,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 0.0,
+  "z": 0.0,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 0.0,
+  "z": 2.02,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 0.0,
+  "z": 4.04,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 2.02,
+  "z": -4.04,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 2.02,
+  "z": -2.02,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 2.02,
+  "z": 0.0,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 2.02,
+  "z": 2.02,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 2.02,
+  "z": 4.04,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 4.04,
+  "z": -4.04,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 4.04,
+  "z": -2.02,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 4.04,
+  "z": 0.0,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_cracked_b",
+  "x": 4.04,
+  "z": 2.02,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 4.04,
+  "z": 4.04,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 6.0600000000000005,
+  "z": -4.04,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 6.0600000000000005,
+  "z": -2.02,
+  "rot_y": 0.0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 6.0600000000000005,
+  "z": 0.0,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 6.0600000000000005,
+  "z": 2.02,
+  "rot_y": 3.142,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_floor_flag_a",
+  "x": 6.0600000000000005,
+  "z": 4.04,
+  "rot_y": 4.712,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_wall_torch_a",
+  "x": -4.6,
+  "z": -4.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_arch_a",
+  "x": -1.55,
+  "z": -4.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_portcullis_raised_b",
+  "x": 1.55,
+  "z": -4.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_iron_door_a",
+  "x": 4.6,
+  "z": -4.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_wall_corner_b",
+  "x": -6.1,
+  "z": -2.6,
+  "rot_y": 1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_wall_torch_a",
+  "x": 6.1,
+  "z": -2.6,
+  "rot_y": -1.571,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_pillar_a",
+  "x": -3.7,
+  "z": -0.5,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_pillar_a",
+  "x": 3.7,
+  "z": -0.5,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_pillar_broken_b",
+  "x": -3.7,
+  "z": 2.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_pillar_a",
+  "x": 3.7,
+  "z": 2.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_altar_a",
+  "x": 0,
+  "z": -2.7,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_sarcophagus_a",
+  "x": -1.7,
+  "z": 0.6,
+  "rot_y": 0.35,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_brazier_a",
+  "x": -1.5,
+  "z": -0.9,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_brazier_a",
+  "x": 1.5,
+  "z": -0.9,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_crystal_teal_a",
+  "x": -5.2,
+  "z": 0.9,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_crystal_purple_b",
+  "x": 5.3,
+  "z": 0.7,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_stalagmite_a",
+  "x": -5.4,
+  "z": 3.1,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_rubble_a",
+  "x": 4.9,
+  "z": 3.2,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_bones_a",
+  "x": 1.9,
+  "z": 2.6,
+  "rot_y": 0,
+  "scale": 1
+ },
+ {
+  "mesh": "dun_arch_broken_b",
+  "x": 0,
+  "z": 4.6,
+  "rot_y": 3.142,
+  "scale": 1
+ }
+]

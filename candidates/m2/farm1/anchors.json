@@ -1,0 +1,391 @@
+{
+ "farm_barn": {
+  "footprint_m": [
+   7.46,
+   5.445
+  ],
+  "height_m": 5.88,
+  "collision": {
+   "type": "box",
+   "radius_m": null,
+   "height_m": 5.88
+  },
+  "anchors": {
+   "door": [
+    0,
+    1.55,
+    -2.2
+   ],
+   "hayloft": [
+    0,
+    3.85,
+    -2.2
+   ],
+   "window_light": [
+    -1.9,
+    2.3,
+    -2.15
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_silo": {
+  "footprint_m": [
+   1.94,
+   1.97
+  ],
+  "height_m": 6.07,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.95,
+   "height_m": 6.07
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_fence_run": {
+  "footprint_m": [
+   3.741,
+   0.186
+  ],
+  "height_m": 1.256,
+  "collision": {
+   "type": "box_thin",
+   "radius_m": null,
+   "height_m": 1.256
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_fence_gate": {
+  "footprint_m": [
+   2.926,
+   0.785
+  ],
+  "height_m": 1.69,
+  "collision": {
+   "type": "box_thin_gate_openable",
+   "radius_m": null,
+   "height_m": 1.69
+  },
+  "anchors": {
+   "gate_hinge": [
+    -1.35,
+    0.7,
+    0
+   ],
+   "sign": [
+    0,
+    1.42,
+    -0.15
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_wheat_patch": {
+  "footprint_m": [
+   2.523,
+   2.136
+  ],
+  "height_m": 0.961,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.961
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_veg_rows": {
+  "footprint_m": [
+   2.595,
+   2.236
+  ],
+  "height_m": 0.67,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.67
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_pumpkin_patch": {
+  "footprint_m": [
+   2.569,
+   1.939
+  ],
+  "height_m": 0.706,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.706
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_scarecrow": {
+  "footprint_m": [
+   2.12,
+   0.799
+  ],
+  "height_m": 2.42,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.18,
+   "height_m": 2.42
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_hay_bale": {
+  "footprint_m": [
+   1.691,
+   1.269
+  ],
+  "height_m": 1.155,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.6,
+   "height_m": 1.155
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_hay_stack": {
+  "footprint_m": [
+   2.4,
+   2.399
+  ],
+  "height_m": 2.612,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 1.0,
+   "height_m": 2.612
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_well": {
+  "footprint_m": [
+   2.213,
+   1.768
+  ],
+  "height_m": 2.68,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.72,
+   "height_m": 2.68
+  },
+  "anchors": {
+   "bucket": [
+    0,
+    0.9,
+    0
+   ],
+   "roller": [
+    0,
+    1.78,
+    0
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_cart": {
+  "footprint_m": [
+   2.18,
+   3.803
+  ],
+  "height_m": 1.921,
+  "collision": {
+   "type": "box",
+   "radius_m": null,
+   "height_m": 1.921
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_trough": {
+  "footprint_m": [
+   1.92,
+   0.68
+  ],
+  "height_m": 0.74,
+  "collision": {
+   "type": "box",
+   "radius_m": null,
+   "height_m": 0.74
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_chicken_coop": {
+  "footprint_m": [
+   2.421,
+   2.903
+  ],
+  "height_m": 2.39,
+  "collision": {
+   "type": "box",
+   "radius_m": null,
+   "height_m": 2.39
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_chicken_white": {
+  "footprint_m": [
+   0.413,
+   0.758
+  ],
+  "height_m": 0.7,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.7
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_chicken_brown": {
+  "footprint_m": [
+   0.413,
+   0.758
+  ],
+  "height_m": 0.7,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.7
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_cow": {
+  "footprint_m": [
+   1.16,
+   2.832
+  ],
+  "height_m": 1.748,
+  "collision": {
+   "type": "capsule",
+   "radius_m": 0.55,
+   "height_m": 1.748
+  },
+  "anchors": {
+   "head": [
+    0,
+    1.32,
+    -1.05
+   ]
+  },
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_pig": {
+  "footprint_m": [
+   1.911,
+   1.984
+  ],
+  "height_m": 1.201,
+  "collision": {
+   "type": "capsule",
+   "radius_m": 0.45,
+   "height_m": 1.201
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_orchard_tree": {
+  "footprint_m": [
+   3.33,
+   2.082
+  ],
+  "height_m": 3.962,
+  "collision": {
+   "type": "cylinder",
+   "radius_m": 0.22,
+   "height_m": 3.962
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_crates_sacks": {
+  "footprint_m": [
+   2.394,
+   1.375
+  ],
+  "height_m": 1.54,
+  "collision": {
+   "type": "box",
+   "radius_m": null,
+   "height_m": 1.54
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_beehive": {
+  "footprint_m": [
+   1.37,
+   1.2
+  ],
+  "height_m": 1.85,
+  "collision": {
+   "type": "box",
+   "radius_m": null,
+   "height_m": 1.85
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_soil_patch": {
+  "footprint_m": [
+   2.118,
+   2.287
+  ],
+  "height_m": 0.32,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.32
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ },
+ "farm_grass_patch": {
+  "footprint_m": [
+   2.549,
+   1.685
+  ],
+  "height_m": 0.548,
+  "collision": {
+   "type": "none_walkthrough",
+   "radius_m": null,
+   "height_m": 0.548
+  },
+  "anchors": {},
+  "lod1": "halve blob rings/segments; drop wheat blades/bees/apples/chicken detail; fence rails merge",
+  "y_sort": "base origin y=0"
+ }
+}

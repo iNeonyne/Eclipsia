@@ -1,0 +1,184 @@
+[
+ {
+  "item": "dn_street_ground",
+  "x": 0,
+  "z": 0,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "dn_cottage_lit",
+  "x": -8.8,
+  "z": 4.7,
+  "ry": 0.06,
+  "scale": 1
+ },
+ {
+  "item": "dn_house_lit",
+  "x": -3.2,
+  "z": 5.0,
+  "ry": -0.04,
+  "scale": 1
+ },
+ {
+  "item": "dn_shop_window_lit",
+  "x": 2.6,
+  "z": 4.55,
+  "ry": 0.02,
+  "scale": 1
+ },
+ {
+  "item": "dn_cottage_lit",
+  "x": 7.8,
+  "z": 4.8,
+  "ry": -0.06,
+  "scale": 0.95
+ },
+ {
+  "item": "dn_house_lit",
+  "x": 12.2,
+  "z": 5.1,
+  "ry": 0.05,
+  "scale": 0.88
+ },
+ {
+  "item": "dn_tree",
+  "x": -11.8,
+  "z": -5.4,
+  "ry": 0.4,
+  "scale": 0.8
+ },
+ {
+  "item": "dn_lantern_post",
+  "x": -6.2,
+  "z": -5.6,
+  "ry": 0.2,
+  "scale": 1
+ },
+ {
+  "item": "dn_doorway_lit",
+  "x": 5.4,
+  "z": -6.2,
+  "ry": 0.08,
+  "scale": 0.9
+ },
+ {
+  "item": "dn_torch_post",
+  "x": 11.2,
+  "z": -5.8,
+  "ry": -0.2,
+  "scale": 1
+ },
+ {
+  "item": "dn_lamp_tall",
+  "x": -6.4,
+  "z": -1.9,
+  "ry": 0.2,
+  "scale": 1
+ },
+ {
+  "item": "dn_lamp_tall",
+  "x": 3.6,
+  "z": 2.3,
+  "ry": -0.15,
+  "scale": 1
+ },
+ {
+  "item": "dn_lamp_tall",
+  "x": 9.2,
+  "z": -2.0,
+  "ry": 0.1,
+  "scale": 1
+ },
+ {
+  "item": "dn_lamp_short",
+  "x": -3.4,
+  "z": 2.4,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "dn_lamp_short",
+  "x": 6.6,
+  "z": -2.6,
+  "ry": 0.4,
+  "scale": 1
+ },
+ {
+  "item": "dn_lamp_short",
+  "x": -10.6,
+  "z": 2.2,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "dn_lantern_post",
+  "x": -1.2,
+  "z": -3.0,
+  "ry": 0.5,
+  "scale": 1
+ },
+ {
+  "item": "dn_lantern_string",
+  "x": 0.4,
+  "z": -0.2,
+  "ry": 0.08,
+  "scale": 1
+ },
+ {
+  "item": "dn_brazier_tripod",
+  "x": -4.9,
+  "z": -3.4,
+  "ry": 0.3,
+  "scale": 1
+ },
+ {
+  "item": "dn_brazier_stone",
+  "x": 8.3,
+  "z": 2.9,
+  "ry": -0.2,
+  "scale": 1
+ },
+ {
+  "item": "dn_torch_post",
+  "x": -8.2,
+  "z": -3.2,
+  "ry": 0,
+  "scale": 1
+ },
+ {
+  "item": "dn_torch_post",
+  "x": 11.8,
+  "z": 2.4,
+  "ry": 0.3,
+  "scale": 1
+ },
+ {
+  "item": "dn_tree",
+  "x": -12.4,
+  "z": 3.2,
+  "ry": 0.3,
+  "scale": 1.05
+ },
+ {
+  "item": "dn_tree",
+  "x": 13.0,
+  "z": -3.4,
+  "ry": -0.2,
+  "scale": 1.1
+ },
+ {
+  "item": "dn_tree",
+  "x": -0.8,
+  "z": 6.6,
+  "ry": 0.8,
+  "scale": 0.9
+ },
+ {
+  "item": "dn_tree",
+  "x": 9.6,
+  "z": 6.4,
+  "ry": 0.1,
+  "scale": 0.85
+ }
+]

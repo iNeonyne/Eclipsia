@@ -1,0 +1,101 @@
+{
+ "briar_street_ground": {},
+ "briar_fence_run": {},
+ "briar_lamp": {
+  "anchor_lantern": [
+   0,
+   2.96,
+   0
+  ]
+ },
+ "briar_market_stall": {
+  "anchor_counter": [
+   0,
+   0.9,
+   0
+  ]
+ },
+ "briar_crates_barrels": {},
+ "briar_signpost": {
+  "anchor_lantern": [
+   0.32,
+   1.87,
+   0
+  ]
+ },
+ "briar_well": {
+  "anchor_bucket": [
+   0,
+   1.35,
+   0
+  ],
+  "anchor_water": [
+   0,
+   0.8,
+   0
+  ]
+ },
+ "briar_cart": {
+  "anchor_cart_bed": [
+   0,
+   1.0,
+   0
+  ]
+ },
+ "briar_bucket_set": {
+  "anchor_bucket": [
+   0,
+   0.45,
+   0
+  ]
+ },
+ "briar_sack_pile": {},
+ "briar_barrel_cluster": {},
+ "briar_crate_stack": {
+  "anchor_top": [
+   -0.2,
+   1.96,
+   0
+  ]
+ },
+ "briar_notice_board": {
+  "anchor_board": [
+   0,
+   1.75,
+   -0.1
+  ],
+  "anchor_lantern": [
+   0.95,
+   1.83,
+   -0.25
+  ]
+ },
+ "briar_bench_new": {
+  "anchor_seat": [
+   0,
+   0.52,
+   0
+  ]
+ },
+ "briar_handcart": {
+  "anchor_cart_bed": [
+   0,
+   0.68,
+   0
+  ]
+ },
+ "briar_stall_produce": {
+  "anchor_counter": [
+   0,
+   0.9,
+   0
+  ]
+ },
+ "briar_stall_cloth": {
+  "anchor_counter": [
+   0,
+   0.9,
+   0
+  ]
+ }
+}

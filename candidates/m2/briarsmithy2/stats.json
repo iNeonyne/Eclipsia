@@ -1,0 +1,269 @@
+{
+ "bs_smithy_shell": {
+  "tris": 1188,
+  "lod_tris": 784,
+  "dims": [
+   8.7,
+   6.3,
+   6.2
+  ],
+  "anchors": {
+   "anchor_forge_bay": [
+    0,
+    0,
+    -2.6
+   ],
+   "anchor_chimney": [
+    -2.2,
+    6.2,
+    1.5
+   ],
+   "anchor_lantern_l": [
+    -3.1,
+    2.4,
+    -2.88
+   ],
+   "anchor_lantern_r": [
+    3.1,
+    2.4,
+    -2.88
+   ],
+   "anchor_sign": [
+    2.6,
+    2.5,
+    -3.0
+   ]
+  },
+  "new": true
+ },
+ "bs_forge": {
+  "tris": 728,
+  "lod_tris": 246,
+  "dims": [
+   3.4,
+   4.2,
+   2.2
+  ],
+  "anchors": {
+   "anchor_fire": [
+    0,
+    1.2,
+    -0.05
+   ],
+   "anchor_flue": [
+    0,
+    4.2,
+    0.55
+   ],
+   "anchor_workpiece": [
+    0,
+    1.05,
+    -0.55
+   ]
+  },
+  "new": true
+ },
+ "bs_anvil": {
+  "tris": 296,
+  "lod_tris": 164,
+  "dims": [
+   1.9,
+   1.35,
+   1.3
+  ],
+  "anchors": {
+   "anchor_anvil_face": [
+    0,
+    1.17,
+    0
+   ],
+   "anchor_hammer": [
+    0.5,
+    0.9,
+    0.38
+   ]
+  },
+  "new": true
+ },
+ "bs_bellows": {
+  "tris": 212,
+  "lod_tris": 116,
+  "dims": [
+   2.7,
+   1.95,
+   1.5
+  ],
+  "anchors": {
+   "anchor_nozzle": [
+    1.15,
+    1.25,
+    0
+   ],
+   "anchor_handle": [
+    -1.2,
+    1.75,
+    0
+   ]
+  },
+  "new": true
+ },
+ "bs_quench": {
+  "tris": 404,
+  "lod_tris": 96,
+  "dims": [
+   3.1,
+   1.25,
+   1.3
+  ],
+  "anchors": {
+   "anchor_water": [
+    0,
+    0.63,
+    0
+   ],
+   "anchor_steam": [
+    0,
+    1.0,
+    0
+   ]
+  },
+  "new": true
+ },
+ "bs_weapon_rack": {
+  "tris": 536,
+  "lod_tris": 356,
+  "dims": [
+   3.0,
+   2.25,
+   1.2
+  ],
+  "anchors": {
+   "anchor_rack_centre": [
+    0,
+    1.0,
+    0
+   ]
+  },
+  "new": true
+ },
+ "bs_workbench": {
+  "tris": 660,
+  "lod_tris": 96,
+  "dims": [
+   3.4,
+   1.6,
+   1.4
+  ],
+  "anchors": {
+   "anchor_bench_top": [
+    0,
+    0.95,
+    0
+   ],
+   "anchor_vice": [
+    -0.85,
+    1.25,
+    -0.2
+   ]
+  },
+  "new": true
+ },
+ "bs_grindstone": {
+  "tris": 264,
+  "lod_tris": 152,
+  "dims": [
+   2.2,
+   1.35,
+   1.4
+  ],
+  "anchors": {
+   "anchor_wheel": [
+    0,
+    1.08,
+    0
+   ]
+  },
+  "new": true
+ },
+ "bs_coal_pile": {
+  "tris": 672,
+  "lod_tris": 148,
+  "dims": [
+   3.2,
+   0.95,
+   2.2
+  ],
+  "anchors": {
+   "anchor_coal_top": [
+    0,
+    0.85,
+    0
+   ]
+  },
+  "new": true
+ },
+ "bs_sign_anvil": {
+  "tris": 328,
+  "lod_tris": 176,
+  "dims": [
+   1.9,
+   3.25,
+   0.9
+  ],
+  "anchors": {
+   "anchor_sign_board": [
+    1.05,
+    2.05,
+    0
+   ],
+   "anchor_lantern": [
+    1.05,
+    2.87,
+    0
+   ]
+  },
+  "new": true
+ },
+ "bs_yard": {
+  "tris": 2408,
+  "lod_tris": 880,
+  "dims": [
+   10.6,
+   1.0,
+   5.0
+  ],
+  "anchors": {
+   "anchor_yard_path": [
+    0,
+    0,
+    0
+   ],
+   "anchor_woodpile": [
+    -4.0,
+    0.6,
+    1.55
+   ]
+  },
+  "new": true
+ },
+ "int_barrels_crates": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "05dfd4ef69bdc3eecf7558ec5f80a560aef53bfb688778d806016db4a6bd38b0"
+ },
+ "int_lamp_stand": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "63112e518e917edda18224cbd6b565fc82cfa53f92df22396ea197658863e0c9"
+ },
+ "int_chest": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "e64fabbfa7e7b939a16d448bd89c2c863daba5fc8ee674060b87f945b74f1a6b"
+ },
+ "int_chair": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "aa4143cbbacbebfbec7fbfa610dfb2216e8fad91a95bc3a04a1546b80432088e"
+ },
+ "int_counter": {
+  "reused_from": "m2interior1 verbatim",
+  "sha256": "d0b47d844f4ae9db63a89623a0424fb8936c55f97c7f70021a968210e276153a"
+ }
+}

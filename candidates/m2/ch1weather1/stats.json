@@ -1,0 +1,306 @@
+{
+ "weather_rain_streaks": {
+  "tris": 840,
+  "lod_tris": 408,
+  "dims": [
+   5.8,
+   4.3,
+   3.4
+  ],
+  "anchors": {
+   "anchor_spawn_top": [
+    0,
+    4.2,
+    0
+   ],
+   "anchor_wind_dir": [
+    0.8,
+    3.6,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_rain_sheet_edge": {
+  "tris": 1692,
+  "lod_tris": 940,
+  "dims": [
+   4.9,
+   3.5,
+   1.2
+  ],
+  "anchors": {
+   "anchor_drip_line": [
+    0,
+    3.3,
+    0
+   ],
+   "anchor_splash_row": [
+    0,
+    0.1,
+    0.15
+   ]
+  },
+  "source": "new"
+ },
+ "weather_snow_drift_large": {
+  "tris": 608,
+  "lod_tris": 242,
+  "dims": [
+   4.4,
+   1.15,
+   2.5
+  ],
+  "anchors": {
+   "anchor_crest": [
+    0,
+    0.95,
+    0
+   ],
+   "anchor_walk_block": [
+    0,
+    0.45,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_snow_drift_small": {
+  "tris": 608,
+  "lod_tris": 242,
+  "dims": [
+   2.6,
+   0.65,
+   1.6
+  ],
+  "anchors": {
+   "anchor_crest": [
+    0,
+    0.5,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_snow_roof_cap": {
+  "tris": 468,
+  "lod_tris": 36,
+  "dims": [
+   3.7,
+   1.2,
+   2.9
+  ],
+  "anchors": {
+   "anchor_ridge": [
+    0,
+    1.05,
+    0
+   ],
+   "anchor_eave_l": [
+    -1.7,
+    0.15,
+    0
+   ],
+   "anchor_eave_r": [
+    1.7,
+    0.15,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_fog_bank_low": {
+  "tris": 756,
+  "lod_tris": 288,
+  "dims": [
+   7.4,
+   1.15,
+   3.0
+  ],
+  "anchors": {
+   "anchor_fog_centre": [
+    0,
+    0.55,
+    0
+   ],
+   "anchor_drift_dir": [
+    1.5,
+    0.55,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_fog_wisp_tall": {
+  "tris": 404,
+  "lod_tris": 192,
+  "dims": [
+   2.5,
+   3.2,
+   1.9
+  ],
+  "anchors": {
+   "anchor_wisp_top": [
+    0,
+    2.9,
+    0
+   ],
+   "anchor_base": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_puddle_large": {
+  "tris": 708,
+  "lod_tris": 386,
+  "dims": [
+   3.4,
+   0.22,
+   2.4
+  ],
+  "anchors": {
+   "anchor_ripple": [
+    0.2,
+    0.1,
+    0
+   ],
+   "anchor_reflect": [
+    0,
+    0.08,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_puddle_small": {
+  "tris": 708,
+  "lod_tris": 386,
+  "dims": [
+   2.0,
+   0.2,
+   1.5
+  ],
+  "anchors": {
+   "anchor_ripple": [
+    0.1,
+    0.1,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_splash_rings": {
+  "tris": 2562,
+  "lod_tris": 1730,
+  "dims": [
+   3.9,
+   0.45,
+   2.3
+  ],
+  "anchors": {
+   "anchor_splash_centre": [
+    0,
+    0.15,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_leaf_pile": {
+  "tris": 584,
+  "lod_tris": 320,
+  "dims": [
+   3.0,
+   1.85,
+   2.2
+  ],
+  "anchors": {
+   "anchor_pile_top": [
+    0,
+    0.6,
+    0
+   ],
+   "anchor_swirl": [
+    0,
+    1.2,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_leaf_scatter": {
+  "tris": 624,
+  "lod_tris": 240,
+  "dims": [
+   5.4,
+   1.15,
+   2.6
+  ],
+  "anchors": {
+   "anchor_wind_dir": [
+    2.0,
+    0.7,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_icicle_row": {
+  "tris": 696,
+  "lod_tris": 468,
+  "dims": [
+   3.8,
+   1.95,
+   1.1
+  ],
+  "anchors": {
+   "anchor_eave": [
+    0,
+    1.72,
+    0
+   ],
+   "anchor_drip": [
+    0,
+    0.35,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_mist_ring_shrine": {
+  "tris": 892,
+  "lod_tris": 520,
+  "dims": [
+   4.3,
+   1.85,
+   3.3
+  ],
+  "anchors": {
+   "anchor_crystal": [
+    0,
+    1.6,
+    0
+   ],
+   "anchor_mist_ring": [
+    1.35,
+    0.4,
+    0
+   ]
+  },
+  "source": "new"
+ },
+ "weather_street_ground_wet": {
+  "tris": 9836,
+  "lod_tris": 5544,
+  "dims": [
+   28,
+   0.35,
+   14.5
+  ],
+  "anchors": {},
+  "source": "new"
+ }
+}
