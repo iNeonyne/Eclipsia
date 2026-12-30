@@ -1,5 +1,19 @@
 # Eclipsia — Handoff for a New Muse (swap-ready)
 
+> **UPDATE 2026-12-30 10:18 Asia/Damascus (hourly upload stale-audit):**
+> No repo work changed since the 09:18 upload; studio remains stopped
+> per user Stop / "Don't do anything" (this upload is the standing
+> hourly rule only). M2 post-stop iso candidate reports keep arriving
+> with claimed QC only — files held pending approval, none in this
+> repo, none final/integrated/user-approved; treat M2 QC numbers as
+> claims. Stale-audit fix: README/MIRROR top lines corrected from
+> high top-down to ISO LOCK. Skills mirror verified identical
+> (118 SKILL.md). Workflow copy in `studio/github-workflows/` matches
+> local `.github/workflows/studio-workflow.yml`, excluded (workflow
+> scope). Excluded: Unity/raw store/secrets/base PCK. Chapter 1 NOT
+> READY, Gate 1A 0/18, strictly-final art 0, nothing 100% done;
+> device/FPS/touch/playtest NOT RUN. Locks below unchanged.
+>
 > **UPDATE 2026-12-30 09:18 Asia/Damascus (hourly upload stale-audit):**
 > Only new repo file since 08:40 upload: independent re-QC2 lanes 4/7/8
 > (`studio/evidence/iso-all-2026-12-30/qc/REQC2-lane4-7-8.md`) — lane 4

@@ -1,8 +1,10 @@
 # Eclipsia
 
 Story-driven dark-fantasy action RPG for Android. **Final game: 2D
-high top-down, Cainos Pixel Art Top Down – Basic style anchor,
-Blazium (Godot fork) 0.9.149 + GDScript.**
+Cainos-style isometric 2:1 (ISO LOCK 2026-12-30, day/night +
+static lights, world height), Cainos Pixel Art Top Down – Basic
+style anchor adapted to iso, Blazium (Godot fork) + GDScript.
+High top-down wording in older docs is history where it conflicts.**
 
 **Chapter 1 NOT READY · Gate 1A 0/18 · strictly-final art 0.**
 Device/FPS/touch/playtest NOT RUN yet.
