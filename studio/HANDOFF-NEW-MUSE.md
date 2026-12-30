@@ -1,5 +1,17 @@
 # Eclipsia — Handoff for a New Muse (swap-ready)
 
+> **UPDATE 2026-12-30 09:18 Asia/Damascus (hourly upload stale-audit):**
+> Only new repo file since 08:40 upload: independent re-QC2 lanes 4/7/8
+> (`studio/evidence/iso-all-2026-12-30/qc/REQC2-lane4-7-8.md`) — lane 4
+> people 73/76 FAIL, lane 7 UI/day-night 77/76 PASS-candidate (role 10
+> style-fail), lane 8 layout 74/75 FAIL; FIX2 had not landed, scored bits
+> identical to prior re-QC. Skills mirror verified identical (118 skills).
+> Workflow copy in `studio/github-workflows/` matches local
+> `.github/workflows/studio-workflow.yml`, which stays excluded
+> (workflow scope). Excluded: Unity/raw store/secrets/base PCK.
+> Chapter 1 NOT READY, Gate 1A 0/18, strictly-final art 0, nothing 100%
+> done; device/FPS/touch/playtest NOT RUN. Locks below unchanged.
+>
 > **UPDATE 2026-12-30 08:40 Asia/Damascus (user Stop + upload):** Studio
 > stopped, files preserved. Since 08:18: Lane A iso-all 8-lane candidate
 > work stopped mid-run (`studio/evidence/iso-all-2026-12-30/`), M2 latest
