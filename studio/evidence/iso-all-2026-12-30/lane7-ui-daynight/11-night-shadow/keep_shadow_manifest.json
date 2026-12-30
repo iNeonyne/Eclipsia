@@ -1,0 +1,155 @@
+{
+ "coordinate_space": "sprite-local px, origin top-left; occluder diamond is ground-footprint space, bottom vertex = anchor, may extend below sprite canvas",
+ "shadow_colour_cast": "#39160A",
+ "shadow_colour_contact": "#38170D",
+ "day_cast_alpha": 0.32,
+ "contact_alpha": 0.25,
+ "cast_direction": "NW iso axis",
+ "cast_length_ratio_of_sprite_height": 0.34,
+ "items": [
+  {
+   "sprite": "house",
+   "size": [
+    272,
+    275
+   ],
+   "anchor_bottom_centre": [
+    125,
+    267
+   ],
+   "footprint_w": 191,
+   "alpha_source": "baked in mask PNG; modulate.a is RELATIVE factor, day=1.0",
+   "cast_offset_from_anchor": [
+    -175,
+    -141
+   ],
+   "contact_offset_from_anchor": [
+    -101,
+    -77
+   ],
+   "ao_offset_from_anchor": [
+    -126,
+    -36
+   ],
+   "occluder_polygon_diamond_rel_anchor": [
+    [
+     0,
+     -96
+    ],
+    [
+     95,
+     -48
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     -96,
+     -48
+    ]
+   ],
+   "masks": [
+    "house_contact.png",
+    "house_cast_nw.png",
+    "house_ao.png"
+   ]
+  },
+  {
+   "sprite": "tree",
+   "size": [
+    112,
+    128
+   ],
+   "anchor_bottom_centre": [
+    50,
+    128
+   ],
+   "footprint_w": 63,
+   "alpha_source": "baked in mask PNG; modulate.a is RELATIVE factor, day=1.0",
+   "cast_offset_from_anchor": [
+    -68,
+    -52
+   ],
+   "contact_offset_from_anchor": [
+    -33,
+    -25
+   ],
+   "ao_offset_from_anchor": [
+    -51,
+    -44
+   ],
+   "occluder_polygon_diamond_rel_anchor": [
+    [
+     0,
+     -32
+    ],
+    [
+     31,
+     -16
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     -32,
+     -16
+    ]
+   ],
+   "masks": [
+    "tree_contact.png",
+    "tree_cast_nw.png",
+    "tree_ao.png"
+   ]
+  },
+  {
+   "sprite": "elyra",
+   "size": [
+    66,
+    128
+   ],
+   "anchor_bottom_centre": [
+    37,
+    128
+   ],
+   "footprint_w": 40,
+   "alpha_source": "baked in mask PNG; modulate.a is RELATIVE factor, day=1.0",
+   "cast_offset_from_anchor": [
+    -56,
+    -41
+   ],
+   "contact_offset_from_anchor": [
+    -21,
+    -16
+   ],
+   "ao_offset_from_anchor": [
+    -37,
+    -44
+   ],
+   "occluder_polygon_diamond_rel_anchor": [
+    [
+     0,
+     -20
+    ],
+    [
+     20,
+     -10
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     -20,
+     -10
+    ]
+   ],
+   "masks": [
+    "elyra_contact.png",
+    "elyra_cast_nw.png",
+    "elyra_ao.png"
+   ]
+  }
+ ]
+}

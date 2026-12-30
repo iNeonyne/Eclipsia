@@ -1,0 +1,50 @@
+{
+ "canvas": [
+  96,
+  68
+ ],
+ "baseline_y": 60,
+ "origin": [
+  48,
+  60
+ ],
+ "y_sort_y": 60,
+ "footprint_diamond_px": [
+  64,
+  32
+ ],
+ "shadow": "separate *_shadow.png #39160A alpha77 (reused isoelyra5/3)",
+ "frames": {
+  "se": [
+   "stride_a",
+   "pass",
+   "stride_opp",
+   "sway"
+  ],
+  "sw": [
+   "stride_a",
+   "pass",
+   "stride_opp",
+   "sway"
+  ],
+  "ne": [
+   "stride_a",
+   "pass",
+   "stride_opp",
+   "sway"
+  ],
+  "nw": [
+   "stride_a",
+   "pass",
+   "stride_opp",
+   "sway"
+  ]
+ },
+ "gif_cycle_order": [
+  "stride_a",
+  "pass",
+  "stride_opp",
+  "sway"
+ ],
+ "note": "sway = pass + hair/cloak trail frame; footprint/collision/Y-sort proposals only, in-engine NOT RUN"
+}

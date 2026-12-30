@@ -1,0 +1,1755 @@
+{
+ "barrels": {
+  "file": "sprites/barrels.png",
+  "role": "barrels/crates",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   36,
+   38
+  ],
+  "anchor": [
+   18,
+   36
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    15,
+    -8
+   ],
+   [
+    0,
+    -15
+   ],
+   [
+    -15,
+    -8
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=15 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "bush": {
+  "file": "sprites/bush.png",
+  "role": "bushes",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   43,
+   34
+  ],
+  "anchor": [
+   21,
+   32
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    17,
+    -9
+   ],
+   [
+    0,
+    -17
+   ],
+   [
+    -17,
+    -9
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=17 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "bush_flower": {
+  "file": "sprites/bush_flower.png",
+  "role": "bushes",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   45,
+   36
+  ],
+  "anchor": [
+   22,
+   34
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    17,
+    -9
+   ],
+   [
+    0,
+    -17
+   ],
+   [
+    -17,
+    -9
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=17 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "bush_flower_noslab": {
+  "file": "sprites/bush_flower_noslab.png",
+  "role": "bushes",
+  "source": "new image-gen noslab sheet2; replaces baked-slab v4 in-situ",
+  "size": [
+   41,
+   36
+  ],
+  "anchor": [
+   20,
+   34
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    16,
+    -8
+   ],
+   [
+    0,
+    -16
+   ],
+   [
+    -16,
+    -8
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=16 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "bush_noslab": {
+  "file": "sprites/bush_noslab.png",
+  "role": "bushes",
+  "source": "new image-gen noslab sheet2; replaces baked-slab v4 in-situ",
+  "size": [
+   43,
+   34
+  ],
+  "anchor": [
+   21,
+   32
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    17,
+    -9
+   ],
+   [
+    0,
+    -17
+   ],
+   [
+    -17,
+    -9
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=17 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "corruption_crater": {
+  "file": "sprites/corruption_crater.png",
+  "role": "corruption",
+  "source": "REGEN image-gen raw/fix1 sheet, script cleanup only (key/despill/mute/resize); pre-fix kept sprites/variant-pre-fix/",
+  "size": [
+   112,
+   64
+  ],
+  "anchor": [
+   56,
+   62
+  ],
+  "footprint_tiles": [
+   2,
+   2
+  ],
+  "footprint_diamond_native_px": [
+   128,
+   64
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "flat_decal_walkable",
+  "collision_polygon_rel_anchor_native_px": [],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "light_anchor": [
+   64,
+   34
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "walkable soft-edge decal, feathered alpha rim, no collision"
+ },
+ "corruption_crystal": {
+  "file": "sprites/corruption_crystal.png",
+  "role": "corruption",
+  "source": "REGEN image-gen raw/fix1 sheet, script cleanup only (key/despill/mute/resize); pre-fix kept sprites/variant-pre-fix/",
+  "size": [
+   73,
+   44
+  ],
+  "anchor": [
+   36,
+   42
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    18,
+    -9
+   ],
+   [
+    0,
+    -18
+   ],
+   [
+    -18,
+    -9
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "light_anchor": [
+   25,
+   15
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=18 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "corruption_dead_tree": {
+  "file": "sprites/corruption_dead_tree.png",
+  "role": "trees/corruption",
+  "source": "REGEN image-gen raw/fix1 sheet, script cleanup only (key/despill/mute/resize); pre-fix kept sprites/variant-pre-fix/",
+  "size": [
+   74,
+   96
+  ],
+  "anchor": [
+   37,
+   94
+  ],
+  "footprint_tiles": [
+   2,
+   2
+  ],
+  "footprint_diamond_native_px": [
+   128,
+   64
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "trunk_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    10,
+    -5
+   ],
+   [
+    0,
+    -10
+   ],
+   [
+    -10,
+    -5
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "light_anchor": [
+   36,
+   53
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=10 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "corruption_thorn_bush": {
+  "file": "sprites/corruption_thorn_bush.png",
+  "role": "bushes/corruption",
+  "source": "new image-gen 2026-12-30 sheet1",
+  "size": [
+   51,
+   40
+  ],
+  "anchor": [
+   25,
+   38
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    20,
+    -10
+   ],
+   [
+    0,
+    -20
+   ],
+   [
+    -20,
+    -10
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=20 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "crates": {
+  "file": "sprites/crates.png",
+  "role": "barrels/crates",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   29,
+   42
+  ],
+  "anchor": [
+   14,
+   40
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    12,
+    -6
+   ],
+   [
+    0,
+    -12
+   ],
+   [
+    -12,
+    -6
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=12 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "crystal_blue_mushroom": {
+  "file": "sprites/crystal_blue_mushroom.png",
+  "role": "crystal",
+  "source": "REGEN image-gen raw/fix1 sheet, script cleanup only (key/despill/mute/resize); pre-fix kept sprites/variant-pre-fix/",
+  "size": [
+   27,
+   45
+  ],
+  "anchor": [
+   13,
+   43
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    17,
+    -9
+   ],
+   [
+    0,
+    -17
+   ],
+   [
+    -17,
+    -9
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "light_anchor": [
+   23,
+   18
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=17 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "fence_corner": {
+  "file": "sprites/fence_corner.png",
+  "role": "fences",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   48,
+   34
+  ],
+  "anchor": [
+   24,
+   32
+  ],
+  "footprint_tiles": [
+   2,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   96,
+   48
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "fence_corner_strips",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    [
+     -25,
+     -9
+    ],
+    [
+     -1,
+     3
+    ],
+    [
+     1,
+     -3
+    ],
+    [
+     -23,
+     -15
+    ]
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    [
+     25,
+     -9
+    ],
+    [
+     23,
+     -15
+    ],
+    [
+     -1,
+     -3
+    ]
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "two strips along both picket runs meeting at south corner post (anchor)"
+ },
+ "fence_ne": {
+  "file": "sprites/fence_ne.png",
+  "role": "fences",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   34,
+   34
+  ],
+  "anchor": [
+   17,
+   32
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "fence_edge_strip",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    -15,
+    2
+   ],
+   [
+    17,
+    -14
+   ],
+   [
+    15,
+    -20
+   ],
+   [
+    -17,
+    -4
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "strip lies ON picket feet line; place anchor at tile_south+(16,-15) to sit on NE tile edge; gate = omit segment"
+ },
+ "fence_nw": {
+  "file": "sprites/fence_nw.png",
+  "role": "fences",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   34,
+   34
+  ],
+  "anchor": [
+   17,
+   32
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "fence_edge_strip",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    -17,
+    -14
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    17,
+    -4
+   ],
+   [
+    -15,
+    -20
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "strip lies ON picket feet line; place anchor at tile_south+(-16,-15) to sit on NW tile edge; gate = omit segment"
+ },
+ "grave_broken": {
+  "file": "sprites/grave_broken.png",
+  "role": "graves",
+  "source": "REGEN image-gen raw/fix1 sheet, script cleanup only (key/despill/mute/resize); pre-fix kept sprites/variant-pre-fix/",
+  "size": [
+   45,
+   41
+  ],
+  "anchor": [
+   22,
+   39
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    16,
+    -8
+   ],
+   [
+    0,
+    -16
+   ],
+   [
+    -16,
+    -8
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=16 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "grave_noslab": {
+  "file": "sprites/grave_noslab.png",
+  "role": "graves",
+  "source": "REGEN image-gen raw/fix1 sheet, script cleanup only (key/despill/mute/resize); pre-fix kept sprites/variant-pre-fix/",
+  "size": [
+   28,
+   46
+  ],
+  "anchor": [
+   14,
+   44
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    15,
+    -8
+   ],
+   [
+    0,
+    -15
+   ],
+   [
+    -15,
+    -8
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=15 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "grave_round": {
+  "file": "sprites/grave_round.png",
+  "role": "graves",
+  "source": "REGEN image-gen raw/fix1 sheet, script cleanup only (key/despill/mute/resize); pre-fix kept sprites/variant-pre-fix/",
+  "size": [
+   34,
+   46
+  ],
+  "anchor": [
+   17,
+   44
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    15,
+    -8
+   ],
+   [
+    0,
+    -15
+   ],
+   [
+    -15,
+    -8
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=15 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "lantern": {
+  "file": "sprites/lantern.png",
+  "role": "lantern-posts",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   46,
+   60
+  ],
+  "anchor": [
+   23,
+   58
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "post_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    7,
+    -4
+   ],
+   [
+    0,
+    -7
+   ],
+   [
+    -7,
+    -4
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "light_anchor": [
+   23,
+   16
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=7 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "market_hay_cart": {
+  "file": "sprites/market_hay_cart.png",
+  "role": "market-clutter",
+  "source": "new image-gen 2026-12-30 sheet1",
+  "size": [
+   66,
+   53
+  ],
+  "anchor": [
+   33,
+   51
+  ],
+  "footprint_tiles": [
+   2,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   96,
+   48
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    30,
+    -15
+   ],
+   [
+    0,
+    -30
+   ],
+   [
+    -30,
+    -15
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=30 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "market_pots": {
+  "file": "sprites/market_pots.png",
+  "role": "market-clutter",
+  "source": "new image-gen 2026-12-30 sheet1",
+  "size": [
+   46,
+   43
+  ],
+  "anchor": [
+   23,
+   41
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    17,
+    -9
+   ],
+   [
+    0,
+    -17
+   ],
+   [
+    -17,
+    -9
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=17 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "market_rug_produce": {
+  "file": "sprites/market_rug_produce.png",
+  "role": "market-clutter",
+  "source": "new image-gen 2026-12-30 sheet1",
+  "size": [
+   72,
+   44
+  ],
+  "anchor": [
+   36,
+   42
+  ],
+  "footprint_tiles": [
+   2,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   96,
+   48
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "flat_decal_walkable",
+  "collision_polygon_rel_anchor_native_px": [],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "rug walkable; produce baskets block: two small diamonds rel anchor [[-18,0],[-8,-5],[-18,-10],[-28,-5]] and [[16,-2],[26,-7],[16,-12],[6,-7]]"
+ },
+ "market_stall_small": {
+  "file": "sprites/market_stall_small.png",
+  "role": "stall",
+  "source": "new image-gen 2026-12-30 sheet1",
+  "size": [
+   62,
+   75
+  ],
+  "anchor": [
+   31,
+   73
+  ],
+  "footprint_tiles": [
+   2,
+   2
+  ],
+  "footprint_diamond_native_px": [
+   128,
+   64
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    27,
+    -14
+   ],
+   [
+    0,
+    -27
+   ],
+   [
+    -27,
+    -14
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=27 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "rocks_mossy": {
+  "file": "sprites/rocks_mossy.png",
+  "role": "rocks",
+  "source": "new image-gen 2026-12-30 sheet1",
+  "size": [
+   56,
+   47
+  ],
+  "anchor": [
+   28,
+   45
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    22,
+    -11
+   ],
+   [
+    0,
+    -22
+   ],
+   [
+    -22,
+    -11
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=22 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "sacks_basket": {
+  "file": "sprites/sacks_basket.png",
+  "role": "market-clutter",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   54,
+   40
+  ],
+  "anchor": [
+   27,
+   38
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    20,
+    -10
+   ],
+   [
+    0,
+    -20
+   ],
+   [
+    -20,
+    -10
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=20 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "sacks_basket_noslab": {
+  "file": "sprites/sacks_basket_noslab.png",
+  "role": "market-clutter",
+  "source": "new image-gen noslab sheet2; replaces baked-slab v4 in-situ",
+  "size": [
+   52,
+   40
+  ],
+  "anchor": [
+   26,
+   38
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    19,
+    -10
+   ],
+   [
+    0,
+    -19
+   ],
+   [
+    -19,
+    -10
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=19 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "sanctuary_altar": {
+  "file": "sprites/sanctuary_altar.png",
+  "role": "sanctuary",
+  "source": "new image-gen 2026-12-30 sheet1",
+  "size": [
+   60,
+   68
+  ],
+  "anchor": [
+   30,
+   66
+  ],
+  "footprint_tiles": [
+   2,
+   2
+  ],
+  "footprint_diamond_native_px": [
+   128,
+   64
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    24,
+    -12
+   ],
+   [
+    0,
+    -24
+   ],
+   [
+    -24,
+    -12
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "light_anchor": [
+   30,
+   29
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=24 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "sanctuary_broken_pillar": {
+  "file": "sprites/sanctuary_broken_pillar.png",
+  "role": "sanctuary",
+  "source": "new image-gen 2026-12-30 sheet1",
+  "size": [
+   60,
+   62
+  ],
+  "anchor": [
+   30,
+   60
+  ],
+  "footprint_tiles": [
+   2,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   96,
+   48
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    20,
+    -10
+   ],
+   [
+    0,
+    -20
+   ],
+   [
+    -20,
+    -10
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=20 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "signpost": {
+  "file": "sprites/signpost.png",
+  "role": "signposts",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   35,
+   50
+  ],
+  "anchor": [
+   17,
+   48
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "post_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    7,
+    -4
+   ],
+   [
+    0,
+    -7
+   ],
+   [
+    -7,
+    -4
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=7 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "stall": {
+  "file": "sprites/stall.png",
+  "role": "stall",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   70,
+   80
+  ],
+  "anchor": [
+   35,
+   78
+  ],
+  "footprint_tiles": [
+   2,
+   2
+  ],
+  "footprint_diamond_native_px": [
+   128,
+   64
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    30,
+    -15
+   ],
+   [
+    0,
+    -30
+   ],
+   [
+    -30,
+    -15
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=30 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "stall_noslab": {
+  "file": "sprites/stall_noslab.png",
+  "role": "stall",
+  "source": "new image-gen noslab sheet2; replaces baked-slab v4 in-situ",
+  "size": [
+   66,
+   80
+  ],
+  "anchor": [
+   33,
+   78
+  ],
+  "footprint_tiles": [
+   2,
+   2
+  ],
+  "footprint_diamond_native_px": [
+   128,
+   64
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    29,
+    -15
+   ],
+   [
+    0,
+    -29
+   ],
+   [
+    -29,
+    -15
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=29 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "tree_large": {
+  "file": "sprites/tree_large.png",
+  "role": "trees",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   82,
+   110
+  ],
+  "anchor": [
+   41,
+   108
+  ],
+  "footprint_tiles": [
+   2,
+   2
+  ],
+  "footprint_diamond_native_px": [
+   128,
+   64
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "trunk_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    9,
+    -5
+   ],
+   [
+    0,
+    -9
+   ],
+   [
+    -9,
+    -5
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=9 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "tree_large_noslab": {
+  "file": "sprites/tree_large_noslab.png",
+  "role": "trees",
+  "source": "new image-gen single-tree noslab redo",
+  "size": [
+   86,
+   86
+  ],
+  "anchor": [
+   43,
+   84
+  ],
+  "footprint_tiles": [
+   2,
+   2
+  ],
+  "footprint_diamond_native_px": [
+   128,
+   64
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "trunk_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    9,
+    -5
+   ],
+   [
+    0,
+    -9
+   ],
+   [
+    -9,
+    -5
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=9 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "tree_orchard": {
+  "file": "sprites/tree_orchard.png",
+  "role": "trees",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   71,
+   92
+  ],
+  "anchor": [
+   35,
+   90
+  ],
+  "footprint_tiles": [
+   2,
+   2
+  ],
+  "footprint_diamond_native_px": [
+   128,
+   64
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "trunk_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    9,
+    -5
+   ],
+   [
+    0,
+    -9
+   ],
+   [
+    -9,
+    -5
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=9 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "tree_orchard_noslab": {
+  "file": "sprites/tree_orchard_noslab.png",
+  "role": "trees",
+  "source": "new image-gen noslab sheet2; replaces baked-slab v4 in-situ",
+  "size": [
+   79,
+   92
+  ],
+  "anchor": [
+   39,
+   90
+  ],
+  "footprint_tiles": [
+   2,
+   2
+  ],
+  "footprint_diamond_native_px": [
+   128,
+   64
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "trunk_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    9,
+    -5
+   ],
+   [
+    0,
+    -9
+   ],
+   [
+    -9,
+    -5
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=9 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "well": {
+  "file": "sprites/well.png",
+  "role": "well",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   63,
+   76
+  ],
+  "anchor": [
+   31,
+   74
+  ],
+  "footprint_tiles": [
+   2,
+   2
+  ],
+  "footprint_diamond_native_px": [
+   128,
+   64
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    26,
+    -13
+   ],
+   [
+    0,
+    -26
+   ],
+   [
+    -26,
+    -13
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=26 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "well_noslab": {
+  "file": "sprites/well_noslab.png",
+  "role": "well",
+  "source": "new image-gen noslab sheet2; replaces baked-slab v4 in-situ",
+  "size": [
+   50,
+   76
+  ],
+  "anchor": [
+   25,
+   74
+  ],
+  "footprint_tiles": [
+   2,
+   2
+  ],
+  "footprint_diamond_native_px": [
+   128,
+   64
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    23,
+    -12
+   ],
+   [
+    0,
+    -23
+   ],
+   [
+    -23,
+    -12
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "fade to alpha 0.55 when Elyra anchor NW/behind and overlapping (proof_occlusion.png); collision unchanged",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=23 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "woodpile": {
+  "file": "sprites/woodpile.png",
+  "role": "market-clutter",
+  "source": "kept iso-props-v4-iso-audit (QC78 per lane brief)",
+  "size": [
+   52,
+   40
+  ],
+  "anchor": [
+   26,
+   38
+  ],
+  "footprint_tiles": [
+   1,
+   1
+  ],
+  "footprint_diamond_native_px": [
+   64,
+   32
+  ],
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    20,
+    -10
+   ],
+   [
+    0,
+    -20
+   ],
+   [
+    -20,
+    -10
+   ]
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)",
+  "day_night": "day as-is; night grade + warm pool only at light_anchor if present",
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "collision_note": "visual-base diamond rx=20 (old whole-tile/2x2 collision shrunk to seen base)"
+ },
+ "bench": {
+  "file": "sprites/bench.png",
+  "role": "market-clutter",
+  "source": "REGEN image-gen raw/fix1 sheet, script cleanup only (key/despill/mute/resize); pre-fix kept sprites/variant-pre-fix/",
+  "footprint_tiles": [
+   2,
+   1
+  ],
+  "faces": "SE lit / SW darker, outline #4F2913 target, Cainos muted",
+  "size": [
+   64,
+   51
+  ],
+  "anchor": [
+   32,
+   49
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom-centre of visual base); collision rel anchor, south vertex at (0,0), nothing south of anchor",
+  "ysort": "anchor_y+elev*32 (footprint south corner)",
+  "collision_kind": "base_diamond",
+  "collision_polygon_rel_anchor_native_px": [
+   [
+    0,
+    0
+   ],
+   [
+    26,
+    -13
+   ],
+   [
+    0,
+    -26
+   ],
+   [
+    -26,
+    -13
+   ]
+  ],
+  "collision_note": "visual-base diamond rx=26 (old whole-tile/2x2 collision shrunk to seen base)",
+  "occlusion": "none (low/flat prop, Elyra stays visible over it)"
+ }
+}

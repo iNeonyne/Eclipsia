@@ -1,0 +1,1518 @@
+{
+  "meta": {
+    "tile_px": [
+      64,
+      32
+    ],
+    "iso": "2:1",
+    "elyra_native_px": 48,
+    "proof_scale": 2.6,
+    "outline": "#4F2913",
+    "status": "candidate only, final 0, Gate 1A 0/18, no self-QC, user verdict owed",
+    "native": "sprites_native/ rescaled to 48px-Elyra footprints, binary alpha, pink shadows removed, palette locked",
+    "layers": "shell / features / furniture / floor-wall separate; NPCs NOT baked; forge bakes anvil (no duplicate placed); counter bakes stools"
+  },
+  "sprite_anchors_native": {
+    "anvil": {
+      "file": "sprites_native/sprites_furniture/anvil.png",
+      "canvas": [
+        36,
+        37
+      ],
+      "anchor": [
+        18,
+        35
+      ],
+      "content_bbox": [
+        1,
+        0,
+        34,
+        36
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "barrel": {
+      "file": "sprites_native/sprites_furniture/barrel.png",
+      "canvas": [
+        28,
+        35
+      ],
+      "anchor": [
+        14,
+        33
+      ],
+      "content_bbox": [
+        2,
+        1,
+        26,
+        33
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "bed": {
+      "file": "sprites_native/sprites_furniture/bed.png",
+      "canvas": [
+        80,
+        68
+      ],
+      "anchor": [
+        40,
+        66
+      ],
+      "content_bbox": [
+        2,
+        2,
+        77,
+        66
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "bench": {
+      "file": "sprites_native/sprites_furniture/bench.png",
+      "canvas": [
+        64,
+        49
+      ],
+      "anchor": [
+        32,
+        47
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        47
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "chair": {
+      "file": "sprites_native/sprites_furniture/chair.png",
+      "canvas": [
+        28,
+        41
+      ],
+      "anchor": [
+        14,
+        39
+      ],
+      "content_bbox": [
+        1,
+        1,
+        26,
+        40
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "chest": {
+      "file": "sprites_native/sprites_furniture/chest.png",
+      "canvas": [
+        40,
+        39
+      ],
+      "anchor": [
+        20,
+        37
+      ],
+      "content_bbox": [
+        2,
+        1,
+        37,
+        38
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "crate": {
+      "file": "sprites_native/sprites_furniture/crate.png",
+      "canvas": [
+        36,
+        35
+      ],
+      "anchor": [
+        18,
+        33
+      ],
+      "content_bbox": [
+        2,
+        1,
+        33,
+        34
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "grindstone": {
+      "file": "sprites_native/sprites_furniture/grindstone.png",
+      "canvas": [
+        44,
+        42
+      ],
+      "anchor": [
+        22,
+        40
+      ],
+      "content_bbox": [
+        1,
+        1,
+        43,
+        40
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "long_table": {
+      "file": "sprites_native/sprites_furniture/long_table.png",
+      "canvas": [
+        96,
+        78
+      ],
+      "anchor": [
+        48,
+        76
+      ],
+      "content_bbox": [
+        2,
+        2,
+        94,
+        76
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "offering_table": {
+      "file": "sprites_native/sprites_furniture/offering_table.png",
+      "canvas": [
+        56,
+        50
+      ],
+      "anchor": [
+        28,
+        48
+      ],
+      "content_bbox": [
+        2,
+        2,
+        54,
+        48
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "pew": {
+      "file": "sprites_native/sprites_furniture/pew.png",
+      "canvas": [
+        80,
+        72
+      ],
+      "anchor": [
+        40,
+        70
+      ],
+      "content_bbox": [
+        3,
+        0,
+        77,
+        70
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "plant_pot": {
+      "file": "sprites_native/sprites_furniture/plant_pot.png",
+      "canvas": [
+        24,
+        34
+      ],
+      "anchor": [
+        12,
+        32
+      ],
+      "content_bbox": [
+        1,
+        1,
+        23,
+        33
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "quench_barrel": {
+      "file": "sprites_native/sprites_furniture/quench_barrel.png",
+      "canvas": [
+        32,
+        37
+      ],
+      "anchor": [
+        16,
+        35
+      ],
+      "content_bbox": [
+        1,
+        1,
+        29,
+        35
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "round_table": {
+      "file": "sprites_native/sprites_furniture/round_table.png",
+      "canvas": [
+        48,
+        53
+      ],
+      "anchor": [
+        24,
+        51
+      ],
+      "content_bbox": [
+        2,
+        2,
+        46,
+        50
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "rug_diamond": {
+      "file": "sprites_native/sprites_furniture/rug_diamond.png",
+      "canvas": [
+        128,
+        69
+      ],
+      "anchor": [
+        64,
+        67
+      ],
+      "content_bbox": [
+        2,
+        2,
+        125,
+        66
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "spinning_wheel": {
+      "file": "sprites_native/sprites_furniture/spinning_wheel.png",
+      "canvas": [
+        40,
+        48
+      ],
+      "anchor": [
+        20,
+        46
+      ],
+      "content_bbox": [
+        2,
+        2,
+        40,
+        48
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "stool": {
+      "file": "sprites_native/sprites_furniture/stool.png",
+      "canvas": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        22
+      ],
+      "content_bbox": [
+        2,
+        1,
+        22,
+        23
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "wardrobe": {
+      "file": "sprites_native/sprites_furniture/wardrobe.png",
+      "canvas": [
+        48,
+        66
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "content_bbox": [
+        2,
+        2,
+        46,
+        66
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "workbench": {
+      "file": "sprites_native/sprites_furniture/workbench.png",
+      "canvas": [
+        72,
+        67
+      ],
+      "anchor": [
+        36,
+        65
+      ],
+      "content_bbox": [
+        2,
+        2,
+        69,
+        65
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "altar": {
+      "file": "sprites_native/sprites_features/altar.png",
+      "canvas": [
+        72,
+        66
+      ],
+      "anchor": [
+        36,
+        64
+      ],
+      "content_bbox": [
+        2,
+        2,
+        68,
+        64
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "counter_inn": {
+      "file": "sprites_native/sprites_features/counter_inn.png",
+      "canvas": [
+        112,
+        82
+      ],
+      "anchor": [
+        56,
+        80
+      ],
+      "content_bbox": [
+        3,
+        2,
+        107,
+        82
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "counter_shop": {
+      "file": "sprites_native/sprites_features/counter_shop.png",
+      "canvas": [
+        96,
+        76
+      ],
+      "anchor": [
+        48,
+        74
+      ],
+      "content_bbox": [
+        2,
+        0,
+        91,
+        74
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "fireplace_inn": {
+      "file": "sprites_native/sprites_features/fireplace_inn.png",
+      "canvas": [
+        80,
+        84
+      ],
+      "anchor": [
+        40,
+        82
+      ],
+      "content_bbox": [
+        3,
+        0,
+        80,
+        84
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "forge": {
+      "file": "sprites_native/sprites_features/forge.png",
+      "canvas": [
+        88,
+        91
+      ],
+      "anchor": [
+        44,
+        89
+      ],
+      "content_bbox": [
+        0,
+        1,
+        86,
+        91
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "hearth_cottage": {
+      "file": "sprites_native/sprites_features/hearth_cottage.png",
+      "canvas": [
+        72,
+        76
+      ],
+      "anchor": [
+        36,
+        74
+      ],
+      "content_bbox": [
+        3,
+        2,
+        68,
+        76
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "kitchen_shelf": {
+      "file": "sprites_native/sprites_features/kitchen_shelf.png",
+      "canvas": [
+        72,
+        75
+      ],
+      "anchor": [
+        36,
+        73
+      ],
+      "content_bbox": [
+        2,
+        0,
+        70,
+        73
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "notice_board": {
+      "file": "sprites_native/sprites_features/notice_board.png",
+      "canvas": [
+        64,
+        46
+      ],
+      "anchor": [
+        32,
+        44
+      ],
+      "content_bbox": [
+        0,
+        0,
+        62,
+        45
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "shelves_jars": {
+      "file": "sprites_native/sprites_features/shelves_jars.png",
+      "canvas": [
+        80,
+        55
+      ],
+      "anchor": [
+        40,
+        53
+      ],
+      "content_bbox": [
+        1,
+        0,
+        80,
+        55
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "weapon_rack": {
+      "file": "sprites_native/sprites_features/weapon_rack.png",
+      "canvas": [
+        64,
+        59
+      ],
+      "anchor": [
+        32,
+        57
+      ],
+      "content_bbox": [
+        3,
+        2,
+        60,
+        57
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "floor_earth": {
+      "file": "sprites_native/sprites_floor_wall/floor_earth.png",
+      "canvas": [
+        64,
+        44
+      ],
+      "anchor": [
+        32,
+        42
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        42
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "floor_stone": {
+      "file": "sprites_native/sprites_floor_wall/floor_stone.png",
+      "canvas": [
+        64,
+        44
+      ],
+      "anchor": [
+        32,
+        42
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        42
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "floor_wood": {
+      "file": "sprites_native/sprites_floor_wall/floor_wood.png",
+      "canvas": [
+        64,
+        43
+      ],
+      "anchor": [
+        32,
+        41
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        41
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "platform_earth_a": {
+      "file": "sprites_native/sprites_floor_wall/platform_earth_a.png",
+      "canvas": [
+        64,
+        54
+      ],
+      "anchor": [
+        32,
+        52
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        52
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "platform_earth_b": {
+      "file": "sprites_native/sprites_floor_wall/platform_earth_b.png",
+      "canvas": [
+        64,
+        54
+      ],
+      "anchor": [
+        32,
+        52
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        52
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "platform_earth_c": {
+      "file": "sprites_native/sprites_floor_wall/platform_earth_c.png",
+      "canvas": [
+        64,
+        55
+      ],
+      "anchor": [
+        32,
+        53
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        53
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "platform_wood_a": {
+      "file": "sprites_native/sprites_floor_wall/platform_wood_a.png",
+      "canvas": [
+        64,
+        58
+      ],
+      "anchor": [
+        32,
+        56
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        56
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "platform_wood_b": {
+      "file": "sprites_native/sprites_floor_wall/platform_wood_b.png",
+      "canvas": [
+        64,
+        59
+      ],
+      "anchor": [
+        32,
+        57
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        57
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "platform_wood_c": {
+      "file": "sprites_native/sprites_floor_wall/platform_wood_c.png",
+      "canvas": [
+        64,
+        59
+      ],
+      "anchor": [
+        32,
+        57
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        57
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "platform_wood_d": {
+      "file": "sprites_native/sprites_floor_wall/platform_wood_d.png",
+      "canvas": [
+        64,
+        57
+      ],
+      "anchor": [
+        32,
+        55
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        55
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "rug_brown": {
+      "file": "sprites_native/sprites_floor_wall/rug_brown.png",
+      "canvas": [
+        96,
+        64
+      ],
+      "anchor": [
+        48,
+        62
+      ],
+      "content_bbox": [
+        2,
+        2,
+        94,
+        62
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "rug_red": {
+      "file": "sprites_native/sprites_floor_wall/rug_red.png",
+      "canvas": [
+        96,
+        65
+      ],
+      "anchor": [
+        48,
+        63
+      ],
+      "content_bbox": [
+        2,
+        2,
+        94,
+        63
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "skirting_a": {
+      "file": "sprites_native/sprites_floor_wall/skirting_a.png",
+      "canvas": [
+        64,
+        53
+      ],
+      "anchor": [
+        32,
+        51
+      ],
+      "content_bbox": [
+        2,
+        3,
+        64,
+        53
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "skirting_a2": {
+      "file": "sprites_native/sprites_floor_wall/skirting_a2.png",
+      "canvas": [
+        64,
+        53
+      ],
+      "anchor": [
+        32,
+        51
+      ],
+      "content_bbox": [
+        0,
+        0,
+        61,
+        50
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "skirting_b": {
+      "file": "sprites_native/sprites_floor_wall/skirting_b.png",
+      "canvas": [
+        64,
+        53
+      ],
+      "anchor": [
+        32,
+        51
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        51
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "stairs": {
+      "file": "sprites_native/sprites_floor_wall/stairs.png",
+      "canvas": [
+        64,
+        68
+      ],
+      "anchor": [
+        32,
+        66
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        66
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "wall_corner_low": {
+      "file": "sprites_native/sprites_floor_wall/wall_corner_low.png",
+      "canvas": [
+        64,
+        58
+      ],
+      "anchor": [
+        32,
+        56
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        56
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "wall_corner_plain": {
+      "file": "sprites_native/sprites_floor_wall/wall_corner_plain.png",
+      "canvas": [
+        64,
+        81
+      ],
+      "anchor": [
+        32,
+        79
+      ],
+      "content_bbox": [
+        3,
+        3,
+        62,
+        78
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "wall_door_ne": {
+      "file": "sprites_native/sprites_floor_wall/wall_door_ne.png",
+      "canvas": [
+        64,
+        86
+      ],
+      "anchor": [
+        32,
+        84
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        84
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "wall_door_nw": {
+      "file": "sprites_native/sprites_floor_wall/wall_door_nw.png",
+      "canvas": [
+        64,
+        86
+      ],
+      "anchor": [
+        32,
+        84
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        84
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "wall_ne": {
+      "file": "sprites_native/sprites_floor_wall/wall_ne.png",
+      "canvas": [
+        64,
+        88
+      ],
+      "anchor": [
+        32,
+        86
+      ],
+      "content_bbox": [
+        2,
+        2,
+        62,
+        86
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "wall_nw": {
+      "file": "sprites_native/sprites_floor_wall/wall_nw.png",
+      "canvas": [
+        64,
+        86
+      ],
+      "anchor": [
+        32,
+        84
+      ],
+      "content_bbox": [
+        2,
+        3,
+        62,
+        84
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "wall_window_ne": {
+      "file": "sprites_native/sprites_floor_wall/wall_window_ne.png",
+      "canvas": [
+        64,
+        89
+      ],
+      "anchor": [
+        32,
+        87
+      ],
+      "content_bbox": [
+        2,
+        3,
+        62,
+        87
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "wall_window_nw": {
+      "file": "sprites_native/sprites_floor_wall/wall_window_nw.png",
+      "canvas": [
+        64,
+        90
+      ],
+      "anchor": [
+        32,
+        88
+      ],
+      "content_bbox": [
+        2,
+        3,
+        62,
+        88
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "cottage_room_shell": {
+      "file": "sprites_native/sprites_rooms/cottage_room_shell.png",
+      "canvas": [
+        300,
+        255
+      ],
+      "anchor": [
+        150,
+        253
+      ],
+      "content_bbox": [
+        0,
+        0,
+        300,
+        255
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "hearth_room_shell": {
+      "file": "sprites_native/sprites_rooms/hearth_room_shell.png",
+      "canvas": [
+        300,
+        247
+      ],
+      "anchor": [
+        150,
+        245
+      ],
+      "content_bbox": [
+        0,
+        0,
+        300,
+        247
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "sanctuary_room_shell": {
+      "file": "sprites_native/sprites_rooms/sanctuary_room_shell.png",
+      "canvas": [
+        300,
+        245
+      ],
+      "anchor": [
+        150,
+        243
+      ],
+      "content_bbox": [
+        0,
+        0,
+        300,
+        245
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    },
+    "smithy_room_shell": {
+      "file": "sprites_native/sprites_rooms/smithy_room_shell.png",
+      "canvas": [
+        300,
+        240
+      ],
+      "anchor": [
+        150,
+        238
+      ],
+      "content_bbox": [
+        0,
+        0,
+        299,
+        240
+      ],
+      "alpha": "binary",
+      "palette": "locked 48c, near-black->warm brown, pink shadow removed"
+    }
+  },
+  "rooms": {
+    "hearth_room": {
+      "placements": [
+        {
+          "sprite": "counter_inn",
+          "proof_cx_bottom": [
+            866,
+            535
+          ],
+          "native_size": [
+            112,
+            82
+          ],
+          "sort_y": 535
+        },
+        {
+          "sprite": "long_table",
+          "proof_cx_bottom": [
+            492,
+            596
+          ],
+          "native_size": [
+            96,
+            78
+          ],
+          "sort_y": 596
+        },
+        {
+          "sprite": "bench",
+          "proof_cx_bottom": [
+            475,
+            626
+          ],
+          "native_size": [
+            64,
+            49
+          ],
+          "sort_y": 626
+        },
+        {
+          "sprite": "notice_board",
+          "proof_cx_bottom": [
+            738,
+            452
+          ],
+          "native_size": [
+            64,
+            46
+          ],
+          "sort_y": 452
+        },
+        {
+          "sprite": "barrel",
+          "proof_cx_bottom": [
+            918,
+            565
+          ],
+          "native_size": [
+            28,
+            35
+          ],
+          "sort_y": 565
+        },
+        {
+          "sprite": "plant_pot",
+          "proof_cx_bottom": [
+            362,
+            578
+          ],
+          "native_size": [
+            24,
+            34
+          ],
+          "sort_y": 578
+        }
+      ],
+      "elyra_proof": {
+        "cx_bottom": [
+          640,
+          635
+        ],
+        "height_px": 125,
+        "native_px": 48,
+        "proof_scale": 2.6
+      },
+      "entrance_proof": [
+        640,
+        675
+      ],
+      "aisle": "centre column x~600-680 clear of furniture E->P",
+      "collision_grid_8x6": [
+        "########",
+        "#XX..XX#",
+        "#XX.AAN#",
+        "#XXXAA.#",
+        "#..AAP.#",
+        "###EE###"
+      ],
+      "collision_legend": "# wall/fixed X furniture . free E entrance A aisle N npc P player talk",
+      "night_sources_proof": [
+        [
+          445,
+          405
+        ],
+        [
+          866,
+          495
+        ]
+      ],
+      "hearth_lit_overlay": "firebox crop from fireplace_inn aligned to shell fireplace"
+    },
+    "cottage_room": {
+      "placements": [
+        {
+          "sprite": "hearth_cottage",
+          "proof_cx_bottom": [
+            814,
+            509
+          ],
+          "native_size": [
+            72,
+            76
+          ],
+          "sort_y": 509
+        },
+        {
+          "sprite": "bed",
+          "proof_cx_bottom": [
+            449,
+            535
+          ],
+          "native_size": [
+            80,
+            68
+          ],
+          "sort_y": 535
+        },
+        {
+          "sprite": "round_table",
+          "proof_cx_bottom": [
+            570,
+            596
+          ],
+          "native_size": [
+            48,
+            53
+          ],
+          "sort_y": 596
+        },
+        {
+          "sprite": "chair",
+          "proof_cx_bottom": [
+            692,
+            609
+          ],
+          "native_size": [
+            28,
+            41
+          ],
+          "sort_y": 609
+        },
+        {
+          "sprite": "kitchen_shelf",
+          "proof_cx_bottom": [
+            635,
+            478
+          ],
+          "native_size": [
+            72,
+            75
+          ],
+          "sort_y": 478
+        },
+        {
+          "sprite": "spinning_wheel",
+          "proof_cx_bottom": [
+            858,
+            618
+          ],
+          "native_size": [
+            40,
+            48
+          ],
+          "sort_y": 618
+        }
+      ],
+      "elyra_proof": {
+        "cx_bottom": [
+          640,
+          635
+        ],
+        "height_px": 125,
+        "native_px": 48,
+        "proof_scale": 2.6
+      },
+      "entrance_proof": [
+        640,
+        675
+      ],
+      "aisle": "centre column x~600-680 clear of furniture E->P",
+      "collision_grid_8x6": [
+        "########",
+        "#XX..XX#",
+        "#XX.AAN#",
+        "#..AAX.#",
+        "#.XAAPX#",
+        "###EE###"
+      ],
+      "collision_legend": "# wall/fixed X furniture . free E entrance A aisle N npc P player talk",
+      "night_sources_proof": [
+        [
+          814,
+          470
+        ]
+      ],
+      "hearth_lit_overlay": "n/a"
+    },
+    "smithy_room": {
+      "placements": [
+        {
+          "sprite": "forge",
+          "proof_cx_bottom": [
+            475,
+            518
+          ],
+          "native_size": [
+            88,
+            91
+          ],
+          "sort_y": 518
+        },
+        {
+          "sprite": "quench_barrel",
+          "proof_cx_bottom": [
+            736,
+            592
+          ],
+          "native_size": [
+            32,
+            37
+          ],
+          "sort_y": 592
+        },
+        {
+          "sprite": "weapon_rack",
+          "proof_cx_bottom": [
+            884,
+            526
+          ],
+          "native_size": [
+            64,
+            59
+          ],
+          "sort_y": 526
+        },
+        {
+          "sprite": "grindstone",
+          "proof_cx_bottom": [
+            814,
+            613
+          ],
+          "native_size": [
+            44,
+            42
+          ],
+          "sort_y": 613
+        },
+        {
+          "sprite": "crate",
+          "proof_cx_bottom": [
+            431,
+            596
+          ],
+          "native_size": [
+            36,
+            35
+          ],
+          "sort_y": 596
+        }
+      ],
+      "elyra_proof": {
+        "cx_bottom": [
+          640,
+          635
+        ],
+        "height_px": 125,
+        "native_px": 48,
+        "proof_scale": 2.6
+      },
+      "entrance_proof": [
+        640,
+        675
+      ],
+      "aisle": "centre column x~600-680 clear of furniture E->P",
+      "collision_grid_8x6": [
+        "########",
+        "#XX..XX#",
+        "#XX.AAX#",
+        "#..AAXX#",
+        "#X.AAP.#",
+        "###EE###"
+      ],
+      "collision_legend": "# wall/fixed X furniture . free E entrance A aisle N npc P player talk",
+      "night_sources_proof": [
+        [
+          475,
+          480
+        ]
+      ],
+      "hearth_lit_overlay": "n/a"
+    },
+    "sanctuary_room": {
+      "placements": [
+        {
+          "sprite": "altar",
+          "proof_cx_bottom": [
+            640,
+            505
+          ],
+          "native_size": [
+            72,
+            66
+          ],
+          "sort_y": 505
+        },
+        {
+          "sprite": "pew",
+          "proof_cx_bottom": [
+            483,
+            605
+          ],
+          "native_size": [
+            80,
+            72
+          ],
+          "sort_y": 605
+        },
+        {
+          "sprite": "pew",
+          "proof_cx_bottom": [
+            797,
+            605
+          ],
+          "native_size": [
+            80,
+            72
+          ],
+          "sort_y": 605
+        },
+        {
+          "sprite": "offering_table",
+          "proof_cx_bottom": [
+            640,
+            548
+          ],
+          "native_size": [
+            56,
+            50
+          ],
+          "sort_y": 548
+        },
+        {
+          "sprite": "plant_pot",
+          "proof_cx_bottom": [
+            432,
+            622
+          ],
+          "native_size": [
+            24,
+            34
+          ],
+          "sort_y": 622
+        },
+        {
+          "sprite": "plant_pot",
+          "proof_cx_bottom": [
+            848,
+            622
+          ],
+          "native_size": [
+            24,
+            34
+          ],
+          "sort_y": 622
+        }
+      ],
+      "elyra_proof": {
+        "cx_bottom": [
+          640,
+          635
+        ],
+        "height_px": 125,
+        "native_px": 48,
+        "proof_scale": 2.6
+      },
+      "entrance_proof": [
+        640,
+        675
+      ],
+      "aisle": "centre column x~600-680 clear of furniture E->P",
+      "collision_grid_8x6": [
+        "########",
+        "#..XX..#",
+        "#.XAAX.#",
+        "#XXAAXX#",
+        "#XXAAPX#",
+        "###EE###"
+      ],
+      "collision_legend": "# wall/fixed X furniture . free E entrance A aisle N npc P player talk",
+      "night_sources_proof": [
+        [
+          640,
+          470
+        ]
+      ],
+      "hearth_lit_overlay": "n/a"
+    }
+  }
+}

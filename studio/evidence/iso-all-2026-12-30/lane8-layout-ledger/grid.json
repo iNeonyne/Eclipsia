@@ -1,0 +1,3645 @@
+{
+ "seed": 7,
+ "layout": "Watabou seed7 natural roll adapted to Briarford canon",
+ "width": 24,
+ "height": 18,
+ "tile_native": [
+  64,
+  32
+ ],
+ "elevation_step_px": 32,
+ "entry": [
+  0,
+  8
+ ],
+ "stairs": [
+  [
+   15,
+   6
+  ],
+  [
+   16,
+   6
+  ]
+ ],
+ "bridge": [
+  [
+   0,
+   8
+  ],
+  [
+   1,
+   8
+  ],
+  [
+   2,
+   8
+  ]
+ ],
+ "ford": [
+  [
+   0,
+   14
+  ],
+  [
+   1,
+   14
+  ],
+  [
+   2,
+   14
+  ]
+ ],
+ "doors": {
+  "smithy_a": [
+   6,
+   6
+  ],
+  "cottage_a": [
+   9,
+   6
+  ],
+  "two_storey_b": [
+   13,
+   5
+  ],
+  "inn_a": [
+   19,
+   4
+  ],
+  "cottage_b": [
+   8,
+   10
+  ],
+  "two_storey_a": [
+   14,
+   11
+  ],
+  "banner_shrine": [
+   20,
+   10
+  ]
+ },
+ "houses": [
+  {
+   "name": "smithy_a",
+   "x": 4,
+   "y": 3,
+   "w": 3,
+   "h": 3,
+   "door": [
+    6,
+    6
+   ],
+   "elevation": 0
+  },
+  {
+   "name": "cottage_a",
+   "x": 8,
+   "y": 3,
+   "w": 3,
+   "h": 3,
+   "door": [
+    9,
+    6
+   ],
+   "elevation": 0
+  },
+  {
+   "name": "two_storey_b",
+   "x": 12,
+   "y": 2,
+   "w": 3,
+   "h": 3,
+   "door": [
+    13,
+    5
+   ],
+   "elevation": 0
+  },
+  {
+   "name": "inn_a",
+   "x": 18,
+   "y": 1,
+   "w": 4,
+   "h": 3,
+   "door": [
+    19,
+    4
+   ],
+   "elevation": 1
+  },
+  {
+   "name": "cottage_b",
+   "x": 6,
+   "y": 11,
+   "w": 3,
+   "h": 3,
+   "door": [
+    8,
+    10
+   ],
+   "elevation": 0
+  },
+  {
+   "name": "two_storey_a",
+   "x": 13,
+   "y": 12,
+   "w": 3,
+   "h": 3,
+   "door": [
+    14,
+    11
+   ],
+   "elevation": 0
+  },
+  {
+   "name": "banner_shrine",
+   "x": 20,
+   "y": 8,
+   "w": 2,
+   "h": 2,
+   "door": [
+    20,
+    10
+   ],
+   "elevation": 0
+  }
+ ],
+ "anchors": {
+  "market_green": [
+   11,
+   7
+  ],
+  "alba_door": [
+   19,
+   4
+  ],
+  "east_exit": [
+   23,
+   10
+  ],
+  "bridge_entry": [
+   0,
+   8
+  ]
+ },
+ "cells": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 7,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 9,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 15,
+   "y": 0,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 0,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 0,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 0,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 0,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 1,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 1,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 14,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 1,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 1,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": true,
+   "house": "inn_a"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": true,
+   "house": "inn_a"
+  },
+  {
+   "x": 20,
+   "y": 1,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": true,
+   "house": "inn_a"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": true,
+   "house": "inn_a"
+  },
+  {
+   "x": 22,
+   "y": 1,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 2,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 7,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 9,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_b"
+  },
+  {
+   "x": 13,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_b"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_b"
+  },
+  {
+   "x": 15,
+   "y": 2,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 2,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": true,
+   "house": "inn_a"
+  },
+  {
+   "x": 19,
+   "y": 2,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": true,
+   "house": "inn_a"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": true,
+   "house": "inn_a"
+  },
+  {
+   "x": 21,
+   "y": 2,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": true,
+   "house": "inn_a"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 2,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 3,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 3,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "smithy_a"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "smithy_a"
+  },
+  {
+   "x": 6,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "smithy_a"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_a"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_a"
+  },
+  {
+   "x": 10,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_a"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_b"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_b"
+  },
+  {
+   "x": 14,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_b"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 3,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 3,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": true,
+   "house": "inn_a"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": true,
+   "house": "inn_a"
+  },
+  {
+   "x": 20,
+   "y": 3,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": true,
+   "house": "inn_a"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": true,
+   "house": "inn_a"
+  },
+  {
+   "x": 22,
+   "y": 3,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 4,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "smithy_a"
+  },
+  {
+   "x": 5,
+   "y": 4,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "smithy_a"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "smithy_a"
+  },
+  {
+   "x": 7,
+   "y": 4,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_a"
+  },
+  {
+   "x": 9,
+   "y": 4,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_a"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_a"
+  },
+  {
+   "x": 11,
+   "y": 4,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_b"
+  },
+  {
+   "x": 13,
+   "y": 4,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_b"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_b"
+  },
+  {
+   "x": 15,
+   "y": 4,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 4,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 4,
+   "terrain": "path",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 4,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 4,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 5,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 5,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 5,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "smithy_a"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "smithy_a"
+  },
+  {
+   "x": 6,
+   "y": 5,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "smithy_a"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 5,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_a"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_a"
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_a"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 5,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 14,
+   "y": 5,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 5,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "path",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 5,
+   "terrain": "path",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "path",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 5,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 5,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "terrace_grass",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 6,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 6,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 6,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 7,
+   "y": 6,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 9,
+   "y": 6,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 6,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 6,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 15,
+   "y": 6,
+   "terrain": "stairs",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "stairs",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 6,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 6,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 6,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 6,
+   "terrain": "stone_lane",
+   "elevation": 1,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 7,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 7,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 7,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 7,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 7,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 7,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 7,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 14,
+   "y": 7,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 7,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 7,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 7,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 7,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "bridge_deck",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 8,
+   "terrain": "bridge_deck",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "bridge_deck",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 8,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 9,
+   "y": 8,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 8,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 8,
+   "terrain": "stone_lane",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 15,
+   "y": 8,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 8,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 8,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "banner_shrine"
+  },
+  {
+   "x": 21,
+   "y": 8,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "banner_shrine"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 8,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 9,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 9,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 9,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 9,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 9,
+   "y": 9,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 9,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 9,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 14,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 15,
+   "y": 9,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "banner_shrine"
+  },
+  {
+   "x": 21,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "banner_shrine"
+  },
+  {
+   "x": 22,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 9,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 10,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 10,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 10,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 10,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 10,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 10,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 7,
+   "y": 10,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 9,
+   "y": 10,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 10,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 10,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 14,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 15,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 10,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 11,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 11,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 11,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_b"
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_b"
+  },
+  {
+   "x": 8,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_b"
+  },
+  {
+   "x": 9,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 14,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 15,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 11,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 12,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 12,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_b"
+  },
+  {
+   "x": 7,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_b"
+  },
+  {
+   "x": 8,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_b"
+  },
+  {
+   "x": 9,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_a"
+  },
+  {
+   "x": 14,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_a"
+  },
+  {
+   "x": 15,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_a"
+  },
+  {
+   "x": 16,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 12,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 13,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 13,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 13,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 13,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_b"
+  },
+  {
+   "x": 7,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_b"
+  },
+  {
+   "x": 8,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "cottage_b"
+  },
+  {
+   "x": 9,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_a"
+  },
+  {
+   "x": 14,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_a"
+  },
+  {
+   "x": 15,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_a"
+  },
+  {
+   "x": 16,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 13,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 13,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 13,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 13,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 13,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 13,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 14,
+   "terrain": "ford_stones",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 14,
+   "terrain": "ford_stones",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 14,
+   "terrain": "ford_stones",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 14,
+   "terrain": "path",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 14,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 14,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 14,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 7,
+   "y": 14,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 14,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 9,
+   "y": 14,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 14,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 14,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 14,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 14,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_a"
+  },
+  {
+   "x": 14,
+   "y": 14,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_a"
+  },
+  {
+   "x": 15,
+   "y": 14,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": true,
+   "house": "two_storey_a"
+  },
+  {
+   "x": 16,
+   "y": 14,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 14,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 14,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 14,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 14,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 14,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 14,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 14,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 15,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 15,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 15,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 15,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 15,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 15,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 15,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 7,
+   "y": 15,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 15,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 9,
+   "y": 15,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 15,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 15,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 15,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 15,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 14,
+   "y": 15,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 15,
+   "y": 15,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 15,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 15,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 15,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 15,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 15,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 15,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 15,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 15,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 16,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 16,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 16,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 16,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 16,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 16,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 16,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 7,
+   "y": 16,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 16,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 9,
+   "y": 16,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 16,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 16,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 16,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 16,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 14,
+   "y": 16,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 15,
+   "y": 16,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 16,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 16,
+   "terrain": "farmland",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 16,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 16,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 16,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 16,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 16,
+   "terrain": "orchard",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 16,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 0,
+   "y": 17,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 1,
+   "y": 17,
+   "terrain": "water",
+   "elevation": 0,
+   "blocked": true,
+   "house": null
+  },
+  {
+   "x": 2,
+   "y": 17,
+   "terrain": "shore",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 3,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 4,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 5,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 6,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 7,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 8,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 9,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 10,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 11,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 12,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 13,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 14,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 15,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 16,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 17,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 18,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 19,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 20,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 21,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 22,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  },
+  {
+   "x": 23,
+   "y": 17,
+   "terrain": "grass",
+   "elevation": 0,
+   "blocked": false,
+   "house": null
+  }
+ ]
+}

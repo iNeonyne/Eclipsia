@@ -1,0 +1,60 @@
+{
+  "grid": [
+    24,
+    18
+  ],
+  "entry": [
+    0,
+    8
+  ],
+  "reachable": 332,
+  "doors": {
+    "smithy_a": [
+      6,
+      6
+    ],
+    "cottage_a": [
+      9,
+      6
+    ],
+    "two_storey_b": [
+      13,
+      5
+    ],
+    "inn_a": [
+      19,
+      4
+    ],
+    "cottage_b": [
+      8,
+      10
+    ],
+    "two_storey_a": [
+      14,
+      11
+    ],
+    "banner_shrine": [
+      20,
+      10
+    ]
+  },
+  "doors_reachable": {
+    "smithy_a": true,
+    "cottage_a": true,
+    "two_storey_b": true,
+    "inn_a": true,
+    "cottage_b": true,
+    "two_storey_a": true,
+    "banner_shrine": true
+  },
+  "all_doors_reachable": true,
+  "green_reachable": true,
+  "alba_door_reachable": true,
+  "east_reachable": true,
+  "bridge_reachable": true,
+  "ford_reachable": true,
+  "cliff_leaks_blocked": 9,
+  "river_cells": 32,
+  "water_on_terrace": 0,
+  "note": "BFS proves grid reachability only - not engine collision/touch/FPS/look."
+}

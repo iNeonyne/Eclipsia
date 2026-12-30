@@ -1,0 +1,1068 @@
+{
+ "cottage_a": {
+  "role": "cottage",
+  "ridge": "A door-SE",
+  "src": "keep old QC74 base",
+  "footprint_tiles": [
+   4,
+   3
+  ],
+  "door": [
+   0.7,
+   0.78
+  ],
+  "sign_bracket": [
+   0.84,
+   0.62
+  ],
+  "lantern": [
+   0.6,
+   0.66
+  ],
+  "chimney_smoke": [
+   0.66,
+   0.04
+  ],
+  "windows": [
+   [
+    0.24,
+    0.58
+   ],
+   [
+    0.48,
+    0.7
+   ]
+  ],
+  "elevation": 0,
+  "plot": "Market Green lane plot, door to bent cobble lane SE, garden east",
+  "file": "sprites/cottage_a.png",
+  "night_file": "sprites/cottage_a_night.png",
+  "size": [
+   272,
+   275
+  ],
+  "anchor_bottom_vertex": [
+   0.5,
+   0.985
+  ],
+  "y_sort_origin": "bottom vertex; sort by footprint south corner tile",
+  "collision": "wall footprint diamond (roof overhang excluded); door threshold tile walkable trigger, walls blocked",
+  "occlusion_fade": "fade roof/upper layer alpha 0.55 when Elyra behind footprint (roof-layer split owed at integration)",
+  "static_lights": [
+   "lantern",
+   "lit windows"
+  ],
+  "moving_anchors_reserved": [
+   "chimney smoke",
+   "sign swing",
+   "lantern flame",
+   "laundry"
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom vertex); collision_polygons_rel_anchor_px south vertex first, nothing south of anchor",
+  "collision_polygons_rel_anchor_px": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     103,
+     -51
+    ],
+    [
+     0,
+     -102
+    ],
+    [
+     -103,
+     -51
+    ]
+   ]
+  ]
+ },
+ "cottage_b": {
+  "role": "cottage",
+  "ridge": "B door-SW",
+  "src": "keep QC76 derived",
+  "footprint_tiles": [
+   3,
+   4
+  ],
+  "door": [
+   0.38,
+   0.8
+  ],
+  "sign_bracket": [
+   0.46,
+   0.7
+  ],
+  "lantern": [
+   0.3,
+   0.66
+  ],
+  "chimney_smoke": [
+   0.33,
+   0.05
+  ],
+  "windows": [
+   [
+    0.21,
+    0.63
+   ],
+   [
+    0.72,
+    0.7
+   ]
+  ],
+  "elevation": 0,
+  "plot": "Market Green lane plot mirrored, door to lane SW",
+  "file": "sprites/cottage_b.png",
+  "night_file": "sprites/cottage_b_night.png",
+  "size": [
+   272,
+   275
+  ],
+  "anchor_bottom_vertex": [
+   0.5,
+   0.985
+  ],
+  "y_sort_origin": "bottom vertex; sort by footprint south corner tile",
+  "collision": "wall footprint diamond (roof overhang excluded); door threshold tile walkable trigger, walls blocked",
+  "occlusion_fade": "fade roof/upper layer alpha 0.55 when Elyra behind footprint (roof-layer split owed at integration)",
+  "static_lights": [
+   "lantern",
+   "lit windows"
+  ],
+  "moving_anchors_reserved": [
+   "chimney smoke",
+   "sign swing",
+   "lantern flame",
+   "laundry"
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom vertex); collision_polygons_rel_anchor_px south vertex first, nothing south of anchor",
+  "collision_polygons_rel_anchor_px": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     103,
+     -51
+    ],
+    [
+     0,
+     -102
+    ],
+    [
+     -103,
+     -51
+    ]
+   ]
+  ]
+ },
+ "two_storey_a": {
+  "role": "two-storey house",
+  "ridge": "A gable-SW door-SE",
+  "src": "REGEN image-gen raw/fix1: stone ground floor + plaster upper; pre-fix sprites/variant-pre-fix/",
+  "footprint_tiles": [
+   4,
+   3
+  ],
+  "door": [
+   0.78,
+   0.72
+  ],
+  "sign_bracket": null,
+  "lantern": [
+   0.68,
+   0.64
+  ],
+  "chimney_smoke": [
+   0.66,
+   0.04
+  ],
+  "windows": [
+   [
+    0.26,
+    0.42
+   ],
+   [
+    0.26,
+    0.66
+   ],
+   [
+    0.56,
+    0.68
+   ]
+  ],
+  "elevation": 0,
+  "plot": "Market Green north row, door SE to lane, laundry line SW wall reserved",
+  "file": "sprites/two_storey_a.png",
+  "night_file": "sprites/two_storey_a_night.png",
+  "size": [
+   293,
+   300
+  ],
+  "anchor_bottom_vertex": [
+   0.5,
+   0.985
+  ],
+  "y_sort_origin": "bottom vertex; sort by footprint south corner tile",
+  "collision": "wall footprint diamond (roof overhang excluded); door threshold tile walkable trigger, walls blocked",
+  "occlusion_fade": "fade roof/upper layer alpha 0.55 when Elyra behind footprint (roof-layer split owed at integration)",
+  "static_lights": [
+   "lantern",
+   "lit windows"
+  ],
+  "moving_anchors_reserved": [
+   "chimney smoke",
+   "sign swing",
+   "lantern flame",
+   "laundry"
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom vertex); collision_polygons_rel_anchor_px south vertex first, nothing south of anchor",
+  "collision_polygons_rel_anchor_px": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     111,
+     -55
+    ],
+    [
+     0,
+     -110
+    ],
+    [
+     -111,
+     -55
+    ]
+   ]
+  ],
+  "role_note": "stone ground floor distinct from cottage/inn at a glance"
+ },
+ "two_storey_b": {
+  "role": "two-storey house",
+  "ridge": "B gable-SE door-SW",
+  "src": "REGEN image-gen raw/fix1: stone ground floor + plaster upper; pre-fix sprites/variant-pre-fix/",
+  "footprint_tiles": [
+   3,
+   4
+  ],
+  "door": [
+   0.4,
+   0.74
+  ],
+  "sign_bracket": null,
+  "lantern": [
+   0.3,
+   0.64
+  ],
+  "chimney_smoke": [
+   0.34,
+   0.04
+  ],
+  "windows": [
+   [
+    0.24,
+    0.62
+   ],
+   [
+    0.74,
+    0.46
+   ],
+   [
+    0.74,
+    0.7
+   ]
+  ],
+  "elevation": 0,
+  "plot": "Market Green north row mirrored, door SW to lane",
+  "file": "sprites/two_storey_b.png",
+  "night_file": "sprites/two_storey_b_night.png",
+  "size": [
+   293,
+   300
+  ],
+  "anchor_bottom_vertex": [
+   0.5,
+   0.985
+  ],
+  "y_sort_origin": "bottom vertex; sort by footprint south corner tile",
+  "collision": "wall footprint diamond (roof overhang excluded); door threshold tile walkable trigger, walls blocked",
+  "occlusion_fade": "fade roof/upper layer alpha 0.55 when Elyra behind footprint (roof-layer split owed at integration)",
+  "static_lights": [
+   "lantern",
+   "lit windows"
+  ],
+  "moving_anchors_reserved": [
+   "chimney smoke",
+   "sign swing",
+   "lantern flame",
+   "laundry"
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom vertex); collision_polygons_rel_anchor_px south vertex first, nothing south of anchor",
+  "collision_polygons_rel_anchor_px": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     111,
+     -55
+    ],
+    [
+     0,
+     -110
+    ],
+    [
+     -111,
+     -55
+    ]
+   ]
+  ],
+  "role_note": "stone ground floor distinct from cottage/inn at a glance"
+ },
+ "inn_a": {
+  "role": "inn Alba's Hearth",
+  "ridge": "A door-SE",
+  "src": "keep QC76 derived",
+  "footprint_tiles": [
+   5,
+   4
+  ],
+  "door": [
+   0.76,
+   0.82
+  ],
+  "sign_bracket": [
+   0.88,
+   0.58
+  ],
+  "lantern": [
+   0.68,
+   0.68
+  ],
+  "chimney_smoke": [
+   0.68,
+   0.05
+  ],
+  "windows": [
+   [
+    0.58,
+    0.72
+   ],
+   [
+    0.2,
+    0.45
+   ],
+   [
+    0.34,
+    0.56
+   ],
+   [
+    0.56,
+    0.48
+   ],
+   [
+    0.69,
+    0.44
+   ],
+   [
+    0.83,
+    0.39
+   ]
+  ],
+  "elevation": 1,
+  "plot": "Alba's Hearth, raised E1 terrace NE of Market Green, awning/sign/lantern to square SE, steps at door",
+  "file": "sprites/inn_a.png",
+  "night_file": "sprites/inn_a_night.png",
+  "size": [
+   326,
+   330
+  ],
+  "anchor_bottom_vertex": [
+   0.5,
+   0.985
+  ],
+  "y_sort_origin": "bottom vertex; sort by footprint south corner tile",
+  "collision": "wall footprint diamond (roof overhang excluded); door threshold tile walkable trigger, walls blocked",
+  "occlusion_fade": "fade roof/upper layer alpha 0.55 when Elyra behind footprint (roof-layer split owed at integration)",
+  "static_lights": [
+   "lantern",
+   "lit windows"
+  ],
+  "moving_anchors_reserved": [
+   "chimney smoke",
+   "sign swing",
+   "lantern flame",
+   "laundry"
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom vertex); collision_polygons_rel_anchor_px south vertex first, nothing south of anchor",
+  "collision_polygons_rel_anchor_px": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     124,
+     -62
+    ],
+    [
+     0,
+     -124
+    ],
+    [
+     -124,
+     -62
+    ]
+   ]
+  ]
+ },
+ "inn_b": {
+  "role": "inn Alba's Hearth",
+  "ridge": "B gable-SE door-SW",
+  "src": "NEW image-gen",
+  "footprint_tiles": [
+   4,
+   5
+  ],
+  "door": [
+   0.34,
+   0.8
+  ],
+  "sign_bracket": [
+   0.58,
+   0.72
+  ],
+  "lantern": [
+   0.22,
+   0.7
+  ],
+  "chimney_smoke": [
+   0.36,
+   0.05
+  ],
+  "windows": [
+   [
+    0.18,
+    0.5
+   ],
+   [
+    0.34,
+    0.56
+   ],
+   [
+    0.52,
+    0.62
+   ],
+   [
+    0.74,
+    0.52
+   ],
+   [
+    0.74,
+    0.76
+   ],
+   [
+    0.46,
+    0.8
+   ]
+  ],
+  "elevation": 1,
+  "plot": "Alba's Hearth mirrored plot, E1 terrace, awning/sign/lantern to square SW, steps at door",
+  "file": "sprites/inn_b.png",
+  "night_file": "sprites/inn_b_night.png",
+  "size": [
+   323,
+   330
+  ],
+  "anchor_bottom_vertex": [
+   0.5,
+   0.985
+  ],
+  "y_sort_origin": "bottom vertex; sort by footprint south corner tile",
+  "collision": "wall footprint diamond (roof overhang excluded); door threshold tile walkable trigger, walls blocked",
+  "occlusion_fade": "fade roof/upper layer alpha 0.55 when Elyra behind footprint (roof-layer split owed at integration)",
+  "static_lights": [
+   "lantern",
+   "lit windows"
+  ],
+  "moving_anchors_reserved": [
+   "chimney smoke",
+   "sign swing",
+   "lantern flame",
+   "laundry"
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom vertex); collision_polygons_rel_anchor_px south vertex first, nothing south of anchor",
+  "collision_polygons_rel_anchor_px": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     123,
+     -61
+    ],
+    [
+     0,
+     -122
+    ],
+    [
+     -123,
+     -61
+    ]
+   ]
+  ]
+ },
+ "smithy_a": {
+  "role": "smithy",
+  "ridge": "A forge-SE",
+  "src": "keep QC76 derived",
+  "footprint_tiles": [
+   4,
+   4
+  ],
+  "door_forge": [
+   0.72,
+   0.76
+  ],
+  "sign_bracket": [
+   0.88,
+   0.6
+  ],
+  "lantern": [
+   0.6,
+   0.68
+  ],
+  "chimney_smoke": [
+   0.68,
+   0.05
+  ],
+  "windows": [
+   [
+    0.28,
+    0.7
+   ],
+   [
+    0.53,
+    0.76
+   ]
+  ],
+  "forge_glow": [
+   0.76,
+   0.72
+  ],
+  "elevation": 0,
+  "plot": "ford lane west plot, forge arch + anvil/barrels to lane SE",
+  "file": "sprites/smithy_a.png",
+  "night_file": "sprites/smithy_a_night.png",
+  "size": [
+   297,
+   300
+  ],
+  "anchor_bottom_vertex": [
+   0.5,
+   0.985
+  ],
+  "y_sort_origin": "bottom vertex; sort by footprint south corner tile",
+  "collision": "wall footprint diamond (roof overhang excluded); door threshold tile walkable trigger, walls blocked",
+  "occlusion_fade": "fade roof/upper layer alpha 0.55 when Elyra behind footprint (roof-layer split owed at integration)",
+  "static_lights": [
+   "lantern",
+   "lit windows",
+   "forge glow"
+  ],
+  "moving_anchors_reserved": [
+   "chimney smoke",
+   "sign swing",
+   "lantern flame",
+   "laundry"
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom vertex); collision_polygons_rel_anchor_px south vertex first, nothing south of anchor",
+  "collision_polygons_rel_anchor_px": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     113,
+     -56
+    ],
+    [
+     0,
+     -112
+    ],
+    [
+     -113,
+     -56
+    ]
+   ]
+  ]
+ },
+ "smithy_b": {
+  "role": "smithy",
+  "ridge": "B gable-SE forge-SE door-side-SW",
+  "src": "NEW image-gen",
+  "footprint_tiles": [
+   4,
+   4
+  ],
+  "door_forge": [
+   0.8,
+   0.78
+  ],
+  "sign_bracket": [
+   0.94,
+   0.62
+  ],
+  "lantern": [
+   0.68,
+   0.72
+  ],
+  "chimney_smoke": [
+   0.36,
+   0.05
+  ],
+  "windows": [
+   [
+    0.26,
+    0.7
+   ]
+  ],
+  "forge_glow": [
+   0.82,
+   0.76
+  ],
+  "elevation": 0,
+  "plot": "ford lane west plot mirrored, forge arch on SE gable to lane, tools/barrels SW wall",
+  "file": "sprites/smithy_b.png",
+  "night_file": "sprites/smithy_b_night.png",
+  "size": [
+   293,
+   300
+  ],
+  "anchor_bottom_vertex": [
+   0.5,
+   0.985
+  ],
+  "y_sort_origin": "bottom vertex; sort by footprint south corner tile",
+  "collision": "wall footprint diamond (roof overhang excluded); door threshold tile walkable trigger, walls blocked",
+  "occlusion_fade": "fade roof/upper layer alpha 0.55 when Elyra behind footprint (roof-layer split owed at integration)",
+  "static_lights": [
+   "lantern",
+   "lit windows",
+   "forge glow"
+  ],
+  "moving_anchors_reserved": [
+   "chimney smoke",
+   "sign swing",
+   "lantern flame",
+   "laundry"
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom vertex); collision_polygons_rel_anchor_px south vertex first, nothing south of anchor",
+  "collision_polygons_rel_anchor_px": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     111,
+     -55
+    ],
+    [
+     0,
+     -110
+    ],
+    [
+     -111,
+     -55
+    ]
+   ]
+  ]
+ },
+ "sanctuary": {
+  "role": "sanctuary (Dawnbrand)",
+  "ridge": null,
+  "src": "REGEN image-gen raw/fix1 TRUE slab-cut: no ground diamond/platform/side walls; feet/threshold only; pre-fix variant kept",
+  "footprint_tiles": [
+   5,
+   5
+  ],
+  "door_threshold": [
+   0.5,
+   0.9
+  ],
+  "lanterns": [
+   [
+    0.3,
+    0.52
+   ],
+   [
+    0.68,
+    0.46
+   ]
+  ],
+  "windows": [],
+  "elevation": 1,
+  "plot": "E1 terrace flush, stands on terrain, no slab",
+  "file": "sprites/sanctuary.png",
+  "night_file": "sprites/sanctuary_night.png",
+  "size": [
+   320,
+   351
+  ],
+  "anchor_bottom_vertex": [
+   0.5,
+   0.985
+  ],
+  "y_sort_origin": "bottom vertex; sort by footprint south corner tile",
+  "collision": "altar plinth + post footings blocked; pavilion floor walkable around altar, threshold stones walkable",
+  "occlusion_fade": "fade roof/upper layer alpha 0.55 when Elyra behind footprint (roof-layer split owed at integration)",
+  "static_lights": [
+   "lantern"
+  ],
+  "moving_anchors_reserved": [
+   "lantern flame",
+   "crystal pulse"
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom vertex); collision_polygons_rel_anchor_px south vertex first, nothing south of anchor",
+  "collision_polygons_rel_anchor_px": [
+   [
+    [
+     0,
+     -37
+    ],
+    [
+     55,
+     -64
+    ],
+    [
+     0,
+     -91
+    ],
+    [
+     -55,
+     -64
+    ]
+   ],
+   [
+    [
+     -95,
+     -12
+    ],
+    [
+     -69,
+     -25
+    ],
+    [
+     -95,
+     -38
+    ],
+    [
+     -121,
+     -25
+    ]
+   ],
+   [
+    [
+     67,
+     -51
+    ],
+    [
+     93,
+     -64
+    ],
+    [
+     67,
+     -77
+    ],
+    [
+     41,
+     -64
+    ]
+   ]
+  ],
+  "through_path": "enter S between threshold stones, walk around altar"
+ },
+ "resonance_gate": {
+  "role": "resonance gate",
+  "ridge": null,
+  "src": "REGEN image-gen raw/fix1 TRUE slab-cut: no ground diamond/platform/side walls; feet/threshold only; pre-fix variant kept",
+  "footprint_tiles": [
+   5,
+   5
+  ],
+  "door_threshold": [
+   0.5,
+   0.88
+  ],
+  "lanterns": [],
+  "crystal": [
+   0.5,
+   0.48
+  ],
+  "windows": [],
+  "elevation": 1,
+  "plot": "E1 terrace flush, stands on terrain, no slab",
+  "file": "sprites/resonance_gate.png",
+  "night_file": "sprites/resonance_gate_night.png",
+  "size": [
+   320,
+   264
+  ],
+  "anchor_bottom_vertex": [
+   0.5,
+   0.985
+  ],
+  "y_sort_origin": "bottom vertex; sort by footprint south corner tile",
+  "collision": "two pier/pillar diamonds blocked; centre opening + threshold WALKABLE through-path (S-N)",
+  "occlusion_fade": "fade roof/upper layer alpha 0.55 when Elyra behind footprint (roof-layer split owed at integration)",
+  "static_lights": [
+   "lantern",
+   "crystal"
+  ],
+  "moving_anchors_reserved": [
+   "lantern flame",
+   "crystal pulse"
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom vertex); collision_polygons_rel_anchor_px south vertex first, nothing south of anchor",
+  "collision_polygons_rel_anchor_px": [
+   [
+    [
+     -76,
+     -22
+    ],
+    [
+     -25,
+     -47
+    ],
+    [
+     -76,
+     -72
+    ],
+    [
+     -127,
+     -47
+    ]
+   ],
+   [
+    [
+     76,
+     -22
+    ],
+    [
+     127,
+     -47
+    ],
+    [
+     76,
+     -72
+    ],
+    [
+     25,
+     -47
+    ]
+   ]
+  ],
+  "through_path": "centre, width ~2 tiles, threshold tile walkable trigger"
+ },
+ "banner_shrine": {
+  "role": "banner shrine",
+  "ridge": null,
+  "src": "NEW image-gen (slab version rejected)",
+  "footprint_tiles": [
+   3,
+   3
+  ],
+  "door_threshold": [
+   0.48,
+   0.86
+  ],
+  "lanterns": [
+   [
+    0.4,
+    0.82
+   ],
+   [
+    0.72,
+    0.76
+   ]
+  ],
+  "banner": [
+   0.86,
+   0.3
+  ],
+  "candles": [
+   0.48,
+   0.62
+  ],
+  "windows": [],
+  "elevation": 0,
+  "plot": "Market Green edge E0, threshold stones to green S, banner pole east, stands on ground no slab",
+  "file": "sprites/banner_shrine.png",
+  "night_file": "sprites/banner_shrine_night.png",
+  "size": [
+   253,
+   270
+  ],
+  "anchor_bottom_vertex": [
+   0.5,
+   0.985
+  ],
+  "y_sort_origin": "bottom vertex; sort by footprint south corner tile",
+  "collision": "shrine body + banner pole foot blocked; threshold stones walkable",
+  "occlusion_fade": "fade roof/upper layer alpha 0.55 when Elyra behind footprint (roof-layer split owed at integration)",
+  "static_lights": [
+   "lantern",
+   "candles"
+  ],
+  "moving_anchors_reserved": [
+   "banner wave",
+   "lantern/candle flame",
+   "gate doors"
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom vertex); collision_polygons_rel_anchor_px south vertex first, nothing south of anchor",
+  "collision_polygons_rel_anchor_px": [
+   [
+    [
+     0,
+     -21
+    ],
+    [
+     53,
+     -47
+    ],
+    [
+     0,
+     -73
+    ],
+    [
+     -53,
+     -47
+    ]
+   ],
+   [
+    [
+     82,
+     -5
+    ],
+    [
+     98,
+     -13
+    ],
+    [
+     82,
+     -21
+    ],
+    [
+     66,
+     -13
+    ]
+   ]
+  ]
+ },
+ "ford_gate": {
+  "role": "ford gate",
+  "ridge": null,
+  "src": "NEW image-gen",
+  "footprint_tiles": [
+   4,
+   3
+  ],
+  "door_threshold": [
+   0.5,
+   0.84
+  ],
+  "lanterns": [
+   [
+    0.34,
+    0.4
+   ],
+   [
+    0.52,
+    0.46
+   ],
+   [
+    0.7,
+    0.52
+   ]
+  ],
+  "gate_doors": [
+   0.42,
+   0.62
+  ],
+  "windows": [],
+  "elevation": 0,
+  "plot": "west ford entry, lane crosses ford through gate W-E, wing walls step to water, threshold stones in path",
+  "file": "sprites/ford_gate.png",
+  "night_file": "sprites/ford_gate_night.png",
+  "size": [
+   305,
+   250
+  ],
+  "anchor_bottom_vertex": [
+   0.5,
+   0.985
+  ],
+  "y_sort_origin": "bottom vertex; sort by footprint south corner tile",
+  "collision": "two pier/pillar diamonds blocked; centre opening + threshold WALKABLE through-path (S-N)",
+  "occlusion_fade": "fade roof/upper layer alpha 0.55 when Elyra behind footprint (roof-layer split owed at integration)",
+  "static_lights": [
+   "lantern"
+  ],
+  "moving_anchors_reserved": [
+   "banner wave",
+   "lantern/candle flame",
+   "gate doors"
+  ],
+  "anchor_convention": "anchor = footprint SOUTH corner (bottom vertex); collision_polygons_rel_anchor_px south vertex first, nothing south of anchor",
+  "collision_polygons_rel_anchor_px": [
+   [
+    [
+     -72,
+     -21
+    ],
+    [
+     -23,
+     -45
+    ],
+    [
+     -72,
+     -69
+    ],
+    [
+     -121,
+     -45
+    ]
+   ],
+   [
+    [
+     72,
+     -21
+    ],
+    [
+     121,
+     -45
+    ],
+    [
+     72,
+     -69
+    ],
+    [
+     23,
+     -45
+    ]
+   ]
+  ],
+  "through_path": "centre, width ~2 tiles, threshold tile walkable trigger"
+ }
+}

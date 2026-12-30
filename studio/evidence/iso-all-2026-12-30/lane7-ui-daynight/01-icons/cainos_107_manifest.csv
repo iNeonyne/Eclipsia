@@ -1,0 +1,108 @@
+category,name,size,verdict,source_path_do_not_commit_raw
+Equipment,Bag,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Equipment/Bag.png
+Equipment,Belt,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Equipment/Belt.png
+Equipment,Helm,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Equipment/Helm.png
+Equipment,Iron Armor,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Equipment/Iron Armor.png
+Equipment,Iron Boot,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Equipment/Iron Boot.png
+Equipment,Iron Helmet,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Equipment/Iron Helmet.png
+Equipment,Leather Armor,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Equipment/Leather Armor.png
+Equipment,Leather Boot,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Equipment/Leather Boot.png
+Equipment,Leather Helmet,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Equipment/Leather Helmet.png
+Equipment,Wizard Hat,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Equipment/Wizard Hat.png
+Equipment,Wooden Armor,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Equipment/Wooden Armor.png
+Food,Apple,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Food/Apple.png
+Food,Beer,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Food/Beer.png
+Food,Bread,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Food/Bread.png
+Food,Cheese,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Food/Cheese.png
+Food,Fish Steak,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Food/Fish Steak.png
+Food,Green Apple,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Food/Green Apple.png
+Food,Ham,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Food/Ham.png
+Food,Meat,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Food/Meat.png
+Food,Mushroom,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Food/Mushroom.png
+Food,Wine,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Food/Wine.png
+Food,Wine 2,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Food/Wine 2.png
+Material,Fabric,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Material/Fabric.png
+Material,Leather,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Material/Leather.png
+Material,Paper,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Material/Paper.png
+Material,Rope,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Material/Rope.png
+Material,String,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Material/String.png
+Material,Wood Log,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Material/Wood Log.png
+Material,Wooden Plank,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Material/Wooden Plank.png
+Material,Wool,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Material/Wool.png
+Misc,Book,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Book.png
+Misc,Book 2,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Book 2.png
+Misc,Book 3,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Book 3.png
+Misc,Candle,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Candle.png
+Misc,Chest,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Chest.png
+Misc,Copper Coin,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Copper Coin.png
+Misc,Crate,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Crate.png
+Misc,Envolop,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Envolop.png
+Misc,Gear,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Gear.png
+Misc,Golden Coin,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Golden Coin.png
+Misc,Golden Key,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Golden Key.png
+Misc,Heart,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Heart.png
+Misc,Iron Key,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Iron Key.png
+Misc,Lantern,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Lantern.png
+Misc,Map,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Map.png
+Misc,Rune Stone,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Rune Stone.png
+Misc,Scroll,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Scroll.png
+Misc,Silver Coin,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Silver Coin.png
+Misc,Silver Key,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Misc/Silver Key.png
+Monster Part,Bone,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Monster Part/Bone.png
+Monster Part,Egg,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Monster Part/Egg.png
+Monster Part,Feather,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Monster Part/Feather.png
+Monster Part,Monster Egg,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Monster Part/Monster Egg.png
+Monster Part,Monster Eye,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Monster Part/Monster Eye.png
+Monster Part,Monster Meat,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Monster Part/Monster Meat.png
+Monster Part,Skull,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Monster Part/Skull.png
+Monster Part,Slime Gel,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Monster Part/Slime Gel.png
+Ore & Gem,Coal,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Coal.png
+Ore & Gem,Copper Ingot,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Copper Ingot.png
+Ore & Gem,Copper Nugget,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Copper Nugget.png
+Ore & Gem,Crystal,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Crystal.png
+Ore & Gem,Cut Emerald,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Cut Emerald.png
+Ore & Gem,Cut Ruby,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Cut Ruby.png
+Ore & Gem,Cut Sapphire,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Cut Sapphire.png
+Ore & Gem,Cut Topaz,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Cut Topaz.png
+Ore & Gem,Diamond,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Diamond.png
+Ore & Gem,Emerald,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Emerald.png
+Ore & Gem,Gold Nugget,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Gold Nugget.png
+Ore & Gem,Golden Ingot,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Golden Ingot.png
+Ore & Gem,Obsidian,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Obsidian.png
+Ore & Gem,Pearl,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Pearl.png
+Ore & Gem,Ruby,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Ruby.png
+Ore & Gem,Sapphire,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Sapphire.png
+Ore & Gem,Silver Ingot,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Silver Ingot.png
+Ore & Gem,Silver Nugget,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Silver Nugget.png
+Ore & Gem,Topaz,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Ore & Gem/Topaz.png
+Potion,Blue Potion,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Potion/Blue Potion.png
+Potion,Blue Potion 2,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Potion/Blue Potion 2.png
+Potion,Blue Potion 3,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Potion/Blue Potion 3.png
+Potion,Empty Bottle,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Potion/Empty Bottle.png
+Potion,Green Potion,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Potion/Green Potion.png
+Potion,Green Potion 2,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Potion/Green Potion 2.png
+Potion,Green Potion 3,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Potion/Green Potion 3.png
+Potion,Red Potion,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Potion/Red Potion.png
+Potion,Red Potion 2,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Potion/Red Potion 2.png
+Potion,Red Potion 3,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Potion/Red Potion 3.png
+Potion,Water Bottle,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Potion/Water Bottle.png
+Weapon & Tool,Arrow,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Arrow.png
+Weapon & Tool,Axe,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Axe.png
+Weapon & Tool,Bow,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Bow.png
+Weapon & Tool,Emerald Staff,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Emerald Staff.png
+Weapon & Tool,Golden Sword,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Golden Sword.png
+Weapon & Tool,Hammer,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Hammer.png
+Weapon & Tool,Iron Shield,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Iron Shield.png
+Weapon & Tool,Iron Sword,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Iron Sword.png
+Weapon & Tool,Knife,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Knife.png
+Weapon & Tool,Magic Wand,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Magic Wand.png
+Weapon & Tool,Pickaxe,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Pickaxe.png
+Weapon & Tool,Ruby Staff,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Ruby Staff.png
+Weapon & Tool,Sapphire Staff,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Sapphire Staff.png
+Weapon & Tool,Shovel,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Shovel.png
+Weapon & Tool,Silver Sword,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Silver Sword.png
+Weapon & Tool,Topaz Staff,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Topaz Staff.png
+Weapon & Tool,Torch,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Torch.png
+Weapon & Tool,Wooden Shield,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Wooden Shield.png
+Weapon & Tool,Wooden Staff,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Wooden Staff.png
+Weapon & Tool,Wooden Sword,32x32,KEEP,assets-library/cainos-pixel-art-icon-pack-rpg/extracted/Weapon & Tool/Wooden Sword.png

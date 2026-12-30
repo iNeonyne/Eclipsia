@@ -1,0 +1,270 @@
+{
+  "rule": "Night proof uses lane2 *_night house sprites whole: lit windows are registered to each house plot/wall, never pasted rectangles. Window spill pool anchors at door/lantern, ground plane, under RED.",
+  "houses": {
+    "cottage_a": {
+      "day": "sprites/cottage_a.png",
+      "night": "sprites/cottage_a_night.png",
+      "windows_uv": [
+        [
+          0.24,
+          0.58
+        ],
+        [
+          0.48,
+          0.7
+        ]
+      ],
+      "door_uv": [
+        0.7,
+        0.78
+      ],
+      "lantern_uv": [
+        0.6,
+        0.66
+      ],
+      "elevation": 0
+    },
+    "cottage_b": {
+      "day": "sprites/cottage_b.png",
+      "night": "sprites/cottage_b_night.png",
+      "windows_uv": [
+        [
+          0.21,
+          0.63
+        ],
+        [
+          0.72,
+          0.7
+        ]
+      ],
+      "door_uv": [
+        0.38,
+        0.8
+      ],
+      "lantern_uv": [
+        0.3,
+        0.66
+      ],
+      "elevation": 0
+    },
+    "two_storey_a": {
+      "day": "sprites/two_storey_a.png",
+      "night": "sprites/two_storey_a_night.png",
+      "windows_uv": [
+        [
+          0.26,
+          0.42
+        ],
+        [
+          0.26,
+          0.66
+        ],
+        [
+          0.56,
+          0.68
+        ]
+      ],
+      "door_uv": [
+        0.78,
+        0.72
+      ],
+      "lantern_uv": [
+        0.68,
+        0.64
+      ],
+      "elevation": 0
+    },
+    "two_storey_b": {
+      "day": "sprites/two_storey_b.png",
+      "night": "sprites/two_storey_b_night.png",
+      "windows_uv": [
+        [
+          0.24,
+          0.62
+        ],
+        [
+          0.74,
+          0.46
+        ],
+        [
+          0.74,
+          0.7
+        ]
+      ],
+      "door_uv": [
+        0.4,
+        0.74
+      ],
+      "lantern_uv": [
+        0.3,
+        0.64
+      ],
+      "elevation": 0
+    },
+    "inn_a": {
+      "day": "sprites/inn_a.png",
+      "night": "sprites/inn_a_night.png",
+      "windows_uv": [
+        [
+          0.58,
+          0.72
+        ],
+        [
+          0.2,
+          0.45
+        ],
+        [
+          0.34,
+          0.56
+        ],
+        [
+          0.56,
+          0.48
+        ],
+        [
+          0.69,
+          0.44
+        ],
+        [
+          0.83,
+          0.39
+        ]
+      ],
+      "door_uv": [
+        0.76,
+        0.82
+      ],
+      "lantern_uv": [
+        0.68,
+        0.68
+      ],
+      "elevation": 1
+    },
+    "inn_b": {
+      "day": "sprites/inn_b.png",
+      "night": "sprites/inn_b_night.png",
+      "windows_uv": [
+        [
+          0.18,
+          0.5
+        ],
+        [
+          0.34,
+          0.56
+        ],
+        [
+          0.52,
+          0.62
+        ],
+        [
+          0.74,
+          0.52
+        ],
+        [
+          0.74,
+          0.76
+        ],
+        [
+          0.46,
+          0.8
+        ]
+      ],
+      "door_uv": [
+        0.34,
+        0.8
+      ],
+      "lantern_uv": [
+        0.22,
+        0.7
+      ],
+      "elevation": 1
+    },
+    "smithy_a": {
+      "day": "sprites/smithy_a.png",
+      "night": "sprites/smithy_a_night.png",
+      "windows_uv": [
+        [
+          0.28,
+          0.7
+        ],
+        [
+          0.53,
+          0.76
+        ]
+      ],
+      "door_uv": [
+        0.72,
+        0.76
+      ],
+      "lantern_uv": [
+        0.6,
+        0.68
+      ],
+      "elevation": 0
+    },
+    "smithy_b": {
+      "day": "sprites/smithy_b.png",
+      "night": "sprites/smithy_b_night.png",
+      "windows_uv": [
+        [
+          0.26,
+          0.7
+        ]
+      ],
+      "door_uv": [
+        0.8,
+        0.78
+      ],
+      "lantern_uv": [
+        0.68,
+        0.72
+      ],
+      "elevation": 0
+    },
+    "sanctuary": {
+      "day": "sprites/sanctuary.png",
+      "night": "sprites/sanctuary_night.png",
+      "windows_uv": [],
+      "door_uv": [
+        0.5,
+        0.9
+      ],
+      "lantern_uv": null,
+      "elevation": 1
+    },
+    "resonance_gate": {
+      "day": "sprites/resonance_gate.png",
+      "night": "sprites/resonance_gate_night.png",
+      "windows_uv": [],
+      "door_uv": [
+        0.5,
+        0.88
+      ],
+      "lantern_uv": null,
+      "elevation": 1
+    },
+    "banner_shrine": {
+      "day": "sprites/banner_shrine.png",
+      "night": "sprites/banner_shrine_night.png",
+      "windows_uv": [],
+      "door_uv": [
+        0.48,
+        0.86
+      ],
+      "lantern_uv": null,
+      "elevation": 0
+    },
+    "ford_gate": {
+      "day": "sprites/ford_gate.png",
+      "night": "sprites/ford_gate_night.png",
+      "windows_uv": [],
+      "door_uv": [
+        0.5,
+        0.84
+      ],
+      "lantern_uv": null,
+      "elevation": 0
+    }
+  },
+  "status": "candidate registry; Blazium per-plot swap integration NOT RUN"
+}

@@ -1,0 +1,74 @@
+{
+ "se": {
+  "heights": {
+   "stride_a": 49,
+   "pass": 49,
+   "stride_opp": 49,
+   "sway": 49
+  },
+  "iou_legs_y44_a_opp_before": 0.066,
+  "iou_legs_y44_a_opp": 0.066,
+  "iou_legs_y48_a_opp_before": 0.075,
+  "iou_legs_y48_a_opp": 0.075,
+  "iou_full_a_opp": 0.735,
+  "cloak_sat_before": 0.416,
+  "cloak_sat_after": 0.284,
+  "hair_cloak_centroid_x_pass": 41.77,
+  "hair_cloak_centroid_x_sway": 40.71,
+  "colors_stride_a": 53
+ },
+ "sw": {
+  "heights": {
+   "stride_a": 49,
+   "pass": 49,
+   "stride_opp": 49,
+   "sway": 49
+  },
+  "iou_legs_y44_a_opp_before": 0.072,
+  "iou_legs_y44_a_opp": 0.072,
+  "iou_legs_y48_a_opp_before": 0.078,
+  "iou_legs_y48_a_opp": 0.078,
+  "iou_full_a_opp": 0.736,
+  "cloak_sat_before": 0.401,
+  "cloak_sat_after": 0.296,
+  "hair_cloak_centroid_x_pass": 52.36,
+  "hair_cloak_centroid_x_sway": 52.93,
+  "colors_stride_a": 54
+ },
+ "ne": {
+  "heights": {
+   "stride_a": 48,
+   "pass": 48,
+   "stride_opp": 48,
+   "sway": 48
+  },
+  "iou_legs_y44_a_opp_before": 0.44,
+  "iou_legs_y44_a_opp": 0.332,
+  "iou_legs_y48_a_opp_before": 0.241,
+  "iou_legs_y48_a_opp": 0.136,
+  "iou_full_a_opp": 0.761,
+  "cloak_sat_before": 0.443,
+  "cloak_sat_after": 0.291,
+  "hair_cloak_centroid_x_pass": 49.24,
+  "hair_cloak_centroid_x_sway": 48.04,
+  "colors_stride_a": 55
+ },
+ "nw": {
+  "heights": {
+   "stride_a": 48,
+   "pass": 48,
+   "stride_opp": 48,
+   "sway": 48
+  },
+  "iou_legs_y44_a_opp_before": 0.409,
+  "iou_legs_y44_a_opp": 0.295,
+  "iou_legs_y48_a_opp_before": 0.19,
+  "iou_legs_y48_a_opp": 0.083,
+  "iou_full_a_opp": 0.745,
+  "cloak_sat_before": 0.464,
+  "cloak_sat_after": 0.296,
+  "hair_cloak_centroid_x_pass": 45.3,
+  "hair_cloak_centroid_x_sway": 46.4,
+  "colors_stride_a": 55
+ }
+}

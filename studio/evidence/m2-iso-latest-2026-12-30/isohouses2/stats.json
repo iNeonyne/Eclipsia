@@ -1,0 +1,110 @@
+{
+ "cottage": {
+  "src_bbox": [
+   35,
+   150,
+   532,
+   633
+  ],
+  "fitted": [
+   214,
+   208
+  ],
+  "offset": [
+   21,
+   8
+  ],
+  "colours": 62,
+  "fringe_fixed": 0
+ },
+ "inn": {
+  "src_bbox": [
+   596,
+   30,
+   1148,
+   630
+  ],
+  "fitted": [
+   191,
+   208
+  ],
+  "offset": [
+   32,
+   8
+  ],
+  "colours": 61,
+  "fringe_fixed": 0
+ },
+ "smithy": {
+  "src_bbox": [
+   1223,
+   81,
+   1745,
+   621
+  ],
+  "fitted": [
+   201,
+   208
+  ],
+  "offset": [
+   27,
+   8
+  ],
+  "colours": 61,
+  "fringe_fixed": 0
+ },
+ "bakery": {
+  "src_bbox": [
+   25,
+   782,
+   538,
+   1301
+  ],
+  "fitted": [
+   206,
+   208
+  ],
+  "offset": [
+   25,
+   8
+  ],
+  "colours": 62,
+  "fringe_fixed": 0
+ },
+ "chapel": {
+  "src_bbox": [
+   645,
+   658,
+   1101,
+   1318
+  ],
+  "fitted": [
+   144,
+   208
+  ],
+  "offset": [
+   56,
+   8
+  ],
+  "colours": 63,
+  "fringe_fixed": 0
+ },
+ "stable": {
+  "src_bbox": [
+   1174,
+   792,
+   1768,
+   1318
+  ],
+  "fitted": [
+   235,
+   208
+  ],
+  "offset": [
+   10,
+   8
+  ],
+  "colours": 62,
+  "fringe_fixed": 0
+ }
+}

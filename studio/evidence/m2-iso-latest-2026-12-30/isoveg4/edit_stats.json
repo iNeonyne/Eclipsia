@@ -1,0 +1,626 @@
+{
+ "bush_01": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 10,
+  "fringe_px": 118,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   64,
+   129,
+   134,
+   185
+  ],
+  "alpha_px": 1386,
+  "shift": 0
+ },
+ "bush_02": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 11,
+  "fringe_px": 98,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   62,
+   139,
+   128,
+   185
+  ],
+  "alpha_px": 1268,
+  "shift": 0
+ },
+ "bush_03": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 22,
+  "fringe_px": 108,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   71,
+   153,
+   126,
+   185
+  ],
+  "alpha_px": 854,
+  "shift": 5
+ },
+ "bush_04": {
+  "origin": "isoveg1/bush_d scaled to w66, no slab",
+  "remnant_px_removed": 0,
+  "fringe_px": 78,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   63,
+   133,
+   129,
+   185
+  ],
+  "alpha_px": 2621,
+  "shift": 0
+ },
+ "bush_05": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 15,
+  "fringe_px": 129,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   66,
+   137,
+   128,
+   185
+  ],
+  "alpha_px": 1576,
+  "shift": 0
+ },
+ "bush_06": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 18,
+  "fringe_px": 62,
+  "sat_before": 0.537184835938164,
+  "sat_after": 0.4028886269536201,
+  "bbox": [
+   68,
+   134,
+   124,
+   185
+  ],
+  "alpha_px": 1475,
+  "shift": 0
+ },
+ "bush_07": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 14,
+  "fringe_px": 115,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   66,
+   126,
+   130,
+   185
+  ],
+  "alpha_px": 1801,
+  "shift": 0
+ },
+ "bush_08": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 8,
+  "fringe_px": 89,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   66,
+   124,
+   124,
+   185
+  ],
+  "alpha_px": 2083,
+  "shift": 0
+ },
+ "bush_09": {
+  "origin": "isoveg1/herb_bush scaled to w62, no slab",
+  "remnant_px_removed": 0,
+  "fringe_px": 85,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   65,
+   118,
+   127,
+   185
+  ],
+  "alpha_px": 2907,
+  "shift": 0
+ },
+ "crop_01": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 8,
+  "fringe_px": 143,
+  "sat_before": 0.5921955881805361,
+  "sat_after": 0.3671612646719305,
+  "bbox": [
+   50,
+   97,
+   145,
+   185
+  ],
+  "alpha_px": 4100,
+  "shift": 0
+ },
+ "crop_02": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 153,
+  "sat_before": 0.5341532549290778,
+  "sat_after": 0.3311750180560293,
+  "bbox": [
+   51,
+   124,
+   142,
+   185
+  ],
+  "alpha_px": 2016,
+  "shift": 0
+ },
+ "crop_03": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 1,
+  "fringe_px": 158,
+  "sat_before": 0.5457569740661632,
+  "sat_after": 0.33836932392102415,
+  "bbox": [
+   49,
+   111,
+   142,
+   185
+  ],
+  "alpha_px": 3511,
+  "shift": 0
+ },
+ "crop_04": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 153,
+  "sat_before": 0.5344043097798323,
+  "sat_after": 0.33133067206349937,
+  "bbox": [
+   51,
+   123,
+   141,
+   185
+  ],
+  "alpha_px": 2750,
+  "shift": 0
+ },
+ "crop_05": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 2,
+  "fringe_px": 145,
+  "sat_before": 0.5825802502941605,
+  "sat_after": 0.36119975518237385,
+  "bbox": [
+   46,
+   112,
+   146,
+   185
+  ],
+  "alpha_px": 3669,
+  "shift": 0
+ },
+ "crop_06": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 1,
+  "fringe_px": 122,
+  "sat_before": 0.47272857334625956,
+  "sat_after": 0.29309171547468166,
+  "bbox": [
+   51,
+   128,
+   142,
+   185
+  ],
+  "alpha_px": 2142,
+  "shift": 0
+ },
+ "crop_07": {
+  "origin": "isoveg1/cabbage scaled to w72, no slab",
+  "remnant_px_removed": 0,
+  "fringe_px": 109,
+  "sat_before": 0.16718894708742962,
+  "sat_after": 0.1036571471942063,
+  "bbox": [
+   60,
+   122,
+   132,
+   185
+  ],
+  "alpha_px": 3619,
+  "shift": 0
+ },
+ "crop_08": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 141,
+  "sat_before": 0.5928921325200567,
+  "sat_after": 0.3675931221624422,
+  "bbox": [
+   51,
+   103,
+   140,
+   185
+  ],
+  "alpha_px": 4266,
+  "shift": 0
+ },
+ "crop_09": {
+  "origin": "isoveg1/carrot_b scaled to w76, no slab",
+  "remnant_px_removed": 0,
+  "fringe_px": 110,
+  "sat_before": 0.32682050503481674,
+  "sat_after": 0.20262871312158678,
+  "bbox": [
+   58,
+   106,
+   134,
+   185
+  ],
+  "alpha_px": 3472,
+  "shift": 0
+ },
+ "crop_10": {
+  "origin": "isoveg1/strawberry scaled to w74, no slab",
+  "remnant_px_removed": 0,
+  "fringe_px": 126,
+  "sat_before": 0.35055360282174086,
+  "sat_after": 0.2173432337494791,
+  "bbox": [
+   59,
+   113,
+   133,
+   185
+  ],
+  "alpha_px": 3687,
+  "shift": 0
+ },
+ "crop_11": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 1,
+  "fringe_px": 132,
+  "sat_before": 0.5463487373543041,
+  "sat_after": 0.3387362171596676,
+  "bbox": [
+   50,
+   125,
+   142,
+   185
+  ],
+  "alpha_px": 2903,
+  "shift": 0
+ },
+ "crop_12": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 150,
+  "sat_before": 0.4752254226140073,
+  "sat_after": 0.2946397620206791,
+  "bbox": [
+   50,
+   126,
+   142,
+   185
+  ],
+  "alpha_px": 2709,
+  "shift": 0
+ },
+ "crop_13": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 1,
+  "fringe_px": 172,
+  "sat_before": 0.5404675354232172,
+  "sat_after": 0.3350898719623979,
+  "bbox": [
+   50,
+   109,
+   143,
+   185
+  ],
+  "alpha_px": 3558,
+  "shift": 0
+ },
+ "crop_14": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 1,
+  "fringe_px": 141,
+  "sat_before": 0.5216094609649928,
+  "sat_after": 0.32339786579829444,
+  "bbox": [
+   50,
+   117,
+   141,
+   185
+  ],
+  "alpha_px": 2858,
+  "shift": 0
+ },
+ "crop_15": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 2,
+  "fringe_px": 147,
+  "sat_before": 0.39279046904844434,
+  "sat_after": 0.24353009081003305,
+  "bbox": [
+   51,
+   113,
+   141,
+   185
+  ],
+  "alpha_px": 2954,
+  "shift": 0
+ },
+ "crop_16": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 5,
+  "fringe_px": 126,
+  "sat_before": 0.49602280344518407,
+  "sat_after": 0.3075341381360112,
+  "bbox": [
+   52,
+   133,
+   142,
+   185
+  ],
+  "alpha_px": 1912,
+  "shift": 0
+ },
+ "tree_01": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 0,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   39,
+   60,
+   153,
+   185
+  ],
+  "alpha_px": 9996,
+  "shift": 0
+ },
+ "tree_02": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 0,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   59,
+   58,
+   130,
+   185
+  ],
+  "alpha_px": 5377,
+  "shift": 0
+ },
+ "tree_03": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 0,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   45,
+   64,
+   140,
+   185
+  ],
+  "alpha_px": 7800,
+  "shift": 0
+ },
+ "tree_04": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 0,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   48,
+   36,
+   136,
+   185
+  ],
+  "alpha_px": 7410,
+  "shift": 0
+ },
+ "tree_05": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 0,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   66,
+   89,
+   127,
+   185
+  ],
+  "alpha_px": 3330,
+  "shift": 0
+ },
+ "tree_06": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 0,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   65,
+   97,
+   129,
+   185
+  ],
+  "alpha_px": 1381,
+  "shift": 0
+ },
+ "tree_07": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 0,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   69,
+   135,
+   116,
+   185
+  ],
+  "alpha_px": 854,
+  "shift": 0
+ },
+ "tree_bush_01": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 210,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   34,
+   79,
+   158,
+   185
+  ],
+  "alpha_px": 8382,
+  "shift": 0
+ },
+ "tree_bush_02": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 127,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   60,
+   64,
+   130,
+   185
+  ],
+  "alpha_px": 4799,
+  "shift": 0
+ },
+ "tree_bush_03": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 166,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   49,
+   77,
+   143,
+   185
+  ],
+  "alpha_px": 6963,
+  "shift": 0
+ },
+ "tree_bush_04": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 96,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   65,
+   142,
+   126,
+   185
+  ],
+  "alpha_px": 2049,
+  "shift": 0
+ },
+ "tree_bush_05": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 8,
+  "fringe_px": 147,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   57,
+   110,
+   133,
+   185
+  ],
+  "alpha_px": 4153,
+  "shift": 0
+ },
+ "tree_bush_06": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 7,
+  "fringe_px": 116,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   66,
+   136,
+   135,
+   185
+  ],
+  "alpha_px": 1702,
+  "shift": 0
+ },
+ "tree_bush_07": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 0,
+  "fringe_px": 142,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   61,
+   144,
+   132,
+   185
+  ],
+  "alpha_px": 1750,
+  "shift": 0
+ },
+ "tree_bush_08": {
+  "origin": "isoveg3 kept",
+  "remnant_px_removed": 2,
+  "fringe_px": 86,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   72,
+   149,
+   122,
+   185
+  ],
+  "alpha_px": 530,
+  "shift": 0
+ },
+ "tree_bush_09": {
+  "origin": "isoveg1/stump_tree scaled to w70, no slab",
+  "remnant_px_removed": 0,
+  "fringe_px": 51,
+  "sat_before": null,
+  "sat_after": null,
+  "bbox": [
+   61,
+   104,
+   131,
+   185
+  ],
+  "alpha_px": 3516,
+  "shift": 0
+ },
+ "soil_patch_01": {
+  "origin": "Pillow speckle decal, dirt colours sampled from crops"
+ },
+ "soil_patch_02": {
+  "origin": "Pillow speckle decal, dirt colours sampled from crops"
+ },
+ "soil_patch_03": {
+  "origin": "Pillow speckle decal, dirt colours sampled from crops"
+ }
+}

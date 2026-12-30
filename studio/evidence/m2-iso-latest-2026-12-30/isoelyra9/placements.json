@@ -1,0 +1,68 @@
+[
+ {
+  "dir": "nw",
+  "frame": "stride_a",
+  "baseline": [
+   738,
+   348
+  ],
+  "role": "north lane NW",
+  "scale": 1.0,
+  "sprite_px": "48-49"
+ },
+ {
+  "dir": "ne",
+  "frame": "stride_opp",
+  "baseline": [
+   908,
+   288
+  ],
+  "role": "east lane NE opp",
+  "scale": 1.0,
+  "sprite_px": "48-49"
+ },
+ {
+  "dir": "se",
+  "frame": "stride_a",
+  "baseline": [
+   485,
+   408
+  ],
+  "role": "gait trail 1 stride_a",
+  "scale": 1.0,
+  "sprite_px": "48-49"
+ },
+ {
+  "dir": "se",
+  "frame": "sway",
+  "baseline": [
+   558,
+   442
+  ],
+  "role": "gait trail 2 sway",
+  "scale": 1.0,
+  "sprite_px": "48-49"
+ },
+ {
+  "dir": "se",
+  "frame": "stride_opp",
+  "baseline": [
+   628,
+   468
+  ],
+  "role": "gait trail 3 stride_opp main plaza",
+  "scale": 1.0,
+  "sprite_px": "48-49"
+ },
+ {
+  "dir": "sw",
+  "frame": "stride_a",
+  "baseline": [
+   452,
+   588
+  ],
+  "role": "south-west lane SW",
+  "scale": 1.0,
+  "sprite_px": "48-49"
+ }
+]

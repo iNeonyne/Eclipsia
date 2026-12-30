@@ -1,0 +1,92 @@
+{
+ "edits": {
+  "elyra_se_walk_b": {
+   "fringe_px": 0,
+   "hole_fill_px": 6,
+   "despeckle_px": 0,
+   "stray_px": 0,
+   "blade_source": "elyra_se_walk_a",
+   "blade_rot_deg": 12,
+   "pivot": [
+    52.0,
+    63.0
+   ],
+   "blade_px_before": 4,
+   "blade_px_after": 121,
+   "seam_outline_px": 33
+  },
+  "elyra_ne_walk_a": {
+   "base": "elyra_se_walk_a",
+   "blade_rot_deg": 8,
+   "blade_px": 114,
+   "eye_recolour_px": 67,
+   "skin_to_hair_px": 20,
+   "hair_curtain_px": 42,
+   "hair_sweep_px": 47,
+   "cloak_val": 0.96,
+   "cloak_px": 233,
+   "cloak_flare_px": 33,
+   "fringe_px": 0,
+   "hole_fill_px": 11,
+   "despeckle_px": 0,
+   "stray_px": 0
+  },
+  "elyra_ne_walk_b": {
+   "base": "elyra_se_walk_b",
+   "blade_rot_deg": 14,
+   "blade_px": 120,
+   "skin_to_hair_px": 0,
+   "hair_curtain_px": 51,
+   "hair_sweep_px": 48,
+   "cloak_val": 0.96,
+   "cloak_px": 288,
+   "cloak_flare_px": 25,
+   "fringe_px": 0,
+   "hole_fill_px": 25,
+   "despeckle_px": 0,
+   "stray_px": 0
+  },
+  "elyra_nw_walk_a": {
+   "base": "elyra_sw_walk_a",
+   "blade_rot_deg": -8,
+   "blade_px": 118,
+   "skin_to_hair_px": 0,
+   "hair_curtain_px": 31,
+   "hair_sweep_px": 48,
+   "cloak_val": 0.9,
+   "cloak_px": 277,
+   "cloak_trim_px": 41,
+   "fringe_px": 0,
+   "hole_fill_px": 28,
+   "despeckle_px": 2,
+   "stray_px": 2
+  },
+  "elyra_nw_walk_b": {
+   "base": "elyra_sw_walk_b",
+   "blade_rot_deg": -14,
+   "blade_px": 112,
+   "eye_recolour_px": 25,
+   "skin_to_hair_px": 6,
+   "hair_curtain_px": 52,
+   "hair_sweep_px": 47,
+   "cloak_val": 0.9,
+   "cloak_px": 264,
+   "cloak_trim_px": 34,
+   "fringe_px": 0,
+   "hole_fill_px": 37,
+   "despeckle_px": 2,
+   "stray_px": 2
+  }
+ },
+ "measurements": {
+  "se_walk_b_blade_px_before": 4,
+  "se_walk_b_blade_px_after": 121,
+  "iou_ne_vs_se_walk_a": 0.822,
+  "iou_nw_vs_sw_walk_a": 0.829,
+  "iou_ne_vs_flipped_nw_walk_a": 0.713,
+  "iou_ne_vs_flipped_nw_walk_b": 0.857,
+  "iou_walk_a_vs_b_ne": 0.777,
+  "iou_walk_a_vs_b_nw": 0.788,
+  "iou_walk_a_vs_b_se_new": 0.8
+ }
+}

@@ -1,5 +1,17 @@
 # Eclipsia — Handoff for a New Muse (swap-ready)
 
+> **UPDATE 2026-12-30 08:40 Asia/Damascus (user Stop + upload):** Studio
+> stopped, files preserved. Since 08:18: Lane A iso-all 8-lane candidate
+> work stopped mid-run (`studio/evidence/iso-all-2026-12-30/`), M2 latest
+> per-lane packs (extracted, LFS budget exceeded) (`studio/evidence/m2-iso-latest-2026-12-30/`, QC claims
+> 75–77, candidate only, verdict owed), td2d test QC59 FAIL greybox-only
+> (`studio/evidence/td2d-test-2026-12-30/`), SpriteFusion normals QC76
+> secondary to Laigter (`studio/evidence/spritefusion-normals-ab-2026-12-30/`).
+> Elyra occlusion QC78, weather v2 style-fit 74 FAIL. Skills mirror current.
+> Excluded: Unity/raw store/secrets/workflow file/base PCK.
+> Chapter 1 NOT READY, Gate 1A 0/18, strictly-final art 0, nothing 100%
+> done; device/FPS/touch/playtest NOT RUN. Locks below unchanged.
+
 > **UPDATE 2026-12-30 08:18 Asia/Damascus (hourly upload stale-audit):**
 > User 07:41: art style is good (candidate only, not final). New candidate
 > work since 07:18: iso occlusion + slice updates/tests

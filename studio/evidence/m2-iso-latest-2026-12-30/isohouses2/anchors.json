@@ -1,0 +1,245 @@
+{
+ "cottage": {
+  "canvas": [
+   256,
+   224
+  ],
+  "baseline_y": 216,
+  "footprint_2to1_proposal_px": [
+   197,
+   98
+  ],
+  "ysort_anchor": [
+   128,
+   216
+  ],
+  "door": [
+   156,
+   187
+  ],
+  "sign_pivot": [
+   214,
+   122
+  ],
+  "chimney_smoke": [
+   85,
+   20
+  ],
+  "window_light": [
+   196,
+   149
+  ],
+  "lamp": [
+   139,
+   154
+  ],
+  "moving_parts_reserved": [
+   "sign_swing",
+   "smoke",
+   "door_open",
+   "window_flicker",
+   "lamp_flicker"
+  ],
+  "note": "anchors estimated canvas px, verify on sprite; sign/lantern/forge/horse/awning BAKED in base, not separated; moving parts NOT made"
+ },
+ "inn": {
+  "canvas": [
+   256,
+   224
+  ],
+  "baseline_y": 216,
+  "footprint_2to1_proposal_px": [
+   176,
+   88
+  ],
+  "ysort_anchor": [
+   128,
+   216
+  ],
+  "door": [
+   158,
+   174
+  ],
+  "sign_pivot": [
+   51,
+   116
+  ],
+  "chimney_smoke": [
+   112,
+   16
+  ],
+  "window_light": [
+   189,
+   145
+  ],
+  "lamp": [
+   147,
+   149
+  ],
+  "moving_parts_reserved": [
+   "sign_swing",
+   "smoke",
+   "door_open",
+   "window_flicker",
+   "lamp_flicker"
+  ],
+  "note": "anchors estimated canvas px, verify on sprite; sign/lantern/forge/horse/awning BAKED in base, not separated; moving parts NOT made"
+ },
+ "smithy": {
+  "canvas": [
+   256,
+   224
+  ],
+  "baseline_y": 216,
+  "footprint_2to1_proposal_px": [
+   185,
+   92
+  ],
+  "ysort_anchor": [
+   128,
+   216
+  ],
+  "door": [
+   188,
+   166
+  ],
+  "sign_pivot": null,
+  "chimney_smoke": [
+   192,
+   18
+  ],
+  "window_light": [
+   212,
+   137
+  ],
+  "lamp": [
+   87,
+   158
+  ],
+  "moving_parts_reserved": [
+   "sign_swing",
+   "smoke",
+   "door_open",
+   "window_flicker",
+   "lamp_flicker"
+  ],
+  "note": "anchors estimated canvas px, verify on sprite; sign/lantern/forge/horse/awning BAKED in base, not separated; moving parts NOT made"
+ },
+ "bakery": {
+  "canvas": [
+   256,
+   224
+  ],
+  "baseline_y": 216,
+  "footprint_2to1_proposal_px": [
+   190,
+   95
+  ],
+  "ysort_anchor": [
+   128,
+   216
+  ],
+  "door": [
+   177,
+   183
+  ],
+  "sign_pivot": [
+   138,
+   158
+  ],
+  "chimney_smoke": [
+   87,
+   25
+  ],
+  "window_light": [
+   62,
+   170
+  ],
+  "lamp": [
+   206,
+   170
+  ],
+  "moving_parts_reserved": [
+   "sign_swing",
+   "smoke",
+   "door_open",
+   "window_flicker",
+   "lamp_flicker"
+  ],
+  "note": "anchors estimated canvas px, verify on sprite; sign/lantern/forge/horse/awning BAKED in base, not separated; moving parts NOT made"
+ },
+ "chapel": {
+  "canvas": [
+   256,
+   224
+  ],
+  "baseline_y": 216,
+  "footprint_2to1_proposal_px": [
+   132,
+   66
+  ],
+  "ysort_anchor": [
+   128,
+   216
+  ],
+  "door": [
+   108,
+   191
+  ],
+  "sign_pivot": null,
+  "chimney_smoke": null,
+  "window_light": [
+   154,
+   170
+  ],
+  "lamp": [
+   96,
+   174
+  ],
+  "moving_parts_reserved": [
+   "sign_swing",
+   "smoke",
+   "door_open",
+   "window_flicker",
+   "lamp_flicker"
+  ],
+  "note": "anchors estimated canvas px, verify on sprite; sign/lantern/forge/horse/awning BAKED in base, not separated; moving parts NOT made"
+ },
+ "stable": {
+  "canvas": [
+   256,
+   224
+  ],
+  "baseline_y": 216,
+  "footprint_2to1_proposal_px": [
+   216,
+   108
+  ],
+  "ysort_anchor": [
+   128,
+   216
+  ],
+  "door": [
+   156,
+   179
+  ],
+  "sign_pivot": null,
+  "chimney_smoke": null,
+  "window_light": [
+   95,
+   179
+  ],
+  "lamp": [
+   165,
+   137
+  ],
+  "moving_parts_reserved": [
+   "sign_swing",
+   "smoke",
+   "door_open",
+   "window_flicker",
+   "lamp_flicker"
+  ],
+  "note": "anchors estimated canvas px, verify on sprite; sign/lantern/forge/horse/awning BAKED in base, not separated; moving parts NOT made"
+ }
+}

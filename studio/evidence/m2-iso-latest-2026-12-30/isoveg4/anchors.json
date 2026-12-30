@@ -1,0 +1,1257 @@
+{
+ "bush_01": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   80,
+   40
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 22,
+   "h": 14
+  },
+  "sprite_wh": [
+   70,
+   56
+  ],
+  "shadow": "bush_01_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "bush_02": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   80,
+   40
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 22,
+   "h": 14
+  },
+  "sprite_wh": [
+   66,
+   46
+  ],
+  "shadow": "bush_02_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "bush_03": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   95,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   81,
+   40
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 23,
+   "h": 14
+  },
+  "sprite_wh": [
+   55,
+   32
+  ],
+  "shadow": "bush_03_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "bush_04": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   80,
+   40
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 22,
+   "h": 14
+  },
+  "sprite_wh": [
+   66,
+   52
+  ],
+  "shadow": "bush_04_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg1/bush_d scaled to w66, no slab"
+ },
+ "bush_05": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   80,
+   40
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 22,
+   "h": 14
+  },
+  "sprite_wh": [
+   62,
+   48
+  ],
+  "shadow": "bush_05_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "bush_06": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   80,
+   40
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 22,
+   "h": 14
+  },
+  "sprite_wh": [
+   56,
+   51
+  ],
+  "shadow": "bush_06_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "bush_07": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   80,
+   40
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 22,
+   "h": 14
+  },
+  "sprite_wh": [
+   64,
+   59
+  ],
+  "shadow": "bush_07_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "bush_08": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   82,
+   41
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 23,
+   "h": 14
+  },
+  "sprite_wh": [
+   58,
+   61
+  ],
+  "shadow": "bush_08_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "bush_09": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   80,
+   40
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 22,
+   "h": 14
+  },
+  "sprite_wh": [
+   62,
+   67
+  ],
+  "shadow": "bush_09_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg1/herb_bush scaled to w62, no slab"
+ },
+ "crop_01": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   98,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   94,
+   47
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   95,
+   88
+  ],
+  "shadow": "crop_01_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "crop_02": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   94,
+   47
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   91,
+   61
+  ],
+  "shadow": "crop_02_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "crop_03": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   94,
+   47
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   93,
+   74
+  ],
+  "shadow": "crop_03_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "crop_04": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   94,
+   47
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   90,
+   62
+  ],
+  "shadow": "crop_04_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "crop_05": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   95,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   99,
+   49
+  ],
+  "collision_proposal": {
+   "x": 81,
+   "y": 170,
+   "w": 28,
+   "h": 14
+  },
+  "sprite_wh": [
+   100,
+   73
+  ],
+  "shadow": "crop_05_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "crop_06": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   94,
+   47
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   91,
+   57
+  ],
+  "shadow": "crop_06_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "crop_07": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   92,
+   46
+  ],
+  "collision_proposal": {
+   "x": 83,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   72,
+   63
+  ],
+  "shadow": "crop_07_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg1/cabbage scaled to w72, no slab"
+ },
+ "crop_08": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   92,
+   46
+  ],
+  "collision_proposal": {
+   "x": 83,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   89,
+   82
+  ],
+  "shadow": "crop_08_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "crop_09": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   94,
+   47
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   76,
+   79
+  ],
+  "shadow": "crop_09_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg1/carrot_b scaled to w76, no slab"
+ },
+ "crop_10": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   94,
+   47
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   74,
+   72
+  ],
+  "shadow": "crop_10_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg1/strawberry scaled to w74, no slab"
+ },
+ "crop_11": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   94,
+   47
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   92,
+   60
+  ],
+  "shadow": "crop_11_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "crop_12": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   94,
+   47
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   92,
+   59
+  ],
+  "shadow": "crop_12_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "crop_13": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   94,
+   47
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   93,
+   76
+  ],
+  "shadow": "crop_13_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "crop_14": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   95,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   93,
+   46
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   91,
+   68
+  ],
+  "shadow": "crop_14_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "crop_15": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   92,
+   46
+  ],
+  "collision_proposal": {
+   "x": 83,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   90,
+   72
+  ],
+  "shadow": "crop_15_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "crop_16": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   95,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   93,
+   46
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 26,
+   "h": 14
+  },
+  "sprite_wh": [
+   90,
+   52
+  ],
+  "shadow": "crop_16_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_01": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   100,
+   50
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 28,
+   "h": 14
+  },
+  "sprite_wh": [
+   114,
+   125
+  ],
+  "shadow": "tree_01_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_02": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   96,
+   48
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 27,
+   "h": 14
+  },
+  "sprite_wh": [
+   71,
+   127
+  ],
+  "shadow": "tree_02_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_03": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   95,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   101,
+   50
+  ],
+  "collision_proposal": {
+   "x": 81,
+   "y": 170,
+   "w": 28,
+   "h": 14
+  },
+  "sprite_wh": [
+   95,
+   121
+  ],
+  "shadow": "tree_03_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_04": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   98,
+   49
+  ],
+  "collision_proposal": {
+   "x": 82,
+   "y": 170,
+   "w": 27,
+   "h": 14
+  },
+  "sprite_wh": [
+   88,
+   149
+  ],
+  "shadow": "tree_04_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_05": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   90,
+   45
+  ],
+  "collision_proposal": {
+   "x": 83,
+   "y": 170,
+   "w": 25,
+   "h": 14
+  },
+  "sprite_wh": [
+   61,
+   96
+  ],
+  "shadow": "tree_05_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_06": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   90,
+   45
+  ],
+  "collision_proposal": {
+   "x": 83,
+   "y": 170,
+   "w": 25,
+   "h": 14
+  },
+  "sprite_wh": [
+   64,
+   88
+  ],
+  "shadow": "tree_06_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_07": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   95,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   89,
+   44
+  ],
+  "collision_proposal": {
+   "x": 83,
+   "y": 170,
+   "w": 25,
+   "h": 14
+  },
+  "sprite_wh": [
+   47,
+   50
+  ],
+  "shadow": "tree_07_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_bush_01": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   95,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   89,
+   44
+  ],
+  "collision_proposal": {
+   "x": 83,
+   "y": 170,
+   "w": 25,
+   "h": 14
+  },
+  "sprite_wh": [
+   124,
+   106
+  ],
+  "shadow": "tree_bush_01_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_bush_02": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   88,
+   44
+  ],
+  "collision_proposal": {
+   "x": 83,
+   "y": 170,
+   "w": 25,
+   "h": 14
+  },
+  "sprite_wh": [
+   70,
+   121
+  ],
+  "shadow": "tree_bush_02_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_bush_03": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   88,
+   44
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 25,
+   "h": 14
+  },
+  "sprite_wh": [
+   94,
+   108
+  ],
+  "shadow": "tree_bush_03_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_bush_04": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   82,
+   41
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 23,
+   "h": 14
+  },
+  "sprite_wh": [
+   61,
+   43
+  ],
+  "shadow": "tree_bush_04_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_bush_05": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   82,
+   41
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 23,
+   "h": 14
+  },
+  "sprite_wh": [
+   76,
+   75
+  ],
+  "shadow": "tree_bush_05_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_bush_06": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   78,
+   39
+  ],
+  "collision_proposal": {
+   "x": 85,
+   "y": 170,
+   "w": 22,
+   "h": 14
+  },
+  "sprite_wh": [
+   69,
+   49
+  ],
+  "shadow": "tree_bush_06_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_bush_07": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   95,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   75,
+   37
+  ],
+  "collision_proposal": {
+   "x": 84,
+   "y": 170,
+   "w": 21,
+   "h": 14
+  },
+  "sprite_wh": [
+   71,
+   41
+  ],
+  "shadow": "tree_bush_07_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_bush_08": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   76,
+   38
+  ],
+  "collision_proposal": {
+   "x": 85,
+   "y": 170,
+   "w": 21,
+   "h": 14
+  },
+  "sprite_wh": [
+   50,
+   36
+  ],
+  "shadow": "tree_bush_08_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg3 kept"
+ },
+ "tree_bush_09": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 184,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   78,
+   39
+  ],
+  "collision_proposal": {
+   "x": 85,
+   "y": 170,
+   "w": 22,
+   "h": 14
+  },
+  "sprite_wh": [
+   70,
+   81
+  ],
+  "shadow": "tree_bush_09_shadow.png",
+  "note": "proposal only, footprint 2:1, not in-engine tested",
+  "origin": "isoveg1/stump_tree scaled to w70, no slab"
+ },
+ "soil_patch_01": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 178,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   96,
+   48
+  ],
+  "collision_proposal": null,
+  "sprite_wh": [
+   96,
+   40
+  ],
+  "note": "separate ground decal, place under crop/bush, Y-sort below sprite"
+ },
+ "soil_patch_02": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 178,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   80,
+   40
+  ],
+  "collision_proposal": null,
+  "sprite_wh": [
+   80,
+   34
+  ],
+  "note": "separate ground decal, place under crop/bush, Y-sort below sprite"
+ },
+ "soil_patch_03": {
+  "canvas": [
+   192,
+   192
+  ],
+  "baseline_y": 184,
+  "ysort_y": 178,
+  "anchor_xy": [
+   96,
+   184
+  ],
+  "footprint_2to1_proposal": [
+   112,
+   56
+  ],
+  "collision_proposal": null,
+  "sprite_wh": [
+   112,
+   46
+  ],
+  "note": "separate ground decal, place under crop/bush, Y-sort below sprite"
+ }
+}
