@@ -4,6 +4,12 @@ shader_type spatial;
 
 uniform vec4 albedo : source_color = vec4(1.0f);
 uniform sampler2D albedo_texture : source_color;
+// glTF semantics: final colour = baseColorFactor * COLOR_0. Marmor cape/hair
+// gradients live in vertex colour with a white base; ignoring COLOR rendered
+// them white in-engine (cape purple bug, found 2026-12-30). Meshes without a
+// colour array get COLOR = white, so this is a no-op for them. Turn off only
+// for a mesh whose vertex colours are data (masks/weights), not colour.
+uniform bool use_vertex_color = true;
 uniform bool clamp_diffuse_to_max = false;
 
 uniform int cuts : hint_range(1, 8) = 3;
@@ -29,6 +35,7 @@ uniform float border_width = 0.01f;
 
 varying vec3 vertex_pos;
 varying vec3 normal;
+varying vec4 vcolor;
 
 float split_specular(float specular) {
 	return step(0.5f, specular);
@@ -37,10 +44,14 @@ float split_specular(float specular) {
 void vertex() {
 	vertex_pos = VERTEX;
 	normal = NORMAL;
+	vcolor = COLOR;
 }
 
 void fragment() {
 	ALBEDO = albedo.rgb * texture(albedo_texture, UV).rgb;
+	if (use_vertex_color) {
+		ALBEDO *= vcolor.rgb;
+	}
 }
 
 void light() {

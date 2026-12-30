@@ -15,7 +15,7 @@ block. Then `studio/CURRENT.md`, then `studio/rebuild-v1/README.md`.
   75-76.7 not corroborated; castidle/briarquest + daynight1 defects,
   fixes running Mue2-side).
 - `studio/m3/` — Mue3 specs/validators/evidence + trial designs.
-- `studio/skills/` — mirror of the 28 operative custom skills
+- `studio/skills/` — mirror of the 37 operative custom skills (updated 15:18; Blender allowed for Elyra head/face, models judged at 640 pixel pipeline, palette 64)
   (source of truth on the studio machine: `~/workspace/custom-skills/`).
 - `studio/rebuild-v1/` — rebuild audit/pipeline/research/code/GitHub
   lanes + cleanup manifest. `studio/research/` — 3D-pixel research,

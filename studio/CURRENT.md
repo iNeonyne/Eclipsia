@@ -1,4 +1,29 @@
-# CURRENT — 2026-12-30 ~13:18 +03 (Asia/Damascus)
+# CURRENT — 2026-12-30 ~15:18 +03 (Asia/Damascus)
+
+Hourly upload 15:18: skills mirror updated 28 -> 37 exact
+(diff clean vs `~/workspace/custom-skills/`): new
+3d-character-modelling, 3d-environment-props, blender-character,
+eyes-hair, lod-optimization-3d, marmor-character,
+rigging-animation-3d, sculpting-voxel-3d, topology-uv-texture;
+updated blender-core, low-poly-character-3d, sculta-marmor-3d.
+Workflow copy verified identical to local `.github/workflows/`
+copy (unstaged, token scope). Owner direction since 14:22:
+quality over tokens/caps; Elyra model method Blender allowed
+(14:37, head/face); 3D models must fit game pixel art — judge
+at 640 pixel pipeline in-engine proportions/silhouette/colours,
+uniform scale, HQ render secondary; palette 64 colours.
+Elyra chibi/Blender/Marmor candidate iterations since 14:22 held
+local under `~/workspace/your_files/` (candidate GLBs excluded,
+LFS budget exceeded — QC-pass packs only later, never plain-git);
+candidate != done, owner model verdict + IQC >=75 still owed,
+no set/rig until then. Chapter 1 NOT READY, Slice Proof NOT
+PASSED, strictly-final art 0, POCO/playtest NOT RUN, TRUTH
+unfrozen. Included: game3d flexible_toon vertex-colour fix
+(Marmor cape/hair gradients in COLOR_0 rendered white in-engine).
+
+---
+
+## Previous (13:18, updated in 14:22 upload)
 
 Hourly upload 13:18 stale-audit: no new repo code since 12:18
 (`730093e4`) except the docs/concepts in this upload; skills mirror

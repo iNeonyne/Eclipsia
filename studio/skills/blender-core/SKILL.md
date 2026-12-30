@@ -1,13 +1,13 @@
 ---
 name: blender-core
-description: Run bpy in Blender 5.2 LTS or 5.3 via headless CLI only (Blender MCP banned locally). Inspect a .blend, find tools, resolve API errors or plan a complete project from blockout or generated mesh to a game-ready character, baked prop with LODs, or finished shot.
+description: Run bpy in Blender 5.2 LTS or 5.3 via headless CLI or Blender MCP live loop (owner: get MCP 2026-12-30). Inspect a .blend, find tools, resolve API errors or plan a complete project from blockout or generated mesh to a game-ready character, baked prop with LODs, or finished shot.
 license: MIT
 metadata:
   author: blender-agent-skills
   version: "2.1.3"
 ---
 
-> **Eclipsia local override (installed 2026-12-29, source: EL4CTEO/blender-skills@d26a132 MIT):** User latest instruction and Eclipsia locks win over this generic skill. GDScript only (no C#/Luau), GitHub-only publishing (no Steam/itch/Play), CLI/headless first, **no Blender MCP**, whole-sprite chibi/no layers/no weapon-VFX yet for Elyra, 1px outline, RED telegraphs only, POCO budgets, candidate never final without QC + user verdict. Verify API claims against installed Blazium 0.9.149 / Blender 5.2.4 before relying.
+> **Eclipsia local override (installed 2026-12-29, source: EL4CTEO/blender-skills@d26a132 MIT):** User latest instruction and Eclipsia locks win over this generic skill. GDScript only (no C#/Luau), GitHub-only publishing (no Steam/itch/Play), CLI/headless first, Blender MCP allowed (owner 2026-12-30 14:51, see blender-character skill), 640 pixel fit + 64 palette, POCO budgets, candidate never final without QC + user verdict. Verify API claims against installed Blazium 0.9.149 / Blender 5.2.4 before relying.
 
 # Blender for agents
 

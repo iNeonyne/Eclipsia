@@ -13,7 +13,7 @@ Pivot NOT adopted until user verdict on v2 proof. Iso locks preserved.
 Careful low-poly mesh (method 1), NOT voxel cubes, NOT CSG. Faceted
 clusters, flat colour blocks, hard edges. Tools: Marmor pipe (parts,
 strict eval), Python->Marmor variants, vengi voxel only if silhouette
-needs it, Blender CLI hero shapes (halo, skirt). No Blender MCP (user ban).
+needs it, Blender CLI/MCP hero shapes (owner 2026-12-30: Blender yes, get MCP; see blender-character).
 Rigify available in Blender 5.2.4 if skeletal rig needed; deform bones
 only on export. Mixamo: free with Adobe ID, royalty-free commercial
 games, raw files must not be redistributed / no AI training — reference/
@@ -24,7 +24,7 @@ retarget source only, verify terms before shipping, account needed.
   skirt/cape outline, weapon. Face detail will NOT survive; do not spend on it.
 - Elyra locks: adult woman, short white bob, crimson eyes (1-2px, may
   vanish — accept), detailed broken segmented gold halo (big segments,
-  not thin tiara), purple scarf/inner lining, petal skirt (large petals),
+  not thin tiara), purple scarf, bodysuit + twin flame cape (concept5, no petal dress),
   black gloves gold trim, subtle robo cues, 3 short blue spine cores
   back-view only, no centre cloth panel, no idle floating crystals.
 - Combat A-114: one crystal blade Chapter 1, shards on attack only.
