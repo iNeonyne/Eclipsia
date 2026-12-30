@@ -1,16 +1,18 @@
 ---
 name: map-collision-y-sort
-description: Map collision and Y-sort correctness for Eclipsia Chapter 1 high top-down maps — TileMapLayer physics layers/masks, Y-sort origins at feet, hidden collision rows north of houses, south-facing doors, triggers, navigation vs collision separation, and proof-overlay verification. Use when a player walks through walls/roofs, renders over/under props wrongly, doors/triggers misfire, or a Briarford map is checked before integration. Owns collision/Y-sort truth; level-map-editors owns authoring, blazium-tilemap owns painting, blazium-navigation owns navmesh, art-qc owns scoring.
+description: Map collision and Y-sort correctness for Eclipsia Chapter 1 isometric 2:1 maps — TileMapLayer physics layers/masks, Y-sort origins at feet, footprint-diamond collision, occlusion fade, door-edge alignment, triggers, navigation vs collision separation, and proof-overlay verification. Use when a player walks through walls/roofs, renders over/under props wrongly, doors/triggers misfire, or a Briarford map is checked before integration. Owns collision/Y-sort truth; level-map-editors owns authoring, blazium-tilemap owns painting, blazium-navigation owns navmesh, art-qc owns scoring.
 license: MIT
 metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30", type: docs-only, domain: map-collision-ysort}
 ---
 
+> **ISO LOCK 2026-12-30:** isometric true 2:1 Cainos-style, tile 64×32, day/night+static lights; bible `Eclipsia/studio/evidence/iso-lock-2026-12-30/`. Top-down wording below superseded where it conflicts.
+
 # Map Collision & Y-Sort
 
 > **Eclipsia locks win:** Chapter 1 / Briarford first, simple
-> layout, Cainos-style high top-down, 32×32 px tiles, ~48px
+> layout, Cainos-style isometric 2:1, 64×32 px tiles, ~48px
 > native people, integer display scale. Candidate ≠ done.
-> QC ≥70 = move on. Maker never self-QCs — independent QC
+> QC ≥80 = move on. Maker never self-QCs — independent QC
 > scores, user look verdict is final. Device / FPS / touch /
 > playtest proof is **NOT RUN** until run on the POCO X6 Pro 5G;
 > an editor overlay is not device proof. Raw Cainos store PNGs
@@ -63,8 +65,8 @@ Not this skill:
   A tile on the wrong layer is invisible to the player body —
   the classic "walk through walls after import" bug.
 - Shapes match footprints, not sprites: house collision =
-  wall footprint rows (see hidden rows), tree = trunk base
-  (~1 tile or less), fence = its tile row, water/cliff = full
+  footprint diamond(s), tree = trunk base
+  (~1 tile or less), fence = footprint edge, water/cliff = full diamond
   tile. Roof/canopy overhang never collides.
 - Partial shapes (half-tile ledges, diagonal cliff edges) only
   where art shows that edge; a full-tile shape on a half-tile
@@ -77,7 +79,7 @@ Not this skill:
 
 - Y-sort compares **origin Y** (the sort point), not sprite
   centre or top. Rule: sort origin = feet / ground-contact line
-  for people, mobs, props, trees, houses (bottom-centre anchor,
+  for people, mobs, props, trees, houses (footprint-centre anchor (characters: feet centre; houses: footprint centre, sort point defined in isometric-game-art),
   per `cainos-style-copy`). A 48px character sorts by feet Y;
   head Y sorting makes tall sprites pop over things behind them.
 - Enable Y-sort on the parent container/layer that holds player
@@ -94,7 +96,7 @@ Not this skill:
   (child of ground or z below), never sort with the caster, or
   shadows will cover feet of things behind.
 
-## Hidden rows north of houses
+## Hidden rows north of houses ⚠ top-down history — iso: footprint diamond + occlusion fade (see ISO section)
 
 High top-down houses are drawn taller than their footprint: the
 roof/wall art extends north (up-screen) over tiles the player
@@ -102,7 +104,7 @@ could otherwise walk "behind". Without correction the player
 walks up behind the house and is hidden by / drawn over the
 roof wrongly, or clips through the back wall.
 
-- Add **hidden collision rows** on the collision layer covering
+- ⚠ history only: hidden collision rows covering
   the tiles north of the house footprint that the art occupies
   visually — typically 1–2 rows behind the front wall line,
   matching roof depth. Invisible, authoritative, on `world`.
@@ -113,23 +115,22 @@ roof wrongly, or clips through the back wall.
 - Same rule for trees (canopy rows), cliffs (face rows), tall
   props: collision covers the visual mass north of the base,
   Y-sort origin stays at the base.
-- Document per building type: footprint rows, hidden rows,
+- Document per building type: footprint diamond, occlusion fade,
   door cell. Reuse the template; don't re-derive per house.
 
-## Doors south
+## Doors SW/SE (iso)
 
-- Chapter 1 houses: **doors on the south face**, opening onto
+- ⚠ history: doors south. Iso: door on SW or SE wall per ridge orientation, opening onto
   walkable ground, door cell itself non-colliding (or trigger),
   threshold tile walkable, no prop/fence blocking the step-out
-  tile. North/east/west doors need a recorded reason (layout
-  lock is simple + readable at phone size).
+  tile. Door wall follows ridge orientation (SW or SE).
 - Door = trigger area (detect player) + interact/exit target,
   not a collision shape the player bumps into. Door swing/
   fade/loading is scene logic; this skill owns placement +
   reachability: spawn→door and door→street both walkable,
   checked on the overlay, not assumed.
 - Interior exit mirrors exterior door position logic; player
-  re-enters facing south, one tile clear of the door trigger,
+  re-enters facing out door axis, one tile clear of the door trigger,
   so it does not instantly re-fire.
 
 ## Triggers
@@ -153,7 +154,7 @@ roof wrongly, or clips through the back wall.
 - Agent radius matters: a 1-tile door passable for the player
   may be impassable for an NPC agent with larger radius; check
   door widths against the largest agent that must use them.
-- Nav must exclude hidden rows, water, cliff faces exactly as
+- Nav must exclude footprint diamonds, water, cliff faces exactly as
   collision does; NPCs pathing behind houses through hidden
   rows = nav/collision disagreement = FAIL.
 - Dynamic blockers (closed door, quest barrier) update both:
@@ -181,7 +182,7 @@ size (integer scale, player sprite for scale):
    disagreements listed (must be zero or declared player-only).
 
 Report PASS / FAIL / NOT RUN per item. Independent QC scores via
-`art-qc` / map checks; ≥70 moves on, <70 fixes collision/Y-sort
+`art-qc` / map checks; ≥80 moves on, <80 fixes collision/Y-sort
 truth (not art hacks). Maker never self-QCs. Candidate until QC
 PASS + integration + user verdict; device/touch/playtest NOT RUN
 until run on device.
@@ -189,8 +190,8 @@ until run on device.
 ## Workflow
 
 1. Declare layer table + which layer carries collision truth.
-2. Place footprints + hidden rows from building templates;
-   doors south, thresholds clear.
+2. Place footprint diamonds + occlusion-fade layers from building templates;
+   door-edge alignment, thresholds clear.
 3. Set Y-sort origins (feet/base) and container Y-sort; shadows
    under.
 4. Wire triggers (detect-only) and derive nav from collision.
@@ -198,13 +199,59 @@ until run on device.
    (shape/origin/layer), re-proof.
 6. Hand to independent QC with overlays + reachability list.
 
+## Elevation / height (2026-12-30, user: "Add some hight to the world")
+
+Full spec: `~/workspace/your_files/briarford-height/CH1-ELEVATION-SPEC.md`
+(candidate; Gate 1A 0/18, device NOT RUN). The world is not flat:
+every Ch.1 area has ≥2 readable levels, landmarks on high ground,
+and level changes only via drawn connectors. This skill owns the
+collision/Y-sort truth of height; `autotile-terrain-transitions`
+owns cliff-edge masks.
+
+- **Elevation is data:** integer `E` (Ch.1 E0–E3) per cell in the
+  authoritative `collision_elevation` IntGrid, with connector /
+  drop / bridge-deck flags. Collision, nav, Y-sort, triggers all
+  read it; art painted from it. Art/`E` disagreement = art bug.
+  Adjacent walkable ΔE ≤1 at a connector, ≤2 stacked cliff, never 3.
+- **Legal steps only:** ΔE=0, a declared connector (stairs/ramp
+  both ways, bridge deck = bank `E`), or a marked drop ledge
+  **down only** (ΔE 1–2, landing + 1 tile clear, return route in
+  area). No diagonal corner-cutting across cliff corners. NPCs use
+  stairs/ramps/bridges, never drops unless scripted; nav derives
+  from the same grid — nav/collision disagreement at a cliff = FAIL.
+- **Cliff collision:** face + lip cells solid both sides except
+  connector mouths; collision shapes match footprint diamond/face, not lip highlight.
+  Doors open onto their own terrace, never onto face/stair cells.
+  Triggers live on one level, never fire through a face.
+- **Y-sort = unlifted feet/anchor screen-y, elevation tie-break only:**
+  within band; never sprite centre/top, never scale by level.
+  Stair/ramp sort `E` interpolates by connector progress (no pop);
+  bridge-deck actors always over underpass actors; cliff faces are
+  fixed `cliff_face` layer, not sorted actors; lip props sort in
+  upper band, base props in lower; contact shadow stays on the
+  actor's own level, never across a face.
+- **Layer stack:** `parallax_far` → `ground_low` → `cliff_face` →
+  `ground_high` → `stairs_ramps` → `props_ysort` → `foreground`
+  (occluders fade when player behind/under; tween ends at rest,
+  killed on exit, never moves collision) → `collision_elevation`
+  (truth). Repeat ground/cliff pair per level band on 3+ levels.
+  Verify order + `E` grid in scene after Tiled/LDtk import.
+- **Readability:** SW/SE cliff faces ΔE 32px/level (candidate, user
+  verdict on Briarford proof), lip highlight SE/SW faces, value bands
+  top > face > base AO (warm browns, no pure black), stair mouths
+  worn/light and never covered, greyscale-at-game-size test, RED =
+  telegraphs only (never cliff warning paint).
+- **Proof additions:** `E`-grid overlay; every connector walked
+  both ways (drops down only); every face bumped both sides;
+  Y-sort walk at lip/stairs/bridge over+under; drop-landing return
+  routes; PASS/FAIL/NOT RUN per item, independent QC.
+
 ## Pitfalls
 
 - Collision painted on visual layer / wrong physics layer after
   import → walk-through walls.
 - Y-sort origin at sprite centre/top → popping over roofs/trees.
-- No hidden rows → player disappears behind houses or clips
-  back walls; or hidden rows so deep they block the street.
+- No occlusion fade → player disappears behind houses; or footprint diamond too deep blocks street.
 - Roof/canopy carrying collision → invisible walls in open air.
 - Door blocked by its own trigger/shape, or exit re-firing on
   re-entry.
@@ -218,8 +265,24 @@ until run on device.
 ## Output contract
 
 - Layer/mask table + collision-truth declaration per map
-- Building templates used (footprint/hidden rows/door cell)
+- Building templates used (footprint diamond/occlusion/door edge)
 - Proof overlay set: collision, Y-sort walk, reachability,
   trigger results, nav-vs-collision comparison
 - PASS/FAIL/NOT RUN per item; independent QC score;
   device/playtest status stated honestly
+
+## Iso video lessons (2026-12-30)
+Footprint/grid-first, layer split base/canopy/roof, invisible grid decals, verticality districts, 2:1 discipline. Bible: Eclipsia/studio/evidence/iso-lock-2026-12-30/ISO-CAINOS-STYLE-BIBLE.md §8.
+
+## ISO collision/Y-sort (user 2026-12-30, supersedes top-down)
+
+True 2:1, tile 64×32, ΔE 32px. Collision = footprint diamond(s),
+never sprite/roof bounds; Y-sort key (unlifted anchor screen-y, elevation tie-break);
+stairs/ramp/bridge only level connectors, travel-axis entry, no
+cliff side-entry/fall; bridge deck over water; occlusion fade for
+walls/roofs/canopy when player NE/NW behind, roof/canopy separate
+layer with wall-top cap beneath. Door bottom on footprint edge,
+path/steps meet door vertex. Anchors reserved door/sign/smoke/
+laundry/lamp/window/chimney. Proof overlays: footprint, elevation,
+connectors, Y-sort walk-behind, day/night static-light pools
+(≤8 real lights). Independent QC ≥80, style-fit blocker in art-qc.

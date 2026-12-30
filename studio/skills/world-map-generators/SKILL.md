@@ -4,7 +4,7 @@ description: Use Azgaar's Fantasy Map Generator (world/continent, states, burgs,
 license: MIT
 metadata:
   author: Muse for Eclipsia
-  version: "1.0"
+  version: "1.1"
   type: tool
   domain: worldbuilding-maps
 ---
@@ -30,14 +30,31 @@ licence notes here are not legal advice.
 
 ## Local state (verified 2026-12-30)
 
-- Neither is installed in `~/workspace/tools/` and neither is on
-  PATH. Both are browser tools; use via the live browser only when
-  the task actually needs a generated reference — do not install
-  local copies/MCP servers by default.
-- Azgaar: browser app from https://github.com/Azgaar/Fantasy-Map-Generator
-  (runs locally in-browser; `.map` save + Export dialog).
-- Watabou: https://watabou.itch.io/medieval-fantasy-city-generator
-  (also Village/Dungeon/Region generators by the same author).
+- **Azgaar installed local free** (user approved 2026-12-30):
+  `~/workspace/tools/azgaar/Fantasy-Map-Generator` v1.164.0 @
+  `17d70de7fe28a1f695e94a1e1780c6ed15e9a8b9`, MIT LICENSE verified
+  in repo. Built with `npm ci --ignore-scripts` (no install hooks)
+  + `npm run build` → `dist/` 37 MB. Run offline:
+  `~/workspace/tools/bin/azgaar [port]` serves `dist/` on
+  127.0.0.1:8765 via python http.server; open that URL in browser.
+  Verified: HTTP 200 index + sw.js, export unit tests 22/22 PASS
+  (`src/services/io/export.test.ts`). GUI generate/export click
+  NOT RUN headless. Update: `git pull --ff-only`, rebuild; keep
+  MIT notice if redistributing code. Bundled fonts/icons/coats
+  may carry own licences — check before shipping those assets;
+  generated maps are user's, commercial OK, no attribution required.
+- **Watabou NOT installed local:** Village Generator source is
+  not public (web only: watabou.github.io/village-generator).
+  Only old Medieval Fantasy City source is on GitHub:
+  `watabou/TownGeneratorOS`, GPL-3.0, Haxe/OpenFL, lacks latest
+  features (water/UI) and is not the Village generator. Do not
+  copy GPL code into Eclipsia; use Watabou web live, export
+  PNG/SVG/JSON reference, redraw in Tiled/Cainos. Generated-map
+  use terms: author allows use incl. commercial, credit appreciated.
+- Combo locked by user 2026-12-30: Watabou village natural layout
+  + Azgaar region + Tiled production autotile. Pick good rolls
+  (river/ford-or-bridge, square, winding roads, dense core,
+  no palisade for Briarford); record seed/settings.
 
 ## Azgaar — world/continent scale
 
@@ -83,3 +100,14 @@ coast constraints, village and dungeon plan references.
    Eclipsia canon (consistency-check).
 4. Report what was generated, exported, kept and rejected; PASS/FAIL/
    NOT RUN for any in-game integration claim.
+
+## Eclipsia rule — Always Watabou (2026-12-30 02:46, user)
+"Always Watabou": every settlement — Briarford, Millow, Veywatch, and all future
+towns/cities — starts from a good Watabou natural roll used as
+reference, adapted to Eclipsia canon and height/terraces, then
+redrawn in Tiled in Cainos style. Never start from a grid/arena
+skeleton layout. The old Briarford grid skeleton is superseded:
+keep it as variant/history, do not delete it.
+Record the kept roll (seed/tags/size + export) per settlement;
+generator art is reference only, never shipped. Candidate only;
+Gate 1A 0/18; device NOT RUN.

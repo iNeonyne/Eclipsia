@@ -1,6 +1,6 @@
 ---
 name: tileset-style-matching
-description: Match new 2D environment pixel art (tiles, props, buildings, decals) to an existing approved tileset's style so a batch does not clash. Use when making missing pieces for a bought/free pack (e.g. Cainos 32x32), when environment candidates are rejected as flat/wrong-scale/wrong-palette, or before sending any env batch for look verdict. Covers measuring the anchor pack (palette ramps, outline, detail density, view angle, shadows, value/saturation zoning), drawing to those measurements, and proving fit in a scene mock at game size beside real anchor props.
+description: Match new 2D environment pixel art (tiles, props, buildings, decals) to an existing approved tileset's style so a batch does not clash. Use when making missing pieces for a bought/free pack (e.g. Cainos iso 64x32), when environment candidates are rejected as flat/wrong-scale/wrong-palette, or before sending any env batch for look verdict. Covers measuring the anchor pack (palette ramps, outline, detail density, view angle, shadows, value/saturation zoning), drawing to those measurements, and proving fit in a scene mock at game size beside real anchor props.
 license: MIT
 metadata:
   author: Muse for Eclipsia
@@ -10,6 +10,8 @@ metadata:
 ---
 
 # Tileset Style Matching
+
+> **ISO LOCK banner 2026-12-30:** isometric 2:1 Cainos-style 64x32, QC>=80 style blocker. Any top-down/32px/150px wording below is history, superseded.
 
 Created 2026-12-29 after M2 Cainos-fit batches C1/C2 were rejected by the
 user ("These don't fit at all"): readable pieces, wrong detail density,
@@ -39,12 +41,12 @@ Before drawing anything, extract from the actual anchor files:
    darkest step, not pure black), thickness at native size (Eclipsia: 1px
    at game size), and where outlines are dropped (ground contact, top
    edges catching light).
-3. **Detail density** — count detail clusters per 32x32 tile on anchor
+3. **Detail density** — count detail clusters per 64x32 diamond on anchor
    props/ground (tufts, speckles, plank lines, stone joints). New pieces
    land within ±30% of that count. Flat = too few clusters and too-large
    flat colour masses; noisy = detail smaller than the anchor's smallest
    cluster. Match cluster size, not just count.
-4. **View angle** — high top-down: how much front face vs top face shows
+4. **View angle** — iso 2:1: SE/SW faces + top plane
    on a crate/wall/roof in the anchor (measure front-face height in px per
    tile of depth). Every new prop uses the same ratio. A side-view or
    true-top-down piece clashes instantly even with the right palette.
@@ -75,15 +77,15 @@ An element left unmeasured caps QC at 89 (see `independent-qc`).
 
 | # | Element | Quantify (measure, don't describe) | Cainos / Eclipsia lock | FAIL if |
 |---|---|---|---|---|
-| 1 | Perspective | Front-face px per tile of depth on crate/wall/roof; top:front ratio; horizon/eye level | High top-down (three-quarter, not isometric, not side-view, not true overhead); same front-face ratio as anchor props; elliptical rings/telegraphs | Iso diamond, side-view prop, or front-face ratio off anchor by >2px/tile |
-| 2 | Resolution | Native px (tile, sprite cell), display px at 720p, scale factor, filtering | 32x32 tile base, whole-tile footprints; Elyra ~150px at 720p (proof 48/64/96/150); integer/nearest scaling, no smoothing filter | Off-grid size, non-integer scale blur, filtered/mushy pixels |
+| 1 | Perspective | Front-face px per tile of depth on crate/wall/roof; top:front ratio; horizon/eye level | ISO LOCK: true 2:1 diamond 64x32, SE lit/SW shade, footprint-first; Cainos palette/density kept | Top-down square tile, side-view prop, slope off 2:1, flat-colour planes |
+| 2 | Resolution | Native px (tile, sprite cell), display px at 720p, scale factor, filtering | 64x32 diamond base, whole-diamond footprints; Elyra 48px family native, 96px at 720p 2x; integer/nearest scaling, no smoothing filter | Off-grid size, non-integer scale blur, filtered/mushy pixels |
 | 3 | Colour | Exact hex ramps per material, off-palette px count, hue/sat/value bands | Grass base `#72751B` (hue ~62°), path `#7C7B6E`→`#939189`, stone `#878579`, wall/roof `#5F554C`→`#94928B` (no saturated red roof), wood `#482413`→`#5B4435`, leaf `#575112`→`#888431`; env luminance ~L47–146; warm neutrals, never blue-grey; RED telegraphs only | "Palette approximated", saturated/clashing hue, blue-grey neutrals, red outside telegraphs |
-| 4 | Proportions | Heads-tall, head:body ratio, door/prop height vs character, canopy tiles | Elyra variant 3 elegant ~3.5 heads; cast same family (not ~4+ heads vs her); props character-relative, doors fit cast | Cast/prop scale drift vs Elyra, giant/tiny prop vs 150px adult |
+| 4 | Proportions | Heads-tall, head:body ratio, door/prop height vs character, canopy tiles | Elyra variant 3 elegant ~3.5 heads; cast same family (not ~4+ heads vs her); props character-relative, doors fit cast | Cast/prop scale drift vs Elyra, giant/tiny prop vs 48px-family adult |
 | 5 | Light / shadow | Light direction, shadow hex + alpha %, offset px, contact shadow present y/n | One light story batch-wide; warm shadow `#311512`/`#39160A` ~30% baked, contact `#38170D` ~20%; never grey/black shadow; contact shadow under every grounded prop | Grey/black shadow, missing contact shadow (floating), mixed light directions |
-| 6 | Texture | Detail clusters per 32x32, smallest cluster px, flat-field share % | Grounds near-flat (grass base ~95% of green, stone ~87%) + sparse speckle; props/plants dense painterly micro-variation; new detail within ±30% cluster count, matched cluster size | Flat 3-colour props (C1/C2 failure), noisy sub-anchor clusters, gradiented ground field |
+| 6 | Texture | Detail clusters per 64x32 diamond, smallest cluster px, flat-field share % | Grounds near-flat (grass base ~95% of green, stone ~87%) + sparse speckle; props/plants dense painterly micro-variation; new detail within ±30% cluster count, matched cluster size | Flat 3-colour props (C1/C2 failure), noisy sub-anchor clusters, gradiented ground field |
 | 7 | Line | Outline px at game size, outline hex family, where line breaks | 1px outline at game size, `#4F2913` warm-brown family (plant `#563915`), no pure black; selout/breaks where anchor breaks (ground contact, lit top edges) | Black outline, 2px+ at game size, outline vanishing at 48px |
 | 8 | Post-processing | Filter/bloom/vignette/grade settings, telegraph/VFX readability over grade | Minimal: nearest/no-filter pixel presentation; warm town light; any vignette/grade must keep ground/prop/character value bands + RED telegraph shape+colour readable; device look NOT RUN until POCO proof | Blur/bloom washing pixels, grade crushing value bands or hiding telegraphs, post used to fake style fit |
-| 9 | Review | Beside-anchor strip y/n, scene mock game-size y/n, greyscale y/n, repeat 4x4 y/n, QC score per element | Numbered side-by-side vs real Cainos same scale + scene mock at 1x game size with Elyra scale + greyscale + repeat check; independent QC ≥90, no element FAIL; user look verdict final | Judged alone/zoomed only, maker self-QC, QC 90+ with any element unmeasured |
+| 9 | Review | Beside-anchor strip y/n, scene mock game-size y/n, greyscale y/n, repeat 4x4 y/n, QC score per element | Numbered side-by-side vs real Cainos same scale + scene mock at 1x game size with Elyra scale + greyscale + repeat check; independent QC >=80, style-fit blocker, no element FAIL; user look verdict final | Judged alone/zoomed only, maker self-QC, QC 80+ with any element unmeasured |
 
 How to use: maker fills the 9 rows with measured numbers on the style
 sheet (hexes, px, %, counts — not adjectives); QC re-measures the same
@@ -92,7 +94,7 @@ fill a row is not ready to draw (elements 1–8) or not ready to send (9).
 
 ## Drawing order (per piece)
 
-1. Silhouette on the tile grid at native size (32x32 base; multi-tile
+1. Silhouette on iso grid native (64x32 diamond; multi-tile
    props in whole tiles). Readable in pure black at game size first.
 2. Flat masses in anchor ramp mids. No detail yet.
 3. Form shading: top face lightest, front face mid, side/shadow step
@@ -143,7 +145,7 @@ A batch is not sendable on a contact sheet of itself. Required proof:
 
 ## Eclipsia override (authoritative)
 
-- Anchor is Cainos Pixel Art Top Down – Basic, 32x32, high top-down,
+- Anchor Cainos Basic palette/density, adapted iso 64x32 (ISO LOCK),
   clean soft palette. Raw store PNGs stay out of the public repo;
   measurements/hexes derived from them are fine to record.
 - Environment only for M2 lane: no mobs/characters. Whole-sprite chibi
@@ -167,7 +169,7 @@ any element FAIL or unmeasured caps the batch below sendable
 
 **Perspective + depth:** high-angle three-quarter top-down, upright
 characters, elliptical rings; measure anchor front-face px per tile
-of depth (9-element #1) — no iso diamond, side-view props, or true
+of depth (9-element #1) — iso diamond required, no top-down square, side-view props, or true
 overhead. Depth is built, not hoped: Y-sort walk-behind, foreground
 occluders that fade, background/parallax layer, value bands
 (ground < props < characters), warm contact shadows, elevation

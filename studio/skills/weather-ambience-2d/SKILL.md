@@ -1,160 +1,186 @@
 ---
 name: weather-ambience-2d
-description: Weather and ambience system for Eclipsia 2D high top-down — rain, cloud shadows, wind, corruption ambience, Cainos-safe tint palettes, Android particle caps, audio layering links, and RED telegraph readability. Use when adding/changing weather states, ambience overlays, day/weather tints, or judging whether atmosphere hurts combat readability or POCO performance. Owns the weather system; particles-vfx owns emitters, audio-design owns sound, blazium-shaders owns shader code.
+description: Rain/snow/weather system for Eclipsia iso Cainos — states, iso splash/puddle/wet specular, snow caps/autotile/footprints, accumulation/melt, anchors/masks, day/night grade, audio cue sheet, mobile budgets, RED/Elyra readability. Use when adding/changing weather, preparing assets for rain/snow, or judging weather proof. Owns weather decisions; particles-vfx owns emitters, laigter-2d-lighting owns normal/specular maps, autotile-terrain-transitions owns snow tile math, audio-design owns sound, blazium-shaders owns shader code.
 license: MIT
 metadata:
   author: Muse for Eclipsia
-  version: "1.0"
+  version: "2.0"
   type: ambience-system
-  domain: chapter-1-2d
+  domain: chapter-1-iso
 ---
 
-# Weather & Ambience 2D (Eclipsia)
+# Weather — Rain & Snow, Iso Cainos (Eclipsia)
 
-## Purpose
-One owner for *when/where/how strong* atmosphere is, so rain, cloud
-shadow, wind and corruption read as mood — never as noise that hides
-enemies, paths, pickups, or RED telegraphs, and never as a frame-rate
-tax on the POCO X6 Pro 5G. This skill decides states, budgets, tints
-and readability gates; it does not author emitter internals, audio
-files, or shader code.
+ISO LOCK 2026-12-30: true 2:1 iso, 64x32 diamond, Cainos style kept,
+day/night + static lights. This v2 supersedes the v1 high top-down
+weather skill (no snow, no iso geometry, QC70 — all stale).
+QC >=75 move on (user 2026-12-30 03:18); **style-fit scored
+separately /100, <75 = blocker FAIL regardless of total**.
+Maker never self-QCs; user look verdict final; candidate != done.
+Chapter 1 NOT READY, Gate 1A 0/18, final art 0 until verdicts land.
+Device/FPS/listening NOT RUN until run on POCO X6 Pro 5G.
 
-## When to use
-- Adding a weather state (clear / overcast / rain / storm / corruption
-  drift) or a transition between states in Chapter 1.
-- Tinting a scene for time, weather, or corruption; checking a tint
-  against the Cainos palette.
-- Setting particle counts, overlay sizes, or update rates for Android.
-- Reviewing a screenshot/video where atmosphere may hide gameplay.
-- Wiring weather to audio layers (what layers, when — not the sounds).
+## Audit verdict (why expand, not new skill)
+Covered already, do not duplicate:
+- particles-vfx: GPUParticles2D emitters/materials/trails.
+- laigter-2d-lighting: normal/specular/occlusion maps, <=8 real
+  PointLight2D + fake pools, day/night grades.
+- autotile-terrain-transitions: Wang/blob masks, diamond autotile.
+- audio-design / blazium-audio: buses, ducking, layers.
+- isometric-game-art / cainos-style-copy: projection, palette,
+  density per plane, SE lit / SW shade / NW shadow.
+Genuine gap this skill owns: weather state/intensity/accumulation
+logic, iso rain/snow art rules, per-asset anchors+masks prepared
+before mass-making, combined day/night x weather grade, weather
+audio cue sheet, mobile weather budgets, readability gate.
 
-## Owns / does not own
-- **Owns:** weather state machine + schedule/triggers, intensity curves,
-  tint palette selection, particle/overlay budgets, readability gate,
-  audio-layer *cue sheet* (layer name, fade in/out, intensity mapping).
-- **particles-vfx:** emitter nodes, particle textures, trails, bursts.
-- **audio-design:** the actual sounds, mixes, buses, loudness.
-- **blazium-shaders:** shader code (cloud-shadow noise, rain streaks,
-  corruption pulse). This skill specifies uniforms/ranges only.
-- **cainos-style-copy / tileset-style-matching:** base palette/style fit.
-- **blazium-performance:** profiling method; this skill sets the caps
-  that profiling must verify.
+## Prepare before mass-making (cheap now, rework later)
+Every house/prop/tile manifest reserves, same file as moving-part
+anchors (door/sign/smoke/laundry/lamp/window/chimney):
+- `roof_cap_mask`: roof planes + ledges where snow sits. Snow is
+  mask + shader, never a second house sprite.
+- `wet_spec_mask`: roof planes, stone, cobble areas that shine wet.
+  Wet is shader + mask, never a separate wet tile set.
+- `eave_drip_points[]`: drip anchors under eaves/awnings/signs.
+- `snow_ledge_lines[]`: fence rails, stall roofs, well rim, crates.
+- Ground tiles: snow autotile variant per terrain + trodden-slush
+  path variant (edit of own iso terrain, role-check first).
+- Tiny particle atlas (custom, style-locked): rain streak, splash
+  crown, ripple ring, snowflake x3 sizes, breath puff, drip.
+No paid pack for weather. Antahonist free iso = method reference
+only (palette clash). Cainos Basic has no weather assets; it is
+style law only. Raw store PNGs never in repo / to M2 / to models.
 
-## Eclipsia locks (non-negotiable)
-- Chapter 1 playable slice first; hook in first 5 minutes. Weather must
-  serve the slice — no weather system scope beyond what Ch1 shows.
-- Final game 2D high top-down, Cainos Pixel Art Top Down base style.
-  Raw store PNGs stay out of the public repo.
-- **RED telegraphs only, always readable.** No tint, rain, fog, cloud
-  shadow, or corruption overlay may shift, dim, or occlude a telegraph
-  below the readability gate below. If atmosphere and telegraph fight,
-  atmosphere loses.
-- One crystal blade in Ch1; shards on attack only; no idle floating
-  crystals. Corruption ambience must not imply idle shard/crystal VFX.
-- POCO X6 Pro 5G (12 GB RAM) is the target class; do not use it all.
-  No hard RAM/residency cap — budget by measured frame time instead.
-- Candidate != done. Done = validator PASS + independent QC PASS +
-  integration + user verdict. Maker != QC. QC >= 70 to show, and
-  nothing below that is sent/shown as a candidate.
-- Device proof is **NOT RUN until actually run on device**. Headless/
-  desktop FPS is never reported as device FPS.
+## States and accumulation
+- States CLEAR / RAIN / SNOW + intensity 0-1 (drizzle .35 /
+  rain .7 / storm 1; light snow .35 / snow .7 / blizzard 1 only
+  with story need). Blend state+intensity over ~12 s, never pop.
+  Story pin allowed (first snow, storm beat).
+- Wetness and snow-cover accumulate and decay **separately**:
+  puddles linger after rain stops; roof caps melt last; trodden
+  paths hold ~45% cover; melt order path -> ground -> roof.
+- Corruption ambience is an overlay intensity 0-1, combinable with
+  clear/overcast/light rain, never storm/blizzard (readability).
+  Corruption purple != Elyra purple: edges/ground drift vs identity.
+- No gameplay penalty by default (no slip/slow/visibility debuff)
+  unless a design ruling says so. Combat frame data unchanged.
+- Interiors: weather particles/grade off indoors; only roof patter
+  audio + window rain/snow. Lightning: audio + brief grade lift
+  only, no extra real light, never during telegraph final cue.
+- NPC hooks: townsfolk seek awnings in rain, Market Green empties
+  in storm, hearth busier at snow night — anchors, not new systems.
 
-## Weather states (Ch1 set — add only with a slice need)
-| State | Visual | Particles | Audio layers (cue) |
-|---|---|---|---|
-| clear | base Cainos palette, soft cloud shadows slow | motes/pollen sparse | birds/wind bed low |
-| overcast | desaturate ~10%, cool tint, cloud shadows stronger | motes off | wind bed up, birds down |
-| rain | cool-blue tint, streaks + splash rings, puddle sheen optional | rain + splashes (capped) | rain bed, distant thunder rare |
-| storm | rain + wind gusts (grass/tree sway cue), darker | rain + leaves/debris sparse | rain loud, wind gusts, thunder |
-| corruption | purple/violet drift at edges, slow pulse, motes rising | corruption motes (capped, sparse) | low drone layer, wind thinned |
+## Rain (iso rules)
+- Two streak layers, wind-slanted, screen-space fall; streaks are
+  thin pixel lines, Cainos-cool, never white vector rain.
+- Splash crowns + ripples **only on ground diamonds**, ripple =
+  2:1 ellipse matching tile geometry. Never on roofs (drips there),
+  never inside/over RED telegraphs, never ring shapes that read as
+  telegraphs (splash rings dim, small, short-lived).
+- Puddles: pooled decals on low/flat ground (lane dips, Green edge),
+  fake specular streak toward nearest static lamp/window. Puddle
+  shape follows diamond edges, not circles.
+- Wet shader: darken + saturate, hue kept (Cainos ramps stay
+  recognisable), specular from wet_spec_mask + Laigter normals
+  near lamps. Wet != glossy plastic; stone/cobble shine most,
+  grass least, timber medium.
+- Eave drips from drip anchors, splash where they land.
+- Grade: cool/desaturate slightly; outlines #4F2913 stay visible.
 
-Transitions: crossfade tint + particle rate + audio gains over
-3–8 s; never pop. One state at a time; corruption is an overlay
-intensity (0–1) that can combine with clear/overcast, not with storm
-in Ch1 (readability).
+## Snow (iso rules)
+- Two flake layers, slow drift, flakes pixel clusters not dots of
+  pure white. Snow colour warm off-white family (#E8E4D8 anchor),
+  never pure white, never blue-white; SE/SW plane shading kept on
+  caps (lit cap plane brighter, shade plane 1-2 steps darker).
+- Ground: snow autotile crossfade by cover value; transitions via
+  autotile skill math, no hand-placed edge tiles, no checker
+  diamonds, no green holes at corners.
+- Roof/ledge caps via masks, accumulation grows from ridge/ledge
+  lines, speckle alone is not a cap. Chimney/warm windows melt
+  small clear patches first (story detail, cheap mask holes).
+- Footprints: pooled decal ring on lanes/snow ground, iso-aligned
+  pairs, fade by cover; Elyra + NPCs same system, no per-character
+  code. Breath puffs at mouth anchor in cold states.
+- Grade: ambient bounce lift capped vs glare; night snow brighter
+  than clear night but lamps/windows still warm focal points.
 
-## Tint palettes (Cainos-safe)
-- Tint by multiplying/lerping toward a *measured* Cainos-family colour,
-  not by inventing new hues. Sample the anchor sheet; record hexes used.
-- Keep value separation: ground vs path vs obstacle vs character must
-  survive in greyscale at game size under every tint (check, don't assume).
-- Saturation: weather may desaturate; it may not push any gameplay
-  colour toward telegraph RED or toward Elyra's vivid purple identity
-  colours (false signals).
-- Corruption purple is ambience, Elyra purple is identity — keep them
-  separable by value/placement (edges/ground drift vs character).
-- Cap tint strength so 1px outlines stay visible at game size; if
-  outlines vanish, tint is too strong regardless of mood.
-- Record per state: tint hex, strength %, desaturation %, measured
-  off-palette count introduced (target 0 new gameplay hues).
+## Day/night x weather grade (combined, one owner)
+- Order: baked day art -> day/night CanvasModulate grade ->
+  weather grade. HUD/UI on own CanvasLayer, never tinted.
+- Luminance floor: combined grade never crushes RED telegraph or
+  Elyra silhouette; check worst case rain-night and snow-night at
+  game size + greyscale. Night never pure black.
+- Weather adds **zero real lights**: <=8 culled PointLight2D lock
+  stands; rain specular and snow bounce are fake mask/grade work.
+- Lit windows/lamps on at dusk in all weather; rain halos slightly
+  larger/softer, snow halos tighter/brighter — pool ellipse y=0.5.
 
-## Particle caps (Android / POCO — starting caps, verify by profiling)
-Caps are ceilings to prove on device, not promises. Start here, lower
-if frame time says so; raising a cap needs measured headroom.
-- Total live ambience particles on screen: **<= 600** (all emitters).
-- Rain streaks <= 350; splash rings <= 120; motes <= 80;
-  corruption motes <= 80; leaves/debris <= 40.
-- One full-screen overlay quad max (tint/vignette); cloud shadows are
-  one shader layer, not stacked transparent sprites.
-- No per-particle lights, no screen-space blur/refraction in Ch1.
-- Particle textures tiny (<= 64x64), nearest-neighbour, no mip shimmer.
-- Update: ambience logic on a timer (4–10 Hz), not per-frame script;
-  emitters GPU/CPU choice per particles-vfx + measured cost.
-- Off-screen emitters culled/paused; weather pauses in menus/dialogue
-  close-ups if it competes with text.
-- Frame budget: ambience must not cost > ~2 ms/frame on device at
-  target FPS; report measured ms, not "feels fine".
+## Mobile budgets (POCO class, ceilings to prove on device)
+Starting caps at intensity 1, quality-scaled by amount_ratio:
+| Budget | LOW | MEDIUM | HIGH |
+|---|---:|---:|---:|
+| Rain particles | 350 | 700 | 1200 |
+| Snow particles | 220 | 450 | 800 |
+| Splashes | <=70 | <=140 | <=140 |
+| Ripples | <=40 | <=80 | <=80 |
+Pools, zero live allocation: puddles 48, footprints 96 ring,
+drips 32 near-camera only. Ambient emitters fixed_fps 30,
+visibility_rect set, off-screen culled/paused, pause in menus/
+dialogue close-ups. Two canvas_item shaders max (wet, snow),
+no screen texture, no trails, no per-particle lights, no blur/
+refraction. Ambience logic 4-10 Hz timer, not per-frame script.
+Target: weather <= ~2 ms/frame measured on device; desktop/
+headless numbers are never reported as device proof.
 
-## Audio layering link (cue sheet only)
-For each state give audio-design: layer list, target gain relative to
-music/dialogue, fade times, intensity mapping (e.g. rain gain follows
-particle rate), and ducking rule (dialogue/combat cue ducks ambience).
-Ambience never masks combat telegraph audio cues. Listening check is
-NOT RUN until a human/agent actually listened on target output.
+## Audio cue sheet (audio-design owns the sounds)
+- Rain bed gain by intensity (-26 -> -10 dB), roof patter +6 dB
+  near buildings, wind bed under storm, thunder rare/distant.
+- Snow: ambience lowpass 18k -> 4.2 kHz (muffled world), footsteps
+  switch dry/wet/snow by wetness/cover, breath audible only close.
+- Duck ambience under dialogue/combat cues; never mask telegraph
+  audio. Crossfade 3-8 s with state blend; no kind-switch snaps.
+- Listening NOT RUN until actually listened on target output.
 
-## Readability gate (RED telegraph preserved — PASS/FAIL)
-Under worst-case state (storm or max corruption) at game size:
-1. Telegraph RED hue/value unchanged within tolerance; telegraph edge
-   visible against ground, path, and shadowed ground.
-2. Enemy silhouettes + Elyra readable in greyscale screenshot.
-3. Path/exit/pickup still findable by a fresh eye in <= 3 s.
-4. Rain/corruption particles never form shapes that read as attacks,
-   pickups, or telegraphs (no red/orange particles, no ring bursts
-   that mimic telegraph rings except dim splash rings).
-5. Text/UI unaffected (ambience under UI layer, always).
-Any fail = reduce intensity/tint/particles and re-check; do not
-"fix" by changing telegraph colour.
+## Readability gate (PASS/FAIL, worst case)
+At game size, storm and snow-night, same camera:
+1. RED diamond telegraph hue/edge unchanged, renders above ground
+   weather and above rain/snow particles (fixed z-order: ground
+   decals < telegraph < characters < foreground particles).
+2. Elyra + enemy silhouettes readable, incl. greyscale shot.
+3. Door/path/stairs/exit findable by fresh eye <= 3 s.
+4. No weather particle/decal reads as attack, pickup, or telegraph.
+5. 1px outlines + Cainos density survive; style-fit >=75 or FAIL.
+Any fail: cut intensity/tint/particles — never recolour telegraph.
 
-## Workflow
-1. State the slice need: which Ch1 beat/area, which state, why.
-2. Pick tint from measured Cainos hexes; record values (above).
-3. Set particle counts under caps; hand emitter build to particles-vfx,
-   shader uniforms to blazium-shaders, cue sheet to audio-design.
-4. Integrate behind a single weather controller (state + intensity +
-   corruption 0–1); areas request states, they don't hand-roll overlays.
-5. Proof: same-camera screenshots per state at game size + greyscale +
-   telegraph-under-weather shot (blazium-visual-proof method).
-6. Independent QC (maker != QC) scores readability, palette, caps;
-   QC >= 70 to show user; below = redo, don't send.
-7. Device run on POCO for FPS/frame-time + touch readability; until
-   then report device = NOT RUN. User verdict closes it.
+## Proof / QC format
+Same street clear/rain/snow x day/night 1280x720 + numbered sheet;
+beside Cainos top-down reference for palette/density style check only (iso geometry judged separately); particle
+counts vs caps; grade floors; audio cue sheet + listening status;
+device FPS/frame-ms or NOT RUN; independent QC total + style-fit,
+maker != QC. Weather on a style-failed house stays candidate —
+house/terrain must pass QC>=75 style first, weather does not
+upgrade base art. Overlay simulation != integrated scene; say so.
 
 ## Pitfalls
-- Pretty rain that hides telegraphs/enemies — the classic fail; gate first.
-- Tinting by eye with new hues -> off-palette drift from Cainos anchor.
-- Stacking transparent overlays (fill-rate) instead of one tint + one
-  cloud-shadow layer.
-- Particle counts tuned on desktop; POCO fill-rate/thermal differs.
-- Corruption purple swallowing Elyra's purple identity.
-- Weather popping on area change; always crossfade, persist state.
-- Ambience audio masking dialogue/combat cues; duck, don't just lower all.
-- Reporting desktop/headless FPS as device proof. NOT RUN until run.
+- Vector-flat puddles/splashes, circular ripples on diamond ground.
+- Snow speckle instead of cap-mask accumulation; pure-white snow.
+- Wet everything equally (plastic world); hue-shifting wet shader.
+- Checker-diamond snow lane, hand-placed snow edges, corner holes.
+- Stacked transparent overlays (fill-rate) instead of grade+shader.
+- Counts tuned on desktop; POCO fill-rate/thermal differs.
+- Weather popping on area change; persist + crossfade state.
+- Mass-making houses/tiles before anchors/masks are in manifests.
 
-## Proof / report format
-State(s) + area · tint hex/strength/desat + off-palette count ·
-particle counts vs caps (per emitter + total) · readability gate
-PASS/FAIL per item with game-size + greyscale image paths ·
-audio cue sheet handed off (listening PASS/FAIL/NOT RUN) ·
-device FPS/frame-ms PASS/FAIL/NOT RUN (POCO named when run) ·
-independent QC score + maker/QC names · candidate status (never
-"done" without user verdict).
+## Teach M2 (summary to send, no raw art)
+Rain/snow: prepare anchors+masks now (roof cap, wet spec, eave
+drips, snow ledges), mass weather art after house/terrain QC>=75
+style + user verdict. Iso: splash/ripple 2:1 ellipse ground only,
+puddles diamond-shaped with lamp specular, wet shader darken+
+saturate hue-kept, snow warm off-white #E8E4D8 caps via mask with
+SE/SW shading, snow autotile + trodden slush, footprints pooled,
+accumulation/melt separate wet vs cover, roof melts last. Grade
+after day/night, RED/Elyra floor, zero extra real lights (<=8).
+Budgets MEDIUM rain700/snow450, pools puddle48/footprint96/drip32.
+Audio rain bed+patter, snow muffle lowpass, duck under dialogue.
+QC>=75, style-fit <75 blocker, proof clear/rain/snow x day/night
+same street. Candidate only, Gate 0/18, device/listening NOT RUN.

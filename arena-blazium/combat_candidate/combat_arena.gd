@@ -33,6 +33,7 @@ var attack_button: CanvasLayer = null
 var _token_pool = TokenScript.new()
 var _facing_angle: float = 0.0
 var _dash_left: float = 0.0
+var _dash_cooldown_left: float = 0.0
 var _dash_dir: Vector2 = Vector2.RIGHT
 var _status: Label = null
 var _hp_label: Label = null
@@ -161,8 +162,9 @@ func _input_vector() -> Vector2:
 
 
 func _start_dash() -> void:
-	if _dash_left > 0.0:
+	if _dash_left > 0.0 or _dash_cooldown_left > 0.0:
 		return
+	_dash_cooldown_left = 0.45  # frame_data dash cooldown from_start
 	var v := _input_vector()
 	_dash_dir = v.normalized() if v != Vector2.ZERO \
 			else Vector2.from_angle(_facing_angle)
@@ -208,6 +210,8 @@ func _physics_process(delta: float) -> void:
 	if v != Vector2.ZERO:
 		_facing_angle = v.angle()
 	blade.facing_angle = _facing_angle
+	_dash_cooldown_left = maxf(0.0, _dash_cooldown_left - delta)
+	dummy.neighbour_positions = []  # single-dummy arena; pack injects peers
 	if _dash_left > 0.0:
 		_dash_left -= delta
 		player.position += _dash_dir * DASH_SPEED * delta

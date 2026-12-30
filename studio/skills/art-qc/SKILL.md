@@ -5,6 +5,8 @@ license: MIT
 metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
 ---
 
+> **ISO LOCK 2026-12-30:** isometric true 2:1 Cainos-style, tile 64×32, day/night+static lights; bible `Eclipsia/studio/evidence/iso-lock-2026-12-30/`. Top-down wording below superseded where it conflicts.
+
 # Art QC
 
 User order 2026-12-30: "And skill for art qc" (after world-layout-qc).
@@ -17,16 +19,16 @@ Candidate ≠ done. Chapter 1 NOT READY, Gate 1A 0/18, strictly-final
 art 0 until validator + QC + integration + **user look verdict**
 (final). Art QC PASS means "move on to next lane", never "final art".
 User verdict overrules any score, both ways: user "looks bad" at QC 85
-= FAIL/redo; user approves at QC 68 = move on, defects recorded.
+= FAIL/redo; user approves below bar = move on, defects recorded.
 
 ## Move-on bar (user, 2026-12-30)
 
-- **QC ≥70/100 = move on.** "If they gave 7 out 10 then move on."
+- **QC ≥80/100 = move on** (user 2026-12-30 03:08, supersedes ≥70).
   Do not loop perfection; record defects, fix in integration/next cycle.
   This supersedes the older ≥90 sendable bar in `cainos-style-copy`
   for move-on decisions (≥90 remains "excellent", not required).
-- **<70 = redo** the failing axes, then re-QC changed + regression axes.
-- **Blocker = FAIL at any score:** raw store art committed to public
+- **<80 = redo** the failing axes, then re-QC changed + regression axes.
+- **Blocker = FAIL at any score:** style-fit <80; raw store art committed to public
   repo / sent to M2 / fed to an image model; provenance or licence
   unknown; canon lock broken (Elyra idle weapon/crystals/floating
   shards, centre panels/triangle cloth, spine cores, RED used for
@@ -46,7 +48,7 @@ User verdict overrules any score, both ways: user "looks bad" at QC 85
 
 Claim that can fail (which asset/set, which version, keyframe or set)
 · native PNG(s) at 1× with dimensions + anchor declared · tier
-declared (Cainos native: 32px tile, ~48px human, display integer
+declared (Cainos iso: 64×32 tile, ~48px human, display integer
 2×/3×) · provenance per asset (downloaded pack + licence, or
 custom-fit exception + workflow) · palette used · what changed since
 last QC (regression axes). Missing input = that axis NOT RUN.
@@ -72,7 +74,7 @@ mush at 1× = FAIL.
 | 8 | Game-size readability + scene fit | 10 |
 
 Each axis: PASS / FAIL / NOT RUN + measured evidence + points.
-Overall = sum. ≥70 and no Blocker = move on. Any axis FAIL is
+Overall = sum. ≥80, style-fit ≥80, and no Blocker = move on. Any axis FAIL is
 recorded with owner + fix, even when overall moves on.
 Axis 7 N/A for non-tile art: mark N/A, rescale remaining 90 → 100,
 say so in report (never award free points silently).
@@ -87,9 +89,8 @@ say so in report (never award free points silently).
 - [ ] Flat grounds, busy objects: ground one base dominates
       (grass `#72751B` ~95%), props/houses clustered micro-variation
       inside ramps. 3-flat-colour house clashes; photo noise clashes.
-- [ ] Source rule kept: downloaded assets + small-edit variants by
-      default; custom generation only houses / Elyra-cast keyframes /
-      gate-shrine-sanctuary / transitions. Name base + licence.
+- [ ] Source rule kept (iso scope): world art mostly custom;
+      downloaded+small-edit UI/icons/proven edit-use only. Name base + licence.
 - [ ] Beside real Cainos same scale it reads as same game (proof, not
       assertion). Epic Interiors exterior sampling = FAIL (clash).
 
@@ -105,7 +106,7 @@ place" — smooth/painterly is the known failure mode.
       separate layer). Count alpha values; >2 body values = FAIL.
 - [ ] Isolated single px low (report %; Snapper-cleaned Elyra ref
       ~17.6% isolated vs Unfaker 22.9% — lower is cleaner, trend matters).
-- [ ] Authored at native (48px family / 32px tiles), integer display
+- [ ] Authored at native (48px family / 64×32 iso tiles), integer display
       2×/3× only. Non-integer rescale of a finished sprite = FAIL.
 - [ ] Colour count sane for native size (report count; thousands of
       colours on a 48px sprite = uncleaned generation = FAIL).
@@ -136,31 +137,31 @@ Exact ramps (`cainos-style-copy` owns table; QC measures against it):
       ≥90% of edge px in family (measure), **never black**, no uniform
       vector line, breaks at ground contact / lit top edges.
 - [ ] Shadow **warm brown, never grey/black**: baked `#39160A` ~30%
-      or contact `#38170D` ~20%, soft/feathered edge, under every
+      or contact `#38170D` ~20%, soft/feathered NW diamond-ellipse 2:1, under every
       grounded thing. No shadow = floating = FAIL. Hard ellipse = FAIL.
 - [ ] Greyscale proof: outline/shadow still separate sprite from ground.
 
 ### 5. Scale + proportions (10)
 
-- [ ] Tier declared and single: 32px tiles, human ~48px native
+- [ ] Tier declared and single: 64×32 iso tiles, human ~48px native
       (Cainos 21×48), display 2×/3×. 150px authoring = retired tier.
 - [ ] People one family: adults **3.2–3.6 heads** (head 13–15px),
       width **20–26px**, body ~42–52px; Elyra slimmest, Alba broadest,
       nobody doll-like beside broad cast or vice versa. Measure heads.
-- [ ] Whole/half-tile footprints, bottom-centre anchor, feet/door
+- [ ] Whole-tile footprint diamond, footprint-centre anchor (characters feet centre), feet/door
       bottom on ground line, padding ≥4px (halo/cape/arcs), Y-sort
-      origin at feet. Door **32×48–64**; window ~16×16.
+      origin at feet. Door **1 tile-edge ×48px**; window ~16×24.
 - [ ] Beside cast + house + props same proof: nobody giant/tiny,
       NPC vs door scale correct, stalls not wider than houses.
 
 ### 6. Geometry + perspective + silhouette (15)
 
-- [ ] Perspective: high top-down, **south face**, side band ≤8–10px
-      native equiv., no iso, no side-view, no front-face/roof ratio
+- [ ] Perspective: **iso true 2:1**, balanced SW/SE walls+roofs,
+      SE sun/SW shade, roof 55–65%, day+night read, no top-down/side
       drift. Roof planes flat, eaves straight diagonals.
 - [ ] Houses: **roof 55–65% of height** (correct Cainos, not defect),
-      ridge N–S, gable south, overhang 0.25–0.5 tile, shingles large
-      countable (~0.75–1 tile) staggered — gravel/brick noise at 1×
+      both ridge orientations, overhang 8–16px, shingles large
+      countable (12–20px wide) staggered — gravel/brick noise at 1×
       = too small = FAIL. Stone ground + wood/timber upper + gable,
       beam lines, chimney stone with cap through roof (flush patch
       chimney FAIL). No curves/pillow/hip/dormers. Native sizes:
@@ -185,7 +186,7 @@ User reject: transitions "some cuts" — QC 58, cuts confirmed.
       stones, worn dirt) in receiving material's ramp, 4–10px native
       intrusion, speckle density fading across, no dark outline stroke
       around paths, no dotted fringe.
-- [ ] No repeat-lock: speckle/detail does not repeat every 32px,
+- [ ] No repeat-lock: speckle/detail does not repeat every tile,
       woven/patterned water FAIL, ≥4 variants per mask or edge noise
       crossing tile borders. Variants differ in detail, not value.
 - [ ] Full autotile set incl. corners/inner corners (scheme declared:
@@ -211,11 +212,37 @@ User reject: transitions "some cuts" — QC 58, cuts confirmed.
       portraits 96×96 match sprite identity, HUD readable mobile,
       no glossy casual/Photoshop look.
 
+## Context-first super-custom QC (user, 2026-12-30 02:43)
+
+Super-custom assets (Elyra/cast keyframes, houses/inn/smithy,
+gate/shrine/sanctuary, Remnant/boss, bridge/cliff/stairs/
+waterfall, landmarks) are made for a **named place**, never
+generic-then-placed. QC requires the written brief before scoring:
+exact location/plot, neighbours, ground/elevation `E`, door/path/
+bridge alignment, footprint/collision/Y-sort anchor, scale vs
+Elyra/house/64×32 tile, palette/light/shadow of the surroundings,
+camera/game size, states/animation, player action there.
+Greybox slot first, measured, asset fitted to slot.
+
+- **Proof required:** in-situ 1280×720 at game size in the real
+  place (neighbours + Elyra scale reference) **plus** isolated
+  numbered shots. **Isolated-only proof = blocker**, unscored
+  until in-situ proof exists — a pretty sheet is not evidence.
+- **Blockers (fail any score):** wrong footprint/door/path/
+  elevation fit vs brief; neighbour clash (value/silhouette/
+  outline/story); connector not joining its named levels;
+  landmark unreadable from its route decision; recolour-only
+  "variant" of a super-custom piece (variants differ by
+  place/function).
+- Examples: bridge judged by river width + bank heights + deck/
+  underpass; stairs by level diff + mouth alignment; inn by
+  Market Green terrace + door-to-path; Elyra beside cast+house;
+  shrine by hilltop + stair axis + sightline.
+
 ## Known failures — encode, don't repeat
 
 Independent QC review 2026-12-30, nothing PASS, final art 0:
-Elyra open-gap **48** (body rejected), redo Classic **72** (closest,
-moves on under ≥70), Petal **68** (skirt shape liked, style rejected),
+Elyra open-gap **48** (body rejected), redo Classic **72** (closest, redo under ≥80), Petal **68** (skirt shape liked, style rejected),
 Regal **70**; cast+mobs **66** (not pixel enough, MC out of place);
 town vignette **58** (too empty), dense **62**, assets-only remake
 **57** (mixed packs clash), Cainos-only **54** (no houses in Basic),
@@ -244,9 +271,9 @@ Candidate only, final art 0 until user verdict.
 | Symptom | Fix |
 |---|---|
 | Smooth/painterly, not pixel enough | Snapper free CLI 32 → Unfaker palette-lock → manual hard clusters at native |
-| Pasted-on / out of place | Tier check: Basic palette + Village geometry, shadow, south face, beside-Cainos proof |
+| Pasted-on / out of place | Tier check: Basic palette + Village geometry, shadow, SE/SW planes, beside-top-down proof |
 | Flat/crude (Pillow-procedural) | Cluster count/size inside ramps; generation + hand cleanup, scripts QC/proof only |
-| Roof slab / gravel shingles | Straight planes, roof 55–65%, shingles 0.75–1 tile countable, door 32×48–64 |
+| Roof slab / gravel shingles | Straight planes, roof 55–65%, shingles 12–20px wide countable, door 1 tile-edge ×48px |
 | Too big/small beside cast/house | Redraw on 48px grid, never rescale finished sprite |
 | Transition cuts/seams | Edge noise crossing tiles, 4 variants/mask, shore band, 10×10 repeat proof |
 | Dark merge / mush at 48px | Value separation ≥6–12 L steps, cut micro-detail, bigger identity shapes |
@@ -254,22 +281,37 @@ Candidate only, final art 0 until user verdict.
 
 ## Teach M2 (send verbatim, keep updated)
 
-> M2 art QC bar: reviewer is QC only, maker never self-QCs.
-> **QC ≥70/100 move on**, <70 redo failing axes, Blocker fails at any
-> score (raw store art committed/sent/fed to model, unknown licence,
-> canon lock broken, unreadable at game size, mixed 150px/48px tiers,
-> baked blur/mixels, tile cuts/seams in repeat proof). User verdict
-> final over any score. Score measured, not vibes: Cainos fit Basic
-> palette muted + Village geometry, body L47–L146; hard pixel
-> clusters native 48px human / 32px tiles, binary alpha, no
-> mixels/blur; palette ≥95% in ramps (grass `#72751B`, stone
-> `#878579`, wall/roof `#5F554C→#94928B`, wood/outline
-> `#482413→#5B4435`), no black/white/red roof, RED telegraph only;
-> outline 1px `#4F2913` ≥90% edge px never black, shadow `#39160A`
-> 30% / contact `#38170D` 20% warm soft; people 3.2–3.6 heads width
-> 20–26 one family, door 32×48–64; houses roof 55–65% south gable
-> straight eaves countable shingles stone/wood/gable; transitions
-> organic edge motif, no cuts/seams/repeat-lock, 4×4 + 3×3 + 10×10
-> proof. Proof numbered native/2×/3× + 1280×720 beside Cainos +
-> greyscale, DO-NOT-COMMIT if raw. Report axis scores + evidence +
-> blockers + NOT RUN. Candidate only, final art 0 until user verdict.
+> M2 art QC iso-first: reviewer QC only, maker never self-QCs.
+> **Total QC >=80 AND style-fit >=80/100, else BLOCKER FAIL any
+> total** (iso house lost style, QC78.6 inflated). True 2:1 tile
+> 64x32, SE lit/SW 1-2 steps darker, NW diamond shadow. Score
+> measured per plane: top-colour share, colours/clusters per 1k px,
+> shingle 12-20px/stone/timber counts, material proportions, palette
+> 100% exact Cainos Basic ramps L47-146, outline 1px #4F2913 >=90%
+> never black, props density 6-10/house frontage. Proof beside
+> top-down Cainos matched scale + in-situ day/night 1280x720;
+> missing = style-fit NOT RUN, no move-on. Anchors reserved
+> door/sign/smoke/laundry/lamp/window/chimney, moving parked.
+> Day/night grades + static pools <=8 real lights; Laigter normal
+> maps A/B only, never style fix. Blockers: raw store art, licence,
+> canon, unreadable, mixed tiers, blur/mixels, tile cuts/seams.
+> Report rubric scores+evidence+NOT RUN. Candidate, user verdict final.
+
+## ISO style-fit blocker (user 2026-12-30 03:07/03:08)
+
+Iso house "lost the style", QC 78.6 inflated. **Total ≥80 AND
+style-fit ≥80/100, else BLOCKER FAIL regardless of total.** Score
+style-fit separately with measured per-plane density (canonical table
+`cainos-style-copy`): top-colour share, colours/clusters per 1k px,
+shingle/stone/timber counts+sizes, material proportions, outline
+≥90% `#4F2913`, NW shadow, props density. Proof beside top-down
+Cainos reference at matched scale + in-situ day/night 1280×720;
+missing = style-fit NOT RUN = no move-on. True 2:1 64×32, SE lit/
+SW shade, anchors reserved, Laigter normal-map A/B when static
+lights claim surface lighting. User verdict overrules score.
+Style-fit rubric /100 (measured; beside-match = palette/material/density deltas vs reference, day/night = RED/Elyra/window read all grades): per-plane density/
+clusters 25, shingle/stone/timber counts+sizes 15, material
+proportions+palette exactness 15, outline/shadow/SE-SW 15, props/
+scene density 10, beside-top-down match 10, day/night+static-light
+read 10. Each subscore = target met full, within 20% half, else 0;
+report actual vs target per line. <80 blocker.

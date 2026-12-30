@@ -1,5 +1,9 @@
 # Eclipsia Studio — CURRENT (1 page, overwritten each cycle)
 
+> **LATEST LOCKS 2026-12-30 02:42–03:18 Asia/Damascus (user — win on conflict):** **ISO LOCK** isometric 2:1 Cainos-style, remake all world art, day/night + static lights; height/terraces; context-first super-custom; role-check existing assets before custom; Always Watabou natural settlements; townsfolk keep 48px family custom (31px reference only); Cozy AI rejected for cottage/smithy. **QC ≥75/100 move on** (03:18, supersedes ≥80); style-fit blocker below 75. Detail: HANDOFF §20–23 + top banner, `studio/evidence/iso-lock-2026-12-30/`, `studio/evidence/asset-role-fit-2026-12-30/`. Chapter 1 NOT READY, Gate 1A 0/18, final art 0; device/FPS/touch/playtest/look NOT RUN. Older blocks below are history where they conflict.
+
+> **HEIGHT + CONTEXT-FIRST 2026-12-30 02:42–02:43 (user "Add some hight to the world" + super-custom context rule — candidate only):** World not flat: every Ch.1 area ≥2 elevation levels (E0–E3), landmark on high ground, connectors only (stairs/ramp/bridge/drop): crater rim→floor, sanctuary E2 platform, gate E2, west-road switchbacks, Briarford 3 terraces, Millow low fields/raised mill, Veywatch E3, Banner Shrine hill; face 1 tile row/level candidate, Y-sort (E, feet_y), autotile-only incl. cliffs. Spec `~/workspace/your_files/briarford-height/CH1-ELEVATION-SPEC.md`; WORKFLOW §17, HANDOFF §20; skills map-collision-y-sort/autotile-terrain-transitions/art-qc/cainos-style-copy/create-game-assets updated + mirrored. **Super-custom** (Elyra/cast key, houses/inn/smithy, gate/shrine/sanctuary, Remnant/boss, bridge/cliff/stairs/waterfall, landmarks) made for named place, never generic-then-placed: brief (plot/neighbours/elevation/door-path/footprint-collision-Y-sort/scale/palette-light/camera/states/player action) → greybox slot → fit → in-situ 1280×720 + isolated numbered proof; isolated-only/wrong fit/neighbour clash = QC blocker; variants by place/function. **Chapter 1 NOT READY, Gate 1A 0/18, final art 0, device/FPS/touch/playtest/look NOT RUN.**
+
 > **CYCLE 5 QC 2026-12-30 (independent, `studio/evidence/cycle5-qc/QC-REPORT.md` — wins on cycle-5 state):** Combat **0 BLOCKED/FAIL** (no implementation; user since gave explicit go-ahead to process repo for git upload despite execution-risk check — combat feel still unproven), Music/SFX **84** technical PASS / listening NOT RUN, VFX/UI **68 FAIL** visual proof, Art/Map/Docs **74** mixed (scale tier unresolved: native ~48px authoring + 2×/3× display proposed vs older ~150px wording, user pick owed), Progression **90 sendable candidate doc only**. New candidates: Cainos House Style Bible, Ch.1 people design/custom-art specs, Watabou compare, world/town/city research, expanded `studio/skills/` mirror. **Conflict flagged:** lane4 used Pixel Snapper vs standing **Pixel Snapper banned** — no unban recorded, user ruling owed. **Chapter 1 NOT READY, Gate 1A 0/18, strictly-final art 0, nothing 100% done; device/FPS/touch/playtest/listening/look NOT RUN.**
 
 
@@ -866,3 +870,85 @@ Publish/send/spend, canon/identity look, listening/device verdicts,
 resume-after-stop, every GitHub push/PR/merge/release/APK, asset or
 asset-adjacent (`.import`/export-preset) changes. Decision queue:
 `LEDGER.md` §2.
+
+## Truth update 2026-12-30 02:26 (wins on conflict)
+- Chapter 1 NOT READY, Gate 1A 0/18, strictly-final art 0, candidates only.
+- QC reviewer named **QC** only (not EC). **QC ≥70/100 move on** (user 2026-12-30); <70 redo failing axes; blockers fail any score; maker never self-QC; user verdict final. Supersedes ≥90 sendable/move-on bar.
+- Art source: **downloaded assets + small edits for variants default**. Custom-fit exception only: houses, Elyra/cast keyframes, gate/shrine/sanctuary, tile transitions/autotile setup. No generated painterly/smooth art, no raw store art to repo/M2/model.
+- Cainos copy: skill `cainos-style-copy` (103rd, now 115 skills total) + `art-qc` + `world-layout-qc`. Basic muted palette + Village geometry, roof 55-65%, door 32x48-64, outline #4F2913 never black, shadow #39160A 30%, native 48px human/32px tiles integer 2x/3x, 150px authoring retired. House workflow: image-gen from bible text no raw fed, magenta bg, Pixel Snapper free CLI 32, Unfaker palette-lock, manual cleanup, numbered game-size proof, QC.
+- User verdicts 2026-12-30: Elyra open-gap bad body/proportions, skirt 2 shape liked style not, cast not pixel enough, MC out of place, town way too empty, house placed not bad needs work, transitions cuts. QC scores: Elyra classic 72 move on, cast 66, town+house 63, house 55, transitions 58.
+- Maps: **Watabou natural preferred** ("I like watabou more", "natural"). Live pick Robert's Side pop61 seed7 river,isolated 300x300, square/well fields west river east bridges not ford, no palisade: https://watabou.github.io/village-generator/?seed=7&tags=river,isolated&width=300&height=300 . Combo locked: Watabou village layout + Azgaar region + **Tiled/LDtk production for all Chapter 1 maps** (crater/sanctuary/gate/west road/Briarford/Millow/Veywatch/shrine), autotile transitions only, **do not hand-make transitions if auto exists**. Hand-author districts/plots, no auto-generate city.
+- Skills **115** custom (10 added: autotile, collision/Y-sort, NPC anchors, set dressing, frame data, steering, interiors, 8dir animation, weather, playtest), mirrored repo.
+- **Blockers needing user: tell immediately** (user 2026-12-30). Combat execution-risk blocker cleared: user "Go" process repo, combat frame-data/steering/A-114 cleanup started.
+- **M2 always working, no idle** (user), max parallel art, next task queued each batch, keep updated except raw store/3D models. Teach M2 Cainos/art-QC/world-QC workflows.
+- Studio design Chapter 1 people + 39 custom art specs done QC71, re-QC owed. World/town research applied burgage/Lynch/vignettes/hidden rows/NPC anchors.
+
+## Always Watabou (2026-12-30 02:46, user rule)
+"Always Watabou": every settlement — Briarford, Millow, Veywatch, and all future
+towns/cities — starts from a good Watabou natural roll used as
+reference, adapted to Eclipsia canon and height/terraces, then
+redrawn in Tiled in Cainos style. Never start from a grid/arena
+skeleton layout. The old Briarford grid skeleton is superseded:
+keep it as variant/history, do not delete it.
+Candidate only; Chapter 1 NOT READY, Gate 1A 0/18, final art 0;
+device/FPS/touch/playtest/look NOT RUN.
+
+## Asset role-check-first (2026-12-30, user 02:45)
+
+Before super-custom art, check existing/downloaded assets for the named
+role; small-edit fit = use it, custom only when none fills the role.
+54-role audit `studio/evidence/asset-role-fit-2026-12-30/README.md`:
+**USE 2, EDIT-USE 20, CUSTOM 32** (A 26: 0/4/22; B 13: 2/7/4; C height
+15: 0/9/6). Tree: named Watabou slot/context-first → search library/repo/M2
+candidate (sheets inspected; M2 candidate-only ≠ fit) → licence (Andbri
+credit "Art by andbri" REQUIRED; raw store never public repo; Jstn raw
+licence-banned from public repo) → fit score → small-edits list (recolour/
+palette-lock, outline `#4F2913`, shadow `#39160A` 30%, integer scale, crop,
+combine, signage/accessories, alignment, autotile setup; NOT silhouette/
+identity redraw, perspective change, non-integer scale, proportion fix,
+invented frames/states, missing autotile family) → ≥70 + no
+perspective/scale/licence/identity blocker = USE/EDIT-USE, else CUSTOM with
+why written → in-situ proof + independent QC ≥70 + user verdict either way.
+
+**⚑ Townsfolk scale flag (user call owed):** Alba + Ford Trader + 7/8 town
+roles custom only under 48px family; accepting 31px No Empty Streets
+townsfolk flips all 9 to EDIT-USE (child stays custom), breaks family §2.
+Proof at square/well beside Elyra either way; assume neither side.
+
+**Conflict note:** truth-update/height sections' blanket custom categories
+(houses, bridge/stairs…) narrowed by this audit — cottage/two-storey/smithy/
+stone bridge/ramp are EDIT-USE; failed role check only justifies custom.
+Height + Always-Watabou sections above stand. Skill: `create-game-assets`
+role-check-first (mirrored); skill-gap covered. Candidate only; Chapter 1
+NOT READY, Gate 1A 0/18, final art 0; device/FPS/touch/playtest/look NOT RUN.
+
+## ISO LOCK (2026-12-30 02:59, user — wins on conflict)
+"Lets move to iso, keep our art style, remake all our art, add day
+and night and some still light." Isometric true 2:1, Cainos Basic
+style adapted iso, supersedes high top-down lock. Tile 64x32 native
+diamond, display 2x, elevation step 32px, 48px character family,
+author S/SE/E/NE/N mirror, houses two walls/roofs x2 orientations,
+roof 55-65%, outline #4F2913, SE sun, NW shadow. Day/night = 4
+grades dawn/day/dusk/night (grade, don't redraw) + static light
+pools (lanterns, lit windows, hearth, forge, shrine crystal, ford
+beacon), fake pools default mobile. Remake inventory 82 roles:
+KEEP 4 (UI/icons/HUD) / EDIT-USE 7 / REMAKE-CUSTOM 71; P0 Briarford
+slice tiles+Elyra+cottage/inn/smithy+lantern/telegraph/husk, P1
+cast/landmarks/mobs, P2 iso cutaway interiors. Free iso role-check:
+no straight USE, terrain (Antahonist/Groundweave) + VFX (PVFX CC0)
+edit-use candidates only, mostly custom, download needs approval.
+Evidence `studio/evidence/iso-lock-2026-12-30/`. Old top-down art
+variant/history, not deleted/mixed. Candidate only, Chapter 1 NOT
+READY, Gate 1A 0/18, final art 0, device/verdict NOT RUN.
+
+## ISO style/QC update (2026-12-30 03:07–03:08, user — wins)
+Iso house lost style, QC 78.6 inflated. **QC ≥80 move on;
+style-fit ≥80 blocker regardless of total** (supersedes ≥70).
+Skills cainos-style-copy/art-qc/create-game-assets/map-collision-
+y-sort/autotile-terrain-transitions/sprite-animation-8dir updated
+iso-first: measured per-plane density/texture, shingle/stone/timber
+clusters, material proportions, outline/shadow, props density,
+proof beside top-down Cainos, true 2:1 64×32 SE/SW, anchors
+reserved moving later, day/night static lights + Laigter normal
+maps A/B. Bible §9. Candidate only, Gate 0/18, final art 0.
+Role-check fit ≥70/70–72 rescinded → fit ≥80, conditional 80–82, independent QC ≥80 + style-fit ≥80 blocker everywhere.

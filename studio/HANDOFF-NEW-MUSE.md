@@ -1,5 +1,20 @@
 # Eclipsia — Handoff for a New Muse (swap-ready)
 
+> **LATEST LOCKS 2026-12-30 02:42–03:18 Asia/Damascus (user — win on
+> conflict; stale-info-audit banner added at hourly upload):** **ISO LOCK**
+> isometric 2:1, Cainos style adapted iso, remake all world art, day/night
+> cycle + static lights (§23 + `studio/evidence/iso-lock-2026-12-30/`);
+> high top-down wording below is history. World has height/terraces (§20);
+> super-custom assets context-first for their named place; role-check
+> existing/downloaded assets before custom (§22); every settlement starts
+> from a natural Watabou roll (§21, Briarford grid skeleton superseded);
+> townsfolk keep the 48px family, custom (31px No Empty Streets = reference
+> only, §22 open flag closed); Cozy Village AI/PixelLab rejected for
+> cottage/smithy. **QC ≥75/100 move on** (2026-12-30 03:18, supersedes
+> ≥80/≥70); style-fit blocker fails below 75. Chapter 1 NOT READY,
+> Gate 1A 0/18, strictly-final art 0, nothing 100% done;
+> device/FPS/touch/playtest/look NOT RUN.
+
 > Written 2026-12-29 23:50 Asia/Damascus at user request: "Make github ready
 > so I can always swap to new muse". **Read this first, then
 > `studio/WORKFLOW-2026-12-29.md`, then `studio/CURRENT.md`.** Where older
@@ -444,3 +459,125 @@ Aldenmere soft gate E, hedges/river with gaps). Azgaar = region
 rivers/routes/burgs/zones, Watabou = Briarford street grain; exports
 are reference only, redraw in Cainos/Blazium, never ship generator art.
 No paid map makers, no production art/canon change, no gate delta.
+
+## 19. Truth update 2026-12-30 02:26 (wins on conflict)
+Chapter 1 NOT READY, Gate 1A 0/18, final art 0. QC named **QC** only; **QC ≥70 move on**, <70 redo, blockers fail any score, maker never self-QC, user verdict final.
+Art: downloaded assets + small-edit variants default; custom-fit exception houses/Elyra-cast keyframes/gate-shrine-sanctuary/transitions. Cainos skill `cainos-style-copy` + `art-qc` + `world-layout-qc`; Basic palette + Village geometry, 48px native, outline #4F2913, house workflow image-gen bible/no raw/magenta/Pixel Snapper/Unfaker/manual/QC.
+Maps: Watabou natural preferred, live seed7 Robert's Side river square no palisade bridges; Azgaar region; Tiled/LDtk production all Ch1 maps, autotile only no hand transitions, hand-author districts.
+Skills 115 mirrored. Tell user blockers immediately. Combat go-ahead given, code started. M2 always working no idle, max parallel, keep updated except raw/3D, teach workflows.
+
+## 20. Height + context-first super-custom (2026-12-30, user 02:42–02:43)
+
+**Height:** world not flat — every Ch.1 area ≥2 elevation levels
+(E0–E3 IntGrid truth), landmark on high ground at route
+decisions, connectors only (stairs/ramp/bridge/drop ledge):
+crater rim E3→floor E0, sanctuary E2 platform, gate E2, west-road
+switchbacks E2→E0, Briarford 3 terraces, Millow E0 fields/E1 mill,
+Veywatch E3, Banner Shrine E2 hill. South face 1 tile row/level
+(candidate), Y-sort `(E, feet_y)`, layers `ground_low/cliff_face/
+ground_high/stairs_ramps/props_ysort/foreground/
+collision_elevation`, autotile-only incl. cliffs,
+downloaded+small-edits default, terrain-transition custom
+exception, outline `#4F2913`. Spec:
+`~/workspace/your_files/briarford-height/CH1-ELEVATION-SPEC.md`;
+skills `map-collision-y-sort` + `autotile-terrain-transitions`
+elevation sections, mirrored to `studio/skills/`.
+
+**Context-first super-custom:** Elyra/cast key, houses/inn/smithy,
+gate/shrine/sanctuary, Remnant/boss, bridge/cliff/stairs/
+waterfall, landmarks — made for named place, never generic then
+placed. Brief first: plot, neighbours, ground/elevation,
+door/path/bridge alignment, footprint/collision/Y-sort anchor,
+scale vs Elyra/house/32px, palette/light/shadow, camera/game
+size, states/animation, player action. Greybox slot, measure,
+fit. Proof in-situ 1280×720 + isolated numbered; isolated-only /
+wrong footprint-door-path-elevation / neighbour clash = QC
+blocker. Variants by place/function, not recolour. In `art-qc`,
+`cainos-style-copy`, `create-game-assets` (mirrored) + spec §15 +
+WORKFLOW §17.
+
+Candidate only. Chapter 1 NOT READY, Gate 1A 0/18, final art 0;
+device/FPS/touch/playtest/look NOT RUN.
+
+## 21. Always Watabou (2026-12-30 02:46, user rule)
+"Always Watabou": every settlement — Briarford, Millow, Veywatch, and all future
+towns/cities — starts from a good Watabou natural roll used as
+reference, adapted to Eclipsia canon and height/terraces, then
+redrawn in Tiled in Cainos style. Never start from a grid/arena
+skeleton layout. The old Briarford grid skeleton is superseded:
+keep it as variant/history, do not delete it.
+Candidate only; Chapter 1 NOT READY, Gate 1A 0/18, final art 0;
+device/FPS/touch/playtest/look NOT RUN.
+
+## 22. Asset role-check-first (2026-12-30, user 02:45)
+
+Before super-custom art: can an existing/downloaded asset fill the named
+role with small changes? If yes use/edit it; custom only when none fills it.
+54-role audit `studio/evidence/asset-role-fit-2026-12-30/README.md`:
+**USE 2, EDIT-USE 20, CUSTOM 32** (A people 26: 0/4/22; B env 13: 2/7/4;
+C height 15: 0/9/6). Decision tree, in order:
+
+1. **Named slot first (context-first, Always-Watabou):** exact place/plot
+   on the natural Watabou layout (bent lanes, irregular plots, square/well,
+   orchard/woodland edges, terraces E0–E3), neighbours, ground/elevation,
+   door/path alignment, footprint/collision/Y-sort, scale vs 48px human /
+   32px tile / door, palette/light/shadow, player action. No named slot =
+   no custom budget. Greybox/measure the slot before fitting art.
+2. **Search existing first:** assets library (sheets inspected, not filename
+   search alone), repo art, M2 candidates (candidate-only, no user verdict =
+   not counted as fit). Note provenance flags (e.g. Cozy Village AI-disclosed).
+3. **Licence check:** commercial? credit? raw redistribution? Licence-blocked
+   = out regardless of fit. Hard rules: **Andbri credit "Art by andbri"
+   REQUIRED** if used; **raw store PNGs never in the public repo** (any pack;
+   derivatives ship in builds/patch PCKs only); **Jstn raw art licence-banned
+   from a public repository**. Others: credit appreciated only.
+4. **Fit score before edits** vs the slot (role, perspective, scale/
+   proportions, silhouette/identity, animation/state coverage, style).
+5. **List small edits** to close the gap. Small = recolour/palette-lock,
+   outline `#4F2913`, shadow/AO `#39160A` 30%, integer scale, crop/pad,
+   combine parts, signage/damage/accessories, alignment, flip, autotile
+   setup. Not small = redraw silhouette/identity, perspective change,
+   non-integer scale/squash, body height/proportion fix, inventing missing
+   animation frames/states, building a missing autotile family, assembling
+   flat tiles into a building. Needing a not-small edit is the why-custom.
+6. **Verdict:** fit after small edits **≥70 + no blocker**
+   (perspective/scale/licence/identity) → **USE/EDIT-USE**, no custom
+   (70–72 = conditional, name the proof condition). Else **CUSTOM** with the
+   why written down. Category alone ("house", "stair") never justifies custom.
+7. **Proof either branch:** in-situ at game size in the named slot
+   (neighbours/terrace/door-path/Y-sort/scale reference) + isolated numbered;
+   independent QC ≥70, maker never self-QC, blockers fail any score; user
+   verdict final. Candidate ≠ done.
+
+**⚑ Open user decision — townsfolk scale:** Alba + Ford Trader + 7/8 town
+roles are CUSTOM only under the 48px family (No Empty Streets = exact-role
+152f sets, body ≈31px chibi; 2×=62px > 50px door). Accept 31px NES
+townsfolk → those 9 flip to EDIT-USE at once, but family rule §2 breaks;
+child stays custom. Proof in situ at square/well beside Elyra either way;
+do not assume a side.
+
+**Conflict note:** §19/§20 blanket custom exceptions (houses, bridge/stairs…)
+are narrowed — cottage/two-storey/smithy/stone bridge/ramp are EDIT-USE;
+only a failed role check justifies custom. §20 height/context-first and
+§21 Always-Watabou unchanged; this is the sourcing gate before them.
+Skill home: `create-game-assets` (mirrored to `studio/skills/`); skill-gap
+covered, no new skill. Candidate only; Chapter 1 NOT READY, Gate 1A 0/18,
+final art 0; device/FPS/touch/playtest/look NOT RUN.
+
+## 23. ISO LOCK (2026-12-30 02:59, user — wins on conflict)
+Isometric 2:1 Cainos-style, remake all world art, day/night + static
+lights. Read `studio/evidence/iso-lock-2026-12-30/README.md` first.
+Tile 64x32, 48px family, inventory 82 roles KEEP4/EDIT7/CUSTOM71,
+P0 slice first. Old top-down = history/variant. Final 0, Gate 0/18.
+
+## ISO style/QC update (2026-12-30 03:07–03:08, user — wins)
+Iso house lost style, QC 78.6 inflated. **QC ≥80 move on;
+style-fit ≥80 blocker regardless of total** (supersedes ≥70).
+Skills cainos-style-copy/art-qc/create-game-assets/map-collision-
+y-sort/autotile-terrain-transitions/sprite-animation-8dir updated
+iso-first: measured per-plane density/texture, shingle/stone/timber
+clusters, material proportions, outline/shadow, props density,
+proof beside top-down Cainos, true 2:1 64×32 SE/SW, anchors
+reserved moving later, day/night static lights + Laigter normal
+maps A/B. Bible §9. Candidate only, Gate 0/18, final art 0.
+Role-check fit ≥70/70–72 rescinded → fit ≥80, conditional 80–82, independent QC ≥80 + style-fit ≥80 blocker everywhere.

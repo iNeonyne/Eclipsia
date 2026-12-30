@@ -143,6 +143,7 @@ var pocket_dummy: Node2D = null
 var touch: CanvasLayer = null
 var attack_button: CanvasLayer = null
 var dash_left := 0.0
+var dash_cooldown_left := 0.0
 var dash_dir := Vector2.RIGHT
 
 var _town: Node2D = null
@@ -580,12 +581,13 @@ func _on_player_died() -> void:
 
 
 func start_dash() -> void:
-	if dash_left > 0.0 or _player == null:
+	if dash_left > 0.0 or dash_cooldown_left > 0.000001 or _player == null:
 		return
 	var v: Vector2 = _town._input_vec() if _town != null else Vector2.ZERO
 	dash_dir = v.normalized() if v != Vector2.ZERO \
 		else Vector2.from_angle(blade.facing_angle)
 	dash_left = DASH_SECONDS
+	dash_cooldown_left = 0.45
 	juice_events.append("dash_squash")
 	if _player != null and is_inside_tree():
 		var tw := create_tween()
@@ -617,6 +619,7 @@ func move_factor() -> float:
 func tick(delta: float) -> void:
 	if _player == null:
 		return
+	dash_cooldown_left = maxf(dash_cooldown_left - delta, 0.0)
 	if dash_left > 0.0:
 		dash_left = maxf(dash_left - delta, 0.0)
 	# Blade aim follows town facing (DIRS: 0=south, step -45deg).
@@ -625,6 +628,7 @@ func tick(delta: float) -> void:
 		var active := _boss_active if dummy == boss_dummy \
 			else _pocket_active
 		dummy.target_position = _player.position
+		dummy.neighbour_positions = [(pocket_dummy if dummy == boss_dummy else boss_dummy).position]
 		if active and not dummy.health.is_dead() \
 				and _player.position.distance_to(dummy.position) \
 					< DUMMY_AGGRO_RANGE:

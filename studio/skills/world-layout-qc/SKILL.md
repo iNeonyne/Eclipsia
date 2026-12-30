@@ -314,3 +314,15 @@ Prior layout failures this checklist encodes: town vignette QC 58
 57 (mixed packs), Cainos-only 54 (no houses in Basic), Cainos+house
 63 (best direction), transitions 58 (cuts) — independent QC review
 2026-12-30, nothing PASS, final art 0.
+
+## Eclipsia rule — Always Watabou (2026-12-30 02:46, user)
+"Always Watabou": every settlement — Briarford, Millow, Veywatch, and all future
+towns/cities — starts from a good Watabou natural roll used as
+reference, adapted to Eclipsia canon and height/terraces, then
+redrawn in Tiled in Cainos style. Never start from a grid/arena
+skeleton layout. The old Briarford grid skeleton is superseded:
+keep it as variant/history, do not delete it.
+QC blocker: a settlement layout not traceable to a kept Watabou
+natural-roll reference (seed/tags/export recorded), or built on a
+grid/arena skeleton, fails at any score. Candidate only; Gate 1A
+0/18; device NOT RUN; user verdict final.

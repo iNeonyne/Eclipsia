@@ -5,13 +5,15 @@ license: MIT
 metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
 ---
 
+> **ISO LOCK 2026-12-30:** isometric true 2:1 Cainos-style, tile 64×32, day/night+static lights; bible `Eclipsia/studio/evidence/iso-lock-2026-12-30/`. Top-down wording below superseded where it conflicts.
+
 # Sprite Animation 8-Direction
 
 Purpose: one character, eight directions, four actions, zero drift —
 the same person, same size, same feet on the ground in every frame,
 readable at 48px native on a phone.
 
-Candidate ≠ done: independent QC ≥70 + in-scene integration + **user
+Candidate ≠ done: independent QC ≥80 + in-scene integration + **user
 look verdict** (final). Maker never self-QCs. A smooth sheet that has
 not been seen moving in-game at game size is a candidate.
 
@@ -99,7 +101,7 @@ S and N are authored, never mirrored (face/back are unique).
   flip (one blade, either hand reads fine at native) unless the user
   rules otherwise; never draw two blades to hide the flip.
 - Light/shadow direction does **not** flip with the sprite: contact
-  shadow stays wider east/south in all directions (separate layer).
+  shadow diamond-ellipse cast NW in all directions (separate layer).
 
 ## Anchor and canvas discipline
 
@@ -227,9 +229,9 @@ Numbered proof set, judged in motion at game size first:
   — feet baseline and centre-x must coincide; head/hem extremes shown.
 - Greyscale strip (value family holds in motion, silhouette reads).
 
-## QC — sendable bar (≥70, no FAIL)
+## QC — sendable bar (≥80, no FAIL)
 
-Independent QC scores /100; **≥70 and zero FAIL items** to show the
+Independent QC scores /100; **≥80, style-fit ≥80, and zero FAIL items** to show the
 user. Maker never self-QCs; candidate ≠ done until user verdict.
 
 | Area | Weight |
@@ -257,7 +259,7 @@ Sheet QC checks, every sheet:
 - [ ] Mirror set = exact flips of SE/E/NE; asymmetry list honoured
 - [ ] Silhouette + 2 identity colours read at 48px native and 2× phone
 - [ ] Skirt/cape/scarf secondary motion trails, never leads or jitters
-- [ ] Shadow separate, grounded, wider east/south, never bobs/flips
+- [ ] Shadow separate, grounded, NW diamond-ellipse, never bobs/flips
 - [ ] In-scene 8-direction movement + attack proof at game size
 
 ## Pitfalls
@@ -279,5 +281,27 @@ Sheet QC checks, every sheet:
   as flicker; lock petal count and hem length from the keyframe.
 - **Attack arc smear** — smooth alpha swoosh clashes with hard
   clusters; draw the arc in pixels, shards attack-only.
-- **Self-QC / candidate called done** — independent QC ≥70, in-scene
+- **Self-QC / candidate called done** — independent QC ≥80, in-scene
   motion proof, then the user's look verdict decides.
+
+## ISO 8-direction (user 2026-12-30)
+
+True 2:1 world, tile 64×32; 48px family, author S/SE/E/NE/N mirror
+SW/W/NW with re-shaded SE-sun light (mirror flip alone FAILs when
+light asymmetry reads). Diagonal SE/SW/NE/NW are lane directions:
+legs/cape/skirt read on diamond axes, feet anchor, diamond-ellipse
+shadow 32×16 NW cast, Y-sort (elevation, anchor y). Density/palette/
+outline per cainos-style-copy; beside top-down Cainos + iso house
+door scale proof day/night. **QC ≥80, style-fit <80 blocker.**
+Laigter normal maps optional per direction set only if anchor/alpha
+identical and A/B static-light proof passes; never fix style with maps.
+
+## Iso walk specifics (ISO LOCK 2026-12-30)
+- Author S/SE/E/NE/N, mirror SW/W/NW then re-shade SE-sun side; check
+  asymmetry flip-pop (scarf tail, halo, skirt) frame by frame.
+- Feet anchor = footprint centre; bob <=2px native, no sliding: stride
+  length matches grid speed along iso axes (screen 2:1).
+- Facing from grid movement vector; diagonal facing holds until vector
+  crosses octant boundary (hysteresis, no flicker).
+- Proof: walk GIF/mp4 in situ day+night beside iso house door, numbered
+  frames, QC>=80 style blocker. Whole sprite, no parts/layers.

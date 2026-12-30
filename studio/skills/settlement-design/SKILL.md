@@ -456,3 +456,12 @@ Use this skill for **playable RPG town/world layout**, not novel-length lore. Bl
 - **Scale discipline:** a town the player can learn in minutes beats a realistic city they cannot read on a phone. Compress distances, exaggerate landmarks, keep collision/Y-sort/walk-behind readable at game size.
 - **Proof, not prose:** a town/world plan is a candidate until built grey, walked (collision, camera, Y-sort, NPC routes), independently QC'd (makers never self-QC), and given the user's look verdict. Report PASS / FAIL / NOT RUN honestly; candidate != done.
 - Ignore upstream output-persistence paths and fiction-only depth (full economies, languages, centuries of history) unless a Chapter 1 decision needs it. Current Eclipsia canon wins over any generic settlement pattern; flag conflicts instead of overwriting locks.
+
+### Eclipsia rule — Always Watabou (2026-12-30 02:46, user)
+"Always Watabou": every settlement — Briarford, Millow, Veywatch, and all future
+towns/cities — starts from a good Watabou natural roll used as
+reference, adapted to Eclipsia canon and height/terraces, then
+redrawn in Tiled in Cainos style. Never start from a grid/arena
+skeleton layout. The old Briarford grid skeleton is superseded:
+keep it as variant/history, do not delete it.
+Candidate only; Gate 1A 0/18; device NOT RUN; user verdict final.

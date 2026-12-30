@@ -16,14 +16,23 @@ const Telegraph := preload("res://combat_candidate/telegraph_geometry.gd")
 const Areas := preload("res://combat_candidate/combat_areas.gd")
 const DamageDataScript := preload("res://combat_candidate/damage_data.gd")
 const HealthScript := preload("res://combat_candidate/health_component.gd")
+const FrameData := preload("res://combat_candidate/frame_data.gd")
+const Steering := preload("res://combat_candidate/context_steering.gd")
 
 
-# Timing numbers (seconds). Windup >= 0.45 ordinary-enemy floor.
-var windup_seconds: float = 0.65
+# Timing from single frame-data table (enemy_swipe row).
+var windup_seconds: float = float(FrameData.row(&"enemy_swipe")["startup_s"])
 var track_fraction: float = 0.5  # aim tracks target first half, then commits
-var active_seconds: float = 0.18
-var recovery_seconds: float = 0.70
-var cooldown_seconds: float = 1.20
+var active_seconds: float = float(FrameData.row(&"enemy_swipe")["active_s"])
+var recovery_seconds: float = float(FrameData.row(&"enemy_swipe")["recovery_s"])
+var cooldown_seconds: float = float(FrameData.row(&"enemy_swipe")["cooldown_s"])
+var move_speed: float = 120.0
+var attack_range: float = 140.0
+var aggro_range: float = 280.0
+var neighbour_positions: Array = [] ## injected by encounter for separation
+var velocity: Vector2 = Vector2.ZERO
+static var _seed_counter: int = 0
+var steering_seed: int = 0
 var damage_amount: float = 12.0
 var wedge_length: float = 150.0
 var wedge_half_angle_deg: float = 35.0
@@ -44,6 +53,11 @@ var _swing_id: int = 0
 var _hit_target_ids: Dictionary = {}
 var _hitbox: Area2D = null
 var _hurtbox: Area2D = null
+
+
+func _init() -> void:
+	_seed_counter += 1
+	steering_seed = _seed_counter
 
 
 func _ready() -> void:
@@ -80,8 +94,10 @@ func is_hitbox_live() -> bool:
 
 ## Ask the token pool; only the holder may start a windup.
 func try_start_attack() -> bool:
-	if state != State.IDLE:
+	if state != State.IDLE or not visible:
 		return false
+	if global_position.distance_to(target_position) > attack_range:
+		return false  # approach first; never whiff from aggro range
 	if token_pool != null and not token_pool.request(enemy_id, clock):
 		return false
 	_swing_id += 1
@@ -91,7 +107,38 @@ func try_start_attack() -> bool:
 	return true
 
 
+func _steer_move(delta: float) -> void:
+	# Hold position windup/active/recovery so RED shape == harm area.
+	if state == State.WINDUP or state == State.ACTIVE or state == State.RECOVERY:
+		velocity = Vector2.ZERO
+		return
+	var to_target := target_position - global_position
+	var dist := to_target.length()
+	var desired := Vector2.ZERO
+	if not visible:
+		velocity = Vector2.ZERO
+		return
+	if state == State.IDLE and dist > attack_range and dist <= aggro_range:
+		desired = to_target
+	elif state == State.COOLDOWN and dist < attack_range * 1.3:
+		desired = -to_target  # yield slot after attacking, anti-stunlock
+	if desired == Vector2.ZERO and not neighbour_positions.is_empty():
+		for other in neighbour_positions:
+			if global_position.distance_to(other) < Steering.SEPARATION_RADIUS:
+				desired = global_position - (other as Vector2)
+				if desired == Vector2.ZERO:
+					desired = Vector2.RIGHT
+				break
+	if desired == Vector2.ZERO:
+		velocity = Vector2.ZERO
+		return
+	var heading := Steering.steer(global_position, desired, neighbour_positions, [], Steering.SEPARATION_RADIUS, steering_seed)
+	velocity = heading * move_speed
+	position += velocity * delta
+
+
 func advance(delta: float) -> void:
+	_steer_move(maxf(delta, 0.0))
 	# Consume the FULL delta across transitions (cycle 1 dropped the
 	# remainder: advance(0.66) left a full 0.18 active window, and a
 	# hitch could stretch every phase). Clock advances in step so the

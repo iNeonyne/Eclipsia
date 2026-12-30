@@ -1,15 +1,17 @@
 ---
 name: autotile-terrain-transitions
-description: Autotile terrain transition math and QC for Eclipsia Chapter 1 — Wang/blob corner masks, Tiled terrain sets, LDtk AutoLayer rules, Cainos 32px tiles, cuts/seams/repeat-lock, and 4x4/3x3/10x10 proof grids. Use whenever grass/dirt/path/stone/water/sand edges meet, a transition set is authored or checked, or hand-placed edge tiles are proposed. Owns transition math/QC; level-map-editors owns editor authoring/export, blazium-tilemap owns native TileMapLayer painting, art-qc owns scoring.
+description: Autotile terrain transition math and QC for Eclipsia Chapter 1 — Wang/blob corner masks, Tiled terrain sets, LDtk AutoLayer rules, Cainos iso 64×32 tiles, cuts/seams/repeat-lock, and 4x4/3x3/10x10 proof grids. Use whenever grass/dirt/path/stone/water/sand edges meet, a transition set is authored or checked, or hand-placed edge tiles are proposed. Owns transition math/QC; level-map-editors owns editor authoring/export, blazium-tilemap owns native TileMapLayer painting, art-qc owns scoring.
 license: MIT
 metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30", type: docs-only, domain: tile-transitions}
 ---
 
+> **ISO LOCK 2026-12-30:** isometric true 2:1 Cainos-style, tile 64×32, day/night+static lights; bible `Eclipsia/studio/evidence/iso-lock-2026-12-30/`. Top-down wording below superseded where it conflicts.
+
 # Autotile Terrain Transitions
 
 > **Eclipsia locks win:** Chapter 1 / Briarford first, simple layout,
-> Cainos Pixel Art Top Down – Basic as style anchor, 32×32 px tiles,
-> high top-down. Candidate ≠ done. QC ≥70 = move on (do not polish
+> Cainos Basic style anchor adapted iso, 64×32 px diamond tiles,
+> true 2:1. Candidate ≠ done. QC ≥80 = move on (do not polish
 > forever below the gate; do not ship below it either). Maker never
 > self-QCs — independent QC scores, user look verdict is final.
 > Device / FPS / touch / playtest proof is **NOT RUN** until run on
@@ -153,9 +155,9 @@ bit order, source sheet, atlas coords`. Default Chapter 1:
 - After any rule edit, re-run all proof grids; AutoLayer changes
   are global by design — that is the point, and the risk.
 
-## Cainos 32px specifics
+## Cainos iso 64×32 specifics
 
-- Tile 32×32, authored at native size, displayed integer 2×/3×.
+- Tile 64×32 diamond, authored at native size, displayed integer 2×/3×.
   Transition detail (grass blades overhanging dirt, pebble
   scatter) must read at game size, not only zoomed 8× in editor.
 - Match the Basic value tier (muted olive grass, warm-grey stone)
@@ -163,10 +165,10 @@ bit order, source sheet, atlas coords`. Default Chapter 1:
   parents reads as a third terrain. Outline weight and light
   direction identical to parent tiles.
 - Edge overhang (grass lip over dirt) is drawn *inside* the
-  32px cell unless the pipeline supports overlap tiles — spill
+  64×32 diamond cell unless the pipeline supports overlap tiles — spill
   into the neighbour cell breaks masks, Y-sort, and repainting.
-- Downloaded Cainos transitions are the default; custom-fit
-  transition art is the exception for missing pairs only
+- Iso scope: transitions mostly custom; downloaded edit-use only if role-check proven, custom-fit
+  transition art custom by default iso; downloaded only proven edit-use
   (source rule in `cainos-style-copy`). Name pack + licence per
   set; never commit raw store PNGs.
 
@@ -181,7 +183,7 @@ bit order, source sheet, atlas coords`. Default Chapter 1:
   between mirrored tiles. A seam visible in the 10×10 proof at
   game size = FAIL even if each tile is fine alone.
 - **Repeat-lock:** one centre/edge tile repeated makes a visible
-  grid rhythm (same pebble, same grass tuft every 32px).
+  grid rhythm (same pebble, same grass tuft every tile).
   Mitigate with 2–4 variants per mask class (weighted, seeded),
   scatter that crosses cell boundaries in design but is baked
   per-variant, and value noise matched to Cainos density.
@@ -210,7 +212,7 @@ Plus: same grids re-checked after Blazium import/integration
 table (pair, scheme, bit order, tile count, fallbacks = none).
 
 Report PASS / FAIL / NOT RUN per grid. Independent QC scores via
-`art-qc`; ≥70 moves on, <70 iterates on the rule set (not on
+`art-qc`; ≥80 moves on, <80 iterates on the rule set (not on
 hand-fixes). Maker never self-QCs. Candidate until QC PASS +
 integration + user look verdict. Device proof NOT RUN until run.
 
@@ -228,6 +230,55 @@ integration + user look verdict. Device proof NOT RUN until run.
 6. Integrate, re-proof in scene, hand to independent QC with
    grids + mask table. Record exceptions (hand-placed cells)
    with reasons, or state "none".
+
+## Elevation / cliff autotile (2026-12-30, user: "Add some hight to the world")
+
+Full spec: `~/workspace/your_files/briarford-height/CH1-ELEVATION-SPEC.md`
+(candidate; Gate 1A 0/18, device NOT RUN). Height does not create
+an exception to the autotile-only rule — cliff edges are autotile
+sets, and hand-placed terrace edges are the same QC FAIL as
+hand-placed grass edges. `map-collision-y-sort` owns elevation
+collision/Y-sort truth; this skill owns the cliff mask set.
+
+- **Cliff set = terrain pair:** (high ground `E+1`) on (low ground
+  `E`), chosen by mask from the authoritative elevation IntGrid —
+  top lip, SW/SE faces (ΔE 32px per level),
+  inner corner, outer corner, end cap, plus stair-mouth and
+  ramp-mouth variants where a connector breaks the lip. A gap in
+  the lip line *is* a connector mouth and must be one in the grid.
+- **Scheme:** 47-tile blob logic for organic earth/grass cliffs
+  (diagonal bit only counts with both adjacent edges), 16-tile
+  Wang acceptable for built retaining walls (Briarford terraces,
+  sanctuary platform) where corners are truly orthogonal. Record
+  pair/scheme/bit order/tile count like any terrain pair; bit order
+  identical across Tiled/LDtk/Blazium, translated only at export.
+- **Transitions stay within a level:** grass↔dirt↔path↔stone↔water
+  autotile on each plateau separately and never cross a level
+  boundary — the cliff set owns the boundary. Path surface
+  continues through ramp/stair connectors by rule (connector
+  surface tiles), not by hand-painting the slope.
+- **Stacked levels:** ΔE=2 = two face rows from the same set
+  (upper face on lower face), mask-composed, not a special
+  hand-drawn double cliff. ΔE=3 adjacent is banned in walkable
+  space — insert a terrace shelf (spec §2).
+- **Value/light discipline:** plateau top lightest, face one band
+  darker, base AO strip darkest (warm Cainos browns, never pure
+  black); lip highlight 2–4px on SE/SW faces; outline `#4F2913`
+  family 1px native; mirrored corner tiles must not flip light/
+  shadow direction. Height must read in greyscale at game size.
+- **Art source (iso scope):** role-check first, mostly custom; downloaded edit-use only if proven,
+  small palette-lock edits next; cliff/stair/ramp/bridge sets are
+  the named **terrain-transition custom exception** only when the
+  downloaded set lacks complete masks — then authored to Cainos
+  exact style and held to identical mask/proof/QC bars. Raw store
+  PNGs never in public repo; Pixel Snapper free CLI only (ban lifted 2026-12-30).
+- **Proof (in addition to standard grids):** cliff 3×3 (inner/
+  outer corners, isolated plateau cell, 1-wide terrace, end caps),
+  4×4 (straight face run ≥3 + concave/convex), 10×10 (organic
+  terrace + stair mouth + ramp mouth + bridge abutment), game
+  size, zero manual fixes, fallback count 0, re-checked in scene
+  after Blazium import. Documented exception cells (quest-scarred
+  crater lip) logged in map README or FAIL.
 
 ## Pitfalls
 
@@ -255,3 +306,14 @@ integration + user look verdict. Device proof NOT RUN until run.
 - Hand-placed exception list with reasons, or "none"
 - PASS/FAIL/NOT RUN per grid; independent QC score (art-qc);
   device/playtest status stated honestly
+
+## ISO autotile (user 2026-12-30, supersedes square tiles)
+
+Diamond tile 64×32 true 2:1, edges slope ±2:1. Autotile terrain
+only, no hand transitions: grass/path/cobble/water/corruption +
+cliff lip/SE/SW faces/retaining/stairs both axes. Flat base ≥85%
++ sparse speckle, edge motif broken clusters, SE lit/SW 1–2 steps
+darker, mirrored tiles re-shaded. Proof 4×4 repeat, 3×3 transition,
+10×10 field, cliff corners/end-caps, in-engine day/night; no seam/
+pattern-lock/graph-paper diamond. Independent QC ≥80; terrain
+style-fit <80 blocker (see cainos-style-copy/art-qc).

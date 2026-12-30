@@ -14,6 +14,14 @@ checked late or not at all.
 
 Method: written from Eclipsia locks (Ch1 slice, Cainos base, RED
 telegraphs only, POCO X6 Pro target, candidate != done, maker != QC,
-QC >= 70 to show, device NOT RUN until run). Particle caps are
+QC >= 70 to show [v1, superseded: QC>=75], device NOT RUN until run). Particle caps are
 starting ceilings to verify by device profiling, not measured results.
 No external skill/text copied.
+
+v2 2026-12-30: expanded iso-first for rain+snow (user ask). Audit:
+particles-vfx/laigter-2d-lighting/autotile/audio-design/isometric/
+cainos already covered fragments; gap was snow, iso splash/puddle/
+cap geometry, anchors/masks, accumulation/melt, combined grade.
+Expanded this skill instead of duplicate. QC>=75, style blocker <75.
+Numbers from weather-readiness candidate proof (QC77/style63 FAIL,
+overlay simulation, device NOT RUN) — budgets are ceilings to prove.

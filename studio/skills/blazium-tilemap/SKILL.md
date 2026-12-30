@@ -102,3 +102,19 @@ every edge cell when that terrain set already matches the art.
 - `blazium-physics` — collision
 - `blazium-sprites` — atlas art
 - `blazium-autowork` — cell asserts
+
+## Isometric TileMap (ISO LOCK 2026-12-30, Eclipsia)
+- TileSet: Tile Shape = Isometric, Tile Layout = Diamond Down,
+  Tile Size = 64x32 (ground diamond, NOT picture size).
+- Tall tiles (cliff/house/tree): Texture Region Size = picture size,
+  Texture Origin Y = (picture height - 32) / 2 so ground diamond sits
+  on cell. Separate atlas sources per picture height.
+- Y Sort Enabled on parent Node2D + every TileMapLayer sorting against
+  characters/props. Flat floor layer may stay unsorted, drawn first.
+- Height: one TileMapLayer per elevation level, position.y -= 32*level,
+  y_sort_origin = 32*level, ground layer first in tree (tie-break).
+- Gameplay in grid space (col,row,level); screen = 32*(col-row),
+  16*(col+row)-32*level native. Collision/stair/bridge rules:
+  map-collision-y-sort. Autotile masks: autotile-terrain-transitions.
+- Verify in installed Blazium before relying; screenshot + cell asserts,
+  device FPS/touch NOT RUN until POCO proof.
