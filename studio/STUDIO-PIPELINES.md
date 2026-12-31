@@ -12,6 +12,9 @@ QC/Playtest, Tools/GitHub with reporting inside; Art Direction is a gate).
 The table below is the detailed stage map feeding those 8. Owner env feel
 vision: Sunset Steps-like voxel/pixel diorama, warm lamp pools, fog/DOF,
 tiny sprites, dense detail — feel reference, own implementation only.
+Camera: classic iso ortho ~35° elevation, fixed yaw 45° (owner go iso
+2026-12-31; high 55° top-down not chosen). All env/character proofs
+framed at 35/45; no Chapter 1 yaw rotation.
 
 **Learning loop (owner 2026-12-31):** pipelines grow to fix mistakes.
 Every FAIL → measured defect → root cause → fix step → validator/QC check

@@ -82,8 +82,11 @@ hero, named NPCs, and background NPCs alike.
   and reports it as pipeline efficiency. If the cost ever forces the
   conversation, the owner gets the table and decides; until then the lock
   stands and production plans around it (tiering + reuse, §5).
-- Consequence: camera yaw is locked. The 8 drawn facings are correct for
-  one authored yaw; yaw movement makes facing lie (engine/README.md).
+- Consequence: camera yaw is locked at **45°** with classic iso
+  ~35° elevation ortho (owner go iso, 2026-12-31; high 55° top-down
+  not chosen). The 8 drawn facings are correct for that one authored
+  yaw; yaw movement makes facing lie. Character proofs are framed
+  at 35/45, Fixed-Y billboard, readability judged there.
 
 ## 4. Shared vs different
 
