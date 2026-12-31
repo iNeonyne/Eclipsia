@@ -1,4 +1,4 @@
-> **CANONICAL 2026-12-31: GitHub centre, read `studio/GITHUB-CENTER.md` first. JRPG-action, QC>=85+85 below85 do not show owner, money excluded, Space deleted, 128/4-head. Older text below conflicts = history, loses. Ch1 NOT READY Slice NOT PASSED final0 POCO NOT RUN.**
+> **CANONICAL 2026-12-31: GitHub centre, read `studio/GITHUB-CENTER.md` first. JRPG-action, current QC bar 85+85 (owner may change), below-bar no owner pictures unless explicitly asked, money excluded, Space deleted, 128px sprite standard (chibi concept trial in progress). Sunset Steps = owner world/env feel vision, own implementation only. Older text below conflicts = history, loses. Ch1 NOT READY Slice NOT PASSED final0 POCO NOT RUN.**
 
 # Eclipsia — TRUTH DRAFT (2026-12-30 ~13:18 +03, Mue Studio rebuild v1)
 
@@ -70,7 +70,7 @@ Playtest bugs outrank new candidates.
 ## Roles (max parallel, none idle, disjoint write scopes)
 
 - **Mue1** — orchestrator, code, integration, pipeline, QC gates, uploads.
-- **Mue2** (Osama Neonyne's Muse) — art, environment models, incl. Elyra.
+- **Mue2** (Osama Neonyne's Muse) — art/environment/props/level, **no characters** (characters are Mue1).
   Chapter 1 candidate packs arriving since 11:18, integrated under
   `candidates/` with a ledger: candidate only, user verdict owed,
   in-engine proof in progress. Independent QC so far FAILs headline
