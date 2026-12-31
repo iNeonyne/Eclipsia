@@ -420,3 +420,27 @@ Current decisions/lessons, not hard rules that block a better way.
   Elyra outline/halo/readability), then IQC 85+85 + owner verdict
   + POCO (NOT RUN) before lock. Chapter 1 NOT READY, Slice Proof
   NOT PASSED, final art 0, LOCKED 0/45.
+
+## 2026-12-31 12:44 Asia/Damascus — Elyra concept v4 ADOPTED by owner (supersedes v4 FAIL / merge-next note above)
+- Owner verdict (final over QC scores): "Use this as concept art".
+  Elyra concept v4 is ADOPTED as the Elyra concept art reference.
+  Local file (text reference only, image not uploaded to repo):
+  `workspace/your_files/elyra-concept-from-ref/elyra_concept_from_ref_v4.webp`
+- Recorded QC history, not relitigated: independent QC FAIL
+  79 visual / 76 style, ~3.5 heads, face childlike defect noted.
+  Owner look verdict overrides that score for concept adoption.
+- Concept art is reference only: extract identity anchors,
+  redraw/simplify, never trace or use the image itself as the sprite.
+- No weapon in concept art; blade is added later in game
+  (easier 3D move).
+- Characters are made 3D-first so animation comes from the model,
+  then baked to pixel sprites (route D ramp-restricted palette).
+- Identity anchors from v4: lavender-white bob, crimson eyes,
+  broken segmented gold halo in every view, purple scarf+clasp,
+  black bodysuit with gold trim, flame cape exactly 3 tongues with
+  ember tips and no centre panel, gloves, thigh boots, back open-V
+  with exactly 3 short blue spine cores.
+- This adoption does NOT make art final/locked. Sprite/build still
+  needs independent QC 85+85 + owner verdict on the built result.
+  Chapter 1 NOT READY, Slice Proof NOT PASSED, final art 0,
+  POCO NOT RUN, LOCKED 0/45.
