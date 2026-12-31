@@ -14,7 +14,7 @@ metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
 
 Owner context: no Blender currently (2026-12-30 15:19) — Marmor sheets
 first. Judged at 640 in-engine, 64 palette, quality > caps, POCO proof
-decides. Candidate ≠ done; IQC ≥75 + owner verdict.
+decides. Candidate ≠ done; IQC ≥85 + owner verdict.
 
 ## Route decision (cheapest that reads)
 1. **Rigid sheet + spring lag** (default hero): authored sheet mesh,

@@ -5,7 +5,7 @@ Tool: `studio/tools/glb_gate/` (repo has no top-level `tools/`, so it lives
 under `studio/tools/`; deduped — no prior GLB gate existed in repo).
 
 **Validator/gate PASS ≠ art QC.** This gate only proves an export is
-mechanically sound. Done still = gate PASS + independent QC ≥75 + style ≥75
+mechanically sound. Done still = gate PASS + independent QC ≥85 + style ≥85
 + integrated in `game3d/` + owner verdict (AGENTS-LEAN). A gate PASS on an
 owner-rejected model changes nothing about the rejection.
 

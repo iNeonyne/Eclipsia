@@ -46,7 +46,7 @@ checked — generated output rights vary by provider).
 4. In-engine 640 proof in street context, same framing before/after,
    day + night if emissive/lamp. Temporal sequence if animated.
    Painter/editor shots are not shown to owner.
-5. IQC ≥75 + style ≥75 to promote; below = usable candidate or redo.
+5. IQC ≥85 + style ≥85 to promote; below = usable candidate or redo.
    Stuck-loop breaker applies to regeneration loops too — same defect
    twice means fix the bible/prompt root cause, not reroll forever.
 

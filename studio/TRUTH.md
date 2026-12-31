@@ -49,7 +49,7 @@ day-night / weather mandates, image-gen-only art, 48px family.
 
 ## Quality bar (one bar)
 
-QC ≥75/100 to move on; style-fit failure below 75 is a blocker.
+QC ≥85/100 to move on; style-fit failure below 85 is a blocker.
 Makers never self-QC; independent QC named on every verdict.
 **Candidate ≠ done.** Done = validator PASS + independent QC PASS +
 integrated in `game3d/` + user verdict. Honest PASS / FAIL / NOT RUN;
@@ -60,7 +60,7 @@ at game size in context.
 
 Elyra moves in one 3D-pixel area (entry → objective → one RED-telegraph
 fight, A-114 blade) on POCO: install, FPS, touch, thermal,
-screenshot/video at game size, independent QC ≥75, user look/feel
+screenshot/video at game size, independent QC ≥85, user look/feel
 verdict. FAIL/NOT RUN = fix the slice; do not build towns/chapters/
 asset mass. No successor gate invented; define next gate only after Slice Proof passes.
 Playtest bugs outrank new candidates.
@@ -118,5 +118,5 @@ elyra-concept5-refbased-FROZEN.webp`, sha256 58051871…6d9) — bodysuit,
 long flame cape, no petal dress, head/hair as shown. Concept5 is
 identity target; model must match it. TRUTH overall still unfrozen. Elyra inspiration adapted not
 copied (see CURRENT.md). Provisional picks: cast MIX BY ROLE,
-resolution 640. QC PASS >=75 + style >=75 lock; 70-74 usable
+resolution 640. QC PASS >=85 + style >=85 lock; 70-84 usable
 integration/device only; <70 redo; maker never self-QC.

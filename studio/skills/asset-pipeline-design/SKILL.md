@@ -1,6 +1,6 @@
 ---
 name: asset-pipeline-design
-description: Design and build a production pipeline for Eclipsia assets — stages, inputs/outputs, automation, QC gates, proof, integration, export — for 3D pixel (candidate), iso sprite, or code systems. Use when creating a new asset lane, workflow rewrite, or mass-production system. Candidate != done; QC >=75, style blocker, user verdict final, device proof before scale-up.
+description: Design and build a production pipeline for Eclipsia assets — stages, inputs/outputs, automation, QC gates, proof, integration, export — for 3D pixel (candidate), iso sprite, or code systems. Use when creating a new asset lane, workflow rewrite, or mass-production system. Candidate != done; QC >=85, style blocker, user verdict final, device proof before scale-up.
 license: MIT
 metadata:
   author: Muse for Eclipsia
@@ -29,7 +29,7 @@ If a step needs heroics or memory, it is not a pipeline yet.
    (strict eval, bbox, palette lock), proof renders (fixed camera/light),
    ledger (one row per asset: status, QC, verdict, path).
 5. **QC gate per stage, not only at end.** Maker never self-QCs.
-   QC >=75 to move on, style-fit below 75 blocks at any total.
+   QC >=85 to move on, style-fit below 85 blocks at any total.
    FAIL redoes failing axis only, not whole asset.
 6. **Integration is a stage.** Asset in game scene, collision, Y-sort/
    occlusion, save/dialogue hooks, export preset includes it,
@@ -57,7 +57,8 @@ If a step needs heroics or memory, it is not a pipeline yet.
 - Mass candidates before integration/device proof (bottleneck moves,
   gate doesn't).
 - Three parallel projects/mains; one project is the game.
-- QC bars differing per doc (75 vs 80 vs 90): one bar, everywhere.
+- QC bars differing per doc (85 now; historical 75 vs 80 vs 90
+  superseded 2026-12-31): one bar, everywhere.
 - Docs universe: pipeline doc max 2 pages + ledger; detail in skills.
 - Fake effects labelled real (godrays, volumetric): label fake.
 - Forward+-only shaders in a Mobile-renderer game: check renderer

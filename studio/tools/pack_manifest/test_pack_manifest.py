@@ -3,7 +3,8 @@
 
 Builds two packs in a temp dir (never touches the real repo):
   goodpack  2 GLBs (LOD/COL accounting), validator PASS sidecars,
-            IQC 80/78, declared licence, owner verdict -> promotable
+            IQC 85/85 (lock floor), declared licence, owner verdict
+            -> promotable; IQC 80/78 (old-bar pass) -> blocker
   rawpack   1 GLB, maker QC only, no validator/IQC/licence -> blockers
 Plus upload-gate cases: clean PASS; GLB / raw-store / Cainos / .env /
 keystore / workflow / secret-content / manifest-drift all BLOCK.
@@ -78,7 +79,7 @@ def main():
             {"file": glb, "profile": "building", "verdict": "PASS",
              "fails": 0, "warns": 1, "tris": 0, "prims": 0}))
     write(os.path.join(good, "iqc.json"), json.dumps(
-        {"score": 80, "style": 78, "reviewer": "Mue3-test",
+        {"score": 85, "style": 85, "reviewer": "Mue3-test",
          "verdict": "PASS", "date": "2026-12-30"}))
     write(os.path.join(good, "licence.json"), json.dumps(
         {"spdx": "LicenseRef-Eclipsia-Own", "source": "studio-made",
@@ -97,11 +98,12 @@ def main():
           m["totals"]["tris_simultaneous"] == 104
           and m["totals"]["draws_simultaneous"] == 2, str(m["totals"]))
     check("validator PASS from sidecars", m["validator"]["status"] == "PASS")
-    check("iqc PASS 80/78 named", m["iqc"]["status"] == "PASS"
+    check("iqc PASS 85/85 named", m["iqc"]["status"] == "PASS"
           and m["iqc"]["reviewer"] == "Mue3-test")
     check("licence DECLARED", m["licence"]["status"] == "DECLARED"
           and m["licence"]["glb_copyright_strings"] == ["Eclipsia studio"])
     check("maker QC kept separate", m["maker_claims"]["maker_qc"] == "46/60=76.7")
+    check("qc bar default is 85", pack_manifest.QC_BAR_DEFAULT == 85)
     check("promotable, no blockers", m["promotable"] and not m["promotion_blockers"],
           str(m["promotion_blockers"]))
     check("per-file sha256 present", all(len(f["sha256"]) == 64 for f in m["files"]))

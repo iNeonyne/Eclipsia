@@ -21,7 +21,7 @@ Sidecars read from the pack dir (all optional):
 
 Usage:
   pack_manifest.py PACK [PACK...] [--in-place | --out-dir DIR]
-                   [--validator-dir DIR] [--qc-bar 75] [--strict]
+                   [--validator-dir DIR] [--qc-bar 85] [--strict]
   pack_manifest.py PACK --check     # drift check vs existing generated file
 
 Default output: <pack>/pack-manifest.generated.json (--in-place is the
@@ -34,7 +34,7 @@ from datetime import datetime, timezone
 
 SCHEMA = 1
 GENERATED_NAME = "pack-manifest.generated.json"
-QC_BAR_DEFAULT = 75
+QC_BAR_DEFAULT = 85
 
 
 def sha256_file(path):

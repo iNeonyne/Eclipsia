@@ -15,7 +15,7 @@ metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
 
 Owner rules: engine look only (in-engine 640 proof, never painter/editor
 shot as verdict), 64 palette, uniform scale, candidate ≠ done,
-IQC ≥75 + style ≥75, owner verdict final, no Blender, quality > caps,
+IQC ≥85 + style ≥85, owner verdict final, no Blender, quality > caps,
 no lane/token limit. Concept/style first — editors dress a base, they do
 not invent Elyra identity; match the frozen ref or it is a variant.
 
@@ -72,7 +72,7 @@ not invent Elyra identity; match the frozen ref or it is a variant.
 - Editor viewport ≠ engine: T-pose, original materials, and editor
   lighting flatter everything. Only Blazium 640 counts.
 - Library look = generic look. If it reads "template" at 640, restyle
-  palette/hair/outfit or reject — style-fit <75 blocks.
+  palette/hair/outfit or reject — style-fit <85 blocks.
 - Young tools (Dec 2026): pin version/commit in manifest, expect
   rough edges, keep export + project so a tool death loses nothing.
 - Never upload raw library/store art to public repo; exports follow

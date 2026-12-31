@@ -38,8 +38,8 @@ ranked, colour last; geometry from clean base/image-to-3D/Marmor,
 LLM critiques, Marmor first + Blender CLI final touches) → build in
 `game3d/` at 640×360, 64 palette, map-planner layouts → prove
 in-engine 640 (+ temporal ≥30f for motion, gdUnit4 for logic,
-headless ≠ playable) → independent specific QC (≥75+style≥75 lock,
-70–74 usable, <70 redo, breaker after 3 no-gain rounds) → owner
+headless ≠ playable) → independent specific QC (≥85+style≥85 lock,
+70–84 usable, <70 redo, breaker after 3 no-gain rounds) → owner
 verdict via Space Needs-you (ready pics only, ping on pop) →
 integrate into demo path + hourly lean GitHub upload.
 

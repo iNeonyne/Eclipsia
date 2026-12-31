@@ -31,7 +31,7 @@ Proof + POCO proof.
 Run max-parallel disjoint lanes (Mue1 code/pipeline/characters/QC
 gates, Mue2 art/environment no characters, Mue3 research/QC/
 acquisition). Maker never self-QC. Candidate ≠ done: done =
-validator PASS + independent QC ≥75 + style ≥75 + integrated in
+validator PASS + independent QC ≥85 + style ≥85 + integrated in
 game3d/ + owner verdict. Report PASS / FAIL / NOT RUN honestly.
 Proof is in-engine 640×360 only (model + engine pic for characters);
 moving surfaces need temporal proof. Show the demo, don't claim it.
@@ -82,7 +82,7 @@ run. Rule change = audit all lanes, stop superseded work at once.
    Playable = POCO install + FPS + touch feel + thermal.
 5. **Independent QC** — different agent than maker, specific
    measured defects (pixels/ratios/colours/locations/fixes),
-   ≥75 + style ≥75 to lock, 70–74 usable only, <70 redo.
+   ≥85 + style ≥85 to lock, 70–84 usable only, <70 redo.
    Fix loops max 3 rounds, stuck-loop breaker (§6) on no-gain.
 6. **Owner verdict** — Space Needs-you only when ready to judge
    (complete pics/options/QC); ping when it pops; no chat spam,

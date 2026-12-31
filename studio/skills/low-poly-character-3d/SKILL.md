@@ -1,6 +1,6 @@
 ---
 name: low-poly-character-3d
-description: Careful low-poly 3D characters for t3ssel8r-style pixel rendering in Blazium — Elyra/cast/mob silhouette, proportions, Marmor/vengi/Blender-CLI routes, rigging, stepped 8-12fps animation, weapon/shards. Use for any 3D-pixel character model or animation decision. Candidate until QC>=75 + user verdict.
+description: Careful low-poly 3D characters for t3ssel8r-style pixel rendering in Blazium — Elyra/cast/mob silhouette, proportions, Marmor/vengi/Blender-CLI routes, rigging, stepped 8-12fps animation, weapon/shards. Use for any 3D-pixel character model or animation decision. Candidate until QC>=85 + user verdict.
 license: MIT
 metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
 ---
@@ -43,5 +43,5 @@ retarget source only, verify terms before shipping, account needed.
 
 ## QC
 In-situ 1280x720 from 640x360 render + native comparison + stepped video.
-QC >=75, style-fit <75 blocker, maker never self-QCs, user verdict final.
+QC >=85, style-fit <85 blocker, maker never self-QCs, user verdict final.
 Device FPS/touch NOT RUN until POCO proof.

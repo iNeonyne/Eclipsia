@@ -16,7 +16,7 @@ metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
 Honest limit: agents script geometry (Marmor pipe, bpy, voxel CLI)
 with render feedback — no hand brush sculpting. Recipes below are
 chosen for scriptability. Judge at 640; HQ closeup secondary.
-Candidate != done; IQC>=75 + style>=75 + owner verdict.
+Candidate != done; IQC>=85 + style>=85 + owner verdict.
 
 ## Pick route by form, not habit
 | Form | Route |
@@ -110,5 +110,5 @@ Free-plan terms/public-output rules checked before reliance.
 ## QC gate
 Silhouette grey front/side/back + in-scene 640 stepped proof,
 tri/material/draw count, manifold + retopo loop check if
-deforming, palette check. IQC>=75 + style>=75, owner verdict
+deforming, palette check. IQC>=85 + style>=85, owner verdict
 final, POCO NOT RUN until device proof.

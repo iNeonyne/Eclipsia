@@ -59,6 +59,6 @@ uniform scale only (non-uniform = squished defect), 64 palette.
 ## QC
 Front/back/head in-engine 640 vs ref side-by-side, scored axes:
 silhouette, hair, face, outfit/cape, colour, engine read.
-PASS ≥75 + style ≥75; 70–74 usable only; <70 redo. Three-reviewer
+PASS ≥85 + style ≥85; 70–84 usable only; <70 redo. Three-reviewer
 loops: honest scores, stuck-loop breaker at 3 no-gain rounds —
 never inflate toward a target like 90.

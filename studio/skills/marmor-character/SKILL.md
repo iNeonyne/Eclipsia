@@ -6,7 +6,7 @@ description: >
   SDF body/cloth, blender-character for head/face/hair refinement). Proportions, SDF-melted body, hair
   shell + clumps, anime face/eyes, tight cloth as grown body, cape sheets,
   gloves/boots, materials/paint, LOD/collision, render proof, QC gate. Use for
-  Elyra/cast/mob character builds. Candidate until IQC>=75 + owner verdict.
+  Elyra/cast/mob character builds. Candidate until IQC>=85 + owner verdict.
 license: MIT
 metadata: {author: Muse for Eclipsia, version: "1.1", created: "2026-12-30"}
 ---
@@ -119,8 +119,8 @@ A wrong proportion is one number at step 2 and fifty at step 8.
 - Renders: front HQ, back HQ, 3/4, top (crown), 640x360 game-size in street
   context, concept-beside-model. Grey silhouette check before colour check.
 - Judge in order: silhouette? proportions? count of features? colours in
-  right places? detail? Independent IQC >=75 + style >=75 to lock;
-  70-74 usable candidate only; <70 redo. Maker never self-QC. Owner verdict final.
+  right places? detail? Independent IQC >=85 + style >=85 to lock;
+  70-84 usable candidate only; <70 redo. Maker never self-QC. Owner verdict final.
 - Known defect checklist (past Elyra failures): helmet/curtain hair, round
   doll eyes, scarf slab, flat cape panels, purple banding, sawtooth flame
   tips, arms hidden by cape, narrow open-back column, stiff bodysuit V,

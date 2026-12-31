@@ -1,16 +1,22 @@
 extends CanvasLayer
 ## Touch controls: left virtual joystick (floating origin in left half),
-## right ATK / USE buttons. Multi-touch by touch index; mouse emulates
-## touch for desktop testing. Emits signals, exposes move_vector.
+## right ATK / USE buttons. Multi-touch by touch index (finger ownership:
+## one finger owns the stick, others own buttons); mouse emulates touch
+## for desktop testing. Emits signals, exposes move_vector.
+## Skin: candidate stick/btn sprites (Lane 5), circle fallback. ATK/USE
+## fire on press for feel; sliding off a held button cancels its held
+## visual. Focus loss / pause resets all touches (no stuck input).
 signal attack_pressed
 signal interact_pressed
-
-var move_vector := Vector2.ZERO  # x right, y down-screen, length 0..1
-var interact_enabled := false
 
 const JOY_RADIUS := 52.0
 const KNOB_RADIUS := 22.0
 const BTN_R := 30.0
+
+var move_vector := Vector2.ZERO  # x right, y down-screen, length 0..1
+var interact_enabled := false
+var mirror := false  # left-handed layout option (settings)
+var opacity := 1.0
 
 var _joy_touch := -1
 var _joy_origin := Vector2(86, 272)
@@ -19,8 +25,14 @@ var _btn_touch := {}  # index -> "atk"/"use"
 var _atk_pos := Vector2(578, 292)
 var _use_pos := Vector2(512, 312)
 var _ui: Control
+var _tex := {}
 
 func _ready() -> void:
+	for n in ["stick_base", "stick_knob", "btn_basic", "btn_basic_pressed",
+			"btn_interact", "btn_interact_pressed", "btn_interact_disabled"]:
+		var path: String = "res://assets/ui/sprites/" + n + ".png"
+		if ResourceLoader.exists(path):
+			_tex[n] = load(path)
 	_ui = Control.new()
 	_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -51,6 +63,11 @@ func _input(event: InputEvent) -> void:
 		_ui.queue_redraw()
 	elif event is InputEventScreenDrag:
 		var d := event as InputEventScreenDrag
+		if _btn_touch.has(d.index):
+			var centre := _atk_pos if _btn_touch[d.index] == "atk" else _use_pos
+			if d.position.distance_to(centre) > BTN_R + 20.0:
+				_btn_touch.erase(d.index)  # slide-off cancel (visual)
+				_ui.queue_redraw()
 		if d.index == _joy_touch:
 			var off := d.position - _joy_origin
 			if off.length() > JOY_RADIUS:
@@ -60,6 +77,17 @@ func _input(event: InputEvent) -> void:
 			if move_vector.length() < 0.18:
 				move_vector = Vector2.ZERO
 			_ui.queue_redraw()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_joy_touch = -1
+		_btn_touch.clear()
+		move_vector = Vector2.ZERO
+		_joy_origin = Vector2(86, 272)
+		_joy_knob = _joy_origin
+		if _ui:
+			_ui.queue_redraw()
+
 
 # Demo/test hook: drive the same state a finger would.
 func demo_set(vector: Vector2, atk := false, use := false) -> void:
@@ -76,18 +104,40 @@ func demo_set(vector: Vector2, atk := false, use := false) -> void:
 	_ui.queue_redraw()
 
 func _draw_ui() -> void:
-	var base := Color(0.08, 0.06, 0.12, 0.45)
-	var rim := Color(0.95, 0.9, 0.8, 0.8)
-	_ui.draw_circle(_joy_origin, JOY_RADIUS, base)
-	_ui.draw_arc(_joy_origin, JOY_RADIUS, 0, TAU, 48, rim, 2.0)
-	_ui.draw_circle(_joy_knob, KNOB_RADIUS, Color(0.55, 0.35, 0.85, 0.85))
-	_ui.draw_arc(_joy_knob, KNOB_RADIUS, 0, TAU, 40, rim, 2.0)
-	_draw_btn(_atk_pos, "ATK", Color(0.75, 0.16, 0.22, 0.8), _btn_touch.values().has("atk"))
-	var use_col := Color(0.2, 0.55, 0.35, 0.85) if interact_enabled else Color(0.25, 0.25, 0.3, 0.55)
-	_draw_btn(_use_pos, "USE", use_col, _btn_touch.values().has("use"))
+	var base := Color(0.06, 0.08, 0.14, 0.55 * opacity)
+	var rim := Color("#d9a441", 0.9 * opacity)
+	if _tex.has("stick_base"):
+		_ui.draw_texture_rect(_tex["stick_base"],
+			Rect2(_joy_origin - Vector2.ONE * JOY_RADIUS, Vector2.ONE * JOY_RADIUS * 2.0),
+			false, Color(1, 1, 1, opacity))
+	else:
+		_ui.draw_circle(_joy_origin, JOY_RADIUS, base)
+		_ui.draw_arc(_joy_origin, JOY_RADIUS, 0, TAU, 48, rim, 2.0)
+	if _tex.has("stick_knob"):
+		_ui.draw_texture_rect(_tex["stick_knob"],
+			Rect2(_joy_knob - Vector2.ONE * KNOB_RADIUS, Vector2.ONE * KNOB_RADIUS * 2.0),
+			false, Color(1, 1, 1, opacity))
+	else:
+		_ui.draw_circle(_joy_knob, KNOB_RADIUS, Color(0.11, 0.14, 0.23, 0.9 * opacity))
+		_ui.draw_arc(_joy_knob, KNOB_RADIUS, 0, TAU, 40, rim, 2.0)
+	_draw_btn(_atk_pos, "ATK", "btn_basic", _btn_touch.values().has("atk"), true)
+	_draw_btn(_use_pos, "USE", "btn_interact", _btn_touch.values().has("use"),
+		interact_enabled)
 
-func _draw_btn(pos: Vector2, label: String, col: Color, held: bool) -> void:
-	_ui.draw_circle(pos, BTN_R + (3.0 if held else 0.0), col)
-	_ui.draw_arc(pos, BTN_R, 0, TAU, 48, Color(0.95, 0.9, 0.8, 0.9), 2.0)
+
+func _draw_btn(pos: Vector2, label: String, sprite: String, held: bool,
+		enabled: bool) -> void:
+	var r := BTN_R + (3.0 if held else 0.0)
+	var key := sprite + ("_pressed" if held else ("" if enabled else "_disabled"))
+	if not _tex.has(key):
+		key = sprite
+	if _tex.has(key):
+		_ui.draw_texture_rect(_tex[key], Rect2(pos - Vector2.ONE * r, Vector2.ONE * r * 2.0),
+			false, Color(1, 1, 1, opacity if enabled else opacity * 0.6))
+	else:
+		_ui.draw_circle(pos, r, Color(0.06, 0.08, 0.14, 0.8 * opacity))
+		_ui.draw_arc(pos, BTN_R, 0, TAU, 48, Color("#d9a441", 0.9), 2.0)
 	var font := ThemeDB.fallback_font
-	_ui.draw_string(font, pos + Vector2(-16, 5), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
+	var col := Color.WHITE if enabled else Color(0.75, 0.76, 0.82)
+	_ui.draw_string(font, pos + Vector2(-15, BTN_R + 14), label,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 13, col)

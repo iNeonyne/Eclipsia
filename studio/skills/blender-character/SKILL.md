@@ -5,7 +5,7 @@ description: >
   bpy or Blender MCP live loop. Chibi proportions, flat readable face, big
   low eyes, hair shell + clumps/curves, facial loops, 640 pixel fit,
   64-colour palette. Use for Elyra/cast head-face work in Blender.
-  Candidate until IQC>=75 + owner verdict.
+  Candidate until IQC>=85 + owner verdict.
 license: MIT
 metadata: {author: Muse for Eclipsia, version: "1.1", created: "2026-12-30"}
 ---
@@ -127,7 +127,7 @@ swappable parts (head, hair, halo, gear). Hard trim small bevels.
 
 ## QC gate
 Silhouette? proportions? feature count? colours in place? detail?
-Independent IQC >=75 + style >=75 lock; 70-74 usable candidate;
+Independent IQC >=85 + style >=85 lock; 70-84 usable candidate;
 <70 redo. Defect checklist: helmet hair, icicle/cat-ear fringe,
 slab clumps, grey skin/hair, dot/doll eyes, buried brows, pad blush,
 smooth-ball back hair, squished framing, washed face. State which

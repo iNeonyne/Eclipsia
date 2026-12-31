@@ -27,7 +27,7 @@ plus `--json` evidence; Pillow only). SSIM/LPIPS stay parked.
   used, and replace with an owner-approved 640 capture at Slice Proof.)
 - **diff% is evidence, never a quality score.** It answers "did pixels
   change vs the approved baseline?", not "is it good?". Quality remains
-  independent QC ≥75 + style ≥75 + owner verdict. Never put diff% in a
+  independent QC ≥85 + style ≥85 + owner verdict. Never put diff% in a
   QC score, Space verdict card as a grade, or gate table as art PASS.
 - Threshold default 1.0% differing pixels, channel tolerance 8 (absorbs
   GPU/driver rounding; lane1 proved 0.0000% run-to-run on llvmpipe).

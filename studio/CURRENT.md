@@ -42,7 +42,7 @@ uniform scale, HQ render secondary; palette 64 colours.
 Elyra chibi/Blender/Marmor candidate iterations since 14:22 held
 local under `~/workspace/your_files/` (candidate GLBs excluded,
 LFS budget exceeded — QC-pass packs only later, never plain-git);
-candidate != done, owner model verdict + IQC >=75 still owed,
+candidate != done, owner model verdict + IQC >=85 still owed,
 no set/rig until then. Chapter 1 NOT READY, Slice Proof NOT
 PASSED, strictly-final art 0, POCO/playtest NOT RUN, TRUTH
 unfrozen. Included: game3d flexible_toon vertex-colour fix
@@ -77,8 +77,8 @@ owner-rejected history). Gate 1A deleted owner 14:15 — Slice
 Proof only gate. No 3h report; ping only ready Needs-you.
 New concept/detail proofs in `studio/concepts/` (candidate only).
 Provisional picks to unblock: cast MIX BY ROLE, Elyra new from owner
-reference, resolution 640. QC bar Muse-controlled: PASS >=75 +
-style >=75 lock, 70-74 usable integration/device only, <70 redo,
+reference, resolution 640. QC bar Muse-controlled: PASS >=85 +
+style >=85 lock, 70-84 usable integration/device only, <70 redo,
 maker never self-QC, user verdict final. Autonomy: keep moving
 without user, Needs-you batched genuine locks, ready pics only, no
 placeholders; anti-sprawl: lanes serve slice/decisions only.
@@ -118,7 +118,7 @@ corroborated; candidate != done. Mue3 specs/validators/evidence
 in `studio/m3/`. Candidate != done.
 
 Chapter 1 NOT READY · Slice Proof NOT PASSED ·
-strictly-final art 0 · QC >=75, style-fit failure is a blocker ·
+strictly-final art 0 · QC >=85, style-fit failure is a blocker ·
 POCO/playtest/CI NOT RUN.
 
 Known candidate defects: castidle/briarquest boxy torsos / simple

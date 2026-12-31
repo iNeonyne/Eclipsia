@@ -12,8 +12,8 @@ metadata:
 # 3D Pixel Art (Eclipsia, candidate — pivot NOT adopted 2026-12-30)
 
 Status: bounded proof only. Iso Cainos direction and Chapter 1 locks are
-NOT overwritten by this skill. Candidate != done; QC >=75, style-fit
-blocker below 75, user look verdict final, device proof before scale-up.
+NOT overwritten by this skill. Candidate != done; QC >=85, style-fit
+blocker below 85, user look verdict final, device proof before scale-up.
 
 ## Core trick
 Normal 3D mesh + flat colours, rendered tiny, stretched big with no
@@ -122,7 +122,7 @@ All paid kits are Forward+ — wrong default for POCO until proven.
 ## QC proof rules
 - Proof at game size in context: 1280x720 screenshot from 640x360 render,
   native-res comparison same scene, video/GIF for stepped motion/shimmer.
-- QC >=75 move on, style-fit <75 blocker, maker never self-QCs, reviewer
+- QC >=85 move on, style-fit <85 blocker, maker never self-QCs, reviewer
   named QC only. Candidate until integration + user verdict.
 - Report PASS/FAIL/NOT RUN honestly: device FPS, thermal, touch, Mobile
   shader compile, god-ray method (fake vs real) always explicit.

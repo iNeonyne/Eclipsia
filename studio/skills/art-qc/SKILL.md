@@ -5,6 +5,12 @@ license: MIT
 metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
 ---
 
+> STALE MIRROR — SUPERSEDED (2026-12-31): operative skill is
+> `~/workspace/custom-skills/art-qc/SKILL.md`. QC lock bar is now
+> independent QC >=85 visual AND >=85 style (70-84 usable only,
+> <70 redo; owner verdict final; maker never self-QC), superseding
+> any 75/80/90 bar below. Kept as history, not authority.
+
 > **ISO LOCK 2026-12-30:** isometric true 2:1 Cainos-style, tile 64×32, day/night+static lights; bible `Eclipsia/studio/evidence/iso-lock-2026-12-30/`. Top-down wording below superseded where it conflicts.
 
 # Art QC

@@ -1,3 +1,8 @@
+> SUPERSEDED QC BAR (2026-12-31): any 75/75+75 lock bar in this
+> historical document is superseded by independent QC >=85 visual
+> AND >=85 style to lock/final; 70-84 usable only, <70 redo.
+> Text below preserved as history, not authority.
+
 # Mue Studio Rebuild v1 — Full Report (2026-12-30)
 
 User direction: ground-up rebuild, max parallel, none idle, hourly GitHub

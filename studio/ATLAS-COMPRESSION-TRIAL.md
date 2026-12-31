@@ -74,7 +74,7 @@ quad per rect) and compare against Arm A source:
   into transparent texels (premultiplication surprises).
 - **640 in-context capture** per arm (same poses as perf probe):
   pixel-diff % vs Arm A capture + owner look verdict. Numbers inform,
-  owner decides; candidate ≠ done, style ≥75 gate applies.
+  owner decides; candidate ≠ done, style ≥85 gate applies.
 
 Suggested pass bar (calibrate on first run, don't lock blind):
 off-palette ≤1% of opaque pixels, worst flat-field colour ΔRGB ≤6,

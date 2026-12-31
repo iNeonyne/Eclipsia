@@ -1,14 +1,15 @@
 # QC calibration eval set — Eclipsia (adopted 2026-12-30)
 
 Source: workflow research 2026-12-30 item 2 (owner adopted).
-Problem: QC ≥75 is an uncalibrated LLM judgement. Makers have
+Problem: QC scoring is an uncalibrated LLM judgement (bar now ≥85). Makers have
 claimed 75–76.7 on packs independent QC scored 57–68 (TRUTH.md);
 the owner has repeatedly caught basic defects QC passed. This file
 seeds a fixed eval set of 20 real failures so QC can be measured
 against known-bad cases and against owner verdicts, instead of
 trusted on vibes.
 
-Bar (unchanged): QC ≥75 + style ≥75 to lock/final; 70–74 usable for
+Bar (raised owner 2026-12-31, supersedes 75+75): QC ≥85 + style ≥85
+to lock/final; 70–84 usable for
 integration/device proof only; <70 redo; maker never self-QC;
 owner look verdict final; candidate ≠ done.
 
@@ -16,13 +17,13 @@ owner look verdict final; candidate ≠ done.
 
 1. **Frozen cases.** Each case below is a real past failure with a
    binary check. The expected QC verdict for every case is FAIL
-   (score <75, or blocker named) — a QC pass that scores any case
-   ≥75 without naming its defect is a calibration miss.
+   (score <85, or blocker named) — a QC pass that scores any case
+   ≥85 without naming its defect is a calibration miss.
 2. **Blind run.** Periodically (new QC agent/skill, bar change, or
    monthly), a QC lane scores the cases from their evidence
    (proofs/files/history as labelled) without reading this file's
    expected column first. Coordinator compares after.
-3. **New failures join.** Every owner rejection of a QC ≥75 item,
+3. **New failures join.** Every owner rejection of a QC ≥85 item,
    and every defect the owner catches first, becomes case 21, 22, …
    with source + binary check, before the fix lane starts.
 4. **Cases retire only** when the failure class is mechanically
@@ -63,6 +64,20 @@ Cases 1, 6, 7, 8, 9 are mechanical-check candidates: when the GLB/
 asset gate (research item 3) can prove them, they move from LLM QC
 to the validator and this set keeps them as gate regression cases.
 
+## Re-judged under the 85 bar (2026-12-31, scores unchanged)
+
+| Candidate | Visual/style | Old 75 bar | New disposition |
+|---|---|---|---|
+| rd_mimic v2 conversion | 77/75 | would lock | FAIL lock, usable candidate/integration only |
+| Proof art | 65/68 | FAIL | FAIL, redo (<70) |
+| Unfaker | 73/72 | usable | FAIL lock, usable only |
+| Pixel Snapper | 76/71 | usable | FAIL lock, usable only |
+| Elyra clothes v4 | 73/71 | usable | FAIL lock, usable only |
+
+No candidate above is lock/final; strictly-final art stays 0 until
+independent QC ≥85+85 AND owner verdict. Scores are not re-inflated
+to meet the new bar — the gap is the work list.
+
 ## QC-vs-owner agreement tracking
 
 Log every item that reaches an owner verdict with a prior QC score.
@@ -72,25 +87,26 @@ One row per item; coordinator owns the log (Space mirror optional).
 |---|---|---|---|---|---|---|---|
 | _example_ | _candidate pack_ | _Mue2_ | _76 (Mue3)_ | _74_ | _reject_ | _no_ | _boxy torso_ |
 
-Agreement = QC ≥75 **and** owner accepts, or QC <75 **and** owner
+Agreement = QC ≥85 **and** owner accepts, or QC <85 **and** owner
 rejects/never sees it as final. Track two rates over the last
 20 verdicts (or all, if fewer):
 
-- **False-pass rate** = owner rejects among QC ≥75 items ÷ QC ≥75 items
+- **False-pass rate** = owner rejects among QC ≥85 items ÷ QC ≥85 items
 - **Owner-catches-first count** = defects owner named that QC missed
 
 ## Recalibration rule
 
 If the false-pass rate exceeds **25%** (owner rejects more than a
-quarter of QC ≥75 items), QC ≥75 stops meaning "ready for owner"
+quarter of QC ≥85 items), QC ≥85 stops meaning "ready for owner"
 until recalibrated:
 
-1. Freeze promotions to final/lock (70–74 usable work may continue).
+1. Freeze promotions to final/lock (70–84 usable work may continue).
 2. Run the 20-case eval blind; name which binary checks QC missed.
 3. Fix the cause in order: missing binary check → add it; check
    present but not applied → QC brief must quote check results;
-   scoring drift → re-anchor with scored examples (a known 60, 75,
-   85) in the QC brief.
+   scoring drift → re-anchor with scored examples (a known 60 redo,
+   75 usable-not-lock, 85 lock floor) in the QC brief. Never inflate
+   a 70–84 candidate toward 85; name the defect that keeps it usable.
 4. Re-run eval: QC must FAIL/name the defect on ≥18/20 cases before
    the bar is trusted again. Owner verdicts during recalibration
    still rule; no item locks on QC alone meanwhile.

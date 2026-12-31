@@ -7,6 +7,12 @@ description: >
   backlog and skip (`visual-novel`), quests (`rpg`) or text box widgets (`game-ui-ux`).
 ---
 
+> STALE MIRROR — SUPERSEDED (2026-12-31): operative skill is
+> `~/workspace/custom-skills/dialogue-systems/SKILL.md`. QC lock bar is now
+> independent QC >=85 visual AND >=85 style (70-84 usable only,
+> <70 redo; owner verdict final; maker never self-QC), superseding
+> any 75/80/90 bar below. Kept as history, not authority.
+
 > **Eclipsia local override (installed 2026-12-29, source: gamedev-skills/awesome-gamedev-agent-skills@07bce98 Apache-2.0):** User latest instruction and Eclipsia locks win over this generic skill. GDScript only (no C#/Luau), GitHub-only publishing (no Steam/itch/Play), CLI/headless first, **no Blender MCP**, whole-sprite chibi/no layers/no weapon-VFX yet for Elyra, 1px outline, RED telegraphs only, POCO budgets, candidate never final without QC + user verdict. Verify API claims against installed Blazium 0.9.149 / Blender 5.2.4 before relying.
 
 # Dialogue systems

@@ -43,3 +43,15 @@ archive-pre-rebuild-2026-12-30/
 # User decision 12:07: LFS for GLBs check budget first; if insufficient hold local, never plain-git.
 # Remove this line only after LFS budget restored, then git add candidates (GLBs become LFS pointers).
 candidates/**/*.glb
+
+# GitHub clean 2026-12-31: candidate GLBs/anime-body/secrets preventive
+game3d/assets/models/elyra_staging.glb*
+game3d/assets/models/elyra_halo.glb*
+game3d/assets/models/elyra_staging_0.png*
+**/anime-body/
+*.jks
+*.p12
+*.pfx
+Unity/
+Library/
+Temp/

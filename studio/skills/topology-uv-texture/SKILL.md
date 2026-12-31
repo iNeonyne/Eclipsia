@@ -8,7 +8,7 @@ metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
 # Topology, UV & Texture (Eclipsia)
 
 Locks win: 640 render, 64 palette, Marmor/Blender, Mobile on POCO,
-candidate != done, QC >=75 + style >=75, user verdict final.
+candidate != done, QC >=85 + style >=85, user verdict final.
 Core stance: **vertex colour / palette first, texture last.** At 640
 most surfaces need flat palette blocks + baked AO, not a painted map.
 Every texture added must earn its memory, draw state, and shimmer risk.

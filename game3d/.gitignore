@@ -1,3 +1,6 @@
 
 # Multiuser Editor access list (local credentials, do not commit).
 .multiuser_access_list.json
+
+# Local CI output (game3d/ci/local_ci.sh)
+ci-out/

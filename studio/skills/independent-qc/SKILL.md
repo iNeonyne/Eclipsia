@@ -9,6 +9,12 @@ metadata:
   domain: studio-workflow
 ---
 
+> STALE MIRROR — SUPERSEDED (2026-12-31): operative skill is
+> `~/workspace/custom-skills/independent-qc/SKILL.md`. QC lock bar is now
+> independent QC >=85 visual AND >=85 style (70-84 usable only,
+> <70 redo; owner verdict final; maker never self-QC), superseding
+> any 75/80/90 bar below. Kept as history, not authority.
+
 # Independent QC
 
 Created 2026-12-29 after repeated QC-100 claims on candidates the user then

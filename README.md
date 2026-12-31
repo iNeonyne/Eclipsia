@@ -2,9 +2,7 @@
 
 Story-driven dark-fantasy action RPG for Android, Blazium 0.9.149
 (4.8-based Godot fork, confirmed 2026-12-30) + GDScript. **Mue Studio rebuild v1 (2026-12-30): story/world/
-Elyra identity kept, old locks revoked, new 3D-pixel direction is a
-candidate pending the user look verdict (Robert-K environment look
-target) — not adopted/frozen yet.**
+Elyra identity kept, old locks revoked, JRPG-with-action, 128px/4-head sprite standard, HD-2D candidate. QC lock >=85+>=85, below 85 not shown to owner. Money excluded. Space deleted, rebuild later.**
 
 **Chapter 1 NOT READY · Slice Proof NOT PASSED ·
 strictly-final art 0.** Device/FPS/touch/playtest NOT RUN yet.
@@ -31,7 +29,7 @@ strictly-final art 0.** Device/FPS/touch/playtest NOT RUN yet.
   history only, not active direction. Unity excluded from uploads.
 
 Mue Studio (max parallel, none idle, subagents): Mue1 orchestrator/
-code/pipeline, Mue2 art/environment incl. Elyra, Mue3 research/QC/
+code/pipeline, Mue2 art/environment, no characters; Mue1 characters, Mue3 research/QC/
 acquisition. Hourly GitHub upload manages rebuild work (see handoff).
 
 Raw store asset PNGs and secrets are not in this repo (licences /

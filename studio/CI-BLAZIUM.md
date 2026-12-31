@@ -58,7 +58,7 @@ honestly NOT RUN.
    owner pick; re-baseline at 640 and prove lavapipe stability before
    promoting the Xvfb job from `continue-on-error` to a hard gate.
    Golden diff is regression evidence, never an art-quality score
-   (art = visual QC ≥75/style ≥75 + owner verdict).
+   (art = visual QC ≥85/style ≥85 + owner verdict).
 
 ## Zero-test guard
 

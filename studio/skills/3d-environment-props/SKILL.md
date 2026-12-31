@@ -8,7 +8,7 @@ metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
 # 3D Environment & Props (Eclipsia)
 
 Locks win: 640 internal render, 64-colour palette, Marmor/Blender/code
-routes, Mobile renderer on POCO, candidate != done, QC >=75 + style >=75,
+routes, Mobile renderer on POCO, candidate != done, QC >=85 + style >=85,
 maker never self-QC, user look verdict final, device proof before scale.
 Detail without noise: density of readable shapes, not surface fiddliness.
 At 640 a prop is judged by silhouette + 2-4 colour blocks; anything

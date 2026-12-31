@@ -68,8 +68,8 @@ construction**. Grass already does it right: 1,200 instances, 1 MultiMesh.
   (see `ATLAS-COMPRESSION-TRIAL.md`).
 - Merge at build/import time (offline tool or editor script producing a
   merged GLB/ArrayMesh resource), **not** runtime per-frame. Keep source
-  GLBs local as variants; merged output is a derived candidate, QC ≥75 +
-  style ≥75 + owner look verdict before it replaces anything.
+  GLBs local as variants; merged output is a derived candidate, QC ≥85 +
+  style ≥85 + owner look verdict before it replaces anything.
 - Do NOT merge: Elyra/cast (animated), anything with stepped-animation
   sway, doors/interactables that move, hero props needing own outline.
 - Collision/Y-sort proxies stay as separate invisible nodes; merging
@@ -93,7 +93,7 @@ construction**. Grass already does it right: 1,200 instances, 1 MultiMesh.
 - If a merged chunk needs an outline read, outline the merged surface
   once (1 extra draw per chunk), never per original part.
 - Verify look at 640 game size in context; outline removal is a style
-  change → owner verdict, QC style ≥75 gate. Candidate ≠ done.
+  change → owner verdict, QC style ≥85 gate. Candidate ≠ done.
 
 ### 4. Shadow discipline
 - `cast_shadow = OFF` for: grass/small clutter, tiny props, godray quads
@@ -169,7 +169,7 @@ onto an unapproved atlas.
 - Merging kills per-part animation/editability → source GLBs kept local
   as variants, merged = derived; re-merge is a build step, not hand work.
 - Outline/shadow removal can flatten the look → every step ships a 640
-  in-context shot; style <75 or owner reject = revert that step.
+  in-context shot; style <85 or owner reject = revert that step.
 - GL Compatibility (current) vs Mobile/Vulkan renderer cost differs;
   headless draws transfer, frame times do not. Renderer decision is a
   POCO-capture output, not a plan assumption.

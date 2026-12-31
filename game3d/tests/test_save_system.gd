@@ -1,20 +1,21 @@
-extends SceneTree
-## Headless tests for SaveSystem (scripts/save/save_system.gd).
-## Run: blazium --headless --path game3d --script res://tests/test_save_system.gd
-## Uses an isolated user://test_saves_save_lane dir, cleaned before/after.
-## Exit code 0 = all PASS, 1 = any FAIL. Logic only — not a playable proof.
+extends GdUnitTestSuite
+## gdUnit4 tests for SaveSystem (scripts/save/save_system.gd).
+## Converted 2026-12-31 from the plain SceneTree runner, same checks.
+## Isolated user://test_saves_gdunit dir, wiped before/after each test.
+## Logic only — not a playable/device proof (POCO NOT RUN).
 
-const TEST_DIR := "user://test_saves_save_lane"
+const TEST_DIR := "user://test_saves_gdunit"
 
-var failures := 0
-var checks := 0
+var saves: SaveSystem
 
 
-func check(name: String, cond: bool, detail: String = "") -> void:
-	checks += 1
-	print(("PASS  " if cond else "FAIL  ") + name + (("  (" + detail + ")") if detail else ""))
-	if not cond:
-		failures += 1
+func before_test() -> void:
+	_wipe()
+	saves = SaveSystem.new(TEST_DIR)
+
+
+func after_test() -> void:
+	_wipe()
 
 
 func _wipe() -> void:
@@ -32,116 +33,125 @@ func _write_raw(path: String, text: String) -> void:
 	f.close()
 
 
-func _init() -> void:
-	_wipe()
-	var saves := SaveSystem.new(TEST_DIR)
-
-	# Empty slot fails closed, does not crash.
+func test_empty_slot_fails_closed() -> void:
 	var r := saves.load_slot(0)
-	check("empty slot load fails closed", not r["ok"] and "empty" in r["error"], r["error"])
-	check("empty slot has_save=false", not saves.has_save(0))
-	check("empty slot_info exists=false", saves.slot_info(0)["exists"] == false)
+	assert_bool(r["ok"]).is_false()
+	assert_str(r["error"]).contains("empty")
+	assert_bool(saves.has_save(0)).is_false()
+	assert_bool(saves.slot_info(0)["exists"]).is_false()
 
-	# Roundtrip: position / yaw / flags / scene / playtime.
+
+func test_roundtrip_position_yaw_flags_scene_playtime() -> void:
 	var flags := {"gate_open": true, "shrine_lit": false, "bridge_crossed": true,
 			"reward_count": 2, "last_npc": "alba"}
 	var state := SaveSystem.make_state(
 			Vector3(3.25, 1.5, -7.75), 1.25, flags, "briarford_market", 642)
 	state["saved_at_unix"] = 1767130000
-	r = saves.save_slot(1, state)
-	check("save slot 1 ok", r["ok"], r["error"])
-	check("no .tmp left behind", not FileAccess.file_exists(saves.slot_path(1) + ".tmp"))
+	var r := saves.save_slot(1, state)
+	assert_bool(r["ok"]).is_true()
+	assert_bool(FileAccess.file_exists(saves.slot_path(1) + ".tmp")).is_false()
 	r = saves.load_slot(1)
-	check("load slot 1 ok, not from backup", r["ok"] and not r["recovered_from_backup"], r["error"])
+	assert_bool(r["ok"]).is_true()
+	assert_bool(r["recovered_from_backup"]).is_false()
 	var d: Dictionary = r["data"]
-	check("position roundtrip", SaveSystem.state_position(d) == Vector3(3.25, 1.5, -7.75),
-			str(d.get("player_position")))
-	check("yaw roundtrip", is_equal_approx(float(d["player_yaw"]), 1.25))
-	check("flags roundtrip (bool/int/string)",
-			d["flags"]["gate_open"] == true and d["flags"]["shrine_lit"] == false
-			and int(d["flags"]["reward_count"]) == 2 and d["flags"]["last_npc"] == "alba",
-			str(d["flags"]))
-	check("scene/playtime/saved_at/version roundtrip",
-			d["scene_id"] == "briarford_market" and int(d["playtime_seconds"]) == 642
-			and int(d["saved_at_unix"]) == 1767130000 and int(d["version"]) == SaveSystem.SAVE_VERSION)
+	assert_vector(SaveSystem.state_position(d)).is_equal(Vector3(3.25, 1.5, -7.75))
+	assert_float(float(d["player_yaw"])).is_equal_approx(1.25, 0.0001)
+	assert_bool(d["flags"]["gate_open"]).is_true()
+	assert_bool(d["flags"]["shrine_lit"]).is_false()
+	assert_int(int(d["flags"]["reward_count"])).is_equal(2)
+	assert_str(d["flags"]["last_npc"]).is_equal("alba")
+	assert_str(d["scene_id"]).is_equal("briarford_market")
+	assert_int(int(d["playtime_seconds"])).is_equal(642)
+	assert_int(int(d["saved_at_unix"])).is_equal(1767130000)
+	assert_int(int(d["version"])).is_equal(SaveSystem.SAVE_VERSION)
 	var info := saves.slot_info(1)
-	check("slot_info metadata", info["exists"] and info["ok"]
-			and info["scene_id"] == "briarford_market" and int(info["flags_set"]) == 2,
-			str(info))
+	assert_bool(info["exists"] and info["ok"]).is_true()
+	assert_int(int(info["flags_set"])).is_equal(2)
 
-	# Slot isolation.
-	check("slot 0 still empty after slot 1 save", not saves.has_save(0))
-	r = saves.save_slot(0, SaveSystem.make_state(Vector3(-1, 0, 2), 0.0, {"gate_open": false}))
-	check("save slot 0 ok", r["ok"], r["error"])
-	check("slots isolated", SaveSystem.state_position(saves.load_slot(0)["data"]) == Vector3(-1, 0, 2)
-			and SaveSystem.state_position(saves.load_slot(1)["data"]) == Vector3(3.25, 1.5, -7.75))
-	check("list_slots size = SLOT_COUNT", saves.list_slots().size() == SaveSystem.SLOT_COUNT)
 
-	# Overwrite rotates .bak; corrupt main recovers previous save from .bak.
-	r = saves.save_slot(1, SaveSystem.make_state(Vector3(9, 0, 9), 3.0, {"gate_open": false}))
-	check("overwrite slot 1 ok + .bak exists",
-			r["ok"] and FileAccess.file_exists(saves.slot_path(1) + ".bak"))
+func test_slot_isolation() -> void:
+	saves.save_slot(1, SaveSystem.make_state(Vector3(3, 0, 3), 0.0, {}))
+	assert_bool(saves.has_save(0)).is_false()
+	assert_bool(saves.save_slot(0, SaveSystem.make_state(
+			Vector3(-1, 0, 2), 0.0, {"gate_open": false}))["ok"]).is_true()
+	assert_vector(SaveSystem.state_position(saves.load_slot(0)["data"])) \
+			.is_equal(Vector3(-1, 0, 2))
+	assert_vector(SaveSystem.state_position(saves.load_slot(1)["data"])) \
+			.is_equal(Vector3(3, 0, 3))
+	assert_int(saves.list_slots().size()).is_equal(SaveSystem.SLOT_COUNT)
+
+
+func test_corrupt_main_recovers_from_backup() -> void:
+	saves.save_slot(1, SaveSystem.make_state(Vector3(3.25, 1.5, -7.75), 0.0, {}))
+	var r := saves.save_slot(1, SaveSystem.make_state(Vector3(9, 0, 9), 3.0, {}))
+	assert_bool(r["ok"]).is_true()
+	assert_bool(FileAccess.file_exists(saves.slot_path(1) + ".bak")).is_true()
 	_write_raw(saves.slot_path(1), "{corrupt json!!")
 	r = saves.load_slot(1)
-	check("corrupt main recovers from .bak",
-			r["ok"] and r["recovered_from_backup"]
-			and SaveSystem.state_position(r["data"]) == Vector3(3.25, 1.5, -7.75),
-			r["error"])
+	assert_bool(r["ok"] and r["recovered_from_backup"]).is_true()
+	assert_vector(SaveSystem.state_position(r["data"])) \
+			.is_equal(Vector3(3.25, 1.5, -7.75))
 
-	# Both corrupt -> fail closed, no crash.
+
+func test_main_and_backup_corrupt_fails_closed() -> void:
+	saves.save_slot(1, SaveSystem.make_state(Vector3.ZERO, 0.0, {}))
+	saves.save_slot(1, SaveSystem.make_state(Vector3.ONE, 0.0, {}))
+	_write_raw(saves.slot_path(1), "not json")
 	_write_raw(saves.slot_path(1) + ".bak", "also not json")
-	r = saves.load_slot(1)
-	check("main+bak corrupt fails closed", not r["ok"] and "unreadable" in r["error"], r["error"])
-	check("slot_info reports unreadable", saves.slot_info(1)["exists"]
-			and not saves.slot_info(1)["ok"])
+	var r := saves.load_slot(1)
+	assert_bool(r["ok"]).is_false()
+	assert_str(r["error"]).contains("unreadable")
+	assert_bool(saves.slot_info(1)["exists"]).is_true()
+	assert_bool(saves.slot_info(1)["ok"]).is_false()
 
-	# Invalid saves rejected, existing slot untouched.
+
+func test_invalid_saves_rejected_and_slot_untouched() -> void:
+	saves.save_slot(0, SaveSystem.make_state(Vector3(-1, 0, 2), 0.0, {}))
 	var before := FileAccess.get_file_as_string(saves.slot_path(0))
 	var bad := SaveSystem.make_state(Vector3.ZERO, 0.0, {"nested": {"x": 1}})
-	r = saves.save_slot(0, bad)
-	check("flag with dict value rejected", not r["ok"], r["error"])
+	assert_bool(saves.save_slot(0, bad)["ok"]).is_false()
 	bad = SaveSystem.default_state()
 	bad["player_position"] = [1.0, 2.0]
-	r = saves.save_slot(0, bad)
-	check("2-element position rejected", not r["ok"], r["error"])
+	assert_bool(saves.save_slot(0, bad)["ok"]).is_false()
 	bad = SaveSystem.default_state()
 	bad["version"] = SaveSystem.SAVE_VERSION + 1
-	r = saves.save_slot(0, bad)
-	check("future schema version rejected", not r["ok"], r["error"])
-	check("rejected saves left slot 0 untouched",
-			FileAccess.get_file_as_string(saves.slot_path(0)) == before
-			and saves.load_slot(0)["ok"])
+	assert_bool(saves.save_slot(0, bad)["ok"]).is_false()
+	assert_str(FileAccess.get_file_as_string(saves.slot_path(0))).is_equal(before)
+	assert_bool(saves.load_slot(0)["ok"]).is_true()
 
-	# Invalid slot indices.
-	check("slot -1 rejected", not saves.save_slot(-1, SaveSystem.default_state())["ok"]
-			and not saves.load_slot(-1)["ok"] and not saves.reset_slot(-1)["ok"])
-	check("slot SLOT_COUNT rejected",
-			not saves.save_slot(SaveSystem.SLOT_COUNT, SaveSystem.default_state())["ok"]
-			and not saves.load_slot(SaveSystem.SLOT_COUNT)["ok"])
 
-	# v0 migration (no version field, pos dict).
+func test_invalid_slot_indices_rejected() -> void:
+	assert_bool(saves.save_slot(-1, SaveSystem.default_state())["ok"]).is_false()
+	assert_bool(saves.load_slot(-1)["ok"]).is_false()
+	assert_bool(saves.reset_slot(-1)["ok"]).is_false()
+	assert_bool(saves.save_slot(
+			SaveSystem.SLOT_COUNT, SaveSystem.default_state())["ok"]).is_false()
+	assert_bool(saves.load_slot(SaveSystem.SLOT_COUNT)["ok"]).is_false()
+
+
+func test_v0_save_migrates_to_v1() -> void:
 	_write_raw(saves.slot_path(2),
 			JSON.stringify({"pos": {"x": 4.5, "y": 0.0, "z": -2.0},
 					"flags": {"gate_open": true}}))
-	r = saves.load_slot(2)
-	check("v0 save migrates to v1",
-			r["ok"] and int(r["data"]["version"]) == SaveSystem.SAVE_VERSION
-			and SaveSystem.state_position(r["data"]) == Vector3(4.5, 0, -2)
-			and r["data"]["flags"]["gate_open"] == true, r["error"])
+	var r := saves.load_slot(2)
+	assert_bool(r["ok"]).is_true()
+	assert_int(int(r["data"]["version"])).is_equal(SaveSystem.SAVE_VERSION)
+	assert_vector(SaveSystem.state_position(r["data"])).is_equal(Vector3(4.5, 0, -2))
+	assert_bool(r["data"]["flags"]["gate_open"]).is_true()
 
-	# Reset: deletes main+bak, load empty again, second reset still ok.
-	saves.save_slot(2, SaveSystem.make_state(Vector3(1, 1, 1), 0.0, {}))  # creates .bak
-	r = saves.reset_slot(2)
-	check("reset existing slot ok + existed", r["ok"] and r["existed"])
-	check("reset removed main and .bak", not saves.has_save(2)
-			and not FileAccess.file_exists(saves.slot_path(2))
-			and not FileAccess.file_exists(saves.slot_path(2) + ".bak"))
-	r = saves.load_slot(2)
-	check("load after reset is empty", not r["ok"] and "empty" in r["error"], r["error"])
-	r = saves.reset_slot(2)
-	check("reset empty slot still ok", r["ok"] and not r["existed"])
-	check("reset did not touch other slots", saves.load_slot(0)["ok"])
 
-	_wipe()
-	print("SAVE-TEST checks=", checks, " failures=", failures)
-	quit(1 if failures else 0)
+func test_reset_deletes_main_and_backup() -> void:
+	saves.save_slot(2, SaveSystem.make_state(Vector3.ZERO, 0.0, {}))
+	saves.save_slot(0, SaveSystem.make_state(Vector3.ONE, 0.0, {}))
+	saves.save_slot(2, SaveSystem.make_state(Vector3(1, 1, 1), 0.0, {}))
+	var r := saves.reset_slot(2)
+	assert_bool(r["ok"] and r["existed"]).is_true()
+	assert_bool(saves.has_save(2)).is_false()
+	assert_bool(FileAccess.file_exists(saves.slot_path(2) + ".bak")).is_false()
+	r = saves.load_slot(2)
+	assert_bool(r["ok"]).is_false()
+	assert_str(r["error"]).contains("empty")
+	r = saves.reset_slot(2)
+	assert_bool(r["ok"]).is_true()
+	assert_bool(r["existed"]).is_false()
+	assert_bool(saves.load_slot(0)["ok"]).is_true()

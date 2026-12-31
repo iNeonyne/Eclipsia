@@ -1,3 +1,7 @@
+> SUPERSEDED QC BAR (2026-12-31): any 75 lock bar below is superseded
+> by independent QC >=85 visual AND >=85 style; 70-84 usable, <70 redo.
+> Historical research, preserved not authority.
+
 # What we need to make Eclipsia in 3D pixel art (t3ssel8r style)
 
 Research 2026-12-30. Blazium (Godot fork) + GDScript, Android POCO X6 Pro 5G,

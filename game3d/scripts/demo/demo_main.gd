@@ -4,7 +4,8 @@ extends Node3D
 ## Briarford street (map-planner layout: west ford/bridge, curved main
 ## street, Market Green, Alba's Hearth, terraces) + Elyra staging
 ## (Morphora decimated + halo, candidate not final) + touch controls +
-## CharacterBody collision + texel-snapped dimetric camera + dialogue +
+## CharacterBody collision + texel-snapped dimetric camera + Dialogue
+## Manager dialogue (addons/dialogue_manager, MIT) +
 ## save slot + updater UI. Pipeline: 640x360 Forward+ t3ssel8r-style
 ## (own code: depth+normal 1px outlines, convex highlight, 3-band toon,
 ## cloud shadows, 12fps held animation). Depth-only outline fallback
@@ -17,6 +18,11 @@ const STREET := [Vector2(-44, 8), Vector2(-34, 7), Vector2(-24, 5),
 const SPAWN := Vector3(-28, 0.1, 7)
 const CAM_SIZE := 10.0
 const VIEW_H := 360.0
+const DIALOGUE_PATH := "res://dialogue/briarford_demo.dialogue"
+const POINTS := {"signpost": Vector3(-25, 0, 4.2), "well": Vector3(23, 0, -6),
+		"alba": Vector3(30.5, 0, -5.2)}
+const POINT_NAMES := {"signpost": "Signpost", "well": "Market Well",
+		"alba": "Alba's Hearth"}
 
 var inst := {}
 var mats := {}
@@ -48,30 +54,21 @@ var cur_anim := ""
 var attack_t := 0.0
 var slash: MeshInstance3D
 var dialogue_id := ""
-var dialogue_step := 0
+var dialogue_state: DialogueState
+var dialogue_resource: DialogueResource
+var dialogue_line: DialogueLine
+var dialogue_busy := false
 var near_point := ""
 var proof_dir := ""
 var proof_frame := -1
 var draws_log: Array = []
 var prims_log: Array = []
 var elapsed := 0.0
+var audio: Node  # EclipsiaAudio autoload (Lane 5)
+var pause_menu: CanvasLayer
+var step_timer := 0.0
+var near_prev := ""
 
-const DIALOGUES := {
-	"signpost": {"name": "Signpost", "lines": [
-		"Briarford — west ford behind you, Market Green ahead.",
-		"Alba's Hearth serves travellers at the east end of the green."],
-		"choices": ["Head to the market", "Rest a moment"],
-		"flag": "read_signpost"},
-	"well": {"name": "Market Well", "lines": [
-		"Cold water, worn stone. Someone left a purple ribbon tied here."],
-		"choices": ["Take the ribbon", "Leave it"], "flag": "well_ribbon"},
-	"alba": {"name": "Alba's Hearth", "lines": [
-		"Warm light and stew-smell spill from the door.",
-		"\"Sit, traveller. You look like the road tried to keep you.\""],
-		"choices": ["Go in", "Not yet"], "flag": "met_alba"},
-}
-const POINTS := {"signpost": Vector3(-25, 0, 4.2), "well": Vector3(23, 0, -6),
-		"alba": Vector3(30.5, 0, -5.2)}
 
 # ------------------------------------------------------------------ helpers
 func _add(shape: String, colour: String, xf: Transform3D) -> void:
@@ -437,10 +434,14 @@ func _ready() -> void:
 	add_child(touch)
 	touch.attack_pressed.connect(_on_attack)
 	touch.interact_pressed.connect(_on_interact)
-	_build_hud()
+	audio = get_node_or_null("/root/EclipsiaAudio")
 	saves = SaveSystem.new()
 	manager = UpdateManager.new()
-	add_child(manager)
+	_build_hud()
+	if audio:
+		audio.set_music_state("explore")
+		audio.set_ambience("briarford_day")
+		print("AUDIO wired ", audio.bus_report())
 	manager.update_available.connect(_on_update_available)
 	manager.update_downloaded.connect(func(vc: int) -> void:
 		update_text.text = "Update %d downloaded — restart to apply." % vc
@@ -469,6 +470,12 @@ func _ready() -> void:
 			player.position = SaveSystem.state_position(r.data)
 			flags = (r.data.get("flags", {}) as Dictionary).duplicate()
 			_set_status("Save loaded (slot 1).")
+	dialogue_state = DialogueState.new(flags)
+	dialogue_resource = load(DIALOGUE_PATH) as DialogueResource
+	if dialogue_resource == null:
+		push_error("DEMO dialogue resource failed to load: " + DIALOGUE_PATH)
+	else:
+		print("DEMO dialogue cues=", dialogue_resource.get_cues())
 	if proof_dir != "":
 		proof_frame = 0
 		DirAccess.make_dir_recursive_absolute(proof_dir + "/frames")
@@ -477,31 +484,48 @@ func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 5
 	add_child(layer)
+	var root := Control.new()  # theme root
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	EclipsiaTheme.apply(root)
+	layer.add_child(root)
 	hud_status = Label.new()
 	hud_status.position = Vector2(8, 6)
 	hud_status.add_theme_font_size_override("font_size", 13)
 	hud_status.add_theme_color_override("font_shadow_color", Color.BLACK)
-	hud_status.text = "Briarford demo — joystick / WASD, ATK, USE near sign/well/door"
-	layer.add_child(hud_status)
+	hud_status.text = "Briarford — Market Green ahead"
+	EclipsiaTheme.skin_objective(hud_status)
+	root.add_child(hud_status)
+	var menu_btn := Button.new()
+	menu_btn.text = "MENU"
+	menu_btn.position = Vector2(288, 6)
+	menu_btn.custom_minimum_size = Vector2(64, 24)
+	menu_btn.pressed.connect(func() -> void: pause_menu.open())
+	root.add_child(menu_btn)
+	pause_menu = load("res://scripts/ui/pause_menu.gd").new()
+	add_child(pause_menu)
+	pause_menu.text_scale_changed.connect(func(scale: float) -> void: EclipsiaTheme.apply(root, scale))
 	var save_btn := Button.new()
 	save_btn.text = "SAVE"
-	save_btn.position = Vector2(452, 6)
+	save_btn.position = Vector2(408, 6)
+	save_btn.custom_minimum_size = Vector2(76, 30)
 	save_btn.pressed.connect(func() -> void: _save_game("Saved."))
-	layer.add_child(save_btn)
+	root.add_child(save_btn)
 	var upd_btn := Button.new()
 	upd_btn.text = "UPDATE"
-	upd_btn.position = Vector2(522, 6)
+	upd_btn.position = Vector2(492, 6)
+	upd_btn.custom_minimum_size = Vector2(140, 30)
 	upd_btn.pressed.connect(func() -> void:
 		update_panel.visible = true
 		update_text.text = "Checking for update…"
 		manager.check_for_update())
-	layer.add_child(upd_btn)
+	root.add_child(upd_btn)
 	# dialogue balloon
 	dialogue_panel = PanelContainer.new()
 	dialogue_panel.position = Vector2(70, 218)
 	dialogue_panel.size = Vector2(500, 104)
 	dialogue_panel.visible = false
-	layer.add_child(dialogue_panel)
+	root.add_child(dialogue_panel)
 	var dv := VBoxContainer.new()
 	dialogue_panel.add_child(dv)
 	dialogue_name = Label.new()
@@ -513,12 +537,13 @@ func _build_hud() -> void:
 	dv.add_child(dialogue_text)
 	choice_box = VBoxContainer.new()
 	dv.add_child(choice_box)
+	EclipsiaTheme.skin_dialogue(dialogue_panel, dialogue_name, dialogue_text)
 	# updater panel
 	update_panel = PanelContainer.new()
-	update_panel.position = Vector2(170, 96)
-	update_panel.size = Vector2(300, 132)
+	update_panel.position = Vector2(160, 78)
+	update_panel.size = Vector2(320, 196)
 	update_panel.visible = false
-	layer.add_child(update_panel)
+	root.add_child(update_panel)
 	var uv := VBoxContainer.new()
 	update_panel.add_child(uv)
 	var title := Label.new()
@@ -559,10 +584,14 @@ func _save_game(msg: String) -> void:
 	var r := saves.save_slot(0, SaveSystem.make_state(player.position,
 			player.rotation.y, flags, "briarford_demo", int(playtime)))
 	_set_status(msg if r.get("ok", false) else "Save failed: " + str(r.get("error", "?")))
+	if audio and r.get("ok", false):
+		audio.play_ui("sfx_save_confirm")
 	print("DEMO save ok=", r.get("ok", false))
 
 func _on_update_available(vc: int, size_bytes: int, version: String) -> void:
 	update_panel.visible = true
+	if audio:
+		audio.play_ui("sfx_ui_confirm")
 	update_text.text = "Update available: %s (code %d, %.1f KB). Download?" % [
 			version, vc, size_bytes / 1024.0]
 	update_btn.visible = true
@@ -573,6 +602,8 @@ func _on_attack() -> void:
 		return
 	attack_t = 0.45
 	slash.visible = true
+	if audio:
+		audio.play_sfx("swing")
 	_play_anim("Held_Pose", true)
 	_set_status("Crystal slash (placeholder, no hitbox yet).")
 
@@ -583,37 +614,87 @@ func _on_interact() -> void:
 		_start_dialogue(near_point)
 
 func _start_dialogue(id: String) -> void:
+	if dialogue_id != "" or dialogue_busy or dialogue_resource == null:
+		return
 	dialogue_id = id
-	dialogue_step = 0
 	dialogue_panel.visible = true
+	if audio:
+		audio.play_ui("sfx_interact_confirm")
+		audio.duck_for_dialogue(true)
+	await _fetch_dialogue_line(id)
+
+
+func _fetch_dialogue_line(key: String) -> void:
+	# Wait (never Skip) so flag mutations in dialogue always run.
+	dialogue_busy = true
+	var line: DialogueLine = await DialogueManager.get_next_dialogue_line(
+			dialogue_resource, key, [dialogue_state],
+			DMConstants.MutationBehaviour.Wait)
+	dialogue_busy = false
+	if line == null:
+		_end_dialogue()
+		return
+	if line.text == "" and line.responses.is_empty() \
+			and line.next_id != "" and line.next_id != "END":
+		await _fetch_dialogue_line(line.next_id)  # response-carrier line
+		return
+	dialogue_line = line
 	_show_line()
 
+
 func _show_line() -> void:
-	var d: Dictionary = DIALOGUES[dialogue_id]
-	dialogue_name.text = d.name
-	dialogue_text.text = d.lines[dialogue_step]
+	dialogue_name.text = dialogue_line.character
+	dialogue_text.text = dialogue_line.text
 	for c in choice_box.get_children():
 		c.queue_free()
-	if dialogue_step == d.lines.size() - 1:
-		for choice in d.choices:
-			var b := Button.new()
-			b.text = choice
-			b.pressed.connect(func() -> void: _choose(choice))
-			choice_box.add_child(b)
+	for response in dialogue_line.responses:
+		var b := Button.new()
+		b.text = response.text
+		b.pressed.connect(func() -> void: _choose_response(response))
+		choice_box.add_child(b)
+
 
 func _advance_dialogue() -> void:
-	var d: Dictionary = DIALOGUES[dialogue_id]
-	if dialogue_step < d.lines.size() - 1:
-		dialogue_step += 1
-		_show_line()
+	if dialogue_busy or dialogue_line == null:
+		return
+	if not dialogue_line.responses.is_empty():
+		return  # a choice is required; USE does not skip it
+	if dialogue_line.next_id == "" or dialogue_line.next_id == "END":
+		_end_dialogue()
+		return
+	if audio:
+		audio.play_ui("sfx_dialogue_advance")
+	await _fetch_dialogue_line(dialogue_line.next_id)
 
-func _choose(choice: String) -> void:
-	var d: Dictionary = DIALOGUES[dialogue_id]
-	flags[d.flag] = choice
+
+func _choose_response(response: DialogueResponse) -> void:
+	if dialogue_busy:
+		return
+	if audio:
+		audio.play_ui("sfx_ui_choice")
+	await _fetch_dialogue_line(response.next_id)
+
+
+# Proof/smoke hook: choose a visible response by its exact text.
+func _choose(choice: String) -> bool:
+	if dialogue_line == null:
+		return false
+	for response in dialogue_line.responses:
+		if response.text == choice:
+			await _choose_response(response)
+			return true
+	return false
+
+
+func _end_dialogue() -> void:
 	dialogue_id = ""
+	dialogue_line = null
 	dialogue_panel.visible = false
-	_set_status("Choice saved: " + choice)
+	if audio:
+		audio.duck_for_dialogue(false)
+	_set_status("Choice saved.")
 	_save_game("Progress saved.")
+
 
 func _play_anim(name: String, restart := false) -> void:
 	if anim == null or not anim.has_animation(name):
@@ -649,6 +730,12 @@ func _step(delta: float) -> void:
 	fwd = fwd.normalized()
 	var wish := (right * mv.x - fwd * mv.y)
 	var speed := 4.4 * mv.length()
+	if mv.length() > 0.25 and dialogue_id == "":
+		step_timer -= delta
+		if step_timer <= 0.0:
+			step_timer = 0.36
+			if audio:
+				audio.play_sfx("step_stone")
 	if mv.length() > 0.05:
 		var dir := wish.normalized()
 		player.velocity.x = dir.x * speed
@@ -684,11 +771,14 @@ func _step(delta: float) -> void:
 	for id in POINTS:
 		if player.position.distance_to(POINTS[id]) < 2.6:
 			near_point = id
+	if near_point != "" and near_prev == "" and dialogue_id == "" and audio:
+		audio.play_ui("sfx_interact_prompt")
+	near_prev = near_point
 	touch.interact_enabled = near_point != "" or dialogue_id != ""
 	if near_point != "" and dialogue_id == "":
-		_set_status("USE: " + str(DIALOGUES[near_point].name))
+		_set_status("USE: " + str(POINT_NAMES[near_point]))
 	elif dialogue_id == "" and hud_status.text.begins_with("USE:"):
-		_set_status("Briarford demo — joystick / WASD, ATK, USE near sign/well/door")
+		_set_status("Briarford — Market Green ahead")
 	# cloud drift (shared toon materials)
 	var off := Vector2(1.7 + elapsed * 0.05, 0.6 + elapsed * 0.02)
 	for k in mats:
@@ -741,9 +831,9 @@ func _proof_step() -> void:
 		elif f == 26:
 			touch.demo_set(Vector2.ZERO, false, true)  # USE -> dialogue
 		elif f == 30:
-			_advance_dialogue()
+			await _advance_dialogue()
 		elif f == 34:
-			_choose("Head to the market")  # sets flag + saves
+			await _choose("Head to the market")  # sets flag + saves
 		elif f == 36:
 			player.position = Vector3(19.5, 0.1, -2.5)  # market approach
 		if f < 18:
@@ -763,11 +853,10 @@ func _proof_step() -> void:
 	for i in 6:
 		_step(1.0 / 30.0)
 	await _capture(proof_dir + "/engine_market_640x360.png")
-	_start_dialogue("well")
-	_advance_dialogue()
+	await _start_dialogue("well")
 	_step(1.0 / 30.0)
 	await _capture(proof_dir + "/dialogue_640x360.png")
-	_choose("Take the ribbon")
+	await _choose("Take the ribbon")
 	# updater UI (simulated signal payload, no network in proof)
 	_on_update_available(4, 129408, "preview-4 (simulated)")
 	_step(1.0 / 30.0)

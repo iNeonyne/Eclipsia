@@ -13,6 +13,12 @@ license: MIT
 metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-31"}
 ---
 
+> STALE MIRROR — SUPERSEDED (2026-12-31): operative skill is
+> `~/workspace/custom-skills/retro-diffusion-mimic/SKILL.md`. QC lock bar is now
+> independent QC >=85 visual AND >=85 style (70-84 usable only,
+> <70 redo; owner verdict final; maker never self-QC), superseding
+> any 75/80/90 bar below. Kept as history, not authority.
+
 # Retro Diffusion mimic (free, local)
 
 Owner 2026-12-31: "This free?" → "Can you use the method?" → "I mean how

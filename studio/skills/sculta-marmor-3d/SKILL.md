@@ -6,7 +6,7 @@ description: >
   subdivision, remesh, painting/materials, bake, game_ready LOD/collision,
   joints/animation/shape keys, MCP, render/inspect/fit proof, GLB export.
   Use for characters (see marmor-character), props, environment, blockouts.
-  Candidate never final without IQC>=75 + owner verdict.
+  Candidate never final without IQC>=85 + owner verdict.
 license: MIT
 metadata: {author: Muse for Eclipsia, version: "2.0", created: "2026-12-30"}
 ---
@@ -153,5 +153,5 @@ gameready.pipe (LOD0/1/2+collision godot). Renders + GLBs beside scripts.
 
 ## QC gate
 Strict eval PASS + WT=ok NM=0 + bbox/volume match + render reviewed +
-640 in-engine proof + independent IQC>=75 + owner verdict. Watertight ≠
+640 in-engine proof + independent IQC>=85 + owner verdict. Watertight ≠
 looks right; render ≠ in-game; maker never self-QC; candidate ≠ done.

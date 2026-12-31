@@ -18,7 +18,7 @@ spec if present — do not duplicate it here), low-poly-character-3d
 names specialist skills NOT installed — treat as topic list, not paths).
 This skill is the shared theory + drills.
 Owner: quality > tokens, concept before model, models fit 640 pixel
-art, 64 colours, candidate != done, IQC>=75 + owner verdict to lock.
+art, 64 colours, candidate != done, IQC>=85 + owner verdict to lock.
 
 ## The one lesson
 Characters fail from proportions/silhouette, not detail. Order is law:

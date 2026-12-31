@@ -55,7 +55,7 @@ Baseline: studio/TRUTH.md @ <date/SHA read>
 <lanes, token est, what it delays, reversibility>
 
 ## Acceptance
-- [ ] <verifiable check + evidence>   (QC >=75 + style >=75 if visual)
+- [ ] <verifiable check + evidence>   (QC >=85 + style >=85 if visual)
 - [ ] Owner verdict recorded (Space Needs-you) if DECIDE/taste
 - [ ] TRUTH.md / CURRENT.md updated to match, delta archived
 ```
@@ -75,7 +75,7 @@ quoted or section-named — "improve the look" is not a delta,
 3. **Build** — WRITE lanes cite the delta path in their brief
    header Sources (DELEGATION-CONTRACT.md). Files-out scope comes
    from the delta, not from lane invention.
-4. **QC pass** — independent QC ≥75 (+ style ≥75 if visual),
+4. **QC pass** — independent QC ≥85 (+ style ≥85 if visual),
    acceptance boxes checked with evidence paths.
 5. **Archive** — on QC pass (and owner verdict where required):
    fold ADDED/MODIFIED/REMOVED into TRUTH.md/CURRENT.md, set
@@ -121,7 +121,7 @@ without noise/cramped. Slice area currently reads flat (evidence/).
 1 WRITE lane + 1 IQC lane; risk = noise/cramped (calibration #15).
 
 ## Acceptance
-- [ ] 640 + HQ proof in situ; IQC >=75, style >=75
+- [ ] 640 + HQ proof in situ; IQC >=85, style >=85
 - [ ] Draw calls measured, within scene cap
 - [ ] Owner look verdict in Space; then archive + CURRENT.md note
 ```

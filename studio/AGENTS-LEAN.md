@@ -54,7 +54,7 @@ character/mob model; owner picks concept, model must match.
 
 ## Quality bar (one bar)
 
-- QC ≥75/100 + style ≥75 to lock/final; 70–74 usable for
+- QC ≥85/100 + style ≥85 to lock/final; 70–84 usable for
   integration/device proof only; <70 redo.
 - Maker never self-QC; independent QC named on every verdict.
 - Candidate ≠ done. Done = validator PASS + independent QC PASS

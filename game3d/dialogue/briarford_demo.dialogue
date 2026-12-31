@@ -1,0 +1,28 @@
+~ signpost
+Signpost: Briarford — west ford behind you, Market Green ahead. [ID:SIGNPOST_1]
+Signpost: Alba's Hearth serves travellers at the east end of the green. [ID:SIGNPOST_2]
+- Head to the market
+	do set_flag("read_signpost", "Head to the market")
+	=> END
+- Rest a moment
+	do set_flag("read_signpost", "Rest a moment")
+	=> END
+
+~ well
+Market Well: Cold water, worn stone. Someone left a purple ribbon tied here. [ID:WELL_1]
+- Take the ribbon
+	do set_flag("well_ribbon", "Take the ribbon")
+	=> END
+- Leave it
+	do set_flag("well_ribbon", "Leave it")
+	=> END
+
+~ alba
+Alba's Hearth: Warm light and stew-smell spill from the door. [ID:ALBA_HEARTH_1]
+Alba's Hearth: "Sit, traveller. You look like the road tried to keep you." [ID:ALBA_HEARTH_2]
+- Go in
+	do set_flag("met_alba", "Go in")
+	=> END
+- Not yet
+	do set_flag("met_alba", "Not yet")
+	=> END

@@ -13,7 +13,7 @@ metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
 
 # Rigging & Animation 3D (Eclipsia)
 
-Judge at 640 in-engine, stepped. Candidate != done; IQC>=75 + style>=75 +
+Judge at 640 in-engine, stepped. Candidate != done; IQC>=85 + style>=85 +
 owner verdict to lock; maker never self-QC. Quality > tokens/caps.
 
 ## 1. Pick the cheapest rig that reads (decide first, write it down)
@@ -124,5 +124,5 @@ No set/rig expansion before Elyra model IQC + owner verdict.
 ## QC gate
 Stress poses + every clip stepped at 640 in scene beside cast,
 foot-slide measured, layers filtered, RESET checked, import
-re-verified fresh. IQC>=75 + style>=75, owner verdict final,
+re-verified fresh. IQC>=85 + style>=85, owner verdict final,
 POCO FPS/touch NOT RUN until device proof.

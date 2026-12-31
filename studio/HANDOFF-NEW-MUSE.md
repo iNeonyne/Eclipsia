@@ -36,7 +36,7 @@ block. Then `studio/CURRENT.md`, then `studio/rebuild-v1/README.md`.
 ## State (honest)
 
 - Chapter 1 NOT READY · Slice Proof NOT PASSED ·
-  strictly-final art 0. Candidate ≠ done; QC ≥75, style blocker,
+  strictly-final art 0. Candidate ≠ done; QC ≥85, style blocker,
   makers never self-QC, user look verdict final.
 - PASS: rebuild audit, pipeline skeleton + proof render (480×270 →
   1280×720, non-blank), cleanup, story intact.
@@ -76,8 +76,8 @@ before set work; raise detail density without noise/cramped; concept
 art before any character/mob model, user picks in Space, model must
 match concept; Elyra inspiration sheet held local (see CURRENT.md),
 adapt not copy. Concept/detail proofs: `studio/concepts/` (candidate
-only). Provisional: cast MIX BY ROLE, resolution 640. QC >=75 +
-style >=75 lock, 70-74 usable only, <70 redo. Keep moving without
+only). Provisional: cast MIX BY ROLE, resolution 640. QC >=85 +
+style >=85 lock, 70-84 usable only, <70 redo. Keep moving without
 user; Needs-you batched genuine locks, ready pics only. Space
 "Eclipsia" (eclipsia-roadmap) hub. Chapter 1 NOT READY, Slice Proof NOT PASSED,
 final art 0, POCO/playtest NOT RUN.

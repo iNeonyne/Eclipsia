@@ -15,7 +15,7 @@ metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
 
 Quality first: budgets are guardrails, not walls. Exceed with
 coordinator approval + device evidence; never cut visible quality
-to hit a number. Candidate != done; IQC>=75 + owner verdict.
+to hit a number. Candidate != done; IQC>=85 + owner verdict.
 
 ## The Eclipsia twist: fixed ortho camera changes everything
 640x360 SubViewport, orthographic, near-constant camera distance.
@@ -110,4 +110,4 @@ is not evidence; POCO proof is (android-device-proof).
 Report per scene: draw calls (main+shadow), tris, transparent
 count, lights, texture MB, frame ms editor + POCO (or NOT RUN).
 Before/after numbers for every optimization claim; visual diff
-at 640 proving quality did not drop. IQC>=75 + owner verdict.
+at 640 proving quality did not drop. IQC>=85 + owner verdict.

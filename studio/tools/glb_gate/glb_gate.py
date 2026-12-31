@@ -2,7 +2,7 @@
 """Eclipsia mechanical GLB gate (Stage B, adopted 2026-12-30).
 
 Mechanical checks only: this gate can FAIL a broken export, it can never
-PASS art. Validator/gate PASS != art QC (QC>=75 + style>=75 + owner verdict
+PASS art. Validator/gate PASS != art QC (QC>=85 + style>=85 + owner verdict
 still required; see studio/GLB-GATE.md).
 
 Layers:

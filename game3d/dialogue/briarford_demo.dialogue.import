@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://qloikx547qg4"
+path="res://.godot/imported/briarford_demo.dialogue-fac2f286324adc3e14d94c2f438ce058.tres"
+
+[deps]
+
+source_file="res://dialogue/briarford_demo.dialogue"
+dest_files=["res://.godot/imported/briarford_demo.dialogue-fac2f286324adc3e14d94c2f438ce058.tres"]
+
+[params]
+
+defaults=true

@@ -38,7 +38,7 @@ Decisions: picks made, verdicts needed, next step
 Reviewer rule: check disk/evidence, not the report. Re-open files,
 recompute hashes/counts, view proofs at game size (HQ + 640).
 Findings severe-first; separate confirmed facts from inference.
-Candidate ≠ done; QC ≥75 + style ≥75 to lock, 70–74 usable only,
+Candidate ≠ done; QC ≥85 + style ≥85 to lock, 70–84 usable only,
 <70 redo; owner look verdict final.
 
 ## 2. Paid-job receipt rule

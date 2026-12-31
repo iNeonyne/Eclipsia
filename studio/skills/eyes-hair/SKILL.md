@@ -5,7 +5,7 @@ description: >
   construction, lashes/brows, hair shell + curve/mesh clumps, fringe.
   Blender (headless/MCP) and Marmor routes, 640 pixel readability,
   64-colour palette. Use when eyes read as dots or hair reads as
-  helmet / icicle fringe / slab clumps. Candidate until IQC>=75 +
+  helmet / icicle fringe / slab clumps. Candidate until IQC>=85 +
   owner verdict.
 license: MIT
 metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
@@ -210,7 +210,7 @@ Hair: helmet shell unsplit? icicle/cone fringe? cat-ear crown?
 comb-equal strands? slab clumps? buried back clumps / smooth
 ball back? grey hair? banding? floating roots / scalp gaps?
 mirrored fringe? silhouette breaks at 640?
-Gate: independent IQC >=75 + style >=75 to lock; 70-74 usable
+Gate: independent IQC >=85 + style >=85 to lock; 70-84 usable
 candidate; <70 redo. Owner verdict final. Report tris, route
 (Blender headless/MCP or Marmor), palette colours used.
 

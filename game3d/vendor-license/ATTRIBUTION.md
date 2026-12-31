@@ -17,3 +17,12 @@
 - **Models** (`assets/models/*.glb`): copied (not moved) from
   t3ssel8r-test-v3 proof — Blender-CLI house/Elyra/tree + Marmor/Python
   tree/well. Candidate proof assets, not final art.
+
+- **Dialogue Manager 4.3.0** (`addons/dialogue_manager/`, MIT, Copyright
+  (c) 2022-present Nathan Hoad and Dialogue Manager contributors; full
+  text in `addons/dialogue_manager/LICENSE`): branching dialogue runtime.
+  Free/open-source, $0. Game dialogue in `dialogue/`, narrow state facade
+  in `scripts/dialogue/dialogue_state.gd`.
+- **gdUnit4 6.2.3** (`addons/gdUnit4/`, MIT, Copyright (c) 2023 Mike
+  Schulze; full text in `addons/gdUnit4/LICENSE`): unit-test framework,
+  dev/CI only, excluded from Android export. Free/open-source, $0.
