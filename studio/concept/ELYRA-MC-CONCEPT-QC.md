@@ -11,3 +11,21 @@ Next: generated/script concept-simplification stage (landmark stack, anchor exag
 - Lane D research/rubric PASS as method.
 No picture shown owner for these (below 85). Candidate files local only, not in repo, not final.
 Later v2 concept 83/81 FAIL also recorded in studio/ELYRA-CONCEPT-V2-QC.md (shown only because owner asked).
+
+## Owner adoption 2026-12-31 12:44 Asia/Damascus (supersedes "no build before concept pass" above for concept reference)
+- Owner verdict "Use this as concept art" (final over QC scores):
+  Elyra concept v4 adopted as concept art reference, despite
+  independent QC FAIL 79 visual / 76 style (~3.5 heads, childlike
+  face defect noted). Local file, not in repo:
+  `workspace/your_files/elyra-concept-from-ref/elyra_concept_from_ref_v4.webp`
+- Reference only: extract anchors, redraw/simplify, never trace/use
+  as sprite. No weapon in concept (blade added later in game).
+  3D-first character, animation from model, baked to pixel sprite
+  (route D ramp-restricted palette). Anchors: lavender-white bob,
+  crimson eyes, broken segmented gold halo every view, purple
+  scarf+clasp, black bodysuit gold trim, flame cape exactly
+  3 tongues ember tips no centre panel, gloves, thigh boots,
+  back open-V exactly 3 short blue spine cores.
+- Not final/locked: build still needs QC 85+85 + owner verdict.
+  Chapter 1 NOT READY, Slice NOT PASSED, final art 0, POCO NOT RUN,
+  LOCKED 0/45. Detail: `studio/PIPELINE-LEARNING-LOG.md`.
