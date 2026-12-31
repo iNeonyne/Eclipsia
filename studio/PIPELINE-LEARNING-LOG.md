@@ -342,3 +342,17 @@ Current decisions/lessons, not hard rules that block a better way.
   parametric verb marks, joystick recedes idle.
 - Check: tests 34/34, in-engine combat/market proof, IQC85 + owner
   verdict + POCO NOT RUN; candidate only, LOCKED 0/45.
+
+## 2026-12-31 — Icons consistency pipeline + skill
+- Owner: icons stay consistent; include a pipeline and skill. Route 3
+  (AI -> simplify pixel) chosen earlier, still needs working; set v2
+  FAIL 85/82.
+- Defect measured: per-icon quantize palettes drift (14-18 colours,
+  0/16 on one palette, GUARD/MAP/POTION >16) — set looks related but
+  is not one system.
+- Fix: ICONS-PIPELINE.md as UI/UX stage (no 9th pipeline), skill
+  eclipsia-icons (studio + custom mirror), icon-spec.json shared
+  16-colour master palette, icon_consistency.py validator + --remap
+  (cell/padding/centre/alpha/colours/palette/duplicates/48px), tests.
+- Check: remapped set validator 16/16 structural PASS; look QC 85+85,
+  owner verdict, in-engine/POCO NOT RUN; candidate only, final 0.

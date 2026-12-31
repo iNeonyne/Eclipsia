@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "route": "ai-sheet-simplify-pixel",
+  "cell_px": 128,
+  "glyph_logical_px": 56,
+  "glyph_max_px": 112,
+  "padding_min_px": 8,
+  "centre_offset_max_px": 2,
+  "alpha_values": [
+    0,
+    255
+  ],
+  "max_colours_per_icon": 16,
+  "outline": "dark, 2 logical px (4px at 128 cell), continuous silhouette",
+  "light": "upper-left key, lower-right shade, same on every icon",
+  "master_palette": [
+    "#101422",
+    "#1C243A",
+    "#2E3A5C",
+    "#F4F1E6",
+    "#F5D68C",
+    "#D9A441",
+    "#8A5A1E",
+    "#BFEFFF",
+    "#4FA8D8",
+    "#7A4FD0",
+    "#3FA66A",
+    "#2E7D6B",
+    "#D84F4F",
+    "#E07B39",
+    "#8A6A4A",
+    "#9AA3B5"
+  ],
+  "palette_note": "Quantize every icon to this shared 16-colour master palette; per-icon quantize palettes drift and are banned for lock. Purple = corruption/Elyra lining/shard only, never generic UI trim.",
+  "names": [
+    "ATK",
+    "DODGE",
+    "USE",
+    "GUARD",
+    "DASH",
+    "HEAL",
+    "POTION",
+    "MAP",
+    "QUEST",
+    "SAVE",
+    "BAG",
+    "KEY",
+    "SHARD",
+    "HALO",
+    "COIN",
+    "SET"
+  ],
+  "read_sizes_px": [
+    48,
+    64,
+    128
+  ],
+  "qc_bar": {
+    "visual": 85,
+    "style": 85,
+    "anchor_floor": 80
+  },
+  "state": "candidate FAIL 85/82 (2026-12-31), not locked"
+}
