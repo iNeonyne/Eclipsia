@@ -37,7 +37,7 @@ satisfied for Elyra only. Every new NPC/enemy stops at this gate.
 |1|Coding/Gameplay|Mue1|design spec → Blazium GDScript slice systems|headless tests>0, Mue3 QC, POCO, Slice Proof|research-coding-build.md|
 |2|Environment incl Props/Level|Mue2 maker, Mue1 gate|map-planner layout → Briarford diorama kit, day/night|layout gate, 1080p in-engine + sprite, IQC85+85, POCO|research-env-art.md|
 |3|Character MC+NPC|Mue1 only|concept shown → owner verdict (GATE; Elyra exempt, new NPC/enemy stop) → concept anchors → 128px 8-dir sheets+normals|concept gate verdict recorded, prove S+walk first, IQC85+85, owner, in-engine, POCO|research-character-design.md|
-|4|Game Design|Mue1+Mue3 research|story/canon → JRPG-with-action beat sheet, party/companion, 2 verb-rewards, town hub/quests, boss tells|fresh-player 5-min hook, owner direction, POCO touch combat|JRPG-ACTION-DESIGN.md + research-character-design.md|
+|4|Game Design incl Story/Writing stage|Mue1 writing/canon, Mue3 research/QC|story/canon → chapter beat sheet → scene/quest brief → dialogue/banter/rumours/lore → flags → playable beat; JRPG-with-action, 2 verb-rewards, town hub/quests, boss tells|independent consistency/readability QC, fresh-player 5-min hook + comprehension, owner canon verdict, in-game playable proof|STORY-WRITING-PIPELINE.md + JRPG-ACTION-DESIGN.md|
 |5|Art Direction GATE not pipeline|Mue1 accountable|style bible rules applied env/character/UI|style≥85 owner|PROPS-ENV-PIPELINE.md + PIPELINE-REDUNDANCY-AUDIT.md|
 |6|Audio|Mue1 runtime, owner listening|motif/stems → wired buses/SFX|limiter/ducking, loudness/loop QC, owner listen|research-audio-ui.md|
 |7|UI/UX|Mue1 runtime, Mue2 skin|greybox → Theme/HUD/touch/dialogue|POCO touch, readability, owner look|research-audio-ui.md|
@@ -92,6 +92,10 @@ text only unless owner asks. Chapter 1 NOT READY, Slice NOT PASSED, final 0.
   block + validator gate, own implementation only.
 - **Stages, not new pipelines:** Combat (Design spec -> Coding frame data/
   hitbox/tells -> Character/Env art -> QC temporal + fresh-player),
+  Story/Writing (Design canon/beat sheet/scene brief/dialogue+flags ->
+  independent consistency QC -> Character concept brief / Coding dialogue
+  +save flags / Env dressing / UI journal -> in-game playable beat ->
+  fresh-player comprehension; doc `studio/STORY-WRITING-PIPELINE.md`),
   Quest (Design beat/flags -> Coding dialogue/save flags -> UI journal ->
   QC walkthrough), Save (Coding schema/version/migration -> UI slots ->
   QC round-trip + corrupt-save), Audio (motif/stems -> buses/ducking/

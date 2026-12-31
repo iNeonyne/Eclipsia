@@ -270,3 +270,13 @@ Current decisions/lessons, not hard rules that block a better way.
   families (M2 families candidate/qc-fail, aliases, manifest-level),
   tree variants corrected to manifest, house name collision noted.
   Weather/fx + characters/mobs excluded from props catalogue.
+
+## 2026-12-31 — Story/writing had no named stage
+- Defect: owner asked twice whether story/writing pipeline exists;
+  it was implied inside Game Design only, no doc/gate/handoffs.
+- Cause: stage map named Combat/Quest stages, writing unnamed.
+- Fix: Story/Writing stage inside Game Design (not a 9th pipeline),
+  doc `studio/STORY-WRITING-PIPELINE.md`: canon → beat sheet →
+  dialogue/flags → independent consistency QC → playable beat proof.
+- Check: centre docs name the stage; validator PASS; progress counts
+  locked playable minutes only, never pages/tests.

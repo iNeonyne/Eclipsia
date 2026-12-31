@@ -69,8 +69,10 @@ POCO/fresh-player NOT RUN. Candidate ≠ done.
 - Pipelines are tools agents use to do work: **8 active, no redundant
   pipelines** — Coding, Environment (incl. Props/Level), Character,
   Design, Audio, UI/UX, QC/Playtest, Tools/GitHub (reporting inside).
-  Art Direction is a gate, not a production pipeline. Combat/Quest/
-  Animation/VFX/Save/Performance are stages inside pipelines.
+  Art Direction is a gate, not a production pipeline. Story/Writing
+  (canon → beat sheet → dialogue/flags → playable beat, doc
+  `studio/STORY-WRITING-PIPELINE.md`), Combat/Quest/Animation/VFX/
+  Save/Performance are stages inside pipelines, not new pipelines.
 
 ## PR workflow — option 2, no forks, no login sharing
 
