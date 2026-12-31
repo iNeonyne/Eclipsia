@@ -524,37 +524,37 @@ func _build_hud() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	EclipsiaTheme.apply(root)
 	layer.add_child(root)
+	# Immersive HUD: no permanent MENU/SAVE/UPDATE dashboard row.
+	# One small menu chip; Save/Update live inside pause. Status is a
+	# small toast under Elyra's vitals, not a second objective plate.
 	hud_status = Label.new()
-	hud_status.position = Vector2(212, 40)  # clear of combat HUD panel
-	hud_status.add_theme_font_size_override("font_size", 13)
+	hud_status.position = Vector2(10, 54)
+	hud_status.add_theme_font_size_override("font_size", 11)
 	hud_status.add_theme_color_override("font_shadow_color", Color.BLACK)
-	hud_status.text = "Briarford — Market Green ahead"
+	hud_status.modulate.a = 0.82
+	hud_status.text = ""
+	hud_status.visible = false
 	EclipsiaTheme.skin_objective(hud_status)
 	root.add_child(hud_status)
 	var menu_btn := Button.new()
-	menu_btn.text = "MENU"
-	menu_btn.position = Vector2(288, 6)
-	menu_btn.custom_minimum_size = Vector2(64, 24)
+	menu_btn.text = "≡"
+	menu_btn.tooltip_text = "Menu"
+	menu_btn.position = Vector2(596, 8)
+	menu_btn.custom_minimum_size = Vector2(36, 36)
+	menu_btn.modulate.a = 0.82
 	menu_btn.pressed.connect(func() -> void: pause_menu.open())
 	root.add_child(menu_btn)
 	pause_menu = load("res://scripts/ui/pause_menu.gd").new()
 	add_child(pause_menu)
 	pause_menu.text_scale_changed.connect(func(scale: float) -> void: EclipsiaTheme.apply(root, scale))
-	var save_btn := Button.new()
-	save_btn.text = "SAVE"
-	save_btn.position = Vector2(408, 6)
-	save_btn.custom_minimum_size = Vector2(76, 30)
-	save_btn.pressed.connect(func() -> void: _save_game("Saved."))
-	root.add_child(save_btn)
-	var upd_btn := Button.new()
-	upd_btn.text = "UPDATE"
-	upd_btn.position = Vector2(492, 6)
-	upd_btn.custom_minimum_size = Vector2(140, 30)
-	upd_btn.pressed.connect(func() -> void:
+	pause_menu.save_requested.connect(func() -> void:
+		pause_menu.close()
+		_save_game("Saved."))
+	pause_menu.update_requested.connect(func() -> void:
+		pause_menu.close()
 		update_panel.visible = true
 		update_text.text = "Checking for update…"
 		manager.check_for_update())
-	root.add_child(upd_btn)
 	# dialogue balloon
 	dialogue_panel = PanelContainer.new()
 	dialogue_panel.position = Vector2(70, 218)
@@ -614,6 +614,7 @@ func _build_hud() -> void:
 
 func _set_status(t: String) -> void:
 	hud_status.text = t
+	hud_status.visible = t != ""
 
 func _save_game(msg: String) -> void:
 	var r := saves.save_slot(0, SaveSystem.make_state(player.position,
@@ -638,7 +639,7 @@ func _objective_override() -> String:
 	if combat.enemy_hp <= 0 or not enemy.alive:
 		return "Shardling cleansed — Market Green ahead"
 	if not enemy_aggro:
-		return "East street: corrupted shardling ahead — ATK to fight, DODGE the red telegraph"
+		return "Shardling ahead — DODGE the red telegraph"
 	return "Shardling — break its stagger"
 
 

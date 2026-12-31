@@ -198,6 +198,13 @@ func test_hud_builds_buttons_and_reflects_telegraph() -> void:
 	hud.update_from(combat, quest)
 	assert_str(hud._status.text).contains("TELEGRAPH")
 	assert_str(hud._objective.text).is_equal("Cross the west ford")
+	# Immersive HUD: enemy plate contextual, status banner labelled.
+	assert_bool(hud._enemy_plate.visible).is_true()
+	assert_bool(hud._status_plate.visible).is_true()
+	combat.reset_encounter()
+	hud.update_from(combat, quest)
+	assert_bool(hud._enemy_plate.visible).is_false()
+	assert_bool(hud._status_plate.visible).is_false()
 	hud.queue_free()
 
 

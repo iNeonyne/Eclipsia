@@ -330,3 +330,15 @@ Current decisions/lessons, not hard rules that block a better way.
   (choice by value, quest payoff, exactly 2 rewards, RED telegraph
   >=0.60s, mystery <=2, iso 35/45, maker!=QC); tests 7 PASS.
 - Check: validator PASS != playable; wiring lane next, LOCKED 0/45.
+
+## 2026-12-31 — HUD too big/generic → immersive HUD
+- Defect: permanent 196px dashboard panel + MENU/SAVE/UPDATE row ate
+  top third; ATK/DODGE same lightning sprite; labels unreadable on
+  bright ground; USE always drawn.
+- Cause: greybox HUD wired for logic proof, never redesigned for iso.
+- Fix: studio/IMMERSIVE-HUD.md — vitals cluster, fading objective
+  whisper, contextual enemy plate + USE, status banner, one menu
+  chip (Save/Update in pause), drawn< hit touch glyphs distinct
+  parametric verb marks, joystick recedes idle.
+- Check: tests 34/34, in-engine combat/market proof, IQC85 + owner
+  verdict + POCO NOT RUN; candidate only, LOCKED 0/45.
