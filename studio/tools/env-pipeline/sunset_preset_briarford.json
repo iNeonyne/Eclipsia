@@ -1,0 +1,185 @@
+{
+  "layout": "map-planner",
+  "props": [
+    {
+      "collision": true,
+      "contact_ao": true,
+      "draws": 18,
+      "id": "timber_house",
+      "palette64": true,
+      "sunset": true,
+      "tier": "hero",
+      "tris": 2400,
+      "voxel_unit_m": 0.125,
+      "pivot": {
+        "type": "ground-centre",
+        "origin_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "weather": {
+        "wet": "darken",
+        "snow_cap": 0.6,
+        "wind_sway": 0.3
+      }
+    },
+    {
+      "collision": true,
+      "contact_ao": true,
+      "draws": 21,
+      "id": "sunset_tree",
+      "instanced": true,
+      "palette64": true,
+      "sunset": true,
+      "tier": "tree",
+      "tris": 1400,
+      "voxel_unit_m": 0.125,
+      "pivot": {
+        "type": "ground-centre",
+        "origin_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "weather": {
+        "wet": "darken",
+        "snow_cap": 0.6,
+        "wind_sway": 0.3
+      }
+    },
+    {
+      "collision": false,
+      "contact_ao": true,
+      "draws": 3,
+      "id": "lamp_pool",
+      "instanced": true,
+      "palette64": true,
+      "sunset": true,
+      "tier": "modular",
+      "tris": 120,
+      "voxel_unit_m": 0.125,
+      "pivot": {
+        "type": "ground-centre",
+        "origin_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "weather": {
+        "wet": "darken",
+        "snow_cap": 0.6,
+        "wind_sway": 0.3
+      }
+    }
+  ],
+  "sunset": {
+    "ambient_colour": "scarf-shade",
+    "contact_ao": true,
+    "fake_pools": true,
+    "fog_colour": "scarf-shade",
+    "lamp_pool_radius_m": 2.8,
+    "post": {
+      "dof": "ab-test",
+      "glow": "ab-test",
+      "grade": "per-map",
+      "vignette": true,
+      "volumetric_fog": false
+    },
+    "preset": "briarford-sunset-v1",
+    "real_omni_lights": 2,
+    "sprite_emissive_floor": 0.45,
+    "sprite_tint_from_pools": true,
+    "sun_colour": "gold-light",
+    "water": {
+      "mode": "fake-streaks",
+      "depth_bands": 4,
+      "foam": "shore-band",
+      "lamp_streaks": true,
+      "screen_reflection": false,
+      "temporal_proof": true
+    }
+  },
+  "texel_env_px_m": 64,
+  "style": {
+    "preset": "sunset-steps-feel",
+    "own_implementation": true,
+    "copied_scene_assets": false,
+    "adapted_source": false,
+    "attribution": "",
+    "bible_version": "v1",
+    "parametric": true,
+    "hand_drawn": false,
+    "voxel_module_m": 0.25,
+    "detail_layers": [
+      "texture",
+      "trim",
+      "props",
+      "ground",
+      "light-life"
+    ],
+    "depth_layers": [
+      "foreground",
+      "subject",
+      "background"
+    ],
+    "flat_horizon": false,
+    "lamp_pools": {
+      "mode": "fake-radial",
+      "falloff": "radial-gradient",
+      "rim_alpha": 0.0,
+      "cue_shared_pane_spill": true,
+      "sprite_tint_from_pool": true,
+      "alpha": {
+        "day": 0,
+        "sunset": 0.38,
+        "night": 0.55
+      }
+    },
+    "fog": {
+      "mode": "state-coloured",
+      "grey": false
+    },
+    "dof": {
+      "mode": "fake-tilt-shift",
+      "poco_proof": false
+    },
+    "sunset": {
+      "sky_gradient": true,
+      "orange_scale": 0.6
+    },
+    "sprite": {
+      "height_px": 128,
+      "readability_luminance_floor": 0.85,
+      "in_scene_proof": true
+    },
+    "proof_states": [
+      "day",
+      "sunset",
+      "night"
+    ],
+    "weather": {
+      "states": [
+        "clear",
+        "rain",
+        "snow"
+      ],
+      "particle_budgets": {
+        "rain": 700,
+        "snow": 450
+      },
+      "pixel_sized_particles": true,
+      "splash_ripples": true,
+      "wet_darkening": true,
+      "snow_caps": true,
+      "wind_sway": true,
+      "overlay_alpha_cap": 0.3,
+      "temporal_proof": true,
+      "activation": "prepared",
+      "poco_proof": false
+    }
+  }
+}

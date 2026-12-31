@@ -34,6 +34,13 @@ MOTIONS = {'rotate', 'swing', 'slide', 'bob', 'spin', 'sway'}
 WEATHER_STATES = {'clear', 'rain', 'snow'}
 # Starting particle guardrails from weather skill; device proof decides.
 PARTICLE_BUDGET = {'rain': 700, 'snow': 450}
+# Per-map sunset look preset guardrails (PR24 research, candidate).
+VOXEL_UNIT_RANGE = (0.0625, 0.25)
+SPRITE_FLOOR_MIN = 0.35
+REAL_OMNI_MAX = 4
+SUNSET_REQUIRED = ('preset', 'sun_colour', 'ambient_colour', 'fog_colour',
+                   'sprite_emissive_floor', 'lamp_pool_radius_m',
+                   'fake_pools', 'real_omni_lights', 'post')
 
 
 def _num(v):
@@ -124,6 +131,52 @@ def _check_style(d, errs):
     _check_weather(s, errs)
     if set(s.get('proof_states') or []) != PROOF_STATES:
         errs.append('style.proof_states must be day/sunset/night')
+
+
+def validate_sunset(s, errs):
+    """Optional per-map look preset block (water/lighting, PR24)."""
+    if not isinstance(s, dict):
+        errs.append('sunset not object')
+        return
+    for k in SUNSET_REQUIRED:
+        if k not in s:
+            errs.append('sunset missing ' + k)
+    floor = s.get('sprite_emissive_floor')
+    if _num(floor) and not SPRITE_FLOOR_MIN <= floor <= 1.0:
+        errs.append('sunset sprite floor below readability min')
+    omni = s.get('real_omni_lights')
+    if _num(omni) and omni > REAL_OMNI_MAX:
+        errs.append('sunset too many real omni lights (fake pools)')
+    if s.get('fake_pools') is not True:
+        errs.append('sunset fake_pools must be true (fake-first)')
+    post = s.get('post') or {}
+    for k in ('dof', 'glow'):
+        if post.get(k) not in (None, 'off', 'ab-test'):
+            errs.append('sunset post %s must be off|ab-test until POCO' % k)
+    if post.get('volumetric_fog'):
+        errs.append('sunset volumetric fog not in Mobile renderer')
+    pool = s.get('lamp_pool_radius_m')
+    if _num(pool) and not 1.0 <= pool <= 6.0:
+        errs.append('sunset lamp pool radius out of range')
+    if s.get('sprite_tint_from_pools') is not True:
+        errs.append('sunset sprite must tint from same pool field')
+    if s.get('contact_ao') is not True:
+        errs.append('sunset contact AO required (grounding)')
+    w = s.get('water')
+    if w is not None:
+        if not isinstance(w, dict):
+            errs.append('sunset water not object')
+        else:
+            if w.get('mode') not in ('fake-streaks', 'banded-shader',
+                                     'ab-test'):
+                errs.append('sunset water mode invalid')
+            if w.get('screen_reflection'):
+                errs.append('sunset water screen reflection forbidden; '
+                            'fake streaks')
+            if w.get('lamp_streaks') is not True:
+                errs.append('sunset water needs lamp streaks')
+            if w.get('temporal_proof') is not True:
+                errs.append('sunset water needs temporal proof')
 
 
 def _check_weather(s, errs):
@@ -264,6 +317,13 @@ def _check_prop(x, errs):
         errs.append(pid + ' riser_m >0.24')
     if 'draws' in x and x['draws'] > 30:
         errs.append(pid + ' draws >30 (merge/MultiMesh first)')
+    vu = x.get('voxel_unit_m')
+    if vu is not None and not (_num(vu)
+                               and VOXEL_UNIT_RANGE[0] <= vu
+                               <= VOXEL_UNIT_RANGE[1]):
+        errs.append(pid + ' voxel unit out of range')
+    if x.get('sunset') and x.get('contact_ao') is not True:
+        errs.append(pid + ' sunset prop needs contact_ao')
 
 
 def validate_data(d):
@@ -277,6 +337,8 @@ def validate_data(d):
     if d.get('layout') != 'map-planner':
         errs.append('layout')
     _check_style(d, errs)
+    if 'sunset' in d:
+        validate_sunset(d['sunset'], errs)
     return {'pass': not errs, 'errors': errs,
             'props': len(d.get('props', [])),
             'draw_estimate': draws, 'qc_lock': 85, 'poco': 'NOT RUN',

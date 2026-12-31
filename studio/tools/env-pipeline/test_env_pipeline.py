@@ -105,6 +105,50 @@ class SunsetStyleGate(unittest.TestCase):
             snow_cap=2, wind_sway=-1))
         self.assertFalse(r['pass'])
 
+class SunsetPreset(unittest.TestCase):
+    """PR24 per-map look preset (water/lighting) checks."""
+
+    def setUp(self):
+        self.good = json.loads(
+            (HERE / 'sunset_preset_briarford.json').read_text())
+
+    def run_data(self, d):
+        return e.validate_data(d)
+
+    def test_sunset_preset_passes(self):
+        r = self.run_data(self.good)
+        self.assertTrue(r['pass'], r['errors'])
+
+    def test_sprite_floor_catches_muddy_sprite(self):
+        d = copy.deepcopy(self.good)
+        d['sunset']['sprite_emissive_floor'] = 0.1
+        self.assertFalse(self.run_data(d)['pass'])
+
+    def test_real_dof_default_on_rejected(self):
+        d = copy.deepcopy(self.good)
+        d['sunset']['post']['dof'] = 'on'
+        self.assertFalse(self.run_data(d)['pass'])
+
+    def test_too_many_omni_rejected(self):
+        d = copy.deepcopy(self.good)
+        d['sunset']['real_omni_lights'] = 12
+        self.assertFalse(self.run_data(d)['pass'])
+
+    def test_unmerged_draws_rejected(self):
+        d = copy.deepcopy(self.good)
+        d['props'][0]['draws'] = 1235
+        self.assertFalse(self.run_data(d)['pass'])
+
+    def test_voxel_unit_out_of_range(self):
+        d = copy.deepcopy(self.good)
+        d['props'][0]['voxel_unit_m'] = 1.0
+        self.assertFalse(self.run_data(d)['pass'])
+
+    def test_water_screen_reflection_rejected(self):
+        d = copy.deepcopy(self.good)
+        d['sunset']['water']['screen_reflection'] = True
+        self.assertFalse(self.run_data(d)['pass'])
+
 
 if __name__ == '__main__':
     unittest.main()

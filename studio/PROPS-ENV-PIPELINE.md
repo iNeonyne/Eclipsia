@@ -167,3 +167,20 @@ Briarford prop manifest `studio/tools/env-pipeline/
 proof_briarford_props.json` validator PASS mechanics + style
 manifest; art scores text only below 85; in-engine/POCO NOT RUN
 in this lane.
+
+## Sunset research options (2026-12-31, PR24)
+Full: `studio/research/sunset-voxel-diorama-2026-12-31.md`.
+Options A parametric voxel kit (base) / B voxel-editor input hero /
+C split-layer hybrid hero only. Grammar adjacency->roof/arch/stair/
+window, voxel unit preset 0.125m, face-cull+greedy merge <=30
+draws/prop, contact AO, clone-breaker seed jitter, layered horizon,
+silhouette greyscale/64px gate before detail. Lighting fake-first:
+1 sun+ambient/state, lamp pool core+halo+ground quad bending over
+treads, pane+pool one cue, sprite tint same field, <=4 real omni,
+fake DOF, glow/DOF ab-test only, no volumetric/screen-reflection
+on Mobile. Water fake-streaks: banded depth, shore foam, lamp
+broken-bar streaks, shortened strip reflection, temporal proof.
+Free tools vengi MIT/Goxel GPL/MagicaVoxel freeware optional/
+Material Maker/Laigter/ProtonScatter/glTF tools; paid rejected.
+Validator also checks optional `sunset` per-map preset block +
+`sunset_preset_briarford.json` example.

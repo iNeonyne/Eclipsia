@@ -175,4 +175,10 @@ Current decisions/lessons, not hard rules that block a better way.
   prop declares pivot, moving_parts as data (door/sign/lantern/
   crank/awning/canopy in proof), clear/rain/snow prepared with
   particle guardrails + wet/snow-cap/wind hooks + readability cap,
-  live activation gated on POCO proof. Validator tests 17 PASS.
+  live activation gated on POCO proof. Validator tests 24 PASS (incl. PR24 preset).
+
+## 2026-12-31 — Sunset voxel diorama research (tricks/tools/water/lighting)
+- Defect: house 70/64 + tree 69/66, sunset wash, ball canopy, slab horizon, hard pools, unmerged draws; validator PASS != look PASS.
+- Research: Octopath/LAL system, Eastward split layers, Townscaper grammar, Crossy palette/AO, Touryst voxel, Short Hike calm/fog, CrossCode height; Mobile glow/DOF tile penalty, no volumetric/SSR.
+- Fix implemented: studio/research/sunset-voxel-diorama-2026-12-31.md options A/B/C, fake-first lighting/water, free tools table; env validator Sunset checks (sprite floor, omni cap, DOF/glow ab-test, water streaks/temporal, voxel unit, draws<=30) + Briarford preset + tests PASS. Merged with style/weather/pivot gate in PR25.
+- Check: smallest diorama corner A/B/C/D toggles, IQC85+85 on fake variant B, POCO NOT RUN not blocking.
