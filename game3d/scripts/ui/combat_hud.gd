@@ -20,7 +20,12 @@ const BTN_MIN := Vector2(72, 72)
 const COL_PLAYER := Color(0.55, 0.92, 0.62)
 const COL_ENEMY := Color(0.72, 0.48, 0.98)  # corruption purple = enemy only
 const COL_STAGGER := Color(0.92, 0.72, 0.32)
-const COL_TRACK := Color(0.05, 0.06, 0.10, 0.78)
+const COL_TRACK := Color(0.05, 0.03, 0.07, 0.92)
+# Charcoal-plum plate: near-opaque so text survives bright ground
+# (QC 68/65 fix; old navy at 0.40-0.62 alpha washed out). Purple here
+# is a desaturated plum-charcoal surface, not corruption trim.
+const PLATE := Color(0.075, 0.045, 0.10)
+const PLATE_ALPHA := 0.86
 const COL_TELEGRAPH := Color(1, 0.16, 0.12)
 const COL_BROKEN := Color(0.95, 0.74, 0.34)
 const COL_COUNTER := Color(0.55, 0.78, 1.0)
@@ -77,7 +82,7 @@ func _process(delta: float) -> void:
 				1.0 - (_objective_age - 3.5) * 0.35)
 		_objective_plate.modulate.a = a
 	if _status_plate != null and _status_plate.visible \
-			and _status.text.begins_with("TELEGRAPH"):
+			and _status.text.contains("DODGE!"):
 		var s := 1.0 + sin(_pulse * 14.0) * 0.035
 		_status_plate.scale = Vector2(s, s)
 	if _vitals != null and _low_hp:
@@ -91,8 +96,11 @@ func _plate(parent: Control, pos: Vector2, alpha: float) -> PanelContainer:
 	p.position = pos
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.045, 0.055, 0.10, alpha)
-	st.border_color = Color(GOLD, 0.55)
+	st.bg_color = Color(PLATE, maxf(alpha, PLATE_ALPHA))
+	st.shadow_color = Color(0, 0, 0, 0.55)
+	st.shadow_size = 3
+	st.shadow_offset = Vector2(0, 2)
+	st.border_color = Color(GOLD, 0.8)
 	st.set_border_width_all(1)
 	st.set_corner_radius_all(7)
 	st.set_content_margin_all(7)
@@ -107,11 +115,9 @@ func _build_vitals(root: Control) -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 7)
 	_vitals.add_child(row)
-	var halo := Label.new()  # broken-halo mark, Elyra's sign
-	halo.text = "✦"
+	var halo := HaloMark.new()  # broken segmented halo, Elyra's sign
+	halo.custom_minimum_size = Vector2(30, 30)
 	halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	halo.add_theme_font_size_override("font_size", 20)
-	halo.add_theme_color_override("font_color", GOLD_LIGHT)
 	row.add_child(halo)
 	var col := VBoxContainer.new()
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -154,13 +160,13 @@ func _build_enemy(root: Control) -> void:
 
 
 func _build_status(root: Control) -> void:
-	_status_plate = _plate(root, Vector2(220, 118), 0.62)
-	_status_plate.custom_minimum_size = Vector2(200, 0)
-	_status_plate.pivot_offset = Vector2(100, 16)
+	_status_plate = _plate(root, Vector2(254, 118), 0.88)
+	_status_plate.custom_minimum_size = Vector2(132, 0)
+	_status_plate.pivot_offset = Vector2(66, 16)
 	_status_plate.visible = false
 	_status = _label(_status_plate, "", 15, TEXT)
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_status.custom_minimum_size = Vector2(186, 0)
+	_status.custom_minimum_size = Vector2(118, 0)
 
 
 func _build_buttons() -> void:
@@ -237,12 +243,10 @@ func update_from(combat: CombatGreybox, quest: QuestState,
 			and combat.player_hp <= combat.player_max_hp / 4
 	_enemy_bar.max_value = combat.enemy_max_hp
 	_enemy_bar.value = combat.enemy_hp
-	_enemy_caption.text = "SHARDLING  %d/%d" % [combat.enemy_hp,
-			combat.enemy_max_hp]
+	_enemy_caption.text = "SHARDLING"  # HP lives on the bar only (no duplicate readout)
 	_stagger_bar.max_value = CombatGreybox.BREAK_STAGGER
 	_stagger_bar.value = combat.enemy_stagger
-	_stagger_caption.text = "STAGGER  %d/%d" % [int(combat.enemy_stagger),
-			int(CombatGreybox.BREAK_STAGGER)]
+	_stagger_caption.text = "STAGGER"
 	var combat_live: bool = combat.enemy_hp > 0 and (
 			combat.telegraph_active() or combat.enemy_broken_t > 0.0
 			or combat.counter_window_t > 0.0 or combat.shards_visible()
@@ -250,16 +254,35 @@ func update_from(combat: CombatGreybox, quest: QuestState,
 			or combat.enemy_stagger > 0.0)
 	_enemy_plate.visible = combat_live
 	if combat.telegraph_active():
-		_status.text = "⚠ TELEGRAPH — DODGE!"
+		_status.text = "⚠ DODGE!"
 		_status.add_theme_color_override("font_color", COL_TELEGRAPH)
 	elif combat.enemy_broken_t > 0.0:
-		_status.text = "✦ BROKEN — strike now"
+		_status.text = "✦ BROKEN"
 		_status.add_theme_color_override("font_color", COL_BROKEN)
 	elif combat.counter_window_t > 0.0:
-		_status.text = "◎ COUNTER WINDOW"
+		_status.text = "◎ COUNTER"
 		_status.add_theme_color_override("font_color", COL_COUNTER)
 	elif combat.shards_visible():
 		_status.text = "Shard blade"
 	_status_plate.visible = _status.text != ""
 	if not _status_plate.visible:
 		_status_plate.scale = Vector2.ONE
+
+
+## Broken-halo motif: gold segmented ring with a gap at top-right and
+## one dropped segment (Elyra's broken segmented halo, HUD scale).
+class HaloMark:
+	extends Control
+	func _draw() -> void:
+		var c := size * 0.5
+		var r := minf(size.x, size.y) * 0.42
+		# 7 of 8 segments; segment 1 (top-right) missing = broken.
+		for i in 8:
+			if i == 1:
+				continue
+			var a0 := -PI * 0.5 + float(i) * TAU / 8.0 + 0.07
+			var a1 := -PI * 0.5 + float(i + 1) * TAU / 8.0 - 0.07
+			draw_arc(c, r, a0, a1, 10, Color("#f5d68c"), 2.6, true)
+		# Dropped shard of the missing segment, below-right of the gap.
+		var shard := c + Vector2(r * 0.95, -r * 0.55)
+		draw_circle(shard, 2.2, Color("#d9a441"))

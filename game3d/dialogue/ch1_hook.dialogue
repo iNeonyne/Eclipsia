@@ -1,0 +1,103 @@
+~ hook_wake
+Elyra: Two knots. The second one is tighter. Someone finished dressing me. [ID:HOOK_WAKE_1]
+Elyra: Names scratched at child-height. Debts, not prayers. "M. Holt — 2 loaves." [ID:HOOK_WAKE_2]
+Briarford Bell: Far off, the ford bell is ringing. Reach Briarford before it stops. [ID:HOOK_WAKE_3]
+Nia: Don't touch it. It remembers being rung, and it holds a grudge. [ID:HOOK_WAKE_4]
+=> END
+
+~ hook_name
+Elyra: What's my name? [ID:HOOK_NAME_1]
+Nia: You didn't have one on you. I checked your pockets. Sorry. [ID:HOOK_NAME_2]
+Nia: Elyra. Short enough you won't drop it. Bucket first, though. [ID:HOOK_NAME_3]
+- "Elyra?"
+	do set_flag("ch1_hook_name_answer", "repeated")
+	=> hook_name_repeated
+- "I had a name."
+	do set_flag("ch1_hook_name_answer", "claimed_prior")
+	=> hook_name_claimed_prior
+- Say nothing
+	do set_flag("ch1_hook_name_answer", "silent")
+	=> hook_name_silent
+
+~ hook_name_repeated
+Nia: See? Fits already. Carry the bucket and it fits better. [ID:HOOK_NAME_REPEATED_1]
+Elyra: Sorry. I don't know why I'm saying it to you. [ID:HOOK_NAME_REPEATED_2]
+=> END
+
+~ hook_name_claimed_prior
+Nia: Then it's lost, not gone. Elyra till it turns up. [ID:HOOK_NAME_CLAIMED_1]
+Elyra: Sorry. I don't know why I'm saying it to you. [ID:HOOK_NAME_CLAIMED_2]
+=> END
+
+~ hook_name_silent
+Nia: Fine. Silence counts as thinking. I do your talking till the ford. [ID:HOOK_NAME_SILENT_1]
+Elyra: Sorry. I don't know why I'm saying it to you. [ID:HOOK_NAME_SILENT_2]
+=> END
+
+~ hook_maren
+Wounded Soldier: Two eggs. That is my whole— [ID:HOOK_MAREN_1]
+Maren: He is currently bleeding. That outranks embroidery, and eggs. [ID:HOOK_MAREN_2]
+Maren: May I look at your foot? Only look, first. [ID:HOOK_MAREN_3]
+- "Yes. Look."
+	do set_flag("ch1_hook_maren_touch", "allowed")
+	=> hook_maren_allowed
+- "Not yet."
+	do set_flag("ch1_hook_maren_touch", "refused")
+	=> hook_maren_refused
+
+~ hook_maren_allowed
+Maren: Three days old, this cut. You woke today, you said? [ID:HOOK_MAREN_ALLOWED_1]
+Elyra: Today. [ID:HOOK_MAREN_ALLOWED_2]
+Maren: Then your body has been busy without you. Water. Small sips. [ID:HOOK_MAREN_ALLOWED_3]
+Maren: Ledger: found west ruins, halo broken, cape burns, patient doesn't. Watch. [ID:HOOK_MAREN_ALLOWED_4]
+=> END
+
+~ hook_maren_refused
+Maren: Then I wait. Waiting is most of the job, done properly. [ID:HOOK_MAREN_REFUSED_1]
+Nia: Water first. Small sips. He sulks quieter than most. [ID:HOOK_MAREN_REFUSED_2]
+Elyra: The cut is crusted shut. Old. Not today's. [ID:HOOK_MAREN_REFUSED_3]
+Maren: Ledger: won't be touched. Ask first, every time. Watch anyway. [ID:HOOK_MAREN_REFUSED_4]
+=> END
+
+~ hook_hound_pre
+Maren: Harness, not throat. Cut what holds it, Elyra. [ID:HOOK_HOUND_PRE_1]
+=> END
+
+~ hook_hound_post
+Wounded Soldier: That cut— [ID:HOOK_HOUND_POST_1]
+=> END
+
+~ hook_carry_palm
+Maren: Your hand is bleeding where the blade was. Show me? [ID:HOOK_CARRY_PALM_1]
+- Show him the palm
+	do set_flag("ch1_hook_palm", "shown")
+	=> hook_carry_palm_shown
+- Hide it in the scarf
+	do set_flag("ch1_hook_palm", "hidden")
+	=> hook_carry_palm_hidden
+
+~ hook_carry_palm_shown
+Maren: Shard marks. Mud takes them. In Briarford, say harness cut you. [ID:HOOK_CARRY_PALM_SHOWN_1]
+=> END
+
+~ hook_carry_palm_hidden
+Nia: There's blood on the bucket handle. I saw. I'm pretending I didn't. [ID:HOOK_CARRY_PALM_HIDDEN_1]
+=> END
+
+~ hook_carry_ford_repeated
+Maren: Stay a mystery in the ruins, or come down and be a person first. [ID:HOOK_CARRY_FORD_REPEATED_1]
+Elyra: Elyra, then. For now. [ID:HOOK_CARRY_FORD_REPEATED_2]
+Nia: For now is how names start. Alba has soup, if she likes your face. [ID:HOOK_CARRY_FORD_REPEATED_3]
+=> END
+
+~ hook_carry_ford_claimed_prior
+Maren: Stay a mystery in the ruins, or come down and be a person first. [ID:HOOK_CARRY_FORD_CLAIMED_1]
+Elyra: Elyra. Till the other name turns up. [ID:HOOK_CARRY_FORD_CLAIMED_2]
+Nia: For now is how names start. Alba has soup, if she likes your face. [ID:HOOK_CARRY_FORD_CLAIMED_3]
+=> END
+
+~ hook_carry_ford_silent
+Maren: Stay a mystery in the ruins, or come down and be a person first. [ID:HOOK_CARRY_FORD_SILENT_1]
+Elyra: ...Elyra. For now. [ID:HOOK_CARRY_FORD_SILENT_2]
+Nia: There it is. Alba has soup, if she likes your face. [ID:HOOK_CARRY_FORD_SILENT_3]
+=> END

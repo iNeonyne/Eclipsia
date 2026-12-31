@@ -187,6 +187,18 @@ func play_ui(id: String) -> bool:
 	return play_sfx(id, 0.0)
 
 
+## One-call Hook event routing for Lane A: EclipsiaAudio.play_event(
+## "hook_bell" / "dialogue_blip" / "save_chime" / "hit:6" /
+## "move_started:dodge" / "telegraph_started"). Unknown = silence,
+## returns false. Telegraph ids route to Telegraph bus (duck) inside
+## play_sfx; dialogue id routes to UI bus there.
+func play_event(event: String) -> bool:
+	var id := CombatAudioMap.sfx_for(event)
+	if id == "":
+		return false
+	return play_sfx(id)
+
+
 func set_volume(bus_name: String, linear: float) -> void:
 	if volumes.has(bus_name):
 		volumes[bus_name] = clampf(linear, 0.0, 1.0)

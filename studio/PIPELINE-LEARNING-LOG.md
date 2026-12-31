@@ -487,3 +487,27 @@ Current decisions/lessons, not hard rules that block a better way.
   exact-size vs 4xSS A/B + flicker gate pin before production bake;
   rig/in-engine/POCO/owner verdict NOT RUN. Chapter 1 NOT READY,
   Slice Proof NOT PASSED, final art 0, LOCKED 0/45.
+
+## 2026-12-31 — Chapter 1 Hook integrated playable candidate (final integrator, lanes A–E)
+- One playable Hook proof enter->exit: chapel wake -> name
+  (repeated|claimed_prior|silent) -> Maren (allowed|refused) ->
+  husk-hound -> palm (shown|hidden) -> carry bucket -> ford bell
+  gate (open|vouched, bell_debt_vouch on vouched) -> Briarford entry.
+  Lane C flag superset adopted into Lane A flow; Lane B route
+  coordinates are environment truth (SPAWN -27,1.2,2 / ARENA -16,0.6,3 /
+  EXIT 23,0.48,-3), Lane A zones remapped to B markers.
+- Lane E gaps fixed provisionally: telegraph ONE number 0.80s
+  (measured 0.8s), drawn sector == hit test
+  (r2.21m/55deg; behind/beyond = no hit), touch+keyboard GUARD,
+  slow-time enemy-only (0.35 vs player 1.0), autosave per beat flag,
+  save/load round-trip checkpoint hook_chapel, choices consumed by
+  value (24/24 combos distinct readers, decline-safe).
+- HUD/audio Lane D wired incl. bell call site play_event("hook_bell")
+  at ford; bell stub listening NOT RUN. Elyra pixel sprite is a
+  labelled PLACEHOLDER, hound placeholder; final art 0.
+- Proof: scripted playthrough route all segments reached, draws
+  median 140 / max 166 (guardrail 150/200), tests
+  308/308 integration + Lane C 95/95. Candidate only: LOCKED 0/45,
+  Chapter 1 NOT READY, Slice NOT PASSED, POCO NOT RUN,
+  fresh-player NOT RUN, independent QC owed (maker != QC).
+- Next: Town playable after Hook candidate proof passes independent QC.

@@ -23,6 +23,16 @@ const EVENT_SFX := {
 	"quest_complete": "sfx_save_confirm",
 	"reward_granted": "sfx_dawnbrand_ready",
 	"saved": "sfx_save_confirm",
+	# Chapter 1 Hook named events (Lane D). Bell is a candidate stub
+	# synth (ours, free); dialogue/save reuse existing candidate ids.
+	"hook_bell": "sfx_hook_bell",
+	"bell": "sfx_hook_bell",
+	"dialogue_blip": "sfx_dialogue_advance",
+	"dialogue_advance": "sfx_dialogue_advance",
+	"save_chime": "sfx_save_confirm",
+	"dodge": "dash",
+	"hit": "hit",
+	"telegraph": "sfx_enemy_frontline_telegraph",
 }
 
 

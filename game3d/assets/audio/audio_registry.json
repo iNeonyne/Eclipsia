@@ -1,5 +1,5 @@
 {
- "set": "Eclipsia Ch1 audio \u2014 game3d wired subset (candidate, conditional PASS 2026-12-26; listening verdict owed)",
+ "set": "Eclipsia Ch1 audio — game3d wired subset (candidate, conditional PASS 2026-12-26; listening verdict owed)",
  "source": "archive-pre-rebuild ch1-audio REGISTRY.json (111 files/5 stems); subset copied 2026-12-31 Lane5, masters stay in archive",
  "music": {
   "track": "West (one track, SPEC G-01)",
@@ -628,6 +628,20 @@
    "loop": false,
    "visual_twin": "unlock card (F-05)",
    "licence": "original synth, project-owned"
+  },
+  {
+   "id": "sfx_hook_bell",
+   "file": "sfx_hook_bell.wav",
+   "set": "Hook-LaneD",
+   "trigger": "Chapter 1 Hook bell (candidate stub, Lane D 2026-12-31; listening NOT RUN)",
+   "seed": 0,
+   "duration_s": 1.8,
+   "channels": 1,
+   "peak_dbfs": -10.0,
+   "rms_dbfs": -20.75,
+   "loop": false,
+   "visual_twin": "bell / objective whisper",
+   "licence": "original synth, project-owned"
   }
  ],
  "wired_ids": [
@@ -653,6 +667,7 @@
   "sfx_dawnbrand_ready",
   "sfx_dialogue_advance",
   "sfx_enemy_frontline_telegraph",
+  "sfx_hook_bell",
   "sfx_interact_confirm",
   "sfx_interact_prompt",
   "sfx_landing",

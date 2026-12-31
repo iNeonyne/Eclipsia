@@ -127,15 +127,16 @@ func demo_set(vector: Vector2, atk := false, use := false,
 
 func _draw_ui() -> void:
 	var joy_a := opacity if _joy_touch != -1 else opacity * 0.38
-	var base := Color(0.06, 0.08, 0.14, 0.55 * joy_a)
+	var base := Color(0.075, 0.045, 0.10, 0.78 * joy_a)  # charcoal-plum
 	var rim := Color("#d9a441", 0.9 * joy_a)
+	var drawn_r := JOY_RADIUS * 0.82  # drawn < hit/travel area
 	if _tex.has("stick_base"):
 		_ui.draw_texture_rect(_tex["stick_base"],
-			Rect2(_joy_origin - Vector2.ONE * JOY_RADIUS, Vector2.ONE * JOY_RADIUS * 2.0),
+			Rect2(_joy_origin - Vector2.ONE * drawn_r, Vector2.ONE * drawn_r * 2.0),
 			false, Color(1, 1, 1, joy_a))
 	else:
-		_ui.draw_circle(_joy_origin, JOY_RADIUS, base)
-		_ui.draw_arc(_joy_origin, JOY_RADIUS, 0, TAU, 48, rim, 2.0)
+		_ui.draw_circle(_joy_origin, drawn_r, base)
+		_ui.draw_arc(_joy_origin, drawn_r, 0, TAU, 48, rim, 2.0)
 	if _tex.has("stick_knob"):
 		_ui.draw_texture_rect(_tex["stick_knob"],
 			Rect2(_joy_knob - Vector2.ONE * KNOB_RADIUS, Vector2.ONE * KNOB_RADIUS * 2.0),
@@ -157,8 +158,8 @@ func _draw_btn(pos: Vector2, label: String, sprite: String, held: bool,
 	var key := sprite + ("_pressed" if held else ("" if enabled else "_disabled"))
 	if not _tex.has(key):
 		key = sprite
-	_ui.draw_circle(pos, r, Color(0.05, 0.06, 0.11,
-			(0.72 if held else 0.52) * opacity))
+	_ui.draw_circle(pos, r, Color(0.075, 0.045, 0.10,
+			(0.92 if held else 0.82) * opacity))  # charcoal-plum, bright-ground safe
 	_ui.draw_arc(pos, r, 0, TAU, 48,
 			Color("#d9a441", (0.95 if held else 0.65) * opacity), 2.0)
 	_draw_verb_glyph(pos, label, held)
@@ -178,8 +179,20 @@ func _draw_verb_glyph(pos: Vector2, label: String, held: bool) -> void:
 	var col := Color("#f5d68c", 0.95 if held else 0.85)
 	match label:
 		"ATK":
-			_ui.draw_line(pos + Vector2(-9, 9), pos + Vector2(9, -9), col, 3.0)
-			_ui.draw_line(pos + Vector2(-3, 11), pos + Vector2(11, -3), col, 2.0)
+			# Crystal blade (A-114): faceted blade + gold guard + hilt.
+			# Silhouette differs from DODGE chevrons (open angles) and
+			# USE diamond (hollow outline).
+			var tip := pos + Vector2(11, -11)
+			var blade := PackedVector2Array([tip,
+					pos + Vector2(2, -8), pos + Vector2(-4, -2),
+					pos + Vector2(-2, 4), pos + Vector2(8, -2)])
+			_ui.draw_colored_polygon(blade, Color(0.92, 0.96, 1.0, 0.95))
+			_ui.draw_polyline(PackedVector2Array([tip,
+					pos + Vector2(-1, 1)]), Color(0.45, 0.62, 0.95, 0.9), 1.5)
+			_ui.draw_line(pos + Vector2(-7, -1), pos + Vector2(1, 7),
+					Color("#d9a441"), 3.0)  # guard
+			_ui.draw_line(pos + Vector2(-3, 3), pos + Vector2(-9, 9),
+					col, 3.0)  # hilt
 		"DODGE":
 			for i in 2:
 				var x := pos.x - 8.0 + float(i) * 9.0

@@ -9,8 +9,8 @@ Camera: Classic iso ortho ~35deg elevation, fixed yaw 45deg (owner go iso 2026-1
 ## Chapter 1 — Ashes of the West · LOCKED 0/45 min
 
 - **CANDIDATE** Hook: battlefield wake, blade forms, first fight teaches dodge (5 min) — QC FAIL · POCO NOT_RUN · Owner NOT_SHOWN
-  - Now: Combat+1 enemy+HUD wired in iso demo: ATK combo/heavy, DODGE i-frames, RED telegraph, stagger/break, enemy down flag, respawn; tests 34/34, proof combat still; art greybox QC FAIL, POCO NOT RUN
-  - Next playable step: Town playable: NPCs, hearth heal/save/meal, shop, quest board; hook art/QC85 + POCO when owner tests
+  - Now: Integrated Hook candidate wired enter->exit (chapel wake, name/maren/palm choices by value, husk-hound telegraph 0.80s sector/dodge/guard/shards-only, carry bucket, ford bell gate open|vouched, Briarford entry exit, save/load checkpoint hook_chapel); scripted playthrough proof + Lane E proof log; art placeholder/greybox, independent QC owed, POCO NOT RUN
+  - Next playable step: Town playable after Hook candidate proof passes independent QC: NPCs, hearth heal/save/meal, bell-debt surface, register/rumour readers; hook art/QC85 + POCO when owner tests
 - **CANDIDATE** Town: Briarford, Alba's Hearth, Market Green, Ask rumours (12 min) — QC FAIL · POCO NOT_RUN · Owner NOT_SHOWN
   - Now: Walk, 3 dialogue points, save slot0; no NPCs/interior/shop
   - Next playable step: NPCs, hearth heal/save/meal, shop, quest board; iso door/occlusion proof

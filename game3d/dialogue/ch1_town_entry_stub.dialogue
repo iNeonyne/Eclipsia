@@ -1,0 +1,44 @@
+~ town_gate_open
+Ford Watch: Under the bell, so under our roof. Mind the green, Elyra. [ID:TOWN_GATE_OPEN_1]
+Nia: See? No debt. I told the bell you'd hurry. [ID:TOWN_GATE_OPEN_2]
+=> END
+
+~ town_gate_vouched
+Ford Watch: Bell's stopped. Gate's barred. State a debt or state a name. [ID:TOWN_GATE_VOUCHED_1]
+Maren: Mine. Scratch it: Elyra — one vouching, owed to M. Holt. [ID:TOWN_GATE_VOUCHED_2]
+Nia: First bell debt. Town will let you work it off. They always do. [ID:TOWN_GATE_VOUCHED_3]
+=> END
+
+~ town_alba_register_repeated
+Alba: Maren writes patients in his ledger. I write people. Name? [ID:TOWN_ALBA_REPEATED_1]
+Elyra: Elyra. [ID:TOWN_ALBA_REPEATED_2]
+Alba: Elyra, plain and clear. Sit. First food is on the house. [ID:TOWN_ALBA_REPEATED_3]
+=> END
+
+~ town_alba_register_claimed_prior
+Alba: Maren writes patients in his ledger. I write people. Name? [ID:TOWN_ALBA_CLAIMED_1]
+Elyra: Elyra. There was another one. It's lost. [ID:TOWN_ALBA_CLAIMED_2]
+Alba: Then I write "Elyra, another name lost." Sit. Eat first. [ID:TOWN_ALBA_CLAIMED_3]
+=> END
+
+~ town_alba_register_silent
+Alba: Maren writes patients in his ledger. I write people. Name? [ID:TOWN_ALBA_SILENT_1]
+Nia: Elyra. She's still deciding out loud. [ID:TOWN_ALBA_SILENT_2]
+Alba: I'll hear it from you when you're ready. Sit. Eat first. [ID:TOWN_ALBA_SILENT_3]
+=> END
+
+~ town_rumour_shown_allowed
+Alba: Maren says a harness cut you. Maren's word travels. So does soup. [ID:TOWN_RUMOUR_SHOWN_ALLOWED_1]
+=> END
+
+~ town_rumour_shown_refused
+Alba: Maren says a harness cut you, and that nobody touches you unasked. [ID:TOWN_RUMOUR_SHOWN_REFUSED_1]
+=> END
+
+~ town_rumour_hidden_allowed
+Alba: A soldier told the watch your cut came from nowhere. Eat. Then talk. [ID:TOWN_RUMOUR_HIDDEN_ALLOWED_1]
+=> END
+
+~ town_rumour_hidden_refused
+Alba: The watch heard "nowhere cut" before you arrived. Sit where I can see you. [ID:TOWN_RUMOUR_HIDDEN_REFUSED_1]
+=> END
