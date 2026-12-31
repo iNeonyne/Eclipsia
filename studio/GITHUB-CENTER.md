@@ -45,9 +45,6 @@ style gate. Feel reference only: own implementation, no copied
 assets/code/geometry/brand. Licence verified at pinned commit
 `22120cf5`: content CC BY 4.0, original src/tools code MIT; retain
 notices + credit if ever adapted (see research source check).
-Camera: classic iso ortho ~35° elevation, fixed yaw 45°
-(owner go iso 2026-12-31, in `studio/STUDIO-PIPELINES.md`);
-all env/character proofs framed at 35/45, no Chapter 1 yaw rotation.
 
 **Camera (owner, 2026-12-31): classic isometric** — orthographic,
 ~35° elevation, fixed yaw 45°, Fixed-Y billboard sprites. Owner said
