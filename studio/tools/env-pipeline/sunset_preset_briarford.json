@@ -23,7 +23,24 @@
         "wet": "darken",
         "snow_cap": 0.6,
         "wind_sway": 0.3
-      }
+      },
+      "category": "architecture",
+      "subcategory": "house",
+      "tags": [
+        "blocking",
+        "moving",
+        "emissive",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village"
+      ],
+      "status": "qc-fail",
+      "interaction": "door",
+      "version": 1
     },
     {
       "collision": true,
@@ -48,7 +65,26 @@
         "wet": "darken",
         "snow_cap": 0.6,
         "wind_sway": 0.3
-      }
+      },
+      "category": "nature",
+      "subcategory": "tree",
+      "tags": [
+        "blocking",
+        "moving",
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "forest",
+        "field"
+      ],
+      "status": "qc-fail",
+      "interaction": "none",
+      "version": 1
     },
     {
       "collision": false,
@@ -73,7 +109,25 @@
         "wet": "darken",
         "snow_cap": 0.6,
         "wind_sway": 0.3
-      }
+      },
+      "category": "lighting",
+      "subcategory": "lamp",
+      "tags": [
+        "emissive",
+        "moving",
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village"
+      ],
+      "status": "candidate",
+      "interaction": "none",
+      "version": 1
     }
   ],
   "sunset": {

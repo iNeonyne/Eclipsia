@@ -1,0 +1,1073 @@
+{
+  "version": 2,
+  "base_sha": "6a5ef5f9",
+  "entries": [
+    {
+      "id": "architecture_house_timber",
+      "category": "architecture",
+      "subcategory": "house",
+      "tier": "hero",
+      "tags": [
+        "blocking",
+        "moving",
+        "emissive",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village"
+      ],
+      "status": "qc-fail",
+      "kit": "parametric-house",
+      "variants": [
+        "cottage",
+        "tall",
+        "sage",
+        "thatch"
+      ],
+      "aliases": [
+        "timber_house",
+        "house_cottage",
+        "house_tall",
+        "house_sage",
+        "house_thatch"
+      ],
+      "notes": "Name collision: M2 house_cottage is different candidate, alias here is parametric only.",
+      "qc": {
+        "visual": 70,
+        "style": 64
+      },
+      "interaction": "door",
+      "version": 1
+    },
+    {
+      "id": "architecture_inn_alba_hearth_front",
+      "category": "architecture",
+      "subcategory": "inn",
+      "tier": "hero",
+      "tags": [
+        "blocking",
+        "moving",
+        "emissive",
+        "interactable",
+        "inn",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "front"
+      ],
+      "aliases": [
+        "alba_hearth_front"
+      ],
+      "notes": "Manifest proof only, look QC owed.",
+      "interaction": "inn",
+      "version": 1
+    },
+    {
+      "id": "nature_tree_broadleaf",
+      "category": "nature",
+      "subcategory": "tree",
+      "tier": "tree",
+      "tags": [
+        "blocking",
+        "moving",
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "forest",
+        "field"
+      ],
+      "status": "qc-fail",
+      "kit": "parametric-tree",
+      "variants": [
+        "broadleaf",
+        "autumn",
+        "blossom"
+      ],
+      "aliases": [
+        "tree",
+        "sunset_tree",
+        "tree_broadleaf"
+      ],
+      "notes": "Parametric manifest variants only; pine separate entry. QC 69/66 kit-level.",
+      "qc": {
+        "visual": 69,
+        "style": 66
+      },
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "nature_pine_conifer",
+      "category": "nature",
+      "subcategory": "pine",
+      "tier": "tree",
+      "tags": [
+        "blocking",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "forest",
+        "field"
+      ],
+      "status": "candidate",
+      "kit": "parametric-tree",
+      "variants": [
+        "pine"
+      ],
+      "aliases": [
+        "tree_pine"
+      ],
+      "notes": "",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "water_well_town",
+      "category": "water",
+      "subcategory": "well",
+      "tier": "hero",
+      "tags": [
+        "blocking",
+        "moving",
+        "interactable",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "crank"
+      ],
+      "aliases": [
+        "well"
+      ],
+      "notes": "",
+      "interaction": "mechanism",
+      "version": 1
+    },
+    {
+      "id": "market_stall_modular",
+      "category": "market",
+      "subcategory": "stall",
+      "tier": "modular",
+      "tags": [
+        "blocking",
+        "moving",
+        "instanced",
+        "shop",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "awning"
+      ],
+      "aliases": [
+        "stall_modular"
+      ],
+      "notes": "",
+      "interaction": "shop",
+      "version": 1
+    },
+    {
+      "id": "lighting_lamp_pool",
+      "category": "lighting",
+      "subcategory": "lamp",
+      "tier": "modular",
+      "tags": [
+        "emissive",
+        "moving",
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "lantern"
+      ],
+      "aliases": [
+        "lamp_pool"
+      ],
+      "notes": "Fake radial pool data, no light node.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "storage_crate_wood",
+      "category": "storage",
+      "subcategory": "crate",
+      "tier": "dressing",
+      "tags": [
+        "blocking",
+        "instanced",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "interior"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "single",
+        "stack"
+      ],
+      "aliases": [
+        "crate"
+      ],
+      "notes": "",
+      "interaction": "container",
+      "version": 1
+    },
+    {
+      "id": "storage_barrel_wood",
+      "category": "storage",
+      "subcategory": "barrel",
+      "tier": "dressing",
+      "tags": [
+        "blocking",
+        "instanced",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "interior"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "single",
+        "cluster"
+      ],
+      "aliases": [
+        "barrel"
+      ],
+      "notes": "",
+      "interaction": "container",
+      "version": 1
+    },
+    {
+      "id": "nature_grass_tuft",
+      "category": "nature",
+      "subcategory": "grass",
+      "tier": "scatter",
+      "tags": [
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "field",
+        "town",
+        "forest"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "tuft"
+      ],
+      "aliases": [
+        "grass_tuft"
+      ],
+      "notes": "Scatter: no collision.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "architecture_house_m2",
+      "category": "architecture",
+      "subcategory": "house",
+      "tier": "hero",
+      "tags": [
+        "blocking",
+        "emissive",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village"
+      ],
+      "status": "candidate",
+      "kit": "m2-housekit",
+      "variants": [
+        "cottage",
+        "elder",
+        "smithy",
+        "tall",
+        "wide",
+        "shopfront"
+      ],
+      "aliases": [
+        "briar_house_cottage",
+        "market2_house_a"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "door",
+      "version": 1
+    },
+    {
+      "id": "architecture_tower_watch",
+      "category": "architecture",
+      "subcategory": "tower",
+      "tier": "hero",
+      "tags": [
+        "blocking",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "ruin",
+        "coast"
+      ],
+      "status": "candidate",
+      "kit": "m2-landmarks",
+      "variants": [
+        "tower",
+        "keep",
+        "gatehouse",
+        "lighthouse"
+      ],
+      "aliases": [
+        "land_tower",
+        "watch_tower_main_a"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "architecture_bridge_ford",
+      "category": "architecture",
+      "subcategory": "bridge",
+      "tier": "modular",
+      "tags": [
+        "blocking",
+        "climbable",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "water",
+      "contexts": [
+        "town",
+        "forest",
+        "field"
+      ],
+      "status": "qc-fail",
+      "kit": "m2-bridge",
+      "variants": [
+        "deck",
+        "ford-stones",
+        "boardwalk",
+        "log"
+      ],
+      "aliases": [
+        "briar_bridge_segment",
+        "briar_ford_stones"
+      ],
+      "notes": "briarbridge2 indep FAIL 58 pack-level.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "architecture_door_porch",
+      "category": "architecture",
+      "subcategory": "door",
+      "tier": "modular",
+      "tags": [
+        "moving",
+        "emissive",
+        "interactable",
+        "outdoor"
+      ],
+      "placement": "wall",
+      "contexts": [
+        "town",
+        "interior"
+      ],
+      "status": "candidate",
+      "kit": "m2-albadoor",
+      "variants": [
+        "door",
+        "porch",
+        "window-lit"
+      ],
+      "aliases": [
+        "ad_door_alba",
+        "dn_window_lit"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "door",
+      "version": 1
+    },
+    {
+      "id": "street_lamp_post",
+      "category": "street",
+      "subcategory": "lamp",
+      "tier": "modular",
+      "tags": [
+        "emissive",
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village",
+        "forest"
+      ],
+      "status": "candidate",
+      "kit": "m2-briarprops",
+      "variants": [
+        "tall",
+        "short",
+        "wall",
+        "lantern-string"
+      ],
+      "aliases": [
+        "briar_lamp",
+        "briar_lamp_post",
+        "dn_lamp_tall"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "lighting_brazier_torch",
+      "category": "lighting",
+      "subcategory": "brazier",
+      "tier": "dressing",
+      "tags": [
+        "emissive",
+        "animated",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "dungeon",
+        "ruin"
+      ],
+      "status": "candidate",
+      "kit": "m2-daynight",
+      "variants": [
+        "brazier",
+        "torch",
+        "campfire"
+      ],
+      "aliases": [
+        "dn_brazier_tripod",
+        "dn_torch_post"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "signage_signpost_board",
+      "category": "signage",
+      "subcategory": "hanging-sign",
+      "tier": "dressing",
+      "tags": [
+        "interactable",
+        "quest",
+        "shop",
+        "moving",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village",
+        "field"
+      ],
+      "status": "candidate",
+      "kit": "m2-signkit",
+      "variants": [
+        "signpost",
+        "shop-sign",
+        "notice-board",
+        "banner"
+      ],
+      "aliases": [
+        "briar_signpost",
+        "sign_shop_inn"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "sign",
+      "version": 1
+    },
+    {
+      "id": "street_fence_gate",
+      "category": "street",
+      "subcategory": "fence",
+      "tier": "modular",
+      "tags": [
+        "blocking",
+        "moving",
+        "instanced",
+        "outdoor"
+      ],
+      "placement": "path-edge",
+      "contexts": [
+        "town",
+        "field",
+        "village"
+      ],
+      "status": "candidate",
+      "kit": "m2-briarfence",
+      "variants": [
+        "rail",
+        "picket",
+        "wattle",
+        "gate",
+        "trellis"
+      ],
+      "aliases": [
+        "fence_rail_timber",
+        "garden_gate"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "door",
+      "version": 1
+    },
+    {
+      "id": "street_bench_cart",
+      "category": "street",
+      "subcategory": "bench",
+      "tier": "dressing",
+      "tags": [
+        "blocking",
+        "instanced",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "field"
+      ],
+      "status": "candidate",
+      "kit": "m2-briarprops",
+      "variants": [
+        "bench",
+        "cart",
+        "handcart",
+        "wheelbarrow"
+      ],
+      "aliases": [
+        "briar_bench",
+        "briar_cart"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "market_stall_m2",
+      "category": "market",
+      "subcategory": "stall",
+      "tier": "modular",
+      "tags": [
+        "blocking",
+        "shop",
+        "moving",
+        "instanced",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town"
+      ],
+      "status": "candidate",
+      "kit": "m2-briarmarket",
+      "variants": [
+        "produce",
+        "bread",
+        "cloth",
+        "pottery",
+        "fish"
+      ],
+      "aliases": [
+        "briar_market_stall"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "shop",
+      "version": 1
+    },
+    {
+      "id": "storage_pile_combo",
+      "category": "storage",
+      "subcategory": "crate",
+      "tier": "dressing",
+      "tags": [
+        "blocking",
+        "instanced",
+        "outdoor",
+        "indoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "interior",
+        "coast"
+      ],
+      "status": "candidate",
+      "kit": "m2-briarprops",
+      "variants": [
+        "crates-barrels",
+        "sack-pile",
+        "woodpile",
+        "hay-bale"
+      ],
+      "aliases": [
+        "briar_crate_stack",
+        "briar_barrel_cluster"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "container",
+      "version": 1
+    },
+    {
+      "id": "furniture_interior_set",
+      "category": "furniture",
+      "subcategory": "table",
+      "tier": "dressing",
+      "tags": [
+        "blocking",
+        "interactable",
+        "inn",
+        "indoor"
+      ],
+      "placement": "interior-floor",
+      "contexts": [
+        "interior"
+      ],
+      "status": "candidate",
+      "kit": "m2-houseintkit",
+      "variants": [
+        "table",
+        "chair",
+        "bed",
+        "wardrobe",
+        "hearth",
+        "rug",
+        "stool"
+      ],
+      "aliases": [
+        "hi_table_long",
+        "inn_bed_single"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "use",
+      "version": 1
+    },
+    {
+      "id": "workshop_forge_set",
+      "category": "workshop",
+      "subcategory": "forge",
+      "tier": "modular",
+      "tags": [
+        "blocking",
+        "interactable",
+        "emissive",
+        "indoor"
+      ],
+      "placement": "interior-floor",
+      "contexts": [
+        "interior",
+        "town"
+      ],
+      "status": "candidate",
+      "kit": "m2-briarsmithy",
+      "variants": [
+        "forge",
+        "anvil",
+        "bellows",
+        "grindstone",
+        "workbench"
+      ],
+      "aliases": [
+        "bs_forge",
+        "bs_anvil"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "mechanism",
+      "version": 1
+    },
+    {
+      "id": "nature_tree_m2",
+      "category": "nature",
+      "subcategory": "tree",
+      "tier": "tree",
+      "tags": [
+        "blocking",
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "forest",
+        "field"
+      ],
+      "status": "candidate",
+      "kit": "m2-envkit",
+      "variants": [
+        "oak",
+        "pine",
+        "birch",
+        "willow",
+        "dead",
+        "sapling"
+      ],
+      "aliases": [
+        "env_tree_oak_a",
+        "forest_tree_canopy"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "nature_bush_flower",
+      "category": "nature",
+      "subcategory": "bush",
+      "tier": "scatter",
+      "tags": [
+        "instanced",
+        "animated",
+        "seasonal",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "forest",
+        "field",
+        "town"
+      ],
+      "status": "candidate",
+      "kit": "m2-envkit",
+      "variants": [
+        "bush",
+        "grass",
+        "flower",
+        "fern",
+        "hedge"
+      ],
+      "aliases": [
+        "env_bush_a",
+        "env_flower_rose_b"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "nature_rock_log",
+      "category": "nature",
+      "subcategory": "rock",
+      "tier": "dressing",
+      "tags": [
+        "blocking",
+        "instanced",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "forest",
+        "field",
+        "dungeon",
+        "ruin"
+      ],
+      "status": "candidate",
+      "kit": "m2-envkit",
+      "variants": [
+        "rock",
+        "stump",
+        "log",
+        "cliff",
+        "rubble",
+        "cairn"
+      ],
+      "aliases": [
+        "env_rock_a",
+        "env_stump"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "terrain_ground_kit",
+      "category": "terrain",
+      "subcategory": "ground",
+      "tier": "modular",
+      "tags": [
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "any"
+      ],
+      "status": "candidate",
+      "kit": "m2-terrain",
+      "variants": [
+        "ground",
+        "patch",
+        "terrace",
+        "retaining",
+        "ramp"
+      ],
+      "aliases": [
+        "briar_ground_organic",
+        "height_terrace_a"
+      ],
+      "notes": "Terrain kit, not walkable-blocking prop.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "water_well_m2",
+      "category": "water",
+      "subcategory": "well",
+      "tier": "hero",
+      "tags": [
+        "blocking",
+        "interactable",
+        "moving",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village"
+      ],
+      "status": "candidate",
+      "kit": "m2-briarprops",
+      "variants": [
+        "well",
+        "fountain",
+        "trough",
+        "waterwheel"
+      ],
+      "aliases": [
+        "briar_well",
+        "market_fountain"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "mechanism",
+      "version": 1
+    },
+    {
+      "id": "water_dock_boat",
+      "category": "water",
+      "subcategory": "dock",
+      "tier": "modular",
+      "tags": [
+        "blocking",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "water",
+      "contexts": [
+        "coast"
+      ],
+      "status": "candidate",
+      "kit": "m2-harbor",
+      "variants": [
+        "dock",
+        "rowboat",
+        "sailboat",
+        "bollard"
+      ],
+      "aliases": [
+        "coast_dock_pier",
+        "coast_boat_row"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "quest_shrine_crystal",
+      "category": "quest",
+      "subcategory": "shrine",
+      "tier": "hero",
+      "tags": [
+        "interactable",
+        "quest",
+        "emissive",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "forest",
+        "ruin",
+        "dungeon"
+      ],
+      "status": "qc-fail",
+      "kit": "m2-ch1shrine",
+      "variants": [
+        "shrine",
+        "crystal-cluster",
+        "standing-stone",
+        "altar"
+      ],
+      "aliases": [
+        "briar_shrine",
+        "shrine_crystal_shrine"
+      ],
+      "notes": "ch1shrine1 indep FAIL 67 pack-level.",
+      "interaction": "use",
+      "version": 1
+    },
+    {
+      "id": "ruin_graveyard_dungeon",
+      "category": "ruin",
+      "subcategory": "gravestone",
+      "tier": "modular",
+      "tags": [
+        "blocking",
+        "quest",
+        "outdoor",
+        "indoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "ruin",
+        "dungeon"
+      ],
+      "status": "candidate",
+      "kit": "m2-graveyard",
+      "variants": [
+        "gravestone",
+        "crypt",
+        "pillar",
+        "sarcophagus",
+        "cave-mouth",
+        "mine"
+      ],
+      "aliases": [
+        "grave_stone_round",
+        "dun_sarcophagus"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "farm_garden_stable",
+      "category": "farm",
+      "subcategory": "garden-bed",
+      "tier": "dressing",
+      "tags": [
+        "blocking",
+        "instanced",
+        "seasonal",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "field",
+        "village",
+        "town"
+      ],
+      "status": "candidate",
+      "kit": "m2-farm",
+      "variants": [
+        "garden-bed",
+        "scarecrow",
+        "beehive",
+        "barn",
+        "stable"
+      ],
+      "aliases": [
+        "garden_bed_veg",
+        "farm_barn"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "decor_laundry_planter",
+      "category": "decor",
+      "subcategory": "laundry",
+      "tier": "dressing",
+      "tags": [
+        "instanced",
+        "animated",
+        "outdoor"
+      ],
+      "placement": "hanging",
+      "contexts": [
+        "town"
+      ],
+      "status": "candidate",
+      "kit": "m2-briaralley",
+      "variants": [
+        "laundry",
+        "planter",
+        "bunting",
+        "flower-box"
+      ],
+      "aliases": [
+        "alley_laundry_line",
+        "plaza_planter"
+      ],
+      "notes": "M2 candidate pack family, manifest-level, in-engine NOT RUN, maker claim not QC.",
+      "interaction": "none",
+      "version": 1
+    }
+  ]
+}

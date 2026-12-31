@@ -249,3 +249,24 @@ Current decisions/lessons, not hard rules that block a better way.
 - Check: Hook completable wake->fight->exit flag at iso 35/45 =
   5 candidate minutes; LOCKED stays 0/45 until QC85+85+POCO+owner.
   Chapter 1 NOT READY, Slice NOT PASSED, final art 0.
+## 2026-12-31 — Props taxonomy + catalogue (owner: categorize/organize)
+- Defect: only tier classified props; generic ids (well/tree/crate),
+  tier in name (stall_modular), effect-data as prop (lamp_pool),
+  variants scattered, no status/QC/search. Sprawl risk in mass work.
+- Fix: studio/PROPS-TAXONOMY.md + props/taxonomy.json (12 closed
+  categories, axes never mix) + props/catalogue.json (10 families,
+  variants inside, aliases for legacy ids) + generated CATALOGUE.md.
+  Validator requires category/subcategory/tags/placement/contexts/
+  interaction/status on every manifest prop, --catalogue mode,
+  scatter + QC-gate honesty rules. Tests 32 PASS.
+- Check: reuse-first from catalogue before new props; QC85+85+owner
+  still lock art; final art 0, POCO NOT RUN.
+
+## 2026-12-31 — Props catalogue v2 (inventory audit)
+- Audit: 72 M2 packs / ~900 prop names collapse to families (prefix
+  re-skins, 620 exact-copy reuses); 0 qc-pass/locked/final, maker
+  75-78.3 claims are not QC scores, 7 packs indep FAIL.
+- Fix: taxonomy v2 + terrain/workshop/farm/ruin, catalogue 33
+  families (M2 families candidate/qc-fail, aliases, manifest-level),
+  tree variants corrected to manifest, house name collision noted.
+  Weather/fx + characters/mobs excluded from props catalogue.
