@@ -22,9 +22,9 @@ POCO NOT RUN. Candidate != done; QC >=85+85 + owner verdict lock.
 | `status`+`qc`+`owner_verdict` | gate | planned/candidate/qc-fail/qc-pass/locked/final/parked |
 | `kit`+`variants[]` | how made | parametric family + seed/param variants |
 
-Categories (12, closed, no `misc`): architecture, street, market,
+Categories (16, closed, no `misc`): architecture, street, market,
 storage, furniture, lighting, nature, water, signage, quest, hazard,
-decor. Subcategories in taxonomy.json. New category/subcategory/tag =
+decor, terrain, workshop, farm, ruin. Subcategories in taxonomy.json. New category/subcategory/tag =
 taxonomy edit + test in same PR, Mue1 gate.
 
 ## Naming
