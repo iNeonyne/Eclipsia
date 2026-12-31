@@ -412,8 +412,7 @@ func _ready() -> void:
 	var qm := QuadMesh.new()
 	qm.size = Vector2(1.5, 0.28)
 	var sm2 := StandardMaterial3D.new()
-	sm2.albedo_color = Color(0.72, 0.4, 1.0, 0.85)
-	sm2.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	sm2.albedo_color = Color(0.72, 0.4, 1.0, 1.0)
 	sm2.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	sm2.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	qm.material = sm2
@@ -496,6 +495,7 @@ func _ready() -> void:
 	quest = QuestState.new(flags)
 	enemy = EnemyActor.new()
 	enemy.position = ENEMY_HOME
+	enemy.scale = Vector3.ONE * 1.3  # readability at iso 640
 	add_child(enemy)
 	enemy.setup(ENEMY_HOME)
 	if bool(flags.get("hook_shardling_down", false)):
@@ -525,7 +525,7 @@ func _build_hud() -> void:
 	EclipsiaTheme.apply(root)
 	layer.add_child(root)
 	hud_status = Label.new()
-	hud_status.position = Vector2(8, 6)
+	hud_status.position = Vector2(212, 40)  # clear of combat HUD panel
 	hud_status.add_theme_font_size_override("font_size", 13)
 	hud_status.add_theme_color_override("font_shadow_color", Color.BLACK)
 	hud_status.text = "Briarford — Market Green ahead"
@@ -639,7 +639,7 @@ func _objective_override() -> String:
 		return "Shardling cleansed — Market Green ahead"
 	if not enemy_aggro:
 		return "East street: corrupted shardling ahead — ATK to fight, DODGE the red telegraph"
-	return ""
+	return "Shardling — break its stagger"
 
 
 func _set_music(context: String) -> void:

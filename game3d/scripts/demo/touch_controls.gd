@@ -162,8 +162,9 @@ func _draw_btn(pos: Vector2, label: String, sprite: String, held: bool,
 		_ui.draw_circle(pos, r, Color(0.06, 0.08, 0.14, 0.8 * opacity))
 		_ui.draw_arc(pos, BTN_R, 0, TAU, 48, Color("#d9a441", 0.9), 2.0)
 	var font := ThemeDB.fallback_font
+	var label_y := pos.y - BTN_R - 6.0 if label == "DODGE" else pos.y + BTN_R + 14.0
 	var col := Color.WHITE if enabled else Color(0.75, 0.76, 0.82)
 	var text_w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT,
 		-1, 13).x
-	_ui.draw_string(font, pos + Vector2(-text_w * 0.5, BTN_R + 14), label,
+	_ui.draw_string(font, Vector2(pos.x - text_w * 0.5, label_y), label,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 13, col)

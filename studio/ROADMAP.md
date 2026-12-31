@@ -1,6 +1,6 @@
 # Eclipsia — Dynamic Roadmap (generated, do not hand-edit status)
 
-Base `6a5ef5f9` · Updated 2026-12-31 · Playable parts only. Tests/assets never count as progress. One proof per gate/part/SHA, max 3 rounds then change approach.
+Base `647da4b3` · Updated 2026-12-31 · Playable parts only. Tests/assets never count as progress. One proof per gate/part/SHA, max 3 rounds then change approach.
 
 **Chapter 1 NOT READY · Slice Proof NOT PASSED · LOCKED 0/45 min**
 
@@ -9,8 +9,8 @@ Camera: Classic iso ortho ~35deg elevation, fixed yaw 45deg (owner go iso 2026-1
 ## Chapter 1 — Ashes of the West · LOCKED 0/45 min
 
 - **CANDIDATE** Hook: battlefield wake, blade forms, first fight teaches dodge (5 min) — QC FAIL · POCO NOT_RUN · Owner NOT_SHOWN
-  - Now: Walkable Briarford + placeholder slash; no enemy/combat wired
-  - Next playable step: Wire combat greybox + 1 enemy + HUD into demo at classic iso 35/45
+  - Now: Combat+1 enemy+HUD wired in iso demo: ATK combo/heavy, DODGE i-frames, RED telegraph, stagger/break, enemy down flag, respawn; tests 34/34, proof combat still; art greybox QC FAIL, POCO NOT RUN
+  - Next playable step: Town playable: NPCs, hearth heal/save/meal, shop, quest board; hook art/QC85 + POCO when owner tests
 - **CANDIDATE** Town: Briarford, Alba's Hearth, Market Green, Ask rumours (12 min) — QC FAIL · POCO NOT_RUN · Owner NOT_SHOWN
   - Now: Walk, 3 dialogue points, save slot0; no NPCs/interior/shop
   - Next playable step: NPCs, hearth heal/save/meal, shop, quest board; iso door/occlusion proof

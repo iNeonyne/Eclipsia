@@ -217,7 +217,7 @@ func _apply_pose() -> void:
 	_right_claw.scale = Vector3.ONE * claw_scale
 	# RED sector: visible ONLY while telegraphing, grows with progress.
 	_telegraph.visible = alive and _phase == "telegraph"
-	var s := lerpf(0.45, 1.0, _telegraph01)
+	var s := lerpf(0.7, 1.05, _telegraph01)
 	_telegraph.scale = Vector3(s, 1.0, s)
 
 
@@ -258,7 +258,7 @@ func _apply_materials() -> void:
 	_mat_core.emission_energy_multiplier = core_energy
 	# Telegraph alpha fills/pulses with progress.
 	var pulse := sin(_time * 12.0) * 0.06
-	var fill_alpha := clampf(0.28 + 0.30 * _telegraph01 + pulse, 0.15, 0.65)
+	var fill_alpha := clampf(0.45 + 0.30 * _telegraph01 + pulse, 0.35, 0.8)
 	_mat_telegraph.albedo_color = Color(TELEGRAPH_COLOR, fill_alpha)
 	_mat_telegraph_rim.albedo_color = Color(TELEGRAPH_COLOR,
 			clampf(0.75 + 0.2 * _telegraph01 + pulse, 0.5, 1.0))
@@ -333,11 +333,11 @@ func _ensure_built() -> void:
 	add_child(_telegraph)
 	var fill := _add_mesh(_telegraph,
 			_sector_mesh(TELEGRAPH_R_IN, TELEGRAPH_R_OUT), _mat_telegraph,
-			Vector3(0, 0.02, 0))
+			Vector3(0, 0.12, 0))
 	fill.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var rim := _add_mesh(_telegraph,
 			_sector_mesh(TELEGRAPH_R_OUT - 0.12, TELEGRAPH_R_OUT),
-			_mat_telegraph_rim, Vector3(0, 0.025, 0))
+			_mat_telegraph_rim, Vector3(0, 0.13, 0))
 	rim.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 	# Capsule bottom sits at the origin (feet), top at 1.3m.
@@ -364,11 +364,10 @@ func _make_material(color: Color, emissive: bool) -> StandardMaterial3D:
 
 func _make_flat_material(color: Color, priority: int) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	# opaque on purpose: alpha decals vanish under demo outline quad
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.albedo_color = color
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	mat.render_priority = priority
 	return mat
 
