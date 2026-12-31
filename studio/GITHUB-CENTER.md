@@ -88,3 +88,5 @@ pipeline doc/skill/tool update → agents re-read latest before next lane.
 Record entries in `studio/PIPELINE-LEARNING-LOG.md`. These are current
 decisions/lessons, not hard rules that block a better way; push back with
 evidence and update the doc when a better way wins.
+
+Roadmap: `studio/ROADMAP.md` generated from `studio/roadmap/roadmap.json` by `generate_roadmap.py` — playable parts per chapter, locked minutes only, tests/assets never count.
