@@ -236,6 +236,19 @@ Current decisions/lessons, not hard rules that block a better way.
   sprite + door readability at 1080p, occlusion of player/door/
   path, independent QC 85+85, POCO NOT RUN until owner tests.
 
+## 2026-12-31 — Pipelines fine-tune: playable results, not tests
+- Defect: tool-rich/integration-poor; outputs end as logic/kits/
+  unwired assets (hook no enemy, boss logic-only, reward flags
+  unconsumed, audio/UI unwired); stale buy list contradicted
+  money-excluded; build order put tests/CI before playable proof.
+- Cause: pipelines rewarded own proof, no segment integrator/WIP.
+- Fix: STUDIO-PIPELINES playable-results rules — one segment WIP,
+  done=enter/act/state/save/exit, freeze non-blockers, concept
+  batch+minimum verbs, env=traversable route, one state-chain
+  contract, proof budget 1/gate/SHA max 3 rounds. Buy list removed.
+- Check: Hook completable wake->fight->exit flag at iso 35/45 =
+  5 candidate minutes; LOCKED stays 0/45 until QC85+85+POCO+owner.
+  Chapter 1 NOT READY, Slice NOT PASSED, final art 0.
 ## 2026-12-31 — Props taxonomy + catalogue (owner: categorize/organize)
 - Defect: only tier classified props; generic ids (well/tree/crate),
   tier in name (stall_modular), effect-data as prop (lamp_pool),

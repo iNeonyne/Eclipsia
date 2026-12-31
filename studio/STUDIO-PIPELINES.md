@@ -47,7 +47,7 @@ satisfied for Elyra only. Every new NPC/enemy stops at this gate.
 
 ## Headline findings
 - Tool-rich, integration-poor: bottleneck is unmerged addons/tests/device proof, not missing tools. Ch1 recommended spend $0.
-- Coding: integrate gdUnit4 + Dialogue Manager (MIT, staged); Phantom Camera/LimboAI only on measured failure. Exactly 1 test exists, no game3d/addons yet. CI designed, Actions NOT RUN (workflow scope) — owner decision.
+- Coding: integrate gdUnit4 + Dialogue Manager (MIT, staged); Phantom Camera/LimboAI only on measured failure. Tests exist (gdUnit/audio-UI logic PASS); bottleneck is in-scene wiring, not test count. CI designed, Actions NOT RUN (workflow scope) — owner decision.
 - Env/Art: Octopath tiered diorama recipe, Eastward split pieces, Live A Live fake pools; avoid Sea of Stars 5yr lighting and Eastward 6yr hand bump. Build layout-to-greybox importer; style bible first; update stale 640/Cainos skills, build only art-direction-style new.
 - Character/Design: Octopath Ikushima→Morimoto exaggerate signature; CrossCode/Sea of Stars/Hyper Light (verb rewards). MC 320 frames core, named NPC 144, background 96/base. Generated/script concept simplification (no hand-drawn parametric variants), money excluded.
 - JRPG-with-action (owner-approved 2026-12-31, `studio/JRPG-ACTION-DESIGN.md`): JRPG heart + action body. Ch1 slice only: Nia companion follower mid-Ch1 (provisional), CrossCode-medium speed (provisional), combo/dodge/parry/shard-burst, Remnant tells/stagger/phases, Briarford hearth/shop/Ask/quests/NPC schedules, crystal slot, light weakness/status, portrait dialogue/banter, story-beat progression no grind. Provisional Reward1 Shard Dash-Strike, Reward2 Halo Parry-Counter — owner override. Party-of-3/element wheel/crafting/world-map parked. Space deleted, rebuild later — no Space updates.
@@ -60,7 +60,7 @@ Build: blazium-testing, art-direction-style, eclipsia-audio, eclipsia-ui-ux (rew
 ## Tools: make/build/buy
 Make: layout-to-greybox importer, smoke/input-replay harness, proof capture preset, perf logger, QC report lint, Space revision guard + Needs-you readiness checker.
 Existing spine: Blazium, Marmor, Pixelorama, Krita, LibreSprite, LDtk/Tiled, Laigter, SpriteFusion normals, Unfaker, Pixel Snapper (ban lifted), rd_mimic/sprite_tool/sprite_pipeline, LMMS/Audacity/rfxgen, odiff, Perfetto/scrcpy, Lefthook/gitleaks.
-Buy candidates researched only: Aseprite $19.99 (only human daily drawing), REAPER $60 if LMMS blocks, Retro Diffusion $0.05–0.18/img, Play $25 + tester clock, Sentry $29/mo post-testers. All owner-gated.
+Buy candidates: NONE — money excluded entirely (owner 2026-12-31); paid tools/credits parked, do not propose.
 
 ## Build order (slice-first)
 1 Fix stale QC skills + calibration blind run. 2 gdUnit4+Dialogue Manager merge, smoke harness, local CI. 3 Style bible + Briarford proof street with Elyra S+walk. 4 Wire audio/UI candidate sets. 5 GitHub PR workflow ready (GITHUB-CENTER). 6 POCO proof + fresh-player round + owner verdicts. Then multiply character/env content.
@@ -106,3 +106,33 @@ text only unless owner asks. Chapter 1 NOT READY, Slice NOT PASSED, final 0.
   calls missing `tools/studio/validate_studio.py`. Added lean validator +
   unit test (centre docs, QC85/status strings, exclusion scan); workflow
   file itself untouched (token has no workflow scope, excluded).
+
+## Playable-results operating rules (2026-12-31 fine-tune)
+Owner: dynamic roadmap per chapter, goal playable parts not million
+tests/non-results. Progress = LOCKED minutes only (QC85+85 + POCO +
+owner). Candidate playable minutes are the working target; tests,
+validators, kits, specs never count.
+
+1. **One segment WIP:** one roadmap segment at a time (Hook 5m first),
+   one integrator (Mue1). Lane brief must name segment, demo entry,
+   player verb, flag produced/consumed, segment exit. No segment =
+   lane does not run, unless it removes a named blocker for it.
+2. **Done = playable:** no lane done when artifact/test passes; done
+   when player can enter, act, change state, save, exit in segment.
+   Below-85 candidates/proxies may wire internally, never shown as
+   ready art, never final.
+3. **Freeze non-blockers:** no new tools/skills/validators/variants/
+   specs unless named segment blocker. Mue3 refill = playable-segment
+   research/QC/playtest/perf, not spec/test refill.
+4. **Concept batch + minimum verbs:** batch Ch1 NPC/enemy/Nia/boss
+   concepts for one owner verdict (Elyra exempt); after verdict build
+   only segment verbs (idle/talk/walk, telegraph/attack/hit/death),
+   full 8-dir sets after segment playable.
+5. **Environment = traversable route:** kit deliverable includes
+   spawn, collision, door trigger, foreground fade/cut, lamp tint,
+   exit at iso 35/45. Isolated kit proof is not a deliverable.
+6. **One state-chain contract:** Hook->Town->Field->Boss->Reward flag
+   table (producer/consumer/checkpoint/save/exit); wire existing
+   dialogue/audio/UI candidates, do not remake.
+7. **Proof budget:** one proof per gate/part/SHA, max 3 rounds, then
+   change approach/kill. Temporal proof for motion. Maker != QC.
