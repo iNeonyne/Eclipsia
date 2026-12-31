@@ -465,3 +465,25 @@ Current decisions/lessons, not hard rules that block a better way.
 - Check: independent QC 85+85 anchor floors >=80, maker never self-QC,
   one optimised QC pass, below-bar text only. Candidate, not done.
   Chapter 1 NOT READY, LOCKED 0/45, final art 0, POCO NOT RUN.
+
+## 2026-12-31 — Rigging/animation research: contradictions resolved in writing, not by README override
+- Defect: lanes contradicted each other (Rigify adopted in C vs rejected
+  in A; exact-size default in B vs 4x supersample+hysteresis prototype;
+  Mixamo priority-2 in C vs reference-only in A/B; Quaternius CC0 in B vs
+  HOLD in C; holds stated as fact though unratified) and the README
+  silently sided with A/B. Anyone reading one lane alone builds the
+  rejected route. Research IQC FAIL 81/100 vs 85 bar; prototype visual
+  48 / style 38 FAIL; hysteresis PASS mean-only; foot contact FAIL.
+- Cause: parallel lanes optimised locally; synthesis picked winners
+  without naming losers as superseded.
+- Fix: `studio/research/rigging-animation-2026-12-31.md` is the
+  resolution record and wins over lane files: custom 40-bone skeleton
+  primary, Rigify NOT default (Lane C steps 1-2 superseded),
+  supersample-vs-exact-size A/B owed as critical path, hysteresis
+  mean-only, Mixamo/CMU baked derivatives = public-repo risk with
+  provenance ledger before any download, Quaternius HOLD, holds =
+  unratified candidate.
+- Check: build lane must cite the resolution doc, not a lane file;
+  exact-size vs 4xSS A/B + flicker gate pin before production bake;
+  rig/in-engine/POCO/owner verdict NOT RUN. Chapter 1 NOT READY,
+  Slice Proof NOT PASSED, final art 0, LOCKED 0/45.
