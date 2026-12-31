@@ -107,7 +107,7 @@ revoked, 3D-pixel direction candidate pending user look verdict.
 Blazium 0.9.149 (4.8-based) confirmed.
 
 Roles (max parallel, none idle, subagents): Mue1 orchestrator/code/
-pipeline, Mue2 art/environment incl. Elyra, Mue3 research/QC/
+pipeline, Mue2 art/environment, no characters, Mue3 research/QC/
 acquisition. Hourly GitHub upload (~:18) manages rebuild work.
 
 Since the 11:18 upload (`0c8837bf`): Mue2 Chapter 1 candidate packs

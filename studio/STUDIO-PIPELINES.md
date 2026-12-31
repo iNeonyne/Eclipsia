@@ -4,7 +4,20 @@ Owner order: studio split into pipelines, full research every pipeline for tools
 
 Status honesty: Chapter 1 NOT READY, Slice Proof NOT PASSED (only gate), strictly-final art 0, POCO/FPS/touch/thermal + fresh-player playtest NOT RUN, owner look/style verdict owed. Candidate docs only.
 
-Roles: Mue1 orchestrator/code/pipeline/characters only; Mue2 art/environment, no characters; Mue3 research/QC/acquisition. Max parallel, anti-sprawl: lane serves slice/decisions or it does not run. QC lock ≥85 visual + ≥85 style, 70–84 usable, <70 redo, maker never self-QC, owner verdict final, temporal proof for motion, breaker max 3 rounds.
+Roles: Mue1 orchestrator/code/pipeline/characters only; Mue2 art/environment, no characters; Mue3 research/QC/acquisition. Max parallel, anti-sprawl: lane serves slice/decisions or it does not run. Current QC bar 85 visual + 85 style (owner may change), 70–84 usable, <70 redo, maker never self-QC, owner verdict final, temporal proof for motion, breaker max 3 rounds.
+
+Pipelines are tools agents use; **8 active, no redundant pipelines**
+(Coding, Environment incl. Props/Level, Character, Design, Audio, UI/UX,
+QC/Playtest, Tools/GitHub with reporting inside; Art Direction is a gate).
+The table below is the detailed stage map feeding those 8. Owner env feel
+vision: Sunset Steps-like voxel/pixel diorama, warm lamp pools, fog/DOF,
+tiny sprites, dense detail — feel reference, own implementation only.
+
+**Learning loop (owner 2026-12-31):** pipelines grow to fix mistakes.
+Every FAIL → measured defect → root cause → fix step → validator/QC check
+→ doc/skill/tool update in GitHub (`studio/PIPELINE-LEARNING-LOG.md`).
+Always update GitHub; do not leave decisions/lessons only in chat/memory.
+Current bar/decisions may change by owner update.
 
 Character standard: 128px, 4 heads, 160×160 cell, 8-dir all drawn, full MC anim walk8, 24fps timeline, 64-colour game palette, dark outline, normal map, ellipse shadow, 1080p, NPC same 128 tiered. Concept = reference, redraw.
 
