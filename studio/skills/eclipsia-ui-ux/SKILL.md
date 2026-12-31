@@ -77,6 +77,11 @@ one Theme carries the look.
   archived `make_ui.py`/`make_ui_extra.py` generators (manifest-verified
   113/113) — generators are the source, keep them with the set.
 
+## Icons
+Icons are a UI/UX stage: skill `eclipsia-icons`, doc
+`studio/ICONS-PIPELINE.md`, shared master palette + consistency
+validator. Route: AI sheet → simplify pixel (owner pick 3).
+
 ## Proof
 - `blazium --headless --path game3d -s tests/test_audio_ui.gd` (theme,
   skin, menu sliders, touch targets/sprites, focus reset).

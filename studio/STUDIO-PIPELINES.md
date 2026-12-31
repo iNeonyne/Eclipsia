@@ -40,7 +40,7 @@ satisfied for Elyra only. Every new NPC/enemy stops at this gate.
 |4|Game Design incl Story/Writing stage|Mue1 writing/canon, Mue3 research/QC|story/canon → chapter beat sheet → scene/quest brief → dialogue/banter/rumours/lore → flags → playable beat; JRPG-with-action, 2 verb-rewards, town hub/quests, boss tells|independent consistency/readability QC, fresh-player 5-min hook + comprehension, owner canon verdict, in-game playable proof|GAME-DESIGN-PIPELINE.md + STORY-WRITING-PIPELINE.md + JRPG-ACTION-DESIGN.md|
 |5|Art Direction GATE not pipeline|Mue1 accountable|style bible rules applied env/character/UI|style≥85 owner|PROPS-ENV-PIPELINE.md + PIPELINE-REDUNDANCY-AUDIT.md|
 |6|Audio|Mue1 runtime, owner listening|motif/stems → wired buses/SFX|limiter/ducking, loudness/loop QC, owner listen|research-audio-ui.md|
-|7|UI/UX|Mue1 runtime, Mue2 skin|greybox → Theme/HUD/touch/dialogue|POCO touch, readability, owner look|research-audio-ui.md|
+|7|UI/UX|Mue1 runtime, Mue2 skin|greybox → Theme/HUD/touch/dialogue; icons stage (AI→simplify, master palette, consistency validator)|POCO touch, readability, owner look|research-audio-ui.md + ICONS-PIPELINE.md|
 |8|QC/Playtest|Mue3|build/assets → PASS/FAIL/NOT RUN evidence|calibration, smoke, POCO, 5 fresh players|research-qc-space.md|
 |9|Pipeline/Tools/Build|Mue1|tools/skills → one-command CI, updater, upload|local CI, signed updater POCO drill, verified push|research-coding-build.md|
 |10|Reporting PARKED merged Tools/GitHub|Mue1|PR/issues text|below85 text only|GITHUB-CENTER.md|

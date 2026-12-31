@@ -72,7 +72,10 @@ POCO/fresh-player NOT RUN. Candidate ≠ done.
   Art Direction is a gate, not a production pipeline. Story/Writing
   (canon → beat sheet → dialogue/flags → playable beat, doc
   `studio/STORY-WRITING-PIPELINE.md`), Combat/Quest/Animation/VFX/
-  Save/Performance are stages inside pipelines, not new pipelines.
+  Save/Performance are stages inside pipelines, not new pipelines. Icons
+(owner 2026-12-31: stay consistent) are a UI/UX stage:
+`studio/ICONS-PIPELINE.md`, skill `eclipsia-icons`, shared master
+palette + consistency validator in `studio/tools/icons/`.
 
 ## PR workflow — option 2, no forks, no login sharing
 
