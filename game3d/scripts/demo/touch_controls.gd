@@ -48,7 +48,7 @@ func _input(event: InputEvent) -> void:
 			if t.position.distance_to(_atk_pos) <= BTN_R + 8.0:
 				_btn_touch[t.index] = "atk"
 				attack_pressed.emit()
-			elif t.position.distance_to(_use_pos) <= BTN_R + 8.0:
+			elif interact_enabled and t.position.distance_to(_use_pos) <= BTN_R + 8.0:
 				_btn_touch[t.index] = "use"
 				interact_pressed.emit()
 			elif t.position.distance_to(_dodge_pos) <= BTN_R + 8.0:
@@ -126,45 +126,67 @@ func demo_set(vector: Vector2, atk := false, use := false,
 		_ui.queue_redraw()
 
 func _draw_ui() -> void:
-	var base := Color(0.06, 0.08, 0.14, 0.55 * opacity)
-	var rim := Color("#d9a441", 0.9 * opacity)
+	var joy_a := opacity if _joy_touch != -1 else opacity * 0.38
+	var base := Color(0.06, 0.08, 0.14, 0.55 * joy_a)
+	var rim := Color("#d9a441", 0.9 * joy_a)
 	if _tex.has("stick_base"):
 		_ui.draw_texture_rect(_tex["stick_base"],
 			Rect2(_joy_origin - Vector2.ONE * JOY_RADIUS, Vector2.ONE * JOY_RADIUS * 2.0),
-			false, Color(1, 1, 1, opacity))
+			false, Color(1, 1, 1, joy_a))
 	else:
 		_ui.draw_circle(_joy_origin, JOY_RADIUS, base)
 		_ui.draw_arc(_joy_origin, JOY_RADIUS, 0, TAU, 48, rim, 2.0)
 	if _tex.has("stick_knob"):
 		_ui.draw_texture_rect(_tex["stick_knob"],
 			Rect2(_joy_knob - Vector2.ONE * KNOB_RADIUS, Vector2.ONE * KNOB_RADIUS * 2.0),
-			false, Color(1, 1, 1, opacity))
+			false, Color(1, 1, 1, joy_a))
 	else:
-		_ui.draw_circle(_joy_knob, KNOB_RADIUS, Color(0.11, 0.14, 0.23, 0.9 * opacity))
+		_ui.draw_circle(_joy_knob, KNOB_RADIUS, Color(0.11, 0.14, 0.23, 0.9 * joy_a))
 		_ui.draw_arc(_joy_knob, KNOB_RADIUS, 0, TAU, 40, rim, 2.0)
 	_draw_btn(_atk_pos, "ATK", "btn_basic", _btn_touch.values().has("atk"), true)
-	_draw_btn(_use_pos, "USE", "btn_interact", _btn_touch.values().has("use"),
-		interact_enabled)
+	if interact_enabled:  # contextual: absent until something can be used
+		_draw_btn(_use_pos, "USE", "btn_interact",
+			_btn_touch.values().has("use"), true)
 	_draw_btn(_dodge_pos, "DODGE", "btn_basic",
 		_btn_touch.values().has("dodge"), true)
 
 
 func _draw_btn(pos: Vector2, label: String, sprite: String, held: bool,
 		enabled: bool) -> void:
-	var r := BTN_R + (3.0 if held else 0.0)
+	var r := BTN_R * 0.82 + (3.0 if held else 0.0)  # drawn < hit area
 	var key := sprite + ("_pressed" if held else ("" if enabled else "_disabled"))
 	if not _tex.has(key):
 		key = sprite
-	if _tex.has(key):
-		_ui.draw_texture_rect(_tex[key], Rect2(pos - Vector2.ONE * r, Vector2.ONE * r * 2.0),
-			false, Color(1, 1, 1, opacity if enabled else opacity * 0.6))
-	else:
-		_ui.draw_circle(pos, r, Color(0.06, 0.08, 0.14, 0.8 * opacity))
-		_ui.draw_arc(pos, BTN_R, 0, TAU, 48, Color("#d9a441", 0.9), 2.0)
+	_ui.draw_circle(pos, r, Color(0.05, 0.06, 0.11,
+			(0.72 if held else 0.52) * opacity))
+	_ui.draw_arc(pos, r, 0, TAU, 48,
+			Color("#d9a441", (0.95 if held else 0.65) * opacity), 2.0)
+	_draw_verb_glyph(pos, label, held)
 	var font := ThemeDB.fallback_font
-	var label_y := pos.y - BTN_R - 6.0 if label == "DODGE" else pos.y + BTN_R + 14.0
+	var label_y := pos.y - BTN_R - 2.0 if label == "DODGE" else pos.y + BTN_R + 12.0
 	var col := Color.WHITE if enabled else Color(0.75, 0.76, 0.82)
 	var text_w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT,
-		-1, 13).x
+		-1, 12).x
+	_ui.draw_string_outline(font, Vector2(pos.x - text_w * 0.5, label_y),
+		label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.85))
 	_ui.draw_string(font, Vector2(pos.x - text_w * 0.5, label_y), label,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 13, col)
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
+
+
+## Distinct parametric verb marks (no hand-drawn icons): slash / chevrons / diamond.
+func _draw_verb_glyph(pos: Vector2, label: String, held: bool) -> void:
+	var col := Color("#f5d68c", 0.95 if held else 0.85)
+	match label:
+		"ATK":
+			_ui.draw_line(pos + Vector2(-9, 9), pos + Vector2(9, -9), col, 3.0)
+			_ui.draw_line(pos + Vector2(-3, 11), pos + Vector2(11, -3), col, 2.0)
+		"DODGE":
+			for i in 2:
+				var x := pos.x - 8.0 + float(i) * 9.0
+				_ui.draw_line(Vector2(x, pos.y - 8), Vector2(x + 7, pos.y), col, 2.5)
+				_ui.draw_line(Vector2(x + 7, pos.y), Vector2(x, pos.y + 8), col, 2.5)
+		"USE":
+			var pts := PackedVector2Array([pos + Vector2(0, -10),
+					pos + Vector2(7, 0), pos + Vector2(0, 10),
+					pos + Vector2(-7, 0), pos + Vector2(0, -10)])
+			_ui.draw_polyline(pts, col, 2.5)

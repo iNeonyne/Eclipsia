@@ -5,6 +5,8 @@ extends CanvasLayer
 ## slice integrator flips pause_tree once pause semantics are locked.
 signal text_scale_changed(scale: float)
 signal closed
+signal save_requested
+signal update_requested
 
 var pause_tree := false
 var _panel: PanelContainer
@@ -21,8 +23,8 @@ func _ready() -> void:
 	EclipsiaTheme.apply(root)
 	add_child(root)
 	_panel = PanelContainer.new()
-	_panel.position = Vector2(170, 24)
-	_panel.size = Vector2(300, 312)
+	_panel.position = Vector2(170, 6)
+	_panel.size = Vector2(300, 348)
 	_panel.add_theme_stylebox_override("panel",
 		EclipsiaTheme._plate("sanctuary_menu_panel", 36.0, 18.0))
 	root.add_child(_panel)
@@ -61,6 +63,19 @@ func _ready() -> void:
 				_audio().play_ui("sfx_ui_tap"))
 		scale_row.add_child(b)
 	v.add_child(scale_row)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 8)
+	v.add_child(actions)
+	var save := Button.new()
+	save.text = "Save"
+	save.custom_minimum_size = Vector2(124, 34)
+	save.pressed.connect(func() -> void: save_requested.emit())
+	actions.add_child(save)
+	var update := Button.new()
+	update.text = "Check update"
+	update.custom_minimum_size = Vector2(124, 34)
+	update.pressed.connect(func() -> void: update_requested.emit())
+	actions.add_child(update)
 	var resume := Button.new()
 	resume.text = "Resume"
 	resume.custom_minimum_size = Vector2(0, 34)

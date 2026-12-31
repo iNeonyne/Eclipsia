@@ -1,13 +1,15 @@
 class_name CombatHud
 extends CanvasLayer
-## Lane B compact combat/quest HUD for 640x360 (candidate, programmatic
-## Controls - no hand-drawn art). Caller: hud.update_from(combat, quest)
-## per frame / on events; connect atk/dodge/skill/use_pressed.
-## Set show_buttons=false BEFORE add_child when TouchControls owns the
-## on-screen buttons (integrated demo): then no button row is built and
-## buttons stays empty. Default true keeps 4 buttons of 72x72.
-## Panel subtree is MOUSE_FILTER_IGNORE so it never eats touch input.
-## Telegraph is labelled in text, never colour-alone. POCO feel NOT RUN.
+## Immersive iso HUD (owner 2026-12-31): the world is the interface.
+## No permanent dashboard panel. Elyra vitals = small top-left cluster
+## (broken-halo mark + slim bar). Objective = fading whisper line
+## top-centre. Enemy/stagger plate appears only in combat. Status
+## (telegraph/broken/counter) = centred banner, labelled in text,
+## never colour-alone. Centre third stays clear; all plates
+## MOUSE_FILTER_IGNORE so touch passes through. Caller:
+## hud.update_from(combat, quest) per frame / on events.
+## Set show_buttons=false BEFORE add_child when TouchControls owns
+## the on-screen buttons. POCO feel NOT RUN.
 
 signal atk_pressed
 signal dodge_pressed
@@ -15,17 +17,17 @@ signal skill_pressed
 signal use_pressed
 
 const BTN_MIN := Vector2(72, 72)
-const PANEL_POS := Vector2(8, 8)
-const PANEL_WIDTH := 196.0
-const INNER_WIDTH := 180.0
-const BAR_SIZE := Vector2(180, 12)
-const COL_PLAYER := Color(0.35, 0.85, 0.45)
-const COL_ENEMY := Color(0.65, 0.40, 0.95)
-const COL_STAGGER := Color(0.85, 0.64, 0.25)
-const COL_TRACK := Color(0.08, 0.09, 0.13, 0.9)
-const COL_TELEGRAPH := Color(1, 0, 0)
-const COL_BROKEN := Color(0.85, 0.64, 0.25)
-const COL_COUNTER := Color(0.35, 0.65, 1.0)
+const COL_PLAYER := Color(0.55, 0.92, 0.62)
+const COL_ENEMY := Color(0.72, 0.48, 0.98)  # corruption purple = enemy only
+const COL_STAGGER := Color(0.92, 0.72, 0.32)
+const COL_TRACK := Color(0.05, 0.06, 0.10, 0.78)
+const COL_TELEGRAPH := Color(1, 0.16, 0.12)
+const COL_BROKEN := Color(0.95, 0.74, 0.34)
+const COL_COUNTER := Color(0.55, 0.78, 1.0)
+const GOLD := Color("#d9a441")
+const GOLD_LIGHT := Color("#f5d68c")
+const TEXT := Color("#f4f1e6")
+const TEXT_DIM := Color("#c9cddd")
 
 var show_buttons := true
 var buttons: Dictionary = {}
@@ -38,6 +40,14 @@ var _enemy_caption: Label
 var _stagger_caption: Label
 var _objective: Label
 var _status: Label
+var _objective_plate: PanelContainer
+var _enemy_plate: PanelContainer
+var _status_plate: PanelContainer
+var _vitals: PanelContainer
+var _objective_text := ""
+var _objective_age := 99.0
+var _pulse := 0.0
+var _low_hp := false
 
 
 func _init() -> void:
@@ -45,36 +55,112 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	var panel := PanelContainer.new()
-	panel.position = PANEL_POS
-	panel.custom_minimum_size = Vector2(PANEL_WIDTH, 0)
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color(0.04, 0.05, 0.09, 0.72)
-	panel_style.set_corner_radius_all(6)
-	panel_style.set_content_margin_all(8)
-	panel.add_theme_stylebox_override("panel", panel_style)
-	add_child(panel)
-	var root := VBoxContainer.new()
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_theme_constant_override("separation", 3)
-	panel.add_child(root)
-	_objective = _label(root, "", 13)
-	_objective.custom_minimum_size = Vector2(INNER_WIDTH, 0)
-	_objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var player := _bar(root, "Elyra", COL_PLAYER)
-	_player_caption = player[0]
-	_player_bar = player[1]
-	var enemy := _bar(root, "Enemy", COL_ENEMY)
-	_enemy_caption = enemy[0]
-	_enemy_bar = enemy[1]
-	var stagger := _bar(root, "Stagger", COL_STAGGER)
-	_stagger_caption = stagger[0]
-	_stagger_bar = stagger[1]
-	_status = _label(root, "", 13)
-	_status.custom_minimum_size = Vector2(INNER_WIDTH, 16)
+	EclipsiaTheme.apply(root)
+	add_child(root)
+	_build_vitals(root)
+	_build_objective(root)
+	_build_enemy(root)
+	_build_status(root)
 	if show_buttons:
 		_build_buttons()
+
+
+func _process(delta: float) -> void:
+	_pulse += delta
+	_objective_age += delta
+	if _objective_plate != null:
+		# Whisper, then recede: full for 3.5s, settle to 38% ghost.
+		var a := 1.0 if _objective_age < 3.5 else maxf(0.38,
+				1.0 - (_objective_age - 3.5) * 0.35)
+		_objective_plate.modulate.a = a
+	if _status_plate != null and _status_plate.visible \
+			and _status.text.begins_with("TELEGRAPH"):
+		var s := 1.0 + sin(_pulse * 14.0) * 0.035
+		_status_plate.scale = Vector2(s, s)
+	if _vitals != null and _low_hp:
+		_vitals.modulate.a = 0.82 + sin(_pulse * 6.0) * 0.18
+	elif _vitals != null:
+		_vitals.modulate.a = 1.0
+
+
+func _plate(parent: Control, pos: Vector2, alpha: float) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.position = pos
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.045, 0.055, 0.10, alpha)
+	st.border_color = Color(GOLD, 0.55)
+	st.set_border_width_all(1)
+	st.set_corner_radius_all(7)
+	st.set_content_margin_all(7)
+	p.add_theme_stylebox_override("panel", st)
+	parent.add_child(p)
+	return p
+
+
+func _build_vitals(root: Control) -> void:
+	_vitals = _plate(root, Vector2(10, 10), 0.40)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 7)
+	_vitals.add_child(row)
+	var halo := Label.new()  # broken-halo mark, Elyra's sign
+	halo.text = "✦"
+	halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	halo.add_theme_font_size_override("font_size", 20)
+	halo.add_theme_color_override("font_color", GOLD_LIGHT)
+	row.add_child(halo)
+	var col := VBoxContainer.new()
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_theme_constant_override("separation", 2)
+	row.add_child(col)
+	_player_caption = _label(col, "ELYRA", 11, GOLD_LIGHT)
+	_player_bar = _bar(col, Vector2(128, 7), COL_PLAYER)
+
+
+func _build_objective(root: Control) -> void:
+	_objective_plate = _plate(root, Vector2(182, 10), 0.42)
+	_objective_plate.custom_minimum_size = Vector2(276, 0)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 6)
+	_objective_plate.add_child(row)
+	_label(row, "◆", 11, GOLD_LIGHT)
+	_objective = _label(row, "", 11, TEXT)
+	_objective.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_objective.custom_minimum_size = Vector2(238, 0)
+
+
+func _build_enemy(root: Control) -> void:
+	# Contextual: hidden while exploring, appears when combat is live.
+	_enemy_plate = _plate(root, Vector2(220, 292), 0.52)
+	_enemy_plate.custom_minimum_size = Vector2(200, 0)
+	_enemy_plate.visible = false
+	var col := VBoxContainer.new()
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_theme_constant_override("separation", 2)
+	_enemy_plate.add_child(col)
+	_enemy_caption = _label(col, "SHARDLING", 11, TEXT)
+	_enemy_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_enemy_bar = _bar(col, Vector2(186, 7), COL_ENEMY)
+	_stagger_caption = _label(col, "STAGGER", 10, TEXT_DIM)
+	_stagger_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_stagger_bar = _bar(col, Vector2(186, 5), COL_STAGGER)
+
+
+func _build_status(root: Control) -> void:
+	_status_plate = _plate(root, Vector2(220, 118), 0.62)
+	_status_plate.custom_minimum_size = Vector2(200, 0)
+	_status_plate.pivot_offset = Vector2(100, 16)
+	_status_plate.visible = false
+	_status = _label(_status_plate, "", 15, TEXT)
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_status.custom_minimum_size = Vector2(186, 0)
 
 
 func _build_buttons() -> void:
@@ -87,27 +173,28 @@ func _build_buttons() -> void:
 		var b := Button.new()
 		b.text = spec[0]
 		b.custom_minimum_size = BTN_MIN
+		b.modulate.a = 0.88
 		var sig: Signal = spec[1]
 		b.pressed.connect(func() -> void: sig.emit())
 		row.add_child(b)
 		buttons[spec[0]] = b
 
 
-func _label(parent: Control, text: String, font_size: int) -> Label:
+func _label(parent: Control, text: String, font_size: int,
+		color: Color) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.add_theme_font_size_override("font_size", font_size)
+	l.add_theme_color_override("font_color", color)
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
 	parent.add_child(l)
 	return l
 
 
-## Returns [caption Label, ProgressBar]; caption text carries the value.
-func _bar(parent: Control, caption: String, fill: Color) -> Array:
-	var cap := _label(parent, caption, 12)
-	cap.custom_minimum_size = Vector2(INNER_WIDTH, 0)
+func _bar(parent: Control, size: Vector2, fill: Color) -> ProgressBar:
 	var bar := ProgressBar.new()
-	bar.custom_minimum_size = BAR_SIZE
+	bar.custom_minimum_size = size
 	bar.show_percentage = false
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var track := StyleBoxFlat.new()
@@ -119,7 +206,7 @@ func _bar(parent: Control, caption: String, fill: Color) -> Array:
 	bar.add_theme_stylebox_override("background", track)
 	bar.add_theme_stylebox_override("fill", fill_style)
 	parent.add_child(bar)
-	return [cap, bar]
+	return bar
 
 
 ## Reflect logic state. objective_override (when non-empty) wins over
@@ -128,36 +215,51 @@ func update_from(combat: CombatGreybox, quest: QuestState,
 		objective_override := "") -> void:
 	if _objective == null or _status == null or _player_bar == null:
 		return
-	if objective_override != "":
-		_objective.text = objective_override
-	elif quest != null:
-		_objective.text = quest.objective_text()
-	else:
-		_objective.text = ""
+	var obj := objective_override
+	if obj == "" and quest != null:
+		obj = quest.objective_text()
+	if obj != _objective_text:
+		_objective_text = obj
+		_objective_age = 0.0
+	_objective.text = obj
+	_objective_plate.visible = obj != ""
 	_status.text = ""
-	_status.add_theme_color_override("font_color", Color.WHITE)
+	_status.add_theme_color_override("font_color", TEXT)
 	if combat == null:
+		_enemy_plate.visible = false
+		_status_plate.visible = false
 		return
 	_player_bar.max_value = combat.player_max_hp
 	_player_bar.value = combat.player_hp
-	_player_caption.text = "Elyra %d/%d" % [combat.player_hp,
+	_player_caption.text = "ELYRA  %d/%d" % [combat.player_hp,
 			combat.player_max_hp]
+	_low_hp = combat.player_hp > 0 \
+			and combat.player_hp <= combat.player_max_hp / 4
 	_enemy_bar.max_value = combat.enemy_max_hp
 	_enemy_bar.value = combat.enemy_hp
-	_enemy_caption.text = "Enemy %d/%d" % [combat.enemy_hp,
+	_enemy_caption.text = "SHARDLING  %d/%d" % [combat.enemy_hp,
 			combat.enemy_max_hp]
 	_stagger_bar.max_value = CombatGreybox.BREAK_STAGGER
 	_stagger_bar.value = combat.enemy_stagger
-	_stagger_caption.text = "Stagger %d/%d" % [int(combat.enemy_stagger),
+	_stagger_caption.text = "STAGGER  %d/%d" % [int(combat.enemy_stagger),
 			int(CombatGreybox.BREAK_STAGGER)]
+	var combat_live: bool = combat.enemy_hp > 0 and (
+			combat.telegraph_active() or combat.enemy_broken_t > 0.0
+			or combat.counter_window_t > 0.0 or combat.shards_visible()
+			or combat.enemy_hp < combat.enemy_max_hp
+			or combat.enemy_stagger > 0.0)
+	_enemy_plate.visible = combat_live
 	if combat.telegraph_active():
-		_status.text = "TELEGRAPH — DODGE!"
+		_status.text = "⚠ TELEGRAPH — DODGE!"
 		_status.add_theme_color_override("font_color", COL_TELEGRAPH)
 	elif combat.enemy_broken_t > 0.0:
-		_status.text = "BROKEN — strike now"
+		_status.text = "✦ BROKEN — strike now"
 		_status.add_theme_color_override("font_color", COL_BROKEN)
 	elif combat.counter_window_t > 0.0:
-		_status.text = "COUNTER WINDOW"
+		_status.text = "◎ COUNTER WINDOW"
 		_status.add_theme_color_override("font_color", COL_COUNTER)
 	elif combat.shards_visible():
 		_status.text = "Shard blade"
+	_status_plate.visible = _status.text != ""
+	if not _status_plate.visible:
+		_status_plate.scale = Vector2.ONE
