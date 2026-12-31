@@ -64,6 +64,10 @@ GODOT_BIN="${GODOT_BIN:-$HOME/workspace/tools/blazium/BlaziumEditor_v0.9.149_lin
 PROJECT_DIR="${PROJECT_DIR:-game3d}"
 TEST_DIR="${TEST_DIR:-res://tests}"
 REPORT_DIR="${REPORT_DIR:-$PROJECT_DIR/ci-out/reports}"
+# gdUnit4 resolves -rd relative to the project dir, so a relative
+# REPORT_DIR lands in $PROJECT_DIR/$PROJECT_DIR/... and the results.xml
+# check below false-fails. Absolutize before passing it to the engine.
+case "$REPORT_DIR" in /*) ;; *) REPORT_DIR="$PWD/$REPORT_DIR" ;; esac
 LOG_FILE="${LOG_FILE:-$PROJECT_DIR/ci-out/tests.log}"
 TIMEOUT="${TIMEOUT:-300}"
 [ "${1:-}" = "--" ] && shift

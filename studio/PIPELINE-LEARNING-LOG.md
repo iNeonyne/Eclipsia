@@ -106,6 +106,31 @@ Current decisions/lessons, not hard rules that block a better way.
 - Check: licence re-verify + pin at install, audit scripts, POCO proof
   for render/scatter/stagehand trials, independent QC.
 
+## 2026-12-31 — Lanes B/C/D integration (base 23cd0db4)
+- Detail: studio/LANES-BCD-2026-12-31.md (text only; B/C below QC85,
+  no pictures/GLB/PNG in repo, candidates local).
+- Lane D combat/quest/save/audio-UI logic merged, tests 29/29 guard
+  PASS + audio/UI 31 checks PASS re-run on merged base. Lesson: frame
+  data must be checked for reachability — guard startup 0.05 made
+  perfect parry unreachable vs 0.70s telegraph; test caught it, 0.02.
+- Defect: gdUnit guard false-failed a 29/29 run — relative `-rd`
+  report dir resolves inside the project dir (`game3d/game3d/...`), so
+  results.xml check missed. Fix: absolutize REPORT_DIR in guard script.
+  Check: guard PASS with results.xml present, not summary alone.
+- Lane B parametric kits self 72/70 FAIL: validator PASS (draws/tris/
+  palette/floating/path) does not imply look PASS. Day palette washed,
+  canopy blob, smoke/roof/pine/plot defects listed in LANES-BCD doc.
+  Fix order: palette/contrast + canopy breakup first, then independent
+  QC, then owner. Judge day AND sunset, character-in-scene scale.
+- Lane C Elyra anchor FAIL (best pixel v2 76/68, 3D-at-128 58/52):
+  conversion loses sub-2px identity (eyes/halo/fringe); anchor sheet
+  measurements (eyes 6px, halo bar 3px segmented gaps ≥4px, bob hem,
+  scarf band/clasp, 3 back cores) are the simplification spec for any
+  next concept/redraw/3D rebuild. Conversion REJECTED as production;
+  do not spend on 320-frame repair.
+- Check: QC ≥85+85 + owner verdict still gate art lock/show; POCO NOT
+  RUN not blocking docs/logic; Chapter 1 NOT READY, Slice NOT PASSED.
+
 ## 2026-12-31 — Concept/character pipe fine-tune
 - Defect: concept drift + conversion face/halo loss (72/62), v2 83/81.
 - Cause: painted concept converted directly; anchors below 128px survival size.
