@@ -9,10 +9,9 @@ or the owner's latest word, they win — stop, record, escalate.
 
 ## Read first (in order)
 
-1. `studio/TRUTH.md` — only authority under the owner. **DRAFT,
-   unfrozen** until owner look verdict. Direction is a candidate.
-2. `studio/CURRENT.md` — latest state, verdicts, blockers.
-3. `studio/HANDOFF-NEW-MUSE.md` — where things are, upload rules.
+1. `studio/GITHUB-CENTER.md` — read-first protocol, roles, PR rules.
+2. `studio/TRUTH.md` banner + `studio/STUDIO-PIPELINES.md`.
+3. `studio/CURRENT.md` / `studio/HANDOFF-NEW-MUSE.md` — state/history.
 4. `studio/WORKFLOW-ADAPTS.md` — brief/report contract, paid-job
    receipts, routing table. Plus `studio/GAME-STUDIO-BLAZIUM.md`
    (studio bootstrap prompt + demo-first loop, owner 2026-12-30),
@@ -25,21 +24,24 @@ PASSED · strictly-final art 0 · POCO/playtest NOT RUN.
 
 ## The game (candidate direction)
 
-3D pixel art, Robert-K `godot-3d-pixel-art` environment look as
-target. Blazium 0.9.149 (Godot 4.8 fork) + GDScript, Android,
-POCO X6 Pro 5G class first, resolution 640 provisional.
+JRPG-with-action. Blazium 0.9.149 (Godot 4.8 fork) + GDScript,
+Android, POCO X6 Pro 5G class first, 1080p. Character sprite
+standard: 128px, 4 heads, 160 cell, 8 directions all drawn,
+full set, 64-colour palette, dark outline, normal map, ellipse
+shadow, NPC same 128 tier. World/env feel: Sunset Steps-like
+voxel/pixel diorama (feel reference only, own implementation),
+classic iso ortho ~35° elevation, fixed yaw 45° (STUDIO-PIPELINES).
 One project is the game: `game3d/` (`project.godot`).
 Chapter 1 playable slice only, hook in first 5 minutes; no
 scale-up/mass production/later chapters before Slice Proof +
 device proof. Story/world/Elyra identity kept (`story/`);
-old locks (iso Cainos, top-down, HD-2D, Unity) revoked = history.
+old locks (Cainos, top-down, HD-2D, Unity, 640 pixel filter) = history.
 Elyra: adult, short white bob, crimson eyes, broken segmented
 gold halo, purple scarf, black gloves gold trim; concept5
-frozen (sha256 58051871…): bodysuit, long flame cape, NO petal
-dress (petal/concept4 superseded history),
+identity: bodysuit, long flame cape, NO petal dress,
 no idle crystals; A-114 one crystal blade in Ch1, shards on
-attack only, RED telegraphs only. Concept art before any
-character/mob model; owner picks concept, model must match.
+attack only, RED telegraphs only. Concept gate: concept shown + owner verdict recorded before
+any character build (Elyra exempt, already shown; new NPC/enemy stop).
 
 ## Build / test
 
@@ -62,13 +64,13 @@ character/mob model; owner picks concept, model must match.
 - Candidate ≠ done. Done = validator PASS + independent QC PASS
   + integrated in `game3d/` + owner verdict. Owner look final.
 - Honest PASS / FAIL / NOT RUN. Models proved in situ at game
-  size (HQ + 640). Detail all 5 layers, no noise/cramped,
+  size at 1080p. Detail all 5 layers, no noise/cramped,
   big maps neither empty nor cramped.
 - Quality > tokens: caps are guardrails, not walls; exceed with
   coordinator approval when quality needs it. No aimless loops.
 - Temporal proof (owner 2026-12-30): moving surfaces (animation,
   water/grass/lamp shaders, day/night, camera, LOD, Slice Proof)
-  need in-engine 640 sequence ≥30 frames/1 s + clip + contact
+  need in-engine sequence ≥30 frames/1 s + clip + contact
   sheet, not one still (WORKFLOW-ADAPTS §5). Stuck-loop breaker
   (§6): fix loops max 3 rounds; same defect 2 rounds or ≤2-pt
   gain = stop, fresh root-cause / change approach / owner call.
@@ -76,9 +78,9 @@ character/mob model; owner picks concept, model must match.
 
 ## Roles (max parallel, none idle, disjoint write scopes)
 
-- Mue1: orchestrator, code, pipeline, integration, QC gates,
-  Space hub, hourly upload. Provisional picks to unblock.
-- Mue2: art, environment, Elyra/cast/mobs (concept-first).
+- Mue1: boss/orchestrator, code, pipelines, characters only,
+  QC gates, GitHub PR review/merge, hourly upload.
+- Mue2: art/environment/props/level/UI skin, **no characters**.
 - Mue3: research, independent QC, acquisition.
 - Owner: look/feel verdicts, publish/spend/delete/canon locks.
 - Tag every lane READ / DECIDE / WRITE; parallelise evidence,
@@ -86,8 +88,8 @@ character/mob model; owner picks concept, model must match.
   slice or a named decision only — anti-sprawl, prune stale.
 - Changes to direction/scope go through `studio/changes/<name>/`
   delta specs vs TRUTH; no lane works from a revoked rule.
-- Needs-you in Space only when ready to judge (pics/options/QC
-  complete); ping owner when a ready item pops; no chat spam,
+- Space deleted, rebuild later; chat reporting meanwhile,
+  formatted, below-85 text only unless owner asks for that item.
   NO 3h report. Slice Proof is the only gate (Gate 1A deleted
   by owner 2026-12-30 14:15; history only).
 

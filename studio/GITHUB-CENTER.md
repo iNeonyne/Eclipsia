@@ -20,7 +20,7 @@ publish/spend/delete approvals.
 ## Current truth
 
 JRPG-with-action, Blazium + GDScript, Android POCO class first.
-Character sprite standard: 128px, 160 cell, 8 directions all drawn,
+Character sprite standard: 128px, 4 heads, 160 cell, 8 directions all drawn,
 full set, 64-colour game palette, dark outline, normal map, ellipse
 shadow, 1080p, NPC same 128 tier. Story → concept → independent QC at
 current bar → show owner → owner approval → character build. Concept art
