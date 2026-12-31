@@ -1,0 +1,395 @@
+{
+ "version_code": 0,
+ "files": [
+  {
+   "path": "assets/models/elyra.glb",
+   "sha256": "71c76059959d9e73819f54955c5bdfb78c847c8b0328db9ca1bf1432d7b13830",
+   "size": 210088
+  },
+  {
+   "path": "assets/models/elyra_halo.glb",
+   "sha256": "d9a5906f613157af4f5536ce29021edef815fe0889a0050e60b5ff43e3c9e84a",
+   "size": 33148
+  },
+  {
+   "path": "assets/models/elyra_staging.glb",
+   "sha256": "997c9b057593c5c8b20c64be51de575214b1ec249a90262860e10c41e139ea8b",
+   "size": 1799808
+  },
+  {
+   "path": "assets/models/elyra_staging_0.png",
+   "sha256": "5ff62abc7b55808445b9cd5a37e95a5db649c096507fa782e94411a837d663fa",
+   "size": 142652
+  },
+  {
+   "path": "assets/models/house.glb",
+   "sha256": "c1642a68a70c645977ec74d573124ddf045fe377430e9b864b63c4badd61701b",
+   "size": 878856
+  },
+  {
+   "path": "assets/models/marmor_tree.glb",
+   "sha256": "959658d669d84ea1c43d8443594b4192e3b7cca2bde1102a43c9f374f273cbee",
+   "size": 16820
+  },
+  {
+   "path": "assets/models/marmor_well.glb",
+   "sha256": "4cd9b7574ecab2bfebe156cea0656457cdfc8d1d9f5a08af1d00bbd1de30897a",
+   "size": 24148
+  },
+  {
+   "path": "assets/models/python_tree.glb",
+   "sha256": "a88cc4de4448ea1ff172215a7450b5df33f3157636643f4ffbe13a4877ae5214",
+   "size": 31444
+  },
+  {
+   "path": "assets/models/tree.glb",
+   "sha256": "60971ad55e4c52f0e64bc60715d34aa72ed10d9e8a65ed1a610974772268729d",
+   "size": 76116
+  },
+  {
+   "path": "godrays/godray.gdshader",
+   "sha256": "a1f0d545f48891cb1ef6d93c5408688ca7f59d0fc4f71aa3a9b4c21dd6851f9d",
+   "size": 1979
+  },
+  {
+   "path": "godrays/godray.gdshader.uid",
+   "sha256": "51d1fa23198726a300e57acf64382b0666e40108ce7f1c6867c9bee6fb933d04",
+   "size": 20
+  },
+  {
+   "path": "godrays/godrays.gd",
+   "sha256": "78a33e0f3dad06bebd76885991eef75ad1e9a7d33a78c36ac28b4c2fa77e0319",
+   "size": 460
+  },
+  {
+   "path": "godrays/godrays.gd.uid",
+   "sha256": "c8aeefc6a57164b3bd07c09f6bd1ccc1df5bf59927e5f49e71d2c587b9d96ddf",
+   "size": 20
+  },
+  {
+   "path": "godrays/godrays.tres",
+   "sha256": "2ff31a35816d257690065054e6490e90eeee97edf4d85bd3cb037bb5ac3402e6",
+   "size": 350
+  },
+  {
+   "path": "scenes/boot_loader.tscn",
+   "sha256": "1e1c164aef97b8ea988f603ffe867b25f72e4a923a8509575b6eaadb6596c79a",
+   "size": 178
+  },
+  {
+   "path": "scenes/demo.tscn",
+   "sha256": "c8d0a479e113a1da6213cfeeb71ee354be16a2a937eb05a3a6c3c8534959ac2c",
+   "size": 169
+  },
+  {
+   "path": "scenes/main.tscn",
+   "sha256": "04869bc081972fa51b94f25f0614c2572a01ca15fd0ed32958617ca6d5e6b760",
+   "size": 185
+  },
+  {
+   "path": "scenes/save_demo.tscn",
+   "sha256": "34eb46aa502d05f0ec9e2bcac04333a2d2d897bdc5c951888b74f195157ca984",
+   "size": 173
+  },
+  {
+   "path": "scripts/animation/stepped_animation.gd",
+   "sha256": "b266e1a260b87e9c6ac9a3a7d14715c8ce51e61e557c1688a8ba7ba8b4100469",
+   "size": 1681
+  },
+  {
+   "path": "scripts/animation/stepped_animation.gd.uid",
+   "sha256": "a9aa4d8e1da90fa00768fd310c6564c0be331c9a0d5561a133073156058f28c1",
+   "size": 20
+  },
+  {
+   "path": "scripts/demo/demo_main.gd",
+   "sha256": "68c62a49ff000a5a1e43dd4e94188a5d598dd9e3991655cf2875c29fb248e8af",
+   "size": 30422
+  },
+  {
+   "path": "scripts/demo/demo_main.gd.uid",
+   "sha256": "c37cbfd4d47888c55002a41390b9995b4c5809da816f9470842d6f2076abeba8",
+   "size": 19
+  },
+  {
+   "path": "scripts/demo/touch_controls.gd",
+   "sha256": "e80bd94a47e9de422a9da99232b0aefe1ce8a64e261bf16010e13d100ecb247e",
+   "size": 3244
+  },
+  {
+   "path": "scripts/demo/touch_controls.gd.uid",
+   "sha256": "683c83d6ca2a0e8c654d51ac4db31c10b9c434104667d28e65587f53ede6bc1b",
+   "size": 20
+  },
+  {
+   "path": "scripts/main.gd",
+   "sha256": "1ea5365151dbfdc4c01bdd5fef9e6d81a1c164f867a38c6fa1565f03b54157bd",
+   "size": 14819
+  },
+  {
+   "path": "scripts/main.gd.uid",
+   "sha256": "76f2288e1862c1ec6287114272387ffa1d85b862f6d2ad5f933feb63865911b9",
+   "size": 20
+  },
+  {
+   "path": "scripts/rendering/camera_3d_texel_snapped.gd",
+   "sha256": "52540c6adc7f0fbf1692bac316d12430df6bccb3f779e9a4f0c92f74d417f2ea",
+   "size": 1903
+  },
+  {
+   "path": "scripts/rendering/camera_3d_texel_snapped.gd.uid",
+   "sha256": "f8abf3ae4f2714e8a3a395b64b316f5e350f21c5a1b5ac3be7b1ac552c9ebc2b",
+   "size": 20
+  },
+  {
+   "path": "scripts/rendering/display.gd",
+   "sha256": "d295310d6251240abd949d7029f8cf36317dfe5a27540fc4c5ebe2a463bae995",
+   "size": 1074
+  },
+  {
+   "path": "scripts/rendering/display.gd.uid",
+   "sha256": "0904e6b79ab1f0a733d528eda49eabccdf225851d4b4d58f74216ff098e6d693",
+   "size": 19
+  },
+  {
+   "path": "scripts/rendering/env_daynight.gd",
+   "sha256": "d519ff7a03b17af46e7ec71e8a1ff0859dec8fce569ae107dfe8eb7329031912",
+   "size": 2625
+  },
+  {
+   "path": "scripts/rendering/env_daynight.gd.uid",
+   "sha256": "e9d277761edc8ef8f6f6d5d9a0dc6b5d24378e9934643217480b176df1c467ea",
+   "size": 20
+  },
+  {
+   "path": "scripts/save/save_demo.gd",
+   "sha256": "4358def421a6df8bb0ffd30241350c454a4da1091fed92f38657a84b2e78f4fd",
+   "size": 9488
+  },
+  {
+   "path": "scripts/save/save_demo.gd.uid",
+   "sha256": "4a317fcea37bb29f9e61018ef3442fd21d420f6e334f332b2c863734dd411861",
+   "size": 20
+  },
+  {
+   "path": "scripts/save/save_system.gd",
+   "sha256": "a5c82f33df07fcd927855e3f6fed61ee9bdb80c824a06fbb8a2898936930a651",
+   "size": 9993
+  },
+  {
+   "path": "scripts/save/save_system.gd.uid",
+   "sha256": "fbe23ef534a888df921ed7b8c9aaacc362d1280ed9bc5b0a9e15411bedbc3a06",
+   "size": 20
+  },
+  {
+   "path": "scripts/sun.gd",
+   "sha256": "7ce36a95272d93e9db4bac22365191d8c19d6d11a94aa3a6de4cebb6d0631c29",
+   "size": 479
+  },
+  {
+   "path": "scripts/sun.gd.uid",
+   "sha256": "84ac177e3f89ea7191d2b7ad01cfe3a91c99f849ce3200ff3cfc13bf312e130a",
+   "size": 19
+  },
+  {
+   "path": "scripts/updater/boot_loader.gd",
+   "sha256": "2aded46235c00b11d85ad20d3f3db8e7b1e7b93fe7cb0e4c1dafe615f00d6766",
+   "size": 855
+  },
+  {
+   "path": "scripts/updater/boot_loader.gd.uid",
+   "sha256": "1c9124a04e7865f55add13c38c59121d2c16d90481dca6fe8991e21ffbad5215",
+   "size": 19
+  },
+  {
+   "path": "scripts/updater/update_client.gd",
+   "sha256": "6a572d6d5ce1d5e3432c0c153cb4cbde1fc3f8f44a744bd7f76a2289c132a898",
+   "size": 26128
+  },
+  {
+   "path": "scripts/updater/update_client.gd.uid",
+   "sha256": "91838108114fec1206a0c10d7fa7e3a74a88fc4e2e977b626db47d53179aa7d9",
+   "size": 20
+  },
+  {
+   "path": "scripts/updater/update_manager.gd",
+   "sha256": "b3b51afbd6da20b9e0ad46159ae1888e28100e1e233f9b403bfb4e002a8e73f6",
+   "size": 17483
+  },
+  {
+   "path": "scripts/updater/update_manager.gd.uid",
+   "sha256": "75e1f22bbc53fd34858bf2e22f3dcce2384fa354379f1f67ae636c9c2c44502a",
+   "size": 19
+  },
+  {
+   "path": "shaders/cloud_shadows.gdshaderinc",
+   "sha256": "0a17d1b59bb6650e955bcf635e6a7e273ac52dd5ddfb5c25969ac43ddefa93e1",
+   "size": 1376
+  },
+  {
+   "path": "shaders/cloud_shadows.gdshaderinc.uid",
+   "sha256": "889fd5c2104639d7cc8e754f81ff7e1d85a58a4841ebbdf7b9af7f13279b074a",
+   "size": 20
+  },
+  {
+   "path": "shaders/daynight_lut.gdshader",
+   "sha256": "9d50619586cd885f1f7da08a191af17d8df6c02669da9af7c1531ac2b1284fe4",
+   "size": 1541
+  },
+  {
+   "path": "shaders/daynight_lut.gdshader.uid",
+   "sha256": "c678607fc8fa0c84a999e71635c94ff5eb359fad884d261ff6bc23e33043999d",
+   "size": 20
+  },
+  {
+   "path": "shaders/demo_outline.gdshader",
+   "sha256": "12ec79b19600279ebbf0055b796a79b6feb0c346721aa8e8daa55f935035f59a",
+   "size": 1789
+  },
+  {
+   "path": "shaders/demo_outline.gdshader.uid",
+   "sha256": "be9ec84b712e16dd0c01b9716921a62777e37588305e3a338d89d7eaf98ac4dc",
+   "size": 20
+  },
+  {
+   "path": "shaders/demo_outline_depth.gdshader",
+   "sha256": "1fd4a409dfccd71898db473436e4d1ead8067e983348be389a32b3c74cfd9f0e",
+   "size": 1017
+  },
+  {
+   "path": "shaders/demo_outline_depth.gdshader.uid",
+   "sha256": "f8222dfeddc3a46b92def36601a05706b4013acd771dd0d65a230ac9e5c7ee09",
+   "size": 20
+  },
+  {
+   "path": "shaders/demo_toon.gdshader",
+   "sha256": "a49b3bed4cf3e5a762af847de1dbe4da9571ad881525945cade94794454fe705",
+   "size": 1275
+  },
+  {
+   "path": "shaders/demo_toon.gdshader.uid",
+   "sha256": "d0941ea33cc25d4dbf08d71b61f699b87a9a693e1efae81bb102b0ad8cbc12d2",
+   "size": 20
+  },
+  {
+   "path": "shaders/env_common.gdshaderinc",
+   "sha256": "9bec31fa2b432ef0d58ac84510ed2f57fe0e18bc097e371b7b3f4e7455c6b5ed",
+   "size": 1336
+  },
+  {
+   "path": "shaders/env_common.gdshaderinc.uid",
+   "sha256": "ac02bc87451cb04f38fed0f79f681e30014a532afe518047117fb5f61eb7e95d",
+   "size": 19
+  },
+  {
+   "path": "shaders/env_godray.gdshader",
+   "sha256": "a564eb4489302e99ea6b18c5b856b5d3ad51e89bf47a02028596e4180dc7be37",
+   "size": 1661
+  },
+  {
+   "path": "shaders/env_godray.gdshader.uid",
+   "sha256": "cbd267033fbd9dd3fccdf87db0bf0ce2bca50a6869de554abc4c3bcdef542080",
+   "size": 20
+  },
+  {
+   "path": "shaders/env_lamp_glow.gdshader",
+   "sha256": "1b6185c79d0cd8890fa181a676b965293be86073b99376eb877e9d0969f95fc3",
+   "size": 1432
+  },
+  {
+   "path": "shaders/env_lamp_glow.gdshader.uid",
+   "sha256": "cd0446583e1f72a6792ea1e295391085f16e3b619ae67038427a7c114f53769f",
+   "size": 20
+  },
+  {
+   "path": "shaders/env_lamp_pool.gdshader",
+   "sha256": "de07bcb050613963a65db8b365ab9778217456dc5aacf1266c8912b3f479522a",
+   "size": 1800
+  },
+  {
+   "path": "shaders/env_lamp_pool.gdshader.uid",
+   "sha256": "c676ec205871f74b81715956bb8a1dd4ba61cec8f6bbb8dab21a287eb7a62ffd",
+   "size": 19
+  },
+  {
+   "path": "shaders/env_toon.gdshader",
+   "sha256": "cb4dc1bc1ebed53071707e671a5c9ae6a45ab04bf4e1ea93708a8473b1e2aa4d",
+   "size": 1641
+  },
+  {
+   "path": "shaders/env_toon.gdshader.uid",
+   "sha256": "1cb851089c4e72213c35f58d461747d8abf685822c3edbfbd6223509cd544bd6",
+   "size": 20
+  },
+  {
+   "path": "shaders/flexible_toon.gdshader",
+   "sha256": "238b2b01f27703983d32bd116b0d924b4d245bd651e415e87aa291840bc656aa",
+   "size": 3763
+  },
+  {
+   "path": "shaders/flexible_toon.gdshader.uid",
+   "sha256": "ba76eb73eb12cd54a8532e7cce2dbb3421e6b967c93fff3f757901cf9841d76d",
+   "size": 19
+  },
+  {
+   "path": "shaders/grass_wind.gdshader",
+   "sha256": "e1eebc4314d949bad10ebd7b55c367b01925bbb13b1c883c24b17ab1d5392664",
+   "size": 1558
+  },
+  {
+   "path": "shaders/grass_wind.gdshader.uid",
+   "sha256": "d45c291036b58d981fa33f2b4425095227b2d0dd3bcaf9a29b911c7ffdb36dea",
+   "size": 19
+  },
+  {
+   "path": "shaders/inverted_hull_outline.gdshader",
+   "sha256": "1e55cd8c08a9c241b590dade61d24e2510c9c109d1d7a6c046fe536f0ce34c8f",
+   "size": 455
+  },
+  {
+   "path": "shaders/inverted_hull_outline.gdshader.uid",
+   "sha256": "d57752e653ad5ea497d726d34eefe6de897ad08a2bf0564eb6d72e62e7458277",
+   "size": 19
+  },
+  {
+   "path": "shaders/inverted_hull_outline_rev.gdshader",
+   "sha256": "e1c7162fa2c51bd1aaab138cf08b3a8971a47c5a153e12451ceee028fdcf21b1",
+   "size": 584
+  },
+  {
+   "path": "shaders/inverted_hull_outline_rev.gdshader.uid",
+   "sha256": "1c504d3e6614eb248c9d20c0635e38cc9ab2977e2a5ea05255219472b6c37583",
+   "size": 20
+  },
+  {
+   "path": "shaders/pixel_art_upscale.gdshader",
+   "sha256": "2eacfa15a9afca4e936786232344870a7c1ae34482350448e554d1037ca5b384",
+   "size": 670
+  },
+  {
+   "path": "shaders/pixel_art_upscale.gdshader.uid",
+   "sha256": "a0f5101582cee23ffe6d910f33dbc02473f40fc55cadb352c817f7607b5198b7",
+   "size": 20
+  },
+  {
+   "path": "shaders/sky_daynight.gdshader",
+   "sha256": "51ca8a924d0582ef762c101b0b78232608a953a7926708c6f606f2dc4207e33b",
+   "size": 1804
+  },
+  {
+   "path": "shaders/sky_daynight.gdshader.uid",
+   "sha256": "7ac2d955cbd5a3042a5f6d4f5459ef6638f276667533659931bb7285262984b9",
+   "size": 20
+  },
+  {
+   "path": "shaders/water_bands.gdshader",
+   "sha256": "dbde3d04abebc83f696bd554a77463186a590a8cc7fbfe6eaeca87a3e44acd2d",
+   "size": 3156
+  },
+  {
+   "path": "shaders/water_bands.gdshader.uid",
+   "sha256": "6fa9b506bac4e6f68fe4c1ffa6d9d58b3ca04bc3387706b6f56ab106942c07ad",
+   "size": 19
+  }
+ ]
+}

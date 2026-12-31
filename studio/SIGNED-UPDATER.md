@@ -182,14 +182,88 @@ Order of preference, smallest first (inherited principle):
    at real scale. Schema 1 signs one pack per manifest; multi-pack = schema
    2 (list of packs, one signature over the list) — bump when splitting,
    don't pre-build it now.
-2. **Binary delta** (parked): `zstd --patch-from` / bsdiff between pack
+2. **File delta (BUILT 2026-12-31, owner "Make the delta"):** schema 2
+   signed manifest carries full target inventory `files[{path,sha256,size}]`
+   + `deleted[]` tombstones + `delta_from_version_code`; `pck` is a delta
+   pack with only changed/added files (`studio/updater/delta.py` diff,
+   `make_delta_pack.gd` pack), optional `full_pck` for clients skipping
+   versions (partial delta refused without it). Unchanged models/code are
+   not re-downloaded. Deletes are tombstones — a PCK overlay cannot remove
+   base-APK files, so content lookups honour `UpdateClient.is_deleted()`;
+   physical removal happens at next full pack/APK. Rollback keeps previous
+   pack + inventory; prune keeps active+previous+pending only. Tests:
+   `test_delta.py` 7/7 + `test_delta.gd` 10/10 + `test_local.py` ALL PASS;
+   proof delta pack 11,668 B (2 files) vs full 131,352 B (69 files).
+   NOT RUN: POCO download/restart/rollback drill, publishing a schema-2
+   release (owner approval per release).
+3. **Binary delta** (parked): `zstd --patch-from` / bsdiff between pack
    versions, manifest signs the *result* hash + the required *source* hash;
    client applies patch only if installed pack hash matches source exactly,
    then verifies result hash before pending. Add only if split-pack sizes
    actually hurt on POCO-class connections; it is complexity + a new failure
    mode, and the result-hash check makes it safe but not free.
-3. **Full APK**: only with explicit consent showing size; required when
+4. **Full APK**: only with explicit consent showing size; required when
    `min_base_version_code` is not met or the engine/boot loader changes.
+
+## 7b. Resume, progress, channels, forced, save migration (2026-12-31)
+
+- **Resume:** interrupted downloads keep `staging/pack-<vc>.pck.part` +
+  `staging/download.json` pinning it to one signed pack (vc+sha256+size+
+  channel). Next attempt sends `Range: bytes=<offset>-`; 206 appends,
+  200 (range ignored) replaces, complete-but-unverifiable is discarded.
+  Size+SHA-256 still gate install — a bad resume can never load.
+- **Progress:** `update_progress_detail` {downloaded,total,percent,
+  speed_bps,eta_sec,text}; demo panel shows MB, %, speed, ETA.
+- **Channels:** internal/beta/preview/stable, per-channel manifest URL,
+  persisted in state; switching only where `ALLOW_CHANNEL_SWITCH`
+  (test builds), version codes monotonic so beta→stable waits for newer.
+- **Forced:** signed `mandatory: true` or installed below
+  `min_supported_version_code` → `update_required`, auto-download,
+  panel not dismissible. Signature is verified BEFORE any offer/forced
+  decision, so an unsigned manifest can never force anything.
+- **Save migration tests:** v0→v1 migrate + round-trip, future-version
+  save rejected untouched, corrupt main → .bak, rollback leaves saves
+  intact (`studio/updater/test_save_migration.gd`).
+
+## 7c. Expiry, rollout, kill switch, telemetry, repair, metered/storage, base inventory (2026-12-31)
+
+Owner: "Add them" (updater-research adopt list). All fields are signed
+manifest fields; signature still verified before any decision.
+
+- **Manifest expiry:** signed `expires_at` (unix). fresh → stale
+  (14-day grace: still offered with warning, can NEVER force) →
+  expired (not offered). Legacy manifests without it stay offerable;
+  new releases must set it. Expiry never blocks booting an
+  already-installed pack (offer-path only).
+- **Staged rollout:** signed `rollout_percent` 0–100; client cohort =
+  sha256(install_id:version_code) % 100 (identical GDScript/Python).
+  install_id is random per install, persisted in state, no device ids.
+- **Kill switch:** signed `halted: true` or `rollout_percent: 0` stops
+  offers + forced for that version; `blacklisted_version_codes` kills
+  named versions inside a newer manifest.
+- **Telemetry:** minimal events (kind, patch_id, version, channel,
+  result, bytes, error_code, install_id, ts) queued locally as capped
+  JSON lines (`user://updates/telemetry.jsonl`); sent only if an
+  endpoint URL is configured (none yet — local queue only, honest).
+  patch_id = signed field or `<channel>-<vc>-<sha8>`, for crash/feedback.
+- **Repair/verify:** `UpdateManager.verify_install()` re-verifies the
+  active pack (signature+hash; corrupt → rollback) and hashes inventory
+  files into a missing/mismatched re-download report
+  (`repair_report` signal). Exported-build res:// remapping makes
+  content mismatches advisory; pack hash is the hard gate.
+- **Metered/storage gate:** before download, free-space precheck
+  (remaining + full segment worst case + 5 MB margin; previous pack
+  kept) always blocks; metered connection >50 MB (unknown >200 MB)
+  warns via `update_metered_warning` and waits for consent — forced
+  updates bypass the metered warn, never the storage block. Platform
+  layer sets `connection_type` (Godot has no reliable metered API).
+- **Bundled base inventory:** `game3d/base_inventory.json` ships in the
+  APK (generated by `studio/updater/make_base_inventory.py`, regenerate
+  at every base build). version_code 0 = bundled, so the first release
+  manifest sets `delta_from_version_code: 0` and the first update
+  already deltas. Stale inventory = bigger first delta, never unsafe.
+- Tests: `test_gaps.py` + `test_gaps.gd` (bucket values cross-checked
+  GDScript↔Python). POCO drill still NOT RUN; nothing published.
 
 ## 8. Test plan (local first; device gate before any real update)
 

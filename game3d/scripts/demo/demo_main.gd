@@ -38,6 +38,7 @@ var update_panel: PanelContainer
 var update_text: Label
 var update_bar: ProgressBar
 var update_btn: Button
+var update_close_btn: Button
 var manager: UpdateManager
 var saves: SaveSystem
 var flags := {}
@@ -446,9 +447,22 @@ func _ready() -> void:
 		update_btn.visible = false)
 	manager.update_failed.connect(func(r: String) -> void:
 		update_text.text = "Update check failed: " + r)
-	manager.update_progress.connect(func(d: int, t: int) -> void:
-		update_bar.max_value = maxi(t, 1)
-		update_bar.value = d)
+	manager.update_progress_detail.connect(func(info: Dictionary) -> void:
+		update_bar.max_value = 100.0
+		update_bar.value = float(info.get("percent", 0.0))
+		var eta := float(info.get("eta_sec", -1.0))
+		update_text.text = "Downloading… %s (%.0f%%)%s%s" % [
+			String(info.get("text", "")), float(info.get("percent", 0.0)),
+			"  " + UpdateClient.format_bytes(int(info.get("speed_bps", 0))) + "/s"
+				if float(info.get("speed_bps", 0.0)) > 0.0 else "",
+			"  ETA %ds" % int(ceil(eta)) if eta >= 0.0 else ""])
+	manager.update_required.connect(func(vc: int, size_bytes: int,
+			version: String, reason: String) -> void:
+		update_panel.visible = true
+		update_btn.visible = false
+		update_close_btn.visible = false  # forced: no dismiss
+		update_text.text = "Update required: %s (code %d, %s). %s" % [
+			version, vc, UpdateClient.format_bytes(size_bytes), reason])
 	if proof_dir == "" and saves.has_save(0):
 		var r := saves.load_slot(0)
 		if r.get("ok", false):
@@ -524,10 +538,19 @@ func _build_hud() -> void:
 		update_text.text = "Downloading…"
 		manager.download_pending())
 	uv.add_child(update_btn)
-	var close_btn := Button.new()
-	close_btn.text = "Close"
-	close_btn.pressed.connect(func() -> void: update_panel.visible = false)
-	uv.add_child(close_btn)
+	var chan_btn := Button.new()
+	chan_btn.text = "Channel: " + manager.channel
+	chan_btn.pressed.connect(func() -> void:
+		var chans := ["stable", "beta", "preview", "internal"]
+		var next: String = chans[(chans.find(manager.channel) + 1) % chans.size()]
+		if manager.set_channel(next):
+			chan_btn.text = "Channel: " + manager.channel
+			update_text.text = "Channel set to %s. Tap UPDATE to check." % next)
+	uv.add_child(chan_btn)
+	update_close_btn = Button.new()
+	update_close_btn.text = "Close"
+	update_close_btn.pressed.connect(func() -> void: update_panel.visible = false)
+	uv.add_child(update_close_btn)
 
 func _set_status(t: String) -> void:
 	hud_status.text = t
