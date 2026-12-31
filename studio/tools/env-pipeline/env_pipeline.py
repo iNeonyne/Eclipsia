@@ -18,6 +18,7 @@ required, not optional decoration.
 """
 import json
 import math
+import re
 import pathlib
 import sys
 
@@ -42,6 +43,101 @@ REAL_OMNI_MAX = 4
 SUNSET_REQUIRED = ('preset', 'sun_colour', 'ambient_colour', 'fog_colour',
                    'sprite_emissive_floor', 'lamp_pool_radius_m',
                    'fake_pools', 'real_omni_lights', 'post')
+
+# --- Prop taxonomy / catalogue (owner 2026-12-31: categorize props) ---
+# Axes never mix: category=what, tier=budget, tags=function,
+# placement=where, status=gate. Source: studio/props/taxonomy.json
+TAXONOMY_PATH = (pathlib.Path(__file__).resolve().parents[2]
+                 / 'props' / 'taxonomy.json')
+_ID_RE = re.compile(r'^[a-z][a-z0-9]*(_[a-z0-9]+)+$')
+
+
+def load_taxonomy(path=None):
+    return json.loads(pathlib.Path(path or TAXONOMY_PATH).read_text())
+
+
+def _check_taxonomy_fields(pid, x, tax, errs, require_id_form=False):
+    cats = tax.get('categories') or {}
+    cat, sub = x.get('category'), x.get('subcategory')
+    if cat not in cats:
+        errs.append(pid + ' category invalid/missing: ' + str(cat))
+    elif sub not in cats[cat]:
+        errs.append(pid + ' subcategory invalid for ' + cat + ': '
+                    + str(sub))
+    tags = x.get('tags')
+    if not isinstance(tags, list) or not tags:
+        errs.append(pid + ' tags must be non-empty list')
+    else:
+        bad = [t for t in tags if t not in (tax.get('tags') or [])]
+        if bad:
+            errs.append(pid + ' tags unknown: ' + ','.join(map(str, bad)))
+        if len(set(tags)) != len(tags):
+            errs.append(pid + ' tags duplicate')
+        if len(tags) > 8:
+            errs.append(pid + ' tags >8 (facet cap, anti-sprawl)')
+    if x.get('placement') not in (tax.get('placements') or []):
+        errs.append(pid + ' placement invalid/missing')
+    ctx = x.get('contexts')
+    if not isinstance(ctx, list) or not ctx or \
+            any(c not in (tax.get('contexts') or []) for c in ctx):
+        errs.append(pid + ' contexts invalid/missing')
+    if x.get('interaction') not in (tax.get('interactions') or []):
+        errs.append(pid + ' interaction invalid/missing')
+    if x.get('tier') == 'scatter' and x.get('interaction') not in (None, 'none'):
+        errs.append(pid + ' scatter interaction must be none')
+    if x.get('status') not in (tax.get('statuses') or []):
+        errs.append(pid + ' status invalid/missing')
+    if require_id_form and not _ID_RE.match(str(pid)):
+        errs.append(pid + ' id must be lowercase snake_case')
+    # Cross-axis rules: scatter never blocks/interacts.
+    if x.get('tier') == 'scatter' and isinstance(tags, list) and \
+            set(tags) & {'blocking', 'interactable'}:
+        errs.append(pid + ' scatter cannot be blocking/interactable')
+    # Gate honesty: qc-pass/locked/final need scores, locked+ owner.
+    if x.get('status') in ('qc-pass', 'locked', 'final'):
+        qc = x.get('qc') or {}
+        if not (_num(qc.get('visual')) and qc['visual'] >= 85
+                and _num(qc.get('style')) and qc['style'] >= 85):
+            errs.append(pid + ' status ' + x['status']
+                        + ' requires qc >=85+85')
+    if x.get('status') in ('locked', 'final') \
+            and x.get('owner_verdict') is not True:
+        errs.append(pid + ' locked/final requires owner_verdict')
+
+
+def validate_catalogue_data(d, tax=None):
+    tax = tax or load_taxonomy()
+    errs, seen, aliases = [], set(), set()
+    for x in d.get('entries', []):
+        pid = x.get('id', '?')
+        if pid in seen:
+            errs.append(pid + ' duplicate catalogue id')
+        seen.add(pid)
+        _check_taxonomy_fields(pid, x, tax, errs, require_id_form=True)
+        if x.get('tier') not in TIERS:
+            errs.append(pid + ' tier invalid')
+        if not x.get('kit'):
+            errs.append(pid + ' kit missing (parametric family)')
+        var = x.get('variants')
+        if not isinstance(var, list) or not var:
+            errs.append(pid + ' variants must be non-empty list')
+        elif len(set(var)) != len(var):
+            errs.append(pid + ' variants duplicate')
+        for a in x.get('aliases') or []:
+            if a in aliases or a in seen:
+                errs.append(pid + ' alias collision: ' + str(a))
+            aliases.add(a)
+    counts = {}
+    for x in d.get('entries', []):
+        counts[x.get('category')] = counts.get(x.get('category'), 0) + 1
+    return {'pass': not errs, 'errors': errs,
+            'entries': len(d.get('entries', [])),
+            'by_category': counts, 'qc_lock': 85, 'poco': 'NOT RUN'}
+
+
+def validate_catalogue(p):
+    return validate_catalogue_data(json.loads(pathlib.Path(p).read_text()))
+
 
 
 def _num(v):
@@ -320,6 +416,10 @@ def _check_prop(x, errs):
         errs.append(pid + ' scatter collision')
     # Every prop declares its pivot; moving/weather hooks validated.
     _check_pivot(pid, x.get('pivot'), errs)
+    try:
+        _check_taxonomy_fields(pid, x, load_taxonomy(), errs)
+    except Exception as exc:  # taxonomy file missing = fail loud
+        errs.append(pid + ' taxonomy load failed: ' + str(exc))
     _check_moving(pid, x, errs)
     _check_prop_weather(pid, x, errs)
     # Optional measured fields: validated when a kit declares them.
@@ -374,6 +474,9 @@ def validate(p):
 
 
 if __name__ == '__main__':
-    result = validate(sys.argv[1])
+    if len(sys.argv) > 2 and sys.argv[1] == '--catalogue':
+        result = validate_catalogue(sys.argv[2])
+    else:
+        result = validate(sys.argv[1])
     print(json.dumps(result, indent=2))
     sys.exit(0 if result['pass'] else 1)

@@ -67,7 +67,25 @@
         "wet": "darken",
         "snow_cap": 0.8,
         "wind_sway": 0.1
-      }
+      },
+      "category": "architecture",
+      "subcategory": "inn",
+      "tags": [
+        "blocking",
+        "moving",
+        "emissive",
+        "interactable",
+        "inn",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town"
+      ],
+      "status": "candidate",
+      "interaction": "inn",
+      "version": 1
     },
     {
       "collision": true,
@@ -111,7 +129,24 @@
         "wet": "darken",
         "snow_cap": 0.5,
         "wind_sway": 0
-      }
+      },
+      "category": "water",
+      "subcategory": "well",
+      "tags": [
+        "blocking",
+        "moving",
+        "interactable",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village"
+      ],
+      "status": "candidate",
+      "interaction": "mechanism",
+      "version": 1
     },
     {
       "collision": true,
@@ -156,7 +191,24 @@
         "wet": "darken",
         "snow_cap": 0.6,
         "wind_sway": 0.4
-      }
+      },
+      "category": "market",
+      "subcategory": "stall",
+      "tags": [
+        "blocking",
+        "moving",
+        "instanced",
+        "shop",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town"
+      ],
+      "status": "candidate",
+      "interaction": "shop",
+      "version": 1
     },
     {
       "collision": true,
@@ -202,7 +254,25 @@
         "wet": "darken",
         "snow_cap": 0.3,
         "wind_sway": 0.3
-      }
+      },
+      "category": "lighting",
+      "subcategory": "lamp",
+      "tags": [
+        "emissive",
+        "moving",
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village"
+      ],
+      "status": "candidate",
+      "interaction": "none",
+      "version": 1
     },
     {
       "collision": true,
@@ -223,7 +293,22 @@
         "wet": "darken",
         "snow_cap": 0.7,
         "wind_sway": 0
-      }
+      },
+      "category": "storage",
+      "subcategory": "crate",
+      "tags": [
+        "blocking",
+        "instanced",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "interior"
+      ],
+      "status": "candidate",
+      "interaction": "container",
+      "version": 1
     },
     {
       "collision": true,
@@ -244,7 +329,22 @@
         "wet": "darken",
         "snow_cap": 0.7,
         "wind_sway": 0
-      }
+      },
+      "category": "storage",
+      "subcategory": "barrel",
+      "tags": [
+        "blocking",
+        "instanced",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "interior"
+      ],
+      "status": "candidate",
+      "interaction": "container",
+      "version": 1
     },
     {
       "collision": true,
@@ -299,7 +399,26 @@
         "wet": "darken",
         "snow_cap": 0.6,
         "wind_sway": 0.7
-      }
+      },
+      "category": "nature",
+      "subcategory": "tree",
+      "tags": [
+        "blocking",
+        "moving",
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "forest",
+        "field"
+      ],
+      "status": "qc-fail",
+      "interaction": "none",
+      "version": 1
     },
     {
       "collision": false,
@@ -325,7 +444,24 @@
         "wet": "darken",
         "snow_cap": 0.4,
         "wind_sway": 0.9
-      }
+      },
+      "category": "nature",
+      "subcategory": "grass",
+      "tags": [
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "field",
+        "town",
+        "forest"
+      ],
+      "status": "candidate",
+      "interaction": "none",
+      "version": 1
     }
   ],
   "texel_env_px_m": 64,

@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "base_sha": "6a5ef5f9",
+  "entries": [
+    {
+      "id": "architecture_house_timber",
+      "category": "architecture",
+      "subcategory": "house",
+      "tier": "hero",
+      "tags": [
+        "blocking",
+        "moving",
+        "emissive",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village"
+      ],
+      "status": "qc-fail",
+      "kit": "parametric-house",
+      "variants": [
+        "cottage",
+        "tall",
+        "sage",
+        "thatch"
+      ],
+      "aliases": [
+        "timber_house",
+        "house_cottage",
+        "house_tall",
+        "house_sage",
+        "house_thatch"
+      ],
+      "notes": "Parametric variants easy; sunset palette collapse, flat sky/ground.",
+      "qc": {
+        "visual": 70,
+        "style": 64
+      },
+      "interaction": "door",
+      "version": 1
+    },
+    {
+      "id": "architecture_inn_alba_hearth_front",
+      "category": "architecture",
+      "subcategory": "inn",
+      "tier": "hero",
+      "tags": [
+        "blocking",
+        "moving",
+        "emissive",
+        "interactable",
+        "inn",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "front"
+      ],
+      "aliases": [
+        "alba_hearth_front"
+      ],
+      "notes": "Manifest proof only, look QC owed.",
+      "interaction": "inn",
+      "version": 1
+    },
+    {
+      "id": "nature_tree_broadleaf",
+      "category": "nature",
+      "subcategory": "tree",
+      "tier": "tree",
+      "tags": [
+        "blocking",
+        "moving",
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "forest",
+        "field"
+      ],
+      "status": "qc-fail",
+      "kit": "parametric-tree",
+      "variants": [
+        "hero",
+        "broadleaf",
+        "autumn",
+        "blossom",
+        "young"
+      ],
+      "aliases": [
+        "tree",
+        "sunset_tree",
+        "tree_broadleaf"
+      ],
+      "notes": "Faceted ball clusters, root disc.",
+      "qc": {
+        "visual": 69,
+        "style": 66
+      },
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "nature_pine_conifer",
+      "category": "nature",
+      "subcategory": "pine",
+      "tier": "tree",
+      "tags": [
+        "blocking",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "forest",
+        "field"
+      ],
+      "status": "candidate",
+      "kit": "parametric-tree",
+      "variants": [
+        "pine"
+      ],
+      "aliases": [
+        "tree_pine"
+      ],
+      "notes": "",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "water_well_town",
+      "category": "water",
+      "subcategory": "well",
+      "tier": "hero",
+      "tags": [
+        "blocking",
+        "moving",
+        "interactable",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "crank"
+      ],
+      "aliases": [
+        "well"
+      ],
+      "notes": "",
+      "interaction": "mechanism",
+      "version": 1
+    },
+    {
+      "id": "market_stall_modular",
+      "category": "market",
+      "subcategory": "stall",
+      "tier": "modular",
+      "tags": [
+        "blocking",
+        "moving",
+        "instanced",
+        "shop",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "awning"
+      ],
+      "aliases": [
+        "stall_modular"
+      ],
+      "notes": "",
+      "interaction": "shop",
+      "version": 1
+    },
+    {
+      "id": "lighting_lamp_pool",
+      "category": "lighting",
+      "subcategory": "lamp",
+      "tier": "modular",
+      "tags": [
+        "emissive",
+        "moving",
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "village"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "lantern"
+      ],
+      "aliases": [
+        "lamp_pool"
+      ],
+      "notes": "Fake radial pool data, no light node.",
+      "interaction": "none",
+      "version": 1
+    },
+    {
+      "id": "storage_crate_wood",
+      "category": "storage",
+      "subcategory": "crate",
+      "tier": "dressing",
+      "tags": [
+        "blocking",
+        "instanced",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "interior"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "single",
+        "stack"
+      ],
+      "aliases": [
+        "crate"
+      ],
+      "notes": "",
+      "interaction": "container",
+      "version": 1
+    },
+    {
+      "id": "storage_barrel_wood",
+      "category": "storage",
+      "subcategory": "barrel",
+      "tier": "dressing",
+      "tags": [
+        "blocking",
+        "instanced",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "town",
+        "interior"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "single",
+        "cluster"
+      ],
+      "aliases": [
+        "barrel"
+      ],
+      "notes": "",
+      "interaction": "container",
+      "version": 1
+    },
+    {
+      "id": "nature_grass_tuft",
+      "category": "nature",
+      "subcategory": "grass",
+      "tier": "scatter",
+      "tags": [
+        "animated",
+        "instanced",
+        "weather-ready",
+        "outdoor"
+      ],
+      "placement": "ground",
+      "contexts": [
+        "field",
+        "town",
+        "forest"
+      ],
+      "status": "candidate",
+      "kit": "briarford-proof",
+      "variants": [
+        "tuft"
+      ],
+      "aliases": [
+        "grass_tuft"
+      ],
+      "notes": "Scatter: no collision.",
+      "interaction": "none",
+      "version": 1
+    }
+  ]
+}
