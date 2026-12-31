@@ -32,7 +32,9 @@ void fragment() {
 	// Shared field (flicker + night fade + rings) so pool, rock and
 	// sprite agree; UV shape is the fallback when no lamp data is set.
 	float field = env_lamp_field(world_pos, TIME);
-	float shape = max(stepped * rim * night_strength, field * rim);
+	// Field when lamp data exists; UV disc only as no-data fallback,
+	// never both (double-count made target rings).
+	float shape = lamp_pos[0].w > 0.0 ? field * rim : stepped * rim * night_strength;
 	vec3 col = mix(edge_color.rgb, core_color.rgb, stepped);
 	ALBEDO = col;
 	ALPHA = shape * strength;

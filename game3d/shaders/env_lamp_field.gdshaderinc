@@ -10,6 +10,7 @@
 uniform vec4 lamp_pos[4];
 uniform vec4 lamp_color : source_color = vec4(1.0, 0.72, 0.34, 1.0);
 uniform float night_strength : hint_range(0.0, 1.0) = 1.0;
+uniform float lamp_height : hint_range(0.5, 6.0) = 3.0;
 uniform float lamp_flicker : hint_range(0.0, 0.3) = 0.06;
 
 // Warm factor 0..1 at a world point: quantised rings (pixel light, not a
@@ -26,8 +27,9 @@ float env_lamp_field(vec3 world_pos, float time) {
 		float d = length(world_pos.xz - lamp.xz) / lamp.w;
 		float fall = clamp(1.0 - d, 0.0, 1.0);
 		fall = pow(fall, 1.35);
-		float rings = ceil(fall * 4.0) / 4.0;
-		float height = clamp(1.15 - max(world_pos.y - 0.0, 0.0) / max(lamp.y, 0.1) * 0.55, 0.45, 1.0);
+		float rings = mix(fall, floor(fall * 4.0 + 0.5) / 4.0, 0.55);
+		float base_y = lamp.y - lamp_height;
+		float height = clamp(1.15 - max(world_pos.y - base_y, 0.0) / lamp_height * 0.55, 0.45, 1.0);
 		float phase = env_hash(floor(lamp.xz)) * 40.0;
 		float fl = 1.0 - lamp_flicker + lamp_flicker * sin(t * 7.0 + phase);
 		best = max(best, rings * height * fl);
