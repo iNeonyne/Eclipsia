@@ -294,3 +294,16 @@ Current decisions/lessons, not hard rules that block a better way.
   -> evidence paths/hashes, golden temporal sequence, glb_gate
   identity/rig, concept defaults 4 heads/64 colours.
 - Check: LOCKED still 0/45, Chapter 1 NOT READY, POCO NOT RUN.
+
+## 2026-12-31 — Story writing: 3 writers + reviewers, no generic
+- Owner: 3 writers, reviewer team rates aspects, include best, deep
+  unique characters, no generic designs/story; start beginning story;
+  merge PRs without owner; look at skills to inspire writers.
+- Fix: STORY-WRITING-PIPELINE.md rewritten (W1 character/W2 playable/
+  W3 world blind parallel, R1-R3 aspect reviewers, weights/floors,
+  anti-generic gate + tests, one-spine max-3-transplant synthesis,
+  skills character-design-narrative/story-structure-game/dialogue-
+  systems/story-to-concept). First run CHAPTER1-BEGINNING-STORY.md:
+  drafts A86/B68-S1/C84 character, C spine, composite QC 84/83/91/87
+  FAIL gate, fixes applied, re-review + playable proof owed.
+- Check: candidate only, locked 0/45, Ch1 NOT READY, POCO NOT RUN.
