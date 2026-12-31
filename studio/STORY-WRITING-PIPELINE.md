@@ -1,72 +1,127 @@
 # Story / Writing pipeline stage (2026-12-31)
 
-Owner: include story writing. This is a **stage inside Game Design**
-(pipeline 4 of 8), not a ninth pipeline — no redundant pipelines.
-Mue1 owns writing/canon integration; Mue3 research + independent QC;
-Mue2 receives only approved briefs for environment dressing (no canon
-changes). Owner keeps story direction/canon verdicts.
+Stage inside **Game Design** (pipeline 4 of 8), not a ninth pipeline.
+Goal: **good story, deep unique characters. No generic designs,
+characters, or story.** Mue1 owns writing/canon integration and merges
+PRs without waiting for owner (owner 2026-12-31); owner direction/
+canon verdict still final when given. Mue3 research + independent QC.
+Mue2 receives approved briefs only (environment dressing, no canon).
+Progress = locked playable minutes (`studio/ROADMAP.md`), never pages.
 
-## Flow (playable parts first)
+## Skills that inspire the writers (read before drafting)
 
-```text
-Canon extract (story/, TRUTH.md)
-  → chapter beat sheet (playable minutes, roadmap part IDs)
-  → scene/quest brief (goal, conflict, choice, reward, flags)
-  → dialogue draft (portrait lines, banter, rumours/Ask, lore)
-  → consistency + readability QC (independent, maker ≠ QC)
-  → owner direction check (canon/identity changes only)
-  → handoff: Character concept brief / Coding dialogue+flags /
-    Environment dressing brief / Audio motif cue / UI journal text
-  → in-game playable proof (walk the beat, choices set flags, save)
-  → fresh-player comprehension check → locked minutes on roadmap
-```
+- `character-design-narrative`: every character wants something;
+  flaw/contradiction; distinct voice identifiable without names;
+  relationship web (hostile/friendly, submissive/dominant, status);
+  NPC routines/goals independent of Elyra; show in action, not
+  exposition; no walking exposition / personality-free quest givers.
+- `story-structure-game`: string-of-pearls (fixed scenes / free play);
+  hook then first real choice; consequences shown soon **and** again
+  later via carried flags; fake choices FAIL; core spine vs optional
+  peripheral (lore/side never gates core comprehension/rewards);
+  every beat changes play (verb/space/enemy/resource/relationship).
+- `dialogue-systems`: choice -> flag with setter+reader+save field;
+  costs on transition once; line IDs from day one; graph-walk every
+  path, dead end/softlock = FAIL.
+- `story-to-concept`: story character sheet -> concept brief -> QC
+  85+85 -> owner art gate -> build. Visual identity must carry story.
+- Stale skill text (creator leaks in Ch.1 dialogue, old gates/bars)
+  never overrides current canon/decisions; flag conflicts, don't copy.
 
-Progress counts only when the beat is playable and locked
-(`studio/ROADMAP.md`); pages written / tests alone never count.
+## The 3 writers (blind, parallel, same brief)
 
-## Inputs / outputs per chapter
+Same Canon+Beat Brief packet, same entry/must-hit/exit states, blind
+to each other. Only the route through the middle is free.
 
-| Item | Rule |
-|---|---|
-| Beat sheet | One row per playable part: minutes, place, cast, verb taught/used, reward |
-| Main quests | String-of-pearls; exactly 2 authored rewards in Chapter 1, no skill tree/grind |
-| Side quests | 3–5 authored, each with story payoff; cap 5 (QA paths cost) |
-| Dialogue | Portrait lines + choices → flags; banter for companion; Ask/rumours at hub |
-| Lore | Stones/props/hearth talk; optional, never blocks the hook |
-| Names/terms | One glossary; canon spelling wins; EN first, AR localisation parked decision |
-| Flags | Named `ch<N>_<beat>_<state>`; every flag has setter, reader, save field |
+| Writer | Angle | Must prove |
+|---|---|---|
+| W1 Character | want vs wound, contradiction, subtext, voice | each major character wants something specific here and pays/reveals |
+| W2 Plot/Playable | causality, hook, verbs, choice consequence | each beat causes next; player does the story; objective clear |
+| W3 World/Mystery | place, ritual, objects, reveal order | scene could only happen here, with these people; hints not lectures |
 
-## Writing rules
+Brief packet (missing item = not ready): canon locks; character
+sheets (want/need/wound/lie/contradiction/voice fingerprint/never-
+says/relationship friction/only-they-would-do); beat (place, minutes,
+verbs, entry, 3-5 must-hits, exit, flag, show-not-tell, word cap);
+forbidden list; open slots writers may invent.
+Output per writer: intent (2 lines), scene 600-900 words with verbs
+marked `[WALK][FIGHT][CHOOSE][INSPECT][USE]`, choice/flag, exit hook,
+self-tags (3 strongest unique elements, canon risks taken).
 
-- Hook in first 5 minutes: playable verb + mystery, not exposition dump.
-- Show through play: teach by doing, tell only what play cannot.
-- Each scene: goal, obstacle, turn, exit hook. Cut scenes with no turn.
-- Character voice sheets: want, wound, speech habit, never-says list.
-  Elyra canon identity from `studio/TRUTH.md`; concept briefs feed
-  `studio/STORY-CONCEPT-PIPELINE.md` (concept → QC 85+85 → owner gate
-  → character build).
-- Dialogue budget per beat recorded in brief; mobile readability:
-  short lines, one idea per box, no wall-of-text tutorials.
-- Choices must change a flag, line, reward, or route — fake choices cut.
-- Research similar games before inventing structure (CrossCode banter,
-  Octopath town quests, Sea of Stars side stories — see
-  `studio/JRPG-ACTION-DESIGN.md` adopt/reject).
+## Reviewer team (independent, blind, aspect-scored)
 
-## QC gate (independent, text)
+No writer reviews/edits/tie-breaks own round. Drafts anonymised,
+scores locked before discussion, every deduction cites line/beat +
+concrete fix ("feels generic" is invalid).
 
-PASS requires all: canon consistency, beat playable as written,
-flags complete (setter/reader/save), voice distinct per character,
-hook timing, no fake choices, glossary terms, dialogue budget.
-FAIL → measured defect → fix → learning-log entry
-(`studio/PIPELINE-LEARNING-LOG.md`). Owner verdict final on canon.
+| Reviewer | Aspect | Fatal flaw |
+|---|---|---|
+| R1 Character/Dialogue | depth, contradiction, blind voice attribution | interchangeable voices; acts only for plot |
+| R2 Structure/Playable/Canon | causality, pacing/minutes, verbs, canon | coincidence plot; canon break; dead cutscene |
+| R3 Anti-Generic/World | originality, place specificity, emotion | swap-test fail; generic fantasy reskin |
 
-## Handoffs
+Weights/floors: character 20% (>=80), dialogue 15% (>=80), causality/
+choice 15% (>=80), canon/world 15% (>=85), originality 15% (>=85),
+emotion 10% (>=75), pacing/playable 10% (>=75).
+**Gate: weighted >=85 AND canon >=85 AND originality >=85 AND no
+aspect below floor AND zero S1.** Below = FAIL, text defects/fixes.
+S1 canon/continuity, S2 generic/voice/fake choice, S3 pacing/clarity,
+S4 polish. Spread >15: evidence + one blind re-score, median stands.
+Tie-break: canon, character, originality, fewer S1/S2, clearer goal.
+Max 3 rounds; same defect/no gain (<5) = stop, change approach
+(new trio/angles/structure/conflict, research pass, cut/merge scene).
 
-- Character: cast registry entry + concept brief (story → concept).
-- Coding: dialogue files + flag list + quest state machine spec.
-- Environment: place brief (who lives/works, dressing, signs, lore props).
-- Audio/UI: motif cue per beat; journal/quest text, rumour list.
-- QC/Playtest: walkthrough script + comprehension questions.
+## Best-of synthesis (include the best, no Frankenstein)
 
-Chapter 1 NOT READY · Slice Proof NOT PASSED · final art 0 ·
-POCO/fresh-player NOT RUN. Candidate writing ≠ locked minutes.
+One editor (not a writer that round) rewrites in one voice:
+1. **One spine:** strongest causality+character draft is the base.
+2. **Max 3 transplants:** whole modules only (beat/exchange/image/
+   mechanism), never single lines stitched into foreign dialogue.
+3. Compatibility per transplant: motivation, voice, canon, minutes.
+4. Seam pass x3: causality, blind voice, verb/choice at least /90s.
+5. Ledger: spine, kept/rejected + why; rejected good material to
+   variants, not forced in.
+6. Composite re-reviewed blind as a new draft; cherry-picks inherit
+   no pass. If no draft >=70 character+story, re-brief, don't rescue.
+
+## Deep unique characters / anti-generic gate
+
+Named character spec before concept approval: function, want, need,
+wound (causes repeatable behaviour), contradiction, flaw/coping,
+secret (who must not know + consequence), cost, relationship web
+(>=2, history/asymmetry/tension/tell/break condition), voice (rhythm,
+vocabulary, avoided topics, stress change, never-says), visual
+identity (element -> cause -> behaviour -> consequence), gameplay
+expression, arc decision, >=3 non-transferable details.
+Uniqueness proof: fingerprint (want+contradiction+cost), nearest
+similar character + why cannot swap, scene proving contradiction,
+what they make worse, what only they make possible.
+
+Mandatory tests: swap, silhouette+motivation, remove-the-gimmick,
+blind dialogue, pressure, relationship specificity, cost (defining
+trait sometimes hurts), visual cause, scene proof, opposite choice,
+no-adjective, consequence. Banned unless transformed by specific
+cause+contradiction+cost+consequence proven in scene: chosen one,
+amnesia-as-exposition-delay, mysterious stranger, flawless mentor,
+kind-only healer, stoic-only warrior, comic-relief-only, tragic past
+with no present behaviour, secret identity as development, power/
+destruction-only villain, prophecy removing choice, fetch-three,
+exposition elder, NPCs who only give directions.
+Anti-generic gate FAIL (originality capped 69) on any critical flag:
+stock swap works unchanged; motivation only save-world/find-truth/
+get-stronger; dialogue any JRPG character could say; outcome
+predictable from first beat; world details reskinnable generic names.
+
+## Chapter shape (playable minutes)
+
+Hook 0-5 (verb + mystery, no lore dump), Town, Field, Boss,
+Reward/Exit; exactly 2 authored Ch.1 rewards, no tree/grind, writers
+invent no extra progression. Dialogue: short mobile lines, one idea
+per box, every line wants/hides/bargains/wounds, none only informs.
+Flags `ch<N>_<beat>_<state>`, setter+reader+save. Handoffs: character
+concept brief, coding dialogue/flags, env dressing, audio motif,
+UI journal, QC walkthrough + comprehension questions.
+
+First run: `studio/CHAPTER1-BEGINNING-STORY.md` (3 writers, reviewer
+team, synthesis). Chapter 1 NOT READY, Slice NOT PASSED, final
+art 0, POCO/fresh-player NOT RUN. Candidate is not locked minutes.
