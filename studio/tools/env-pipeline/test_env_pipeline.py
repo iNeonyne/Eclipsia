@@ -104,6 +104,24 @@ class SunsetStyleGate(unittest.TestCase):
         r = mutated(lambda d: d['props'][0]['weather'].update(
             snow_cap=2, wind_sway=-1))
         self.assertFalse(r['pass'])
+    def test_pivot_axis_origin_required(self):
+        def fn(d):
+            d['props'][0]['moving_parts'][0]['pivot'] = {'type': 'hinge'}
+        self.assertFalse(mutated(fn)['pass'])
+
+    def test_moving_phase_and_strict_bool(self):
+        def fn(d):
+            part = d['props'][0]['moving_parts'][0]
+            part.pop('phase_seed')
+            part['collision_follows'] = 'banana'
+        r = mutated(fn)
+        self.assertFalse(r['pass'])
+        self.assertGreaterEqual(len(r['errors']), 2)
+
+    def test_hero_weather_hooks_required(self):
+        r = mutated(lambda d: d['props'][0].pop('weather'))
+        self.assertFalse(r['pass'])
+
 
 class SunsetPreset(unittest.TestCase):
     """PR24 per-map look preset (water/lighting) checks."""

@@ -182,3 +182,9 @@ Current decisions/lessons, not hard rules that block a better way.
 - Research: Octopath/LAL system, Eastward split layers, Townscaper grammar, Crossy palette/AO, Touryst voxel, Short Hike calm/fog, CrossCode height; Mobile glow/DOF tile penalty, no volumetric/SSR.
 - Fix implemented: studio/research/sunset-voxel-diorama-2026-12-31.md options A/B/C, fake-first lighting/water, free tools table; env validator Sunset checks (sprite floor, omni cap, DOF/glow ab-test, water streaks/temporal, voxel unit, draws<=30) + Briarford preset + tests PASS. Merged with style/weather/pivot gate in PR25.
 - Check: smallest diorama corner A/B/C/D toggles, IQC85+85 on fake variant B, POCO NOT RUN not blocking.
+- Validator tightening (audit): pivot origin required, axis
+  required+unit for hinge/axle/hang/sway-root, socket name,
+  moving phase_seed + strict collision bool + spin rpm + sway
+  ambient cap, hero/modular weather hooks required. Remaining
+  audit gaps queued: measured proof fields/proof matrix, weather
+  state parameters, POCO proof object replacing booleans.

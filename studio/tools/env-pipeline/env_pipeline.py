@@ -17,6 +17,7 @@ look (72/70, 69/66) -- that is why the style fields below are
 required, not optional decoration.
 """
 import json
+import math
 import pathlib
 import sys
 
@@ -229,16 +230,25 @@ def _check_pivot(pid, pivot, errs, label='pivot'):
     if pivot.get('type') not in PIVOT_TYPES:
         errs.append(pid + ' ' + label + '.type invalid')
     axis = pivot.get('axis')
+    if pivot.get('type') in ('hinge', 'axle', 'hang', 'sway-root') \
+            and axis is None:
+        errs.append(pid + ' ' + label + '.axis required for '
+                    + str(pivot.get('type')))
     if axis is not None:
         if (not isinstance(axis, list) or len(axis) != 3
                 or not all(_num(a) for a in axis)
                 or all(a == 0 for a in axis)):
             errs.append(pid + ' ' + label + '.axis must be non-zero xyz')
+        elif abs(math.sqrt(sum(a * a for a in axis)) - 1) > 0.01:
+            errs.append(pid + ' ' + label + '.axis must be unit length')
     origin = pivot.get('origin_m')
-    if origin is not None:
-        if (not isinstance(origin, list) or len(origin) != 3
-                or not all(_num(a) for a in origin)):
-            errs.append(pid + ' ' + label + '.origin_m must be xyz metres')
+    if origin is None:
+        errs.append(pid + ' ' + label + '.origin_m required')
+    elif (not isinstance(origin, list) or len(origin) != 3
+            or not all(_num(a) for a in origin)):
+        errs.append(pid + ' ' + label + '.origin_m must be xyz metres')
+    if pivot.get('type') == 'socket' and not pivot.get('name'):
+        errs.append(pid + ' ' + label + '.name required for socket')
 
 
 def _check_moving(pid, x, errs):
@@ -259,8 +269,20 @@ def _check_moving(pid, x, errs):
             rng = part.get('range_m')
             if not _num(rng) or not 0 < rng <= 2:
                 errs.append(name + ' range_m outside 0-2')
-        if part.get('collision_follows') is None:
-            errs.append(name + ' collision_follows must be declared')
+        if not isinstance(part.get('collision_follows'), bool):
+            errs.append(name + ' collision_follows must be bool')
+        if not isinstance(part.get('phase_seed'), int) \
+                or isinstance(part.get('phase_seed'), bool):
+            errs.append(name + ' phase_seed int required '
+                        '(no in-sync street motion)')
+        if motion == 'spin':
+            rpm = part.get('rpm')
+            if not _num(rpm) or not 0 < rpm <= 30:
+                errs.append(name + ' rpm outside 1-30')
+        if motion == 'sway':
+            rng = part.get('range_deg')
+            if _num(rng) and rng > 15:
+                errs.append(name + ' sway range_deg >15 (ambient cap)')
         if part.get('temporal_proof') is not True:
             errs.append(name + ' temporal_proof must be true')
 
@@ -268,6 +290,8 @@ def _check_moving(pid, x, errs):
 def _check_prop_weather(pid, x, errs):
     w = x.get('weather')
     if w is None:
+        if x.get('tier') in ('hero', 'modular'):
+            errs.append(pid + ' weather hooks required (hero/modular)')
         return
     if w.get('wet') not in ('darken', 'none', 'sheltered'):
         errs.append(pid + ' weather.wet invalid')
