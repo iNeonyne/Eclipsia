@@ -248,3 +248,12 @@ Current decisions/lessons, not hard rules that block a better way.
   scatter + QC-gate honesty rules. Tests 32 PASS.
 - Check: reuse-first from catalogue before new props; QC85+85+owner
   still lock art; final art 0, POCO NOT RUN.
+
+## 2026-12-31 — Props catalogue v2 (inventory audit)
+- Audit: 72 M2 packs / ~900 prop names collapse to families (prefix
+  re-skins, 620 exact-copy reuses); 0 qc-pass/locked/final, maker
+  75-78.3 claims are not QC scores, 7 packs indep FAIL.
+- Fix: taxonomy v2 + terrain/workshop/farm/ruin, catalogue 33
+  families (M2 families candidate/qc-fail, aliases, manifest-level),
+  tree variants corrected to manifest, house name collision noted.
+  Weather/fx + characters/mobs excluded from props catalogue.

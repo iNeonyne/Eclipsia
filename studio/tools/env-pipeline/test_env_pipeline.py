@@ -173,7 +173,7 @@ class TaxonomyCatalogue(unittest.TestCase):
         here = pathlib.Path(__file__).resolve().parents[2]
         r = e.validate_catalogue(here / 'props' / 'catalogue.json')
         self.assertTrue(r['pass'], r['errors'])
-        self.assertGreaterEqual(r['entries'], 10)
+        self.assertGreaterEqual(r["entries"], 33)
 
     def test_uncategorized_prop_fails(self):
         def fn(d):
