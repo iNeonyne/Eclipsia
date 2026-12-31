@@ -1,0 +1,68 @@
+{
+ "layout": "map-planner",
+ "props": [
+  {
+   "collision": true,
+   "contact_ao": true,
+   "draws": 18,
+   "id": "timber_house",
+   "palette64": true,
+   "sunset": true,
+   "tier": "hero",
+   "tris": 2400,
+   "voxel_unit_m": 0.125
+  },
+  {
+   "collision": true,
+   "contact_ao": true,
+   "draws": 21,
+   "id": "sunset_tree",
+   "instanced": true,
+   "palette64": true,
+   "sunset": true,
+   "tier": "tree",
+   "tris": 1400,
+   "voxel_unit_m": 0.125
+  },
+  {
+   "collision": false,
+   "contact_ao": true,
+   "draws": 3,
+   "id": "lamp_pool",
+   "instanced": true,
+   "palette64": true,
+   "sunset": true,
+   "tier": "modular",
+   "tris": 120,
+   "voxel_unit_m": 0.125
+  }
+ ],
+ "sunset": {
+  "ambient_colour": "scarf-shade",
+  "contact_ao": true,
+  "fake_pools": true,
+  "fog_colour": "scarf-shade",
+  "lamp_pool_radius_m": 2.8,
+  "post": {
+   "dof": "ab-test",
+   "glow": "ab-test",
+   "grade": "per-map",
+   "vignette": true,
+   "volumetric_fog": false
+  },
+  "preset": "briarford-sunset-v1",
+  "real_omni_lights": 2,
+  "sprite_emissive_floor": 0.45,
+  "sprite_tint_from_pools": true,
+  "sun_colour": "gold-light",
+  "water": {
+   "mode": "fake-streaks",
+   "depth_bands": 4,
+   "foam": "shore-band",
+   "lamp_streaks": true,
+   "screen_reflection": false,
+   "temporal_proof": true
+  }
+ },
+ "texel_env_px_m": 64
+}

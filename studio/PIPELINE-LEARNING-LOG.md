@@ -154,3 +154,9 @@ Current decisions/lessons, not hard rules that block a better way.
   + dapple 18-28%, per-state figure tint, -40% sunset orange + sky gradient,
   layered tree-line horizon, recompose variants uncropped.
 - Check: validator + in-engine day/sunset/night/variants + IQC; POCO NOT RUN.
+
+## 2026-12-31 — Sunset voxel diorama research (tricks/tools/water/lighting)
+- Defect: house 70/64 + tree 69/66, sunset wash, ball canopy, slab horizon, hard pools, unmerged draws; validator PASS != look PASS.
+- Research: Octopath/LAL system, Eastward split layers, Townscaper grammar, Crossy palette/AO, Touryst voxel, Short Hike calm/fog, CrossCode height; Mobile glow/DOF tile penalty, no volumetric/SSR.
+- Fix implemented: studio/research/sunset-voxel-diorama-2026-12-31.md options A/B/C, fake-first lighting/water, free tools table; env validator Sunset checks (sprite floor, omni cap, DOF/glow ab-test, water streaks/temporal, voxel unit, draws<=30) + Briarford preset + 7 tests PASS.
+- Check: smallest diorama corner A/B/C/D toggles, IQC85+85 on fake variant B, POCO NOT RUN not blocking.
