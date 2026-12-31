@@ -1,3 +1,5 @@
+> **CANONICAL 2026-12-31: GitHub centre, read `studio/GITHUB-CENTER.md` first. JRPG-action, QC>=85+85 below85 do not show owner, money excluded, Space deleted, 128/4-head. Older text below conflicts = history, loses. Ch1 NOT READY Slice NOT PASSED final0 POCO NOT RUN.**
+
 # CURRENT — 2026-12-30 ~16:18 +03 (Asia/Damascus)
 
 Hourly upload 16:18: skills mirror 37 -> 43 exact (diff clean vs

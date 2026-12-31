@@ -1,6 +1,6 @@
 # Eclipsia Studio Pipelines — Master (2026-12-31)
 
-Owner order: studio split into pipelines, full research every pipeline for tools to make/build and skills to get/build, research similar games first, **all tool bans lifted** (Pixel Snapper etc. evaluated on merit). Paid/credit spend, publish, delete still need explicit owner approval — prices researched, nothing spent/published/deleted in this pass.
+Owner order: studio split into pipelines, full research every pipeline for tools to make/build and skills to get/build, research similar games first, **all tool bans lifted** (Pixel Snapper etc. evaluated on merit). Money excluded entirely. Publish/delete explicit owner only.
 
 Status honesty: Chapter 1 NOT READY, Slice Proof NOT PASSED (only gate), strictly-final art 0, POCO/FPS/touch/thermal + fresh-player playtest NOT RUN, owner look/style verdict owed. Candidate docs only.
 
@@ -27,7 +27,7 @@ satisfied for Elyra only. Every new NPC/enemy stops at this gate.
 |7|UI/UX|Mue1 runtime, Mue2 skin|greybox → Theme/HUD/touch/dialogue|POCO touch, readability, owner look|research-audio-ui.md|
 |8|QC/Playtest|Mue3|build/assets → PASS/FAIL/NOT RUN evidence|calibration, smoke, POCO, 5 fresh players|research-qc-space.md|
 |9|Pipeline/Tools/Build|Mue1|tools/skills → one-command CI, updater, upload|local CI, signed updater POCO drill, verified push|research-coding-build.md|
-|10|Space/Reporting|Mue1|lane results → Space board/Needs-you/log|ready pics only, revision guard, mobile calm|research-qc-space.md|
+|10|Reporting (Space deleted)|Mue1|lane results → GitHub PR/issues, chat text|below85 text only, >=85 pics, Mue1 merge|GITHUB-CENTER.md|
 
 ## Headline findings
 - Tool-rich, integration-poor: bottleneck is unmerged addons/tests/device proof, not missing tools. Ch1 recommended spend $0.
@@ -47,6 +47,6 @@ Existing spine: Blazium, Marmor, Pixelorama, Krita, LibreSprite, LDtk/Tiled, Lai
 Buy candidates researched only: Aseprite $19.99 (only human daily drawing), REAPER $60 if LMMS blocks, Retro Diffusion $0.05–0.18/img, Play $25 + tester clock, Sentry $29/mo post-testers. All owner-gated.
 
 ## Build order (slice-first)
-1 Fix stale QC skills + calibration blind run. 2 gdUnit4+Dialogue Manager merge, smoke harness, local CI. 3 Style bible + Briarford proof street with Elyra S+walk. 4 Wire audio/UI candidate sets. 5 Space revision guard. 6 POCO proof + fresh-player round + owner verdicts. Then multiply character/env content.
+1 Fix stale QC skills + calibration blind run. 2 gdUnit4+Dialogue Manager merge, smoke harness, local CI. 3 Style bible + Briarford proof street with Elyra S+walk. 4 Wire audio/UI candidate sets. 5 GitHub PR workflow ready (GITHUB-CENTER). 6 POCO proof + fresh-player round + owner verdicts. Then multiply character/env content.
 
 Open owner decisions batched in research docs: CI activation route, Reward1/2 identity, DOF in/out, Aseprite buy, EN vs EN+AR, listening verdict, UI family keep/re-skin, Play path timing.

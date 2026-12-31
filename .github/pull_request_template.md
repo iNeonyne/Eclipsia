@@ -1,3 +1,5 @@
+Read-first: studio/GITHUB-CENTER.md + open PRs/issues. No forks, collaborator branch only, Mue1 review/merge, maker != reviewer.
+
 ## Lane
 - Maker: Mue1 / Mue2 / Mue3 (lane: ___)
 - Issue: #___ Milestone: Chapter 1 — Slice Proof (or why not)

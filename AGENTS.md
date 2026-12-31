@@ -1,3 +1,5 @@
+> **CANONICAL 2026-12-31: GitHub centre, read `studio/GITHUB-CENTER.md` first. JRPG-action, QC>=85+85 below85 do not show owner, money excluded, Space deleted, 128/4-head. Older text below conflicts = history, loses. Ch1 NOT READY Slice NOT PASSED final0 POCO NOT RUN.**
+
 > **New/swapped-in Muse: start at `studio/AGENTS-LEAN.md` (<150 lines), then `studio/TRUTH.md`.** Everything below is preserved history; where it conflicts with AGENTS-LEAN/TRUTH, history loses.
 
 > **REBUILD v1 (updated 2026-12-30 ~13:18 +03): read `studio/TRUTH.md` (DRAFT,

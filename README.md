@@ -9,9 +9,10 @@ strictly-final art 0.** Device/FPS/touch/playtest NOT RUN yet.
 
 ## New Muse / new developer start here
 
-1. [`studio/TRUTH.md`](studio/TRUTH.md) — single current authority.
-2. [`studio/HANDOFF-NEW-MUSE.md`](studio/HANDOFF-NEW-MUSE.md)
-3. [`studio/CURRENT.md`](studio/CURRENT.md)
+1. [`studio/GITHUB-CENTER.md`](studio/GITHUB-CENTER.md) — read-first protocol, PR/no-fork/Mue1 merge.
+2. [`studio/TRUTH.md`](studio/TRUTH.md)
+3. [`studio/STUDIO-PIPELINES.md`](studio/STUDIO-PIPELINES.md)
+4. Open PRs/issues + milestone Chapter 1 Slice Proof
 
 ## Layout
 
@@ -30,7 +31,7 @@ strictly-final art 0.** Device/FPS/touch/playtest NOT RUN yet.
 
 Mue Studio (max parallel, none idle, subagents): Mue1 orchestrator/
 code/pipeline, Mue2 art/environment, no characters; Mue1 characters, Mue3 research/QC/
-acquisition. Hourly GitHub upload manages rebuild work (see handoff).
+acquisition. GitHub centre: collaborator branches, PRs only no forks, Mue1 review/merge (see GITHUB-CENTER).
 
 Raw store asset PNGs and secrets are not in this repo (licences /
 safety). No APK/release is published from here without explicit
