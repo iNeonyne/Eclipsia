@@ -1,4 +1,4 @@
-# Props + Environment Pipeline (2026-12-31)
+# Props + Environment method (inside Environment pipeline, not separate) (2026-12-31)
 Owner Mue2 env/art no characters, stopped until owner restart; Mue1 builds docs/tools only. GitHub centre read GITHUB-CENTER first, no forks, PR lane/mueX, Mue1 review/merge. QC lock >=85 visual+>=85 style, below85 do not show owner text only, money excluded, bans lifted merit, candidate!=done, POCO NOT RUN, Ch1 NOT READY Slice NOT PASSED final0.
 ## Research first
 Octopath/Live A Live: sprite in lit 3D diorama, shrunk buildings, lamp pools, readability floor. Eastward/Sea of Stars: dense town detail, split pieces, normal light; reject multi-year hand scale/dynamic-light showcase. CrossCode/Chrono: town services, ledge secrets, calm ground busy objects. A Short Hike: flat masses pattern only where names material. Adopt context-first kits, fake pools, texel cohesion; reject grid arena, generic store kit final, alpha-blend foliage mass, per-prop hand normals.
