@@ -105,3 +105,12 @@ Current decisions/lessons, not hard rules that block a better way.
   No whole packs, generic Godot skills duplicate blazium-*.
 - Check: licence re-verify + pin at install, audit scripts, POCO proof
   for render/scatter/stagehand trials, independent QC.
+
+## 2026-12-31 — Concept/character pipe fine-tune
+- Defect: concept drift + conversion face/halo loss (72/62), v2 83/81.
+- Cause: painted concept converted directly; anchors below 128px survival size.
+- Fix: anchor sheet -> simplification sheet -> simplify-check -> sprite-check
+  gates in studio/tools/concept-character/; variants by script; route
+  (2D/3D/hybrid) decided by 7-frame blind experiment, gates lexicographic.
+- Check: tool tests 4/4; v2 simplify FAIL colours 4100; old sprite FAIL baseline 160!=144.
+- Doc: studio/CONCEPT-CHARACTER-FINETUNE.md. POCO not blocking, NOT RUN.
