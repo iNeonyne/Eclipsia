@@ -168,5 +168,37 @@ class SunsetPreset(unittest.TestCase):
         self.assertFalse(self.run_data(d)['pass'])
 
 
+class TaxonomyCatalogue(unittest.TestCase):
+    def test_catalogue_passes(self):
+        here = pathlib.Path(__file__).resolve().parents[2]
+        r = e.validate_catalogue(here / 'props' / 'catalogue.json')
+        self.assertTrue(r['pass'], r['errors'])
+        self.assertGreaterEqual(r['entries'], 10)
+
+    def test_uncategorized_prop_fails(self):
+        def fn(d):
+            for k in ('category', 'subcategory', 'tags', 'placement',
+                      'contexts', 'interaction', 'status'):
+                d['props'][0].pop(k, None)
+        self.assertFalse(mutated(fn)['pass'])
+
+    def test_bad_category_and_tag_fail(self):
+        def fn(d):
+            d['props'][0].update(category='misc', tags=['shiny'])
+        self.assertFalse(mutated(fn)['pass'])
+
+    def test_scatter_blocking_fails(self):
+        def fn(d):
+            g = [x for x in d['props'] if x['id'] == 'grass_tuft'][0]
+            g['tags'] = g['tags'] + ['blocking']
+            g['interaction'] = 'use'
+        self.assertFalse(mutated(fn)['pass'])
+
+    def test_fake_qc_pass_fails(self):
+        def fn(d):
+            d['props'][0].update(status='locked')
+        self.assertFalse(mutated(fn)['pass'])
+
+
 if __name__ == '__main__':
     unittest.main()

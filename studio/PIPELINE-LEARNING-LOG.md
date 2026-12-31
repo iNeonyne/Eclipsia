@@ -235,3 +235,16 @@ Current decisions/lessons, not hard rules that block a better way.
 - Check: every env/character proof framed 35/45 day/sunset/night,
   sprite + door readability at 1080p, occlusion of player/door/
   path, independent QC 85+85, POCO NOT RUN until owner tests.
+
+## 2026-12-31 — Props taxonomy + catalogue (owner: categorize/organize)
+- Defect: only tier classified props; generic ids (well/tree/crate),
+  tier in name (stall_modular), effect-data as prop (lamp_pool),
+  variants scattered, no status/QC/search. Sprawl risk in mass work.
+- Fix: studio/PROPS-TAXONOMY.md + props/taxonomy.json (12 closed
+  categories, axes never mix) + props/catalogue.json (10 families,
+  variants inside, aliases for legacy ids) + generated CATALOGUE.md.
+  Validator requires category/subcategory/tags/placement/contexts/
+  interaction/status on every manifest prop, --catalogue mode,
+  scatter + QC-gate honesty rules. Tests 32 PASS.
+- Check: reuse-first from catalogue before new props; QC85+85+owner
+  still lock art; final art 0, POCO NOT RUN.

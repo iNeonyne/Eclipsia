@@ -123,6 +123,19 @@ Tree fix order encoded: 18-30 canopy clusters r0.35-0.60m with sky
 gaps, recursive curved branches, tapered radial roots <=1.6x trunk,
 dapple 18-28%, smoke alpha <=0.25.
 
+## Taxonomy + catalogue (owner 2026-12-31)
+Every prop categorized/organized: `studio/PROPS-TAXONOMY.md`,
+registry `studio/props/taxonomy.json`, entries
+`studio/props/catalogue.json`, generated index
+`studio/props/CATALOGUE.md`. Axes never mix: category=what,
+tier=budget, tags=function, interaction=verb, placement/context=where,
+status/QC=gate, kit/variants=how made. One entry per parametric
+family, variants inside; seed/tint = instance, never entry.
+Validator requires taxonomy fields on every manifest prop and
+validates the catalogue (`--catalogue`); scatter/interaction and
+QC-gate honesty enforced. Stage 3 taxonomy now reads this catalogue
+first (reuse-first, nearest existing prop) before making new props.
+
 ## Moving parts, pivots, weather states (ready in every kit)
 - **Pivots declared, never implied:** every prop manifest entry has
   `pivot` {type, axis, origin_m}. Types: `ground-centre` (props/
