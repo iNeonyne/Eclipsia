@@ -7,14 +7,12 @@ shader_type spatial;
 // EnvDayNight.register_material() (0 day .. 1 night).
 render_mode blend_add, depth_draw_never, cull_disabled, unshaded, fog_disabled;
 
-#include "env_common.gdshaderinc"
+#include "env_lamp_field.gdshaderinc"
 
 uniform vec4 core_color : source_color = vec4(1.0, 0.74, 0.32, 1.0);
 uniform vec4 edge_color : source_color = vec4(0.92, 0.42, 0.10, 1.0);
-uniform float strength : hint_range(0.0, 2.0) = 0.9;
-uniform float night_strength : hint_range(0.0, 1.0) = 1.0;
+uniform float strength : hint_range(0.0, 2.0) = 0.38;
 uniform int rings : hint_range(2, 8) = 4;
-uniform float flicker : hint_range(0.0, 0.3) = 0.06;
 
 varying vec3 world_pos;
 
@@ -31,11 +29,13 @@ void fragment() {
 	// dithered rim so the outer ring breaks up instead of a clean circle
 	float dith = env_hash(floor(world_pos.xz * 14.0));
 	float rim = smoothstep(1.0, 0.82, r + (dith - 0.5) * 0.10);
-	// gentle stepped flicker, phase from lamp position so lamps differ
-	float t = env_step_time(TIME, 8.0);
-	float phase = env_hash(floor(world_pos.xz)) * 40.0;
-	float fl = 1.0 - flicker + flicker * sin(t * 7.0 + phase);
+	// Shared field (flicker + night fade + rings) so pool, rock and
+	// sprite agree; UV shape is the fallback when no lamp data is set.
+	float field = env_lamp_field(world_pos, TIME);
+	// Field when lamp data exists; UV disc only as no-data fallback,
+	// never both (double-count made target rings).
+	float shape = (lamp_pos[0].w + lamp_pos[1].w + lamp_pos[2].w + lamp_pos[3].w) > 0.0 ? field * rim : stepped * rim * night_strength;
 	vec3 col = mix(edge_color.rgb, core_color.rgb, stepped);
 	ALBEDO = col;
-	ALPHA = stepped * rim * strength * night_strength * fl;
+	ALPHA = shape * strength;
 }
