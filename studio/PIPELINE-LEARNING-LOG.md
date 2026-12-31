@@ -308,3 +308,25 @@ Current decisions/lessons, not hard rules that block a better way.
   before proof; telegraph/slash opaque, depth-write on.
 - Check: proof still shows RED sector + slash; roadmap hook
   now/next updated, generator --check PASS.
+## 2026-12-31 — Story writing: 3 writers + reviewers, no generic
+- Owner: 3 writers, reviewer team rates aspects, include best, deep
+  unique characters, no generic designs/story; start beginning story;
+  merge PRs without owner; look at skills to inspire writers.
+- Fix: STORY-WRITING-PIPELINE.md rewritten (W1 character/W2 playable/
+  W3 world blind parallel, R1-R3 aspect reviewers, weights/floors,
+  anti-generic gate + tests, one-spine max-3-transplant synthesis,
+  skills character-design-narrative/story-structure-game/dialogue-
+  systems/story-to-concept). First run CHAPTER1-BEGINNING-STORY.md:
+  drafts A86/B68-S1/C84 character, C spine, composite QC 84/83/91/87
+  FAIL gate, fixes applied, re-review + playable proof owed.
+- Check: candidate only, locked 0/45, Ch1 NOT READY, POCO NOT RUN.
+
+## 2026-12-31 — Game Design: playable translation layer
+- Defect: story/combat/quest existed as docs+logic, not playable;
+  fake choices (presence flags), quest without payoff/world change,
+  El/meal/Dawnbrand conflicts, 7 mystery hooks in 5 min.
+- Cause: no segment contract mapping beat->verb->flag->checkpoint->proof.
+- Fix: GAME-DESIGN-PIPELINE.md + ch1-hook segment contract + validator
+  (choice by value, quest payoff, exactly 2 rewards, RED telegraph
+  >=0.60s, mystery <=2, iso 35/45, maker!=QC); tests 7 PASS.
+- Check: validator PASS != playable; wiring lane next, LOCKED 0/45.
