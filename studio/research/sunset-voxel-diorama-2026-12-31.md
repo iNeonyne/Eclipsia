@@ -174,3 +174,54 @@ not blocking). If B fails, fix palette/grounding/camera, not post.
 - https://pixeli.pebbly.space/knowledge/rules/64-water
 - Internal: `studio/research/netaart-sunset-steps-source-check.md`,
   `studio/STYLE-BIBLE-v1.md`, `studio/PROPS-ENV-PIPELINE.md`
+
+## Addendum — deep lanes (grammar / meshing / tools detail)
+
+**Deterministic grammar (Townscaper lesson):** priority rules, seed =
+variants only, never structural validity; same occupancy+seed =
+identical hash. Rules: top exposed ≥2×2 → pitched/hip roof ridge long
+axis +1-voxel eave; taller neighbour → lean-to, no shared eave; party
+wall → no windows/eave; 1-cell gap + path → arch ≥2.2m; height diff
+1 + door/path → stair + landing; enclosed flat → garden; corner ≥2
+floors → quoin/corner window (not every corner); street frontage →
+door recess+step+awning; no rule → terrace+parapet + validator
+warning, never hole/floating. House = base/shaft/cap, recessed
+openings, asymmetric L/T footprint; box+prism+flush windows = FAIL.
+Irregular grid for lots/paths/coast only — do not warp voxel cubes.
+Full WFC rejected default (contradiction/silent-fail risk).
+
+**Tree spec:** lobes 5–9 offset voxel ellipsoids, asymmetry
+0.15–0.35, notch carve 0.15–0.30, ≥2 sky gaps, fork limbs 2–4 into
+lobes, colour by position (sun warm / underside cool), no random
+confetti, no smooth normals. Pine = stacked stepped tiers with gaps.
+
+**Sunset wash quantified:** saturated orange <15–20% frame pixels,
+emissive accent <3%, active colours ≤32 of 64 by role, albedo
+pre-cooled, warm key + cool indigo fill, shadows violet-blue,
+diffuse quantised 3 steps. Validator pixel-audit these on proof.
+
+**Meshing:** chunk 16×16 footprint + 1-voxel apron; exposed faces
+only; greedy merge same palette+normal+AO only (never across trim/
+roof steps/lobes); flat normals; vertex colour = palette×AO;
+per-vertex AO `side1&&side2?0:3-(side1+side2+corner)`, flip quad
+diagonal on uneven AO; 1 ArrayMesh+1 material/chunk = 1 draw.
+MultiMesh only repeated scatter, split by chunk with AABB.
+Vertex colours preferred over palette texture (no bleeding).
+LOD1 = scatter removed, silhouette preserved; no auto decimation.
+
+**Lighting extras:** baked vertex AO always; LightmapGI trial for
+static architecture (desktop bake, UV2, sprites don't receive —
+blob+floor instead); palette LUT 17³/1D grade trial, bake into
+palette preferred; ETC2/ASTC + mipmaps for env textures, lossless
+careful for sprite/normal atlases; sprite normals via custom
+billboard quad shader (AnimatedSprite3D has no normal slot),
+alpha-scissor, Y-locked, facet normals subtle.
+
+**Tool risks:** GDExtension plugins (Terrain3D, godot_voxel) not
+proven on Blazium 0.9.149/Android — reject for slice, own mesher.
+Draco/meshopt GLB rejected for import (Godot importer), uncompressed
+GLB + glTF-Transform inspect/dedup/prune/palette/join/weld selective,
+never default optimize. Laigter free GitHub/source build only
+(itch binaries paid — reject). ProtonScatter editor-only, bake to
+chunked MultiMesh, strip demo textures, smoke-test Blazium first.
+Froxel/Yamms/MeshCombiner trial-only, no second scatter system.
