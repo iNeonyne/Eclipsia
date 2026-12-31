@@ -1,0 +1,8 @@
+name: scheduled_repo_upload
+title: Scheduled repo upload
+description: Run a standing hourly or scheduled repository upload to GitHub with lean exclusions, no-op detection, verified push, and one clear blocker report instead of repeated permission prompts.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
