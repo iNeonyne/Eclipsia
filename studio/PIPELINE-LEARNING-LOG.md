@@ -444,3 +444,24 @@ Current decisions/lessons, not hard rules that block a better way.
   needs independent QC 85+85 + owner verdict on the built result.
   Chapter 1 NOT READY, Slice Proof NOT PASSED, final art 0,
   POCO NOT RUN, LOCKED 0/45.
+
+## 2026-12-31 — Elyra v4 fix1 head+cape: silhouette up, face regressed
+- Defect: prior IQC FAIL 74/76 face64 halo73 silhouette78 palette82.
+  Fix1 (adult jaw/eyes, diagonal fringe, thicker halo/wider gaps/bigger
+  shards, longer curved centre cape less red, side offsets, bigger
+  clasp/cores) re-QC FAIL 76/78, face62 halo76 silhouette81 palette83.
+  Eyes shrank to 2x3px red dots, hair ~50px vs face plane ~20px, fringe
+  unreadable, skin yellow-tan blotches; halo front 28x7px flat gold bar,
+  3px T-shard debris. Cape/clasp/cores improved, side width 40->46px.
+- Cause: shrinking eye height for adult read crossed the >=2px feature
+  floor; thicker halo segments lost ellipse perspective; hair mass, not
+  jaw, controls face plane width at 128px.
+- Fix next round: rebuild face plane +4-6px (reduce side-hair intrusion),
+  eyes 3x5px crimson + dark lid + 1px highlight, 3 clean skin tones max;
+  halo tilted ellipse 3-4px arc, even 4-6px gaps, tapered segments on one
+  ring; cape fold bands, saturated red -20%; rim separation gloves/boots;
+  side eye/nose/chin proof. Research facts: eyes low/close read young,
+  high/wide older; silhouette first, features >=2px, 1px gaps or parts fuse.
+- Check: independent QC 85+85 anchor floors >=80, maker never self-QC,
+  one optimised QC pass, below-bar text only. Candidate, not done.
+  Chapter 1 NOT READY, LOCKED 0/45, final art 0, POCO NOT RUN.
