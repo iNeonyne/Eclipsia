@@ -33,7 +33,7 @@ void fragment() {
 	ALBEDO *= day_tint.rgb;
 	// Same lamp field as pool + sprite: rock/ground warm near a lamp.
 	float warm = env_lamp_field(world_pos, TIME);
-	ALBEDO += ALBEDO * lamp_color.rgb * warm * 0.55;
+	ALBEDO = min(ALBEDO * mix(vec3(1.0), vec3(1.30, 1.02, 0.62), warm), vec3(0.98));
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
 }

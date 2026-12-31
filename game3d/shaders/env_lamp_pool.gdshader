@@ -11,7 +11,7 @@ render_mode blend_add, depth_draw_never, cull_disabled, unshaded, fog_disabled;
 
 uniform vec4 core_color : source_color = vec4(1.0, 0.74, 0.32, 1.0);
 uniform vec4 edge_color : source_color = vec4(0.92, 0.42, 0.10, 1.0);
-uniform float strength : hint_range(0.0, 2.0) = 0.9;
+uniform float strength : hint_range(0.0, 2.0) = 0.38;
 uniform int rings : hint_range(2, 8) = 4;
 
 varying vec3 world_pos;
@@ -34,7 +34,7 @@ void fragment() {
 	float field = env_lamp_field(world_pos, TIME);
 	// Field when lamp data exists; UV disc only as no-data fallback,
 	// never both (double-count made target rings).
-	float shape = lamp_pos[0].w > 0.0 ? field * rim : stepped * rim * night_strength;
+	float shape = (lamp_pos[0].w + lamp_pos[1].w + lamp_pos[2].w + lamp_pos[3].w) > 0.0 ? field * rim : stepped * rim * night_strength;
 	vec3 col = mix(edge_color.rgb, core_color.rgb, stepped);
 	ALBEDO = col;
 	ALPHA = shape * strength;

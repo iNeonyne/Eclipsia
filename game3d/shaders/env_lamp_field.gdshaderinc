@@ -27,7 +27,7 @@ float env_lamp_field(vec3 world_pos, float time) {
 		float d = length(world_pos.xz - lamp.xz) / lamp.w;
 		float fall = clamp(1.0 - d, 0.0, 1.0);
 		fall = pow(fall, 1.35);
-		float rings = mix(fall, floor(fall * 4.0 + 0.5) / 4.0, 0.55);
+		float rings = mix(fall, floor(fall * 4.0 + 0.5) / 4.0, 0.20);
 		float base_y = lamp.y - lamp_height;
 		float height = clamp(1.15 - max(world_pos.y - base_y, 0.0) / lamp_height * 0.55, 0.45, 1.0);
 		float phase = env_hash(floor(lamp.xz)) * 40.0;

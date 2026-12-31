@@ -14,8 +14,8 @@ render_mode blend_mix, depth_draw_opaque, cull_disabled, unshaded;
 uniform sampler2D albedo_texture : source_color, filter_nearest;
 uniform vec4 day_tint : source_color = vec4(1.0);
 uniform vec4 cool_ambient : source_color = vec4(0.62, 0.68, 0.88, 1.0);
-uniform float tint_floor : hint_range(0.0, 1.0) = 0.35;
-uniform float warm_strength : hint_range(0.0, 2.0) = 0.85;
+uniform float tint_floor : hint_range(0.0, 1.0) = 0.25;
+uniform float warm_strength : hint_range(0.0, 2.0) = 1.0;
 uniform float alpha_cutoff : hint_range(0.0, 1.0) = 0.5;
 uniform vec4 mist_color : source_color = vec4(0.55, 0.60, 0.72, 1.0);
 uniform float mist_height : hint_range(0.0, 4.0) = 0.55;
@@ -40,7 +40,7 @@ void fragment() {
 	float warm = env_lamp_field(origin_pos, TIME);
 	vec3 ambient = mix(vec3(1.0), cool_ambient.rgb * 0.82, night_strength);
 	// Hue shift toward warm, not gain: gain clipped hair to white.
-	vec3 tint = ambient * mix(vec3(1.0), vec3(1.22, 0.96, 0.58) * warm_strength, warm);
+	vec3 tint = ambient * mix(vec3(1.0), vec3(1.34, 0.98, 0.46) * warm_strength, warm);
 	tint = min(tint, vec3(0.98));
 	float lum = dot(tint, vec3(0.299, 0.587, 0.114));
 	if (lum < tint_floor) {
