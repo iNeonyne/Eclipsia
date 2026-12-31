@@ -2,7 +2,7 @@
 
 Base `6a5ef5f9` · Updated 2026-12-31 · Playable parts only. Tests/assets never count as progress. One proof per gate/part/SHA, max 3 rounds then change approach.
 
-**Chapter 1 NOT READY · Slice Proof NOT PASSED · final art 0 · POCO NOT RUN**
+**Chapter 1 NOT READY · Slice Proof NOT PASSED · LOCKED 0/45 min**
 
 Camera: Classic iso ortho ~35deg elevation, fixed yaw 45deg (owner go iso 2026-12-31; high 55deg top-down not chosen). All playable parts framed/proved at 35/45.
 

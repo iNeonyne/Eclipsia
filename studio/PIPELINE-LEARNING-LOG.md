@@ -280,3 +280,17 @@ Current decisions/lessons, not hard rules that block a better way.
   dialogue/flags → independent consistency QC → playable beat proof.
 - Check: centre docs name the stage; validator PASS; progress counts
   locked playable minutes only, never pages/tests.
+
+## 2026-12-31 — Roadmap proof gate: no false PLAYABLE
+- Defect (validator audit): roadmap derive() trusted bare PASS
+  strings, status LOCKED passthrough, no same-SHA/85/camera/evidence,
+  hardcoded banner. Playable could be claimed unevidenced.
+- Fix: proof object {maker,camera 35/45,qc score/style>=85 reviewer
+  !=maker sha evidence, poco PASS device sha evidence, owner
+  APPROVED sha}; status whitelist NOT_RUN/CANDIDATE/FAIL; derived
+  banner; minutes validation; --check drift mode; self-test first
+  incl. bypass/same-SHA/75-bar cases PASS.
+- Queued next: pack_manifest identity binding, env proof booleans
+  -> evidence paths/hashes, golden temporal sequence, glb_gate
+  identity/rig, concept defaults 4 heads/64 colours.
+- Check: LOCKED still 0/45, Chapter 1 NOT READY, POCO NOT RUN.
