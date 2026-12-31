@@ -61,3 +61,19 @@ Current decisions/lessons, not hard rules that block a better way.
 - Fix: always update GitHub when a decision changes; agents record base
   SHA and flag conflicts instead of working stale.
 - Check: grep centre docs for superseded terms in the updating PR.
+
+## 2026-12-31 — Netaart Sunset Steps sources checked, no hand-drawn
+- Study: studio/research/netaart-sunset-steps-source-check.md. Licence
+  verified at pinned commit: content CC BY 4.0, original src/tools code
+  MIT, brand marks/third-party/hosted player excluded; retain notices
+  and credit if ever adapted, no code copied in study.
+- Techniques: analytic profile + quantized stairHeight (shared ground
+  truth), concentric steps/parapets/bricks along treads, shader lamp
+  pools + sunlight mask from world position with one cue uniform for
+  panes+spill, aspect-preserving camera frame, shared geometry/
+  materials, foreground/subject/background occlusion layers.
+- Owner decision: no hand-drawn stuff; generated/3D/script/render so
+  variants are parameter/seed/palette changes. Supersedes hand-cleanup
+  fix for props/env; character cleanup needs generated/script route.
+- Check: in-engine character-in-scene proof, orbit/zoom framing test,
+  pool tint on sprite, draw/triangle count, independent QC, POCO NOT RUN.
