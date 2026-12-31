@@ -1,13 +1,14 @@
 extends CanvasLayer
 ## Touch controls: left virtual joystick (floating origin in left half),
-## right ATK / USE buttons. Multi-touch by touch index (finger ownership:
+## right ATK / USE / DODGE buttons. Multi-touch by touch index (finger ownership:
 ## one finger owns the stick, others own buttons); mouse emulates touch
 ## for desktop testing. Emits signals, exposes move_vector.
-## Skin: candidate stick/btn sprites (Lane 5), circle fallback. ATK/USE
+## Skin: candidate stick/btn sprites (Lane 5), circle fallback. Buttons
 ## fire on press for feel; sliding off a held button cancels its held
 ## visual. Focus loss / pause resets all touches (no stuck input).
 signal attack_pressed
 signal interact_pressed
+signal dodge_pressed
 
 const JOY_RADIUS := 52.0
 const KNOB_RADIUS := 22.0
@@ -21,9 +22,10 @@ var opacity := 1.0
 var _joy_touch := -1
 var _joy_origin := Vector2(86, 272)
 var _joy_knob := Vector2(86, 272)
-var _btn_touch := {}  # index -> "atk"/"use"
+var _btn_touch := {}  # index -> "atk"/"use"/"dodge"
 var _atk_pos := Vector2(578, 292)
 var _use_pos := Vector2(512, 312)
+var _dodge_pos := Vector2(578, 214)
 var _ui: Control
 var _tex := {}
 
@@ -49,6 +51,9 @@ func _input(event: InputEvent) -> void:
 			elif t.position.distance_to(_use_pos) <= BTN_R + 8.0:
 				_btn_touch[t.index] = "use"
 				interact_pressed.emit()
+			elif t.position.distance_to(_dodge_pos) <= BTN_R + 8.0:
+				_btn_touch[t.index] = "dodge"
+				dodge_pressed.emit()
 			elif t.position.x < 320.0 and _joy_touch == -1:
 				_joy_touch = t.index
 				_joy_origin = t.position
@@ -64,7 +69,7 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventScreenDrag:
 		var d := event as InputEventScreenDrag
 		if _btn_touch.has(d.index):
-			var centre := _atk_pos if _btn_touch[d.index] == "atk" else _use_pos
+			var centre := _btn_pos(_btn_touch[d.index])
 			if d.position.distance_to(centre) > BTN_R + 20.0:
 				_btn_touch.erase(d.index)  # slide-off cancel (visual)
 				_ui.queue_redraw()
@@ -89,8 +94,21 @@ func _notification(what: int) -> void:
 			_ui.queue_redraw()
 
 
+func _btn_pos(name: String) -> Vector2:
+	match name:
+		"atk":
+			return _atk_pos
+		"use":
+			return _use_pos
+		"dodge":
+			return _dodge_pos
+	return Vector2.ZERO
+
+
 # Demo/test hook: drive the same state a finger would.
-func demo_set(vector: Vector2, atk := false, use := false) -> void:
+# Back-compat: dodge is last/optional; priority atk > use > dodge.
+func demo_set(vector: Vector2, atk := false, use := false,
+		dodge := false) -> void:
 	move_vector = vector
 	_joy_knob = _joy_origin + vector * JOY_RADIUS
 	if atk:
@@ -99,9 +117,13 @@ func demo_set(vector: Vector2, atk := false, use := false) -> void:
 	elif use:
 		_btn_touch[99] = "use"
 		interact_pressed.emit()
+	elif dodge:
+		_btn_touch[99] = "dodge"
+		dodge_pressed.emit()
 	else:
 		_btn_touch.erase(99)
-	_ui.queue_redraw()
+	if _ui:
+		_ui.queue_redraw()
 
 func _draw_ui() -> void:
 	var base := Color(0.06, 0.08, 0.14, 0.55 * opacity)
@@ -123,6 +145,8 @@ func _draw_ui() -> void:
 	_draw_btn(_atk_pos, "ATK", "btn_basic", _btn_touch.values().has("atk"), true)
 	_draw_btn(_use_pos, "USE", "btn_interact", _btn_touch.values().has("use"),
 		interact_enabled)
+	_draw_btn(_dodge_pos, "DODGE", "btn_basic",
+		_btn_touch.values().has("dodge"), true)
 
 
 func _draw_btn(pos: Vector2, label: String, sprite: String, held: bool,
@@ -139,5 +163,7 @@ func _draw_btn(pos: Vector2, label: String, sprite: String, held: bool,
 		_ui.draw_arc(pos, BTN_R, 0, TAU, 48, Color("#d9a441", 0.9), 2.0)
 	var font := ThemeDB.fallback_font
 	var col := Color.WHITE if enabled else Color(0.75, 0.76, 0.82)
-	_ui.draw_string(font, pos + Vector2(-15, BTN_R + 14), label,
+	var text_w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT,
+		-1, 13).x
+	_ui.draw_string(font, pos + Vector2(-text_w * 0.5, BTN_R + 14), label,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 13, col)

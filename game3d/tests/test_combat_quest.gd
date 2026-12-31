@@ -199,3 +199,42 @@ func test_hud_builds_buttons_and_reflects_telegraph() -> void:
 	assert_str(hud._status.text).contains("TELEGRAPH")
 	assert_str(hud._objective.text).is_equal("Cross the west ford")
 	hud.queue_free()
+
+
+func test_enemy_whiff_out_of_range_no_damage_no_perfect_slow() -> void:
+	var combat := CombatGreybox.new({})
+	combat.enemy_can_hit = false  # player outside the swipe sector
+	combat.enemy_attack()
+	_run(combat, 0.60)
+	combat.press("dodge")  # would be a perfect dodge if it could connect
+	var events := _run(combat, 0.25)
+	assert_bool("enemy_whiff" in events).is_true()
+	assert_bool("perfect_dodge" in events).is_false()
+	assert_int(combat.player_hp).is_equal(60)
+	assert_float(combat.slow_time_t).is_equal(0.0)
+
+
+func test_reset_encounter_restores_and_optional_heal() -> void:
+	var combat := CombatGreybox.new({})
+	combat.press("atk")
+	_run(combat, 0.50)
+	combat.enemy_attack()
+	_run(combat, 0.90)
+	assert_int(combat.enemy_hp).is_equal(90 - 6)
+	assert_int(combat.player_hp).is_equal(60 - 12)
+	combat.enemy_stagger = 55.0
+	combat.enemy_broken_t = 2.0
+	combat.slow_time_t = 0.4
+	combat.enemy_can_hit = false
+	combat.press("atk")  # player move in flight at reset time
+	combat.reset_encounter(false)
+	assert_int(combat.enemy_hp).is_equal(90)
+	assert_float(combat.enemy_stagger).is_equal(0.0)
+	assert_float(combat.enemy_broken_t).is_equal(0.0)
+	assert_str(combat.enemy_phase()).is_equal("idle")
+	assert_bool(combat.enemy_can_hit).is_true()
+	assert_str(combat.current_move()).is_equal("")
+	assert_float(combat.slow_time_t).is_equal(0.0)
+	assert_int(combat.player_hp).is_equal(48)  # heal_player=false keeps HP
+	combat.reset_encounter()
+	assert_int(combat.player_hp).is_equal(60)  # default heals

@@ -46,6 +46,7 @@ var enemy_max_hp := 90
 var enemy_stagger := 0.0
 var enemy_broken_t := 0.0
 var enemy_in_range := true
+var enemy_can_hit := true  # false = player outside swipe sector/range
 var slow_time_t := 0.0
 var counter_window_t := 0.0
 
@@ -244,6 +245,10 @@ func _tick_enemy(dt: float, events: Array) -> void:
 
 
 func _resolve_enemy_hit(dmg: int) -> Array:
+	# Out of the swipe sector: whiff first — no damage, and a dodge
+	# timed against empty air earns no perfect/slow-time reward.
+	if not enemy_can_hit:
+		return ["enemy_whiff"]
 	# Dodge i-frames cover the whole active window of the dodge.
 	if _move == "dodge" and phase() == "active":
 		if _defense_started_ago <= PERFECT_WINDOW_SEC:
@@ -262,6 +267,30 @@ func _resolve_enemy_hit(dmg: int) -> Array:
 	if player_hp == 0:
 		events.append("player_down")
 	return events
+
+
+## Full encounter reset (retry/respawn): enemy HP/stagger/broken/move,
+## player move/buffer/combo, slow/counter/defense timers. Player HP is
+## restored unless heal_player is false (e.g. reset on player down,
+## where the caller decides the heal). Quest flags untouched.
+func reset_encounter(heal_player: bool = true) -> void:
+	enemy_hp = enemy_max_hp
+	enemy_stagger = 0.0
+	enemy_broken_t = 0.0
+	_enemy_move_t = -1.0
+	_enemy_hit_done = false
+	enemy_can_hit = true
+	_move = ""
+	_move_t = 0.0
+	_move_hit_done = false
+	_buffered = ""
+	_buffer_t = 0.0
+	_combo = 0
+	slow_time_t = 0.0
+	counter_window_t = 0.0
+	_defense_started_ago = 99.0
+	if heal_player:
+		player_hp = player_max_hp
 
 
 ## Alba's Hearth checkpoint: heal + reset encounter, keep quest flags.
