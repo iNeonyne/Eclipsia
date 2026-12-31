@@ -139,3 +139,18 @@ Current decisions/lessons, not hard rules that block a better way.
   (2D/3D/hybrid) decided by 7-frame blind experiment, gates lexicographic.
 - Check: tool tests 4/4; v2 simplify FAIL colours 4100; old sprite FAIL baseline 160!=144.
 - Doc: studio/CONCEPT-CHARACTER-FINETUNE.md. POCO not blocking, NOT RUN.
+
+## 2026-12-31 — Parametric Sunset tree (props/env kit method)
+- Method: gen_kits seed/param/palette, merged-per-material GLB, no hand-drawn.
+  Variants hero/broadleaf/autumn/blossom/pine/young; validator ALL PASS,
+  palette 50/64, 21-22 draws/tree. In-engine hero 105 draws (was 647).
+- IQC FAIL 69 visual / 66 style (day 71/68, sunset 69/66, night 73/70,
+  variants 65/62) vs current bar 85+85. Candidate only, owner asked to see.
+- Defects: faceted ball clusters + stud cubes, few straight branches, root
+  disc skirt, no visible dapple, hard rectangular lamp pools, figures not
+  tinted per state, sunset wash, slab horizon/foreground void.
+- Fix next: 18-30 smaller clusters r0.35-0.60 overlap+sky gaps, recursive
+  curved branches, tapered radial roots <=1.6x trunk, radial gradient pools
+  + dapple 18-28%, per-state figure tint, -40% sunset orange + sky gradient,
+  layered tree-line horizon, recompose variants uncropped.
+- Check: validator + in-engine day/sunset/night/variants + IQC; POCO NOT RUN.
