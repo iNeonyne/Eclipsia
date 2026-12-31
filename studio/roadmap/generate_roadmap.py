@@ -13,7 +13,8 @@ def derive(p):
 
 lines=["# Eclipsia — Dynamic Roadmap (generated, do not hand-edit status)","",
 f"Base `{data['base_sha']}` · Updated {data['updated']} · {data['rule']}","",
-"**Chapter 1 NOT READY · Slice Proof NOT PASSED · final art 0 · POCO NOT RUN**",""]
+"**Chapter 1 NOT READY · Slice Proof NOT PASSED · final art 0 · POCO NOT RUN**","",
+ f"Camera: {data.get('camera','')}",""]
 for ch in data["chapters"]:
     parts=ch.get("parts",[])
     locked=sum(p["minutes"] for p in parts if derive(p)=="LOCKED")

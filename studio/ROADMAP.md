@@ -1,17 +1,19 @@
 # Eclipsia — Dynamic Roadmap (generated, do not hand-edit status)
 
-Base `cb51e369` · Updated 2026-12-31 · Playable parts only. Tests/assets never count as progress. One proof per gate/part/SHA, max 3 rounds then change approach.
+Base `6a5ef5f9` · Updated 2026-12-31 · Playable parts only. Tests/assets never count as progress. One proof per gate/part/SHA, max 3 rounds then change approach.
 
 **Chapter 1 NOT READY · Slice Proof NOT PASSED · final art 0 · POCO NOT RUN**
+
+Camera: Classic iso ortho ~35deg elevation, fixed yaw 45deg (owner go iso 2026-12-31; high 55deg top-down not chosen). All playable parts framed/proved at 35/45.
 
 ## Chapter 1 — Ashes of the West · LOCKED 0/45 min
 
 - **CANDIDATE** Hook: battlefield wake, blade forms, first fight teaches dodge (5 min) — QC FAIL · POCO NOT_RUN · Owner NOT_SHOWN
   - Now: Walkable Briarford + placeholder slash; no enemy/combat wired
-  - Next playable step: Wire combat greybox + 1 enemy + HUD into demo
+  - Next playable step: Wire combat greybox + 1 enemy + HUD into demo at classic iso 35/45
 - **CANDIDATE** Town: Briarford, Alba's Hearth, Market Green, Ask rumours (12 min) — QC FAIL · POCO NOT_RUN · Owner NOT_SHOWN
   - Now: Walk, 3 dialogue points, save slot0; no NPCs/interior/shop
-  - Next playable step: NPCs, hearth heal/save/meal, shop, quest board
+  - Next playable step: NPCs, hearth heal/save/meal, shop, quest board; iso door/occlusion proof
 - **NOT_RUN** Field: ford/terraces, 2-3 enemies, Nia joins (provisional) (10 min) — QC NOT_RUN · POCO NOT_RUN · Owner NOT_SHOWN
   - Now: Map walk only
   - Next playable step: Enemies with tells, companion follower, Reward 1 Shard Dash-Strike

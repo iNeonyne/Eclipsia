@@ -221,3 +221,17 @@ Current decisions/lessons, not hard rules that block a better way.
 - Check: QC >=85+85 + anchors >=80 + owner verdict still gate art
   lock/show; Chapter 1 NOT READY, Slice NOT PASSED, final 0,
   POCO NOT RUN.
+
+## 2026-12-31 — Camera: classic iso 35/45, not high top-down
+- Defect: high ~55° top-down compare squashed the upright sprite,
+  roofs/ground dominated, faces/doors/windows hid; low HD-2D
+  perspective read faces best but town layout weaker.
+- Cause: scene built for low camera; pitch past ~35° trades
+  character/house-front readability for roof/ground area.
+- Fix: owner "go with iso" = classic iso orthographic ~35°
+  elevation, fixed yaw 45°, Fixed-Y billboards, iso-built layouts
+  (readable door/window faces, foreground fade/cut, roof detail
+  secondary). Demo constants CAM_PITCH_DEG=-35 / CAM_YAW_DEG=45.
+- Check: every env/character proof framed 35/45 day/sunset/night,
+  sprite + door readability at 1080p, occlusion of player/door/
+  path, independent QC 85+85, POCO NOT RUN until owner tests.

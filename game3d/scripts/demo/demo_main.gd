@@ -4,7 +4,8 @@ extends Node3D
 ## Briarford street (map-planner layout: west ford/bridge, curved main
 ## street, Market Green, Alba's Hearth, terraces) + Elyra staging
 ## (Morphora decimated + halo, candidate not final) + touch controls +
-## CharacterBody collision + texel-snapped dimetric camera + Dialogue
+## CharacterBody collision + classic iso camera (owner 2026-12-31:
+## 35deg elevation, yaw 45, orthographic; not high 55deg top-down) + Dialogue
 ## Manager dialogue (addons/dialogue_manager, MIT) +
 ## save slot + updater UI. Pipeline: 640x360 Forward+ t3ssel8r-style
 ## (own code: depth+normal 1px outlines, convex highlight, 3-band toon,
@@ -17,6 +18,8 @@ const STREET := [Vector2(-44, 8), Vector2(-34, 7), Vector2(-24, 5),
 		Vector2(20, -4)]
 const SPAWN := Vector3(-28, 0.1, 7)
 const CAM_SIZE := 10.0
+const CAM_PITCH_DEG := -35.0  # classic iso elevation (owner go iso)
+const CAM_YAW_DEG := 45.0  # fixed yaw: 8 drawn facings stay truthful
 const VIEW_H := 360.0
 const DIALOGUE_PATH := "res://dialogue/briarford_demo.dialogue"
 const POINTS := {"signpost": Vector3(-25, 0, 4.2), "well": Vector3(23, 0, -6),
@@ -403,9 +406,9 @@ func _ready() -> void:
 	slash.rotation.z = -0.7
 	slash.visible = false
 	player.add_child(slash)
-	# camera rig: dimetric ortho, texel-snapped in _process
+	# camera rig: classic iso ortho 35/45, texel-snapped in _process
 	rig = Node3D.new()
-	rig.rotation_degrees = Vector3(-30, 45, 0)
+	rig.rotation_degrees = Vector3(CAM_PITCH_DEG, CAM_YAW_DEG, 0)
 	add_child(rig)
 	cam = Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
