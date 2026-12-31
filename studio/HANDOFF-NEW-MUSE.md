@@ -45,7 +45,7 @@ block. Then `studio/CURRENT.md`, then `studio/rebuild-v1/README.md`.
 - NOT RUN: POCO install/FPS/touch/thermal, Mobile shader compile on
   device, playtest, listening, user v3/pipeline look verdict, CI.
 - Roles (max parallel, none idle, subagents): Mue1 orchestrator/code/
-  pipeline, Mue2 art/environment incl. Elyra, Mue3 research/QC/
+  pipeline, Mue2 art/environment, no characters, Mue3 research/QC/
   acquisition. Hourly GitHub upload manages rebuild work.
 - Direction is a candidate pending the user verdict — not adopted,
   not frozen. Robert-K environment look is the target.

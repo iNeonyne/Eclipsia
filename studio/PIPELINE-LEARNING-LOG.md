@@ -1,0 +1,79 @@
+# Pipeline Learning Log
+
+Owner decision (2026-12-31): pipelines grow to fix mistakes and errors;
+always update GitHub, do not leave lessons only in chat/memory.
+Format: measured defect → root cause → fix step → validator/QC check.
+Current decisions/lessons, not hard rules that block a better way.
+
+## 2026-12-31 — Elyra concept generation drifts
+- Defect: concept rounds 76/81, 78/66, 72/61; every-way lanes vector
+  57/48, AI keys 54/58, 3D cleanup not viable. Proportions snap to
+  ~2.7–2.9-head chibi or ~5.5-head adult vs 4-head target; halo/scarf/
+  cape/blade-hand drift across views.
+- Cause: generator has no shared landmark measurements across views.
+- Fix: proportion guide first, signature anchors exaggerated, hybrid
+  paint-over (generated rendering quality + grid discipline), adult face
+  sheet with shared landmarks. Chibi trial: concept PASS 87/86 at ~3.9
+  heads, but face looks weird and it is not sprite-ready.
+- Check: measured heads/landmarks, halo air-gap + breaks, open-V back
+  with 3 blue spine cores, blade hand per view, 128px read, independent
+  QC at current bar before owner showing/build.
+
+## 2026-12-31 — Concept→pixel conversion loses identity
+- Defect: chibi pixel test best rd_mimic ext-outline 72/62 FAIL
+  (Unfaker 63/58, Pixel Snapper 70/63). Face blank mask/red slit eyes,
+  lavender hair reads near-black, halo closes into thin ellipse,
+  scarf/cape/bodysuit merge, blade thin stick.
+- Cause: conversion averages/quantizes colour clusters; features thinner
+  than a cluster (face, halo breaks, trim) vanish; similar dark values
+  merge; outline eats interior detail at 128px.
+- Fix: concept simplification + hand cleanup/redraw is mandatory;
+  converter output is only a base. Repaint hair in lavender shades,
+  redraw face (eyes with highlight, brows, mouth), rebuild halo bright
+  gold with real breaks and air gap, widen blade, rim-light dark masses,
+  hold hero colour budget.
+- Check: face zoom, hair identity, halo breaks/gap, anchor read at
+  128px, colour count, no fringe, independent QC. Converter alone never
+  passes a character.
+
+## 2026-12-31 — Tree: render tricks cannot fix silhouette
+- Defect: in-engine tree 62/54 FAIL; render tricks improved to 68/63,
+  still FAIL. Broccoli/blob canopy, pawn trunk, hidden branches,
+  floating fruit, solid slab shadow, cold lamp, acid colours, repeated
+  instances, unmerged draws.
+- Cause: tricks (leaf cards, AO/outline, warm lamp pool, tint) decorated
+  a bad base silhouette; geometry/scale/style-fit were wrong first.
+- Fix: rebuild silhouette first — 5–7 irregular canopy clusters, visible
+  forking branches, buried wide roots, dappled soft shadow — then apply
+  render tricks, variants, MultiMesh/atlas merge. Judge in scene beside
+  the character at 1080p, day/sunset/night, matching the Sunset Steps
+  feel vision (own implementation).
+- Check: character-in-scene scale, texel/palette discipline, warm lamp
+  pool lighting subject, temporal wind/shadow proof, draw count,
+  independent QC, POCO NOT RUN until device proof.
+
+## 2026-12-31 — Stale centre docs mislead agents
+- Defect: GITHUB-CENTER said collaborator branches/invite pending after
+  owner chose option 2; TRUTH/CURRENT/HANDOFF bodies said Mue2 incl.
+  Elyra after characters moved to Mue1. Mue2/Mue3 caught both by reading
+  GitHub first.
+- Cause: decision changed in chat, centre docs not updated same turn.
+- Fix: always update GitHub when a decision changes; agents record base
+  SHA and flag conflicts instead of working stale.
+- Check: grep centre docs for superseded terms in the updating PR.
+
+## 2026-12-31 — Netaart Sunset Steps sources checked, no hand-drawn
+- Study: studio/research/netaart-sunset-steps-source-check.md. Licence
+  verified at pinned commit: content CC BY 4.0, original src/tools code
+  MIT, brand marks/third-party/hosted player excluded; retain notices
+  and credit if ever adapted, no code copied in study.
+- Techniques: analytic profile + quantized stairHeight (shared ground
+  truth), concentric steps/parapets/bricks along treads, shader lamp
+  pools + sunlight mask from world position with one cue uniform for
+  panes+spill, aspect-preserving camera frame, shared geometry/
+  materials, foreground/subject/background occlusion layers.
+- Owner decision: no hand-drawn stuff; generated/3D/script/render so
+  variants are parameter/seed/palette changes. Supersedes hand-cleanup
+  fix for props/env; character cleanup needs generated/script route.
+- Check: in-engine character-in-scene proof, orbit/zoom framing test,
+  pool tint on sprite, draw/triangle count, independent QC, POCO NOT RUN.

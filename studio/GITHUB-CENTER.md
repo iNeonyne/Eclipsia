@@ -1,10 +1,83 @@
-# GitHub is centre of dev — canonical protocol (2026-12-31)
-Owner: GitHub centre, no stale info, every agent reads for changes, no forks, PRs only, Mue1 review/merge. Mue2/Mue3 stopped until workflow ready, then resume under this.
-## Read-first every session/lane
-1. README.md 2. studio/GITHUB-CENTER.md (this) 3. studio/TRUTH.md banner 4. studio/STUDIO-PIPELINES.md 5. open PRs/issues/milestone Chapter 1 Slice Proof. Chat/memory older than repo loses. If docs conflict, newest dated owner rule here wins; fix stale doc in same PR.
+# GitHub is centre of dev — canonical protocol (updated 2026-12-31)
+
+Owner decisions (may change by owner update; newest dated owner decision here wins):
+GitHub is the centre of dev. No stale info there. Every agent reads for
+changes before work. **Always update GitHub — do not leave decisions,
+lessons, or state only in chat/memory.** Mue1 is boss of studio execution
+and has full GitHub control; owner keeps look/direction and
+publish/spend/delete approvals.
+
+## Read-first every session/lane (no stale work)
+
+1. Pull/read latest `main`; record the **base SHA** in your report/patch.
+2. Read `README.md`, this file, `studio/TRUTH.md` banner,
+   `studio/STUDIO-PIPELINES.md`, and the pipeline doc for your lane.
+3. Check open PRs/issues and milestone **Chapter 1 Slice Proof**.
+4. If `main` moved during your lane, re-pull/re-check before sending;
+   stale-base work is queued/redone, not merged. Chat/memory older than
+   the repo loses; fix a stale doc in the same PR that exposes it.
+
 ## Current truth
-JRPG-with-action, Blazium+GDScript Android POCO, character 128px/4-head/160 cell/8-dir all drawn/64 palette/dark outline/normal/ellipse/1080p NPC same, MC320 named144 background96, story->concept->QC85 pass->show owner->approval->build, QC lock >=85 visual+>=85 style below85 do not show owner, money excluded entirely, bans lifted merit, Space deleted rebuild later, detailed answers, research similar games first. Chapter1 NOT READY Slice NOT PASSED final0 POCO NOT RUN.
-Roles Mue1 orchestrator/code/characters/review-merge, Mue2 env/art no characters, Mue3 research/QC/acquisition.
-## PR workflow no forks
-Collaborators push branches in this repo only: lane/mue1|mue2|mue3-<issue>-<slug>. Draft PR first, labels pipeline+mue+qc85, milestone Chapter 1 Slice Proof. Maker never self-QC/review own PR. Mue1 reviews: local CI, exclusions (no GLB/LFS candidate, Unity, raw store, secrets/keystores, workflows, APK), QC85 text, proof PASS/FAIL/NOT RUN. Mue1 merges sequentially merge-commit, no force-push, delete branch after merge. Publish/spend/delete explicit owner only. Actions NOT RUN until owner activates.
-Collaborators: Bot Neonyne invited push 2026-12-31 pending accept. Mue2/Osama handle pending. No login/password sharing ever.
+
+JRPG-with-action, Blazium + GDScript, Android POCO class first.
+Character sprite standard: 128px, 160 cell, 8 directions all drawn,
+full set, 64-colour game palette, dark outline, normal map, ellipse
+shadow, 1080p, NPC same 128 tier. Story → concept → independent QC at
+current bar → show owner → owner approval → character build. Concept art
+is reference only: redraw simplified, never trace/convert as final.
+Current QC bar is **85 visual + 85 style** to lock/show owner; the owner
+may change the bar. Below-bar art is not shown to the owner unless the
+owner explicitly asks for that item; text scores/defects/fixes are fine.
+Money is excluded entirely (free/open/our-built only); tool bans are
+lifted and tools are judged on merit. Research similar games and how they
+solved the problem before inventing a solution. Space is deleted, rebuild
+later; chat reporting meanwhile. Detailed answers when needed.
+
+**World/env feel vision (owner, 2026-12-31):** Sunset Steps-like feel —
+voxel/pixel diorama town, timber houses, clocktower/steps/water, warm
+lamp pools, fog/DOF, tiny sprites in a dense detailed scene. Feel
+reference only: own implementation, no copied assets/code/geometry
+(licence unverified).
+
+Chapter 1 NOT READY · Slice Proof NOT PASSED · strictly-final art 0 ·
+POCO/fresh-player NOT RUN. Candidate ≠ done.
+
+## Roles and pipelines
+
+- **Mue1** — boss/orchestrator, coding, pipelines, characters, QC gate,
+  GitHub PR review/merge.
+- **Mue2** — art/environment/props/level/UI skin, **no characters**.
+- **Mue3** — research, independent QC, acquisition/playtest evidence.
+- All agents use subagents, max parallel, disjoint ownership, maker never
+  self-QC. Mue2/Mue3 restart only on owner/Mue1 assignment.
+- Pipelines are tools agents use to do work: **8 active, no redundant
+  pipelines** — Coding, Environment (incl. Props/Level), Character,
+  Design, Audio, UI/UX, QC/Playtest, Tools/GitHub (reporting inside).
+  Art Direction is a gate, not a production pipeline. Combat/Quest/
+  Animation/VFX/Save/Performance are stages inside pipelines.
+
+## PR workflow — option 2, no forks, no login sharing
+
+Owner chose option 2 (2026-12-31): **Mue2/Mue3 need no GitHub account.**
+They pull/read latest GitHub, record base SHA, and send patches/files/
+reports to Mue1. Mue1 opens the PR labelled with its source
+(`lane/mue1-…` branch, maker named in PR body), reviews, and merges.
+No forks. No login/password/token sharing ever — attribution comes from
+the PR source label/body, not a shared account. Draft PR first; labels
+pipeline + mue + qc85; milestone Chapter 1 Slice Proof. Maker never
+self-QC or reviews own work. Mue1 review checks local CI/tests,
+exclusions (no candidate GLBs, Unity, raw store art, secrets/keystores,
+`.github/workflows/**`, APK/release), QC scores in text, and honest
+PASS/FAIL/NOT RUN. Merge sequentially, no force-push. Publish/spend/
+delete need explicit owner approval for that action. GitHub Actions
+NOT RUN until activated.
+
+## Pipeline learning loop (owner, 2026-12-31)
+
+Pipelines grow to fix mistakes and errors. Every FAIL or owner-caught
+defect becomes, in the same PR where practical:
+measured defect → root cause → fix step → validator/QC check →
+pipeline doc/skill/tool update → agents re-read latest before next lane.
+Record entries in `studio/PIPELINE-LEARNING-LOG.md`. These are current
+decisions/lessons, not hard rules that block a better way; push back with
+evidence and update the doc when a better way wins.
