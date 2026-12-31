@@ -199,7 +199,8 @@ in this lane.
 ## Sunset research options (2026-12-31, PR24)
 Full: `studio/research/sunset-voxel-diorama-2026-12-31.md`.
 Options A parametric voxel kit (base) / B voxel-editor input hero /
-C split-layer hybrid hero only. Grammar adjacency->roof/arch/stair/
+C split-layer hybrid hero only. (Superseded as routing by the
+Hybrid production decision below, owner 2026-12-31.) Grammar adjacency->roof/arch/stair/
 window, voxel unit preset 0.125m, face-cull+greedy merge <=30
 draws/prop, contact AO, clone-breaker seed jitter, layered horizon,
 silhouette greyscale/64px gate before detail. Lighting fake-first:
@@ -212,3 +213,42 @@ Free tools vengi MIT/Goxel GPL/MagicaVoxel freeware optional/
 Material Maker/Laigter/ProtonScatter/glTF tools; paid rejected.
 Validator also checks optional `sunset` per-map preset block +
 `sunset_preset_briarford.json` example.
+
+## Hybrid production routing (owner decision 2026-12-31, "Sure adapt that")
+Current decision, owner may change; not a hard rule. Inside the
+Environment pipeline (still 8 pipelines, no new pipeline).
+Evidence: 4-scene pixel compare, independent QC, all FAIL 85+85 --
+Hybrid 71/72 (Marmor house+tree, code rock, 72 draws) > Marmor
+68/70 (44 draws) > Code 63/65 (283 draws, merge needed) >
+Robert-K 57/61 (toon crushes blacks). Lessons in
+`studio/PIPELINE-LEARNING-LOG.md`.
+
+Routing by prop type:
+- **Code parametric = mass making:** rock, lamp, small props,
+  paths, and anything needing seed variants, sway/moving pivots,
+  or strict palette consistency. Variants = seed/params, merged
+  geometry/materials, low draws, validator/manifest checked.
+- **Marmor = hero mass/silhouette:** house and tree hero geometry
+  where draws and shape matter (house 21 draws vs code ~250-350;
+  tree 7 vs 22 draws). Strict/watertight checked; candidate GLBs
+  local/gitignored until QC-pass pack.
+- **Hybrid finish:** Marmor hero geometry + code generated
+  textures/details/props dressing (house textures, tree canopy,
+  ground dressing). Port good Marmor shapes into code generators
+  (e.g. lamp gooseneck + larger lantern) instead of keeping a
+  second production route per prop.
+- **Bake 3D->pixel route D:** ramp-restricted palette, binary
+  alpha, 1px dark outline, one global palette all frames/dirs.
+  Bake does not fix silhouette; fix shape in 3D first.
+  Robert-K: steal texel-snap + depth outline only.
+- Marmor quirks: `pivot()` works; `add()` drops 2nd material, so
+  glow/emissive is a separate node sharing the pivot.
+
+**Do not mass-make yet.** Hybrid v2 fix round first: ground
+density (55-65% flat empty frame was the top defect), falloff
+shadows, amber light balance, rock warm remap + moss, Elyra
+outline/halo/readability at internal resolution. Mass making
+starts only after Hybrid v2 passes independent QC 85+85 + owner
+look verdict; POCO proof NOT RUN (not blocking candidate work,
+required for LOCKED). Chapter 1 NOT READY, Slice Proof NOT
+PASSED, final art 0.

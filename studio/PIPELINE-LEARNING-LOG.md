@@ -369,3 +369,54 @@ Current decisions/lessons, not hard rules that block a better way.
 - Check: rock full-engine iso 35/45 day/sunset/night + sunset off
   before/after, draws 49 on / 51 off; pool rings target-like and
   moss colour shift remain; IQC85/owner/POCO NOT RUN, candidate.
+
+## 2026-12-31 — Hybrid route adopted; Code vs Marmor routing (owner: "Sure adapt that")
+- Evidence (independent QC, iso 35/45, all FAIL 85+85): 4-scene pixel
+  compare Hybrid 71/72 > Marmor 68/70 > Code 63/65 > Robert-K
+  57/61. Hybrid = Marmor house+tree, code rock, 72 draws.
+- Decision (current, owner may change): Hybrid is the production
+  route. Code parametric for mass making (rock, lamp, small props,
+  paths, seed variants, sway pivots, palette consistency). Marmor
+  for hero house/tree mass and silhouette where draws/shape matter.
+  Hybrid finish: Marmor hero geometry + code generated
+  textures/details/props dressing; port good Marmor shapes (e.g.
+  lamp gooseneck) into code generators. Routing detail in
+  `studio/PROPS-ENV-PIPELINE.md` (Environment pipeline, no new
+  pipeline; still 8).
+- Lamp Code vs Marmor: Code 75/74 wins mass making (548 tris, 6
+  draws, 51KB, 0.007s/variant, exact sway pivot) vs Marmor 78/70
+  (1,612 tris, best gooseneck silhouette but Victorian wrong-town).
+  Fix: port Marmor gooseneck + ~0.35m lantern into code generator,
+  retire Marmor for lamps; fake-light rig next (gradient pool,
+  day-off intensity, emissive/halo), then re-QC.
+- Marmor tool lesson: `pivot()` works (sway pivot exact);
+  `add()` drops the 2nd material, so glow/emissive needs a separate
+  node (2-3 nodes sharing the pivot).
+- Tree/house Marmor candidates (IQC NOT RUN, maker estimates only):
+  tree Marmor ~68/64 vs code IQC 69/66, Marmor wins cost (7 vs 22
+  draws) not canopy look -> hybrid Marmor trunk + code canopy.
+  House Marmor 21 draws/house vs code ~250-350, code wins variant
+  speed + generated textures -> hybrid merged Marmor geometry +
+  code textures. Candidate GLBs stay local/gitignored.
+- Rock: code 74/78 beats Marmor 68/61 for style; code 0.08s/6
+  variants 43KB vs Marmor 6-7s/rock 731KB. Marmor hero rock only
+  after flat palette bands + grounding.
+- Bake 3D->pixel: route D ramp-restricted palette wins (Elyra
+  71/70, rock 74/72, both FAIL); naive quantize/palette-64-only
+  rejected (speckle, hue drift). Bake does not fix silhouette --
+  fix shape in 3D first, script anchor overlay after bake.
+  Robert-K: steal texel-snap + depth outline only, reject toon
+  crush. Characters always made in 3D so animation comes from the
+  model, then rendered/baked to pixel sprites; no weapon in
+  concept art (added later in game).
+- Elyra concept from owner sheet: FAIL, 3-round breaker. v3 81/86
+  adult but ~5.0 heads; v4 79/76 ~3.5 heads but childlike/doll
+  face, centre cape tongue reads as centre panel. Next: merge v3
+  adult identity + v4 proportion (longer jaw, smaller/higher
+  eyes), exactly 3 cape tongues, smaller separated spine cores,
+  re-check at 128px. No lock/build before QC 85+85 + owner verdict.
+- Check: do NOT mass-make yet. Hybrid v2 fix round first (ground
+  density, falloff shadows, amber light, rock warm remap + moss,
+  Elyra outline/halo/readability), then IQC 85+85 + owner verdict
+  + POCO (NOT RUN) before lock. Chapter 1 NOT READY, Slice Proof
+  NOT PASSED, final art 0, LOCKED 0/45.
