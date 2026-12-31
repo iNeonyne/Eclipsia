@@ -56,9 +56,13 @@ stripes, cobble, planks); flat colour masses elsewhere (A Short Hike restraint).
 Scale (buildings shrunk to the 4-head sprite, Octopath lesson, less than their
 2-head shrink): character 1.6m · door 2.0m · lamp 3.0m · cottage eaves ~3.4m,
 ridge ~5m · hero (Alba's Hearth) eaves ~5m · tree canopy top 4–6m · terrace
-step 1.2m, stair riser 0.24m. Camera: narrow FOV 32°, pitch ~38°, fixed travel
-camera (not rotatable in Ch1); sprite ≈11–12% of 1080p height in frame.
-Any camera change re-opens this section.
+step 1.2m, stair riser 0.24m. Camera (owner go iso, 2026-12-31): **classic isometric orthographic,
+~35° elevation, fixed yaw 45°**, Fixed-Y billboard sprites, fixed
+travel camera (not rotatable in Ch1). High ~55° top-down compared
+in-engine and not chosen (roofs dominate, sprite squashed, faces/
+doors hide); low HD-2D perspective superseded as judging/play
+camera. Judge sprite readability at 1080p at the 35/45 preset.
+Any camera change re-opens this section + layout/facing proofs.
 
 ## 6. Per-location identity (inside the one 64, no new palettes)
 - **Briarford day:** grass/plaster/red-roof warmth, lavender ambient tint.

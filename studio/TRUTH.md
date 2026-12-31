@@ -1,4 +1,4 @@
-> **CANONICAL 2026-12-31: GitHub centre, read `studio/GITHUB-CENTER.md` first. JRPG-action, current QC bar 85+85 (owner may change), below-bar no owner pictures unless explicitly asked, money excluded, Space deleted, 128px sprite standard (chibi concept trial in progress). Sunset Steps = owner world/env feel vision, own implementation only. Older text below conflicts = history, loses. Ch1 NOT READY Slice NOT PASSED final0 POCO NOT RUN.**
+> **CANONICAL 2026-12-31: GitHub centre, read `studio/GITHUB-CENTER.md` first. JRPG-action, current QC bar 85+85 (owner may change), below-bar no owner pictures unless explicitly asked, money excluded, Space deleted, 128px sprite standard (chibi concept trial in progress). Sunset Steps = owner world/env feel vision, own implementation only. Camera = classic iso ortho ~35° elevation/yaw 45° fixed (owner go iso 2026-12-31; high 55° top-down not chosen). Older text below conflicts = history, loses. Ch1 NOT READY Slice NOT PASSED final0 POCO NOT RUN.**
 
 # Eclipsia — TRUTH DRAFT (2026-12-30 ~13:18 +03, Mue Studio rebuild v1)
 

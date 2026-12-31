@@ -69,6 +69,21 @@ Style rules every kit/proof must meet:
   framing, greyscale check (sprite survives value-only), temporal
   contact sheet for flicker/water/wind.
 
+## Camera — classic iso (owner, 2026-12-31)
+Orthographic, ~35° elevation, fixed yaw 45°, Fixed-Y billboard
+sprites (upright, yaw only). High ~55° top-down was compared
+in-engine and **not chosen**: roofs/ground dominate, upright sprite
+squashes, faces/doors/windows hide. Low HD-2D perspective is no
+longer the judging/play camera. Layouts are iso-built, not
+low-camera scenes re-shot: door/window/sign faces readable at
+35/45, foreground masses never hide player/door/path (fade/cut
+foreground where needed), roof planes detailed but never the main
+read, terraces/steps read as height at 35°, occlusion checked at
+the exact preset in every proof (day/sunset/night, same framing).
+Demo preset: `CAM_PITCH_DEG=-35`, `CAM_YAW_DEG=45`, ortho in
+`game3d/scripts/demo/demo_main.gd`. Any pitch/yaw change is an
+owner decision and re-opens sprite-facing + layout proofs.
+
 ## Research first
 Octopath/Live A Live: sprite in lit 3D diorama, shrunk buildings,
 lamp pools, readability floor. Eastward/Sea of Stars: dense town
@@ -107,6 +122,19 @@ per kit, merge/instance before decimating a readable silhouette.
 Tree fix order encoded: 18-30 canopy clusters r0.35-0.60m with sky
 gaps, recursive curved branches, tapered radial roots <=1.6x trunk,
 dapple 18-28%, smoke alpha <=0.25.
+
+## Taxonomy + catalogue (owner 2026-12-31)
+Every prop categorized/organized: `studio/PROPS-TAXONOMY.md`,
+registry `studio/props/taxonomy.json`, entries
+`studio/props/catalogue.json`, generated index
+`studio/props/CATALOGUE.md`. Axes never mix: category=what,
+tier=budget, tags=function, interaction=verb, placement/context=where,
+status/QC=gate, kit/variants=how made. One entry per parametric
+family, variants inside; seed/tint = instance, never entry.
+Validator requires taxonomy fields on every manifest prop and
+validates the catalogue (`--catalogue`); scatter/interaction and
+QC-gate honesty enforced. Stage 3 taxonomy now reads this catalogue
+first (reuse-first, nearest existing prop) before making new props.
 
 ## Moving parts, pivots, weather states (ready in every kit)
 - **Pivots declared, never implied:** every prop manifest entry has

@@ -49,6 +49,15 @@ Camera: classic iso ortho ~35° elevation, fixed yaw 45°
 (owner go iso 2026-12-31, in `studio/STUDIO-PIPELINES.md`);
 all env/character proofs framed at 35/45, no Chapter 1 yaw rotation.
 
+**Camera (owner, 2026-12-31): classic isometric** — orthographic,
+~35° elevation, fixed yaw 45°, Fixed-Y billboard sprites. Owner said
+"go with iso" after the in-engine compare; the high ~55° top-down
+variant is **not** chosen (roofs/ground dominated, sprite squashed,
+faces/doors/windows hid) unless the owner later specifies high.
+Low HD-2D perspective is superseded as the judging/play camera.
+Every layout/prop/character proof is framed at classic iso 35/45;
+yaw does not rotate in Chapter 1 (8 drawn facings stay truthful).
+
 Chapter 1 NOT READY · Slice Proof NOT PASSED · strictly-final art 0 ·
 POCO/fresh-player NOT RUN. Candidate ≠ done.
 

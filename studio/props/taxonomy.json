@@ -1,0 +1,237 @@
+{
+  "version": 2,
+  "note": "One category+subcategory (what it is). Tier=budget, tags=function, placement=where, status=gate. Never mix axes.",
+  "categories": {
+    "architecture": [
+      "house",
+      "shop",
+      "inn",
+      "tower",
+      "bridge",
+      "gate",
+      "wall",
+      "stairs",
+      "roof",
+      "door",
+      "window",
+      "chimney",
+      "porch",
+      "workshop",
+      "stable",
+      "barn",
+      "warehouse"
+    ],
+    "street": [
+      "lamp",
+      "signpost",
+      "fence",
+      "bench",
+      "cart",
+      "path",
+      "steps",
+      "railing",
+      "notice-board"
+    ],
+    "market": [
+      "stall",
+      "counter",
+      "awning",
+      "display",
+      "scale"
+    ],
+    "storage": [
+      "crate",
+      "barrel",
+      "sack",
+      "chest",
+      "shelf",
+      "jar"
+    ],
+    "furniture": [
+      "table",
+      "chair",
+      "bed",
+      "desk",
+      "wardrobe",
+      "hearth",
+      "rug",
+      "stool",
+      "screen",
+      "sideboard"
+    ],
+    "lighting": [
+      "lamp",
+      "lantern",
+      "candle",
+      "window-pool",
+      "brazier",
+      "torch",
+      "campfire"
+    ],
+    "nature": [
+      "tree",
+      "pine",
+      "bush",
+      "grass",
+      "flower",
+      "rock",
+      "stump",
+      "log",
+      "mushroom",
+      "fern",
+      "hedge"
+    ],
+    "water": [
+      "well",
+      "fountain",
+      "dock",
+      "boat",
+      "waterwheel",
+      "trough",
+      "bridge"
+    ],
+    "signage": [
+      "hanging-sign",
+      "banner",
+      "poster",
+      "plaque"
+    ],
+    "quest": [
+      "interactable",
+      "pickup",
+      "lever",
+      "door-key",
+      "shrine",
+      "crystal"
+    ],
+    "hazard": [
+      "spikes",
+      "trap",
+      "broken",
+      "fire"
+    ],
+    "decor": [
+      "flower-box",
+      "pot",
+      "laundry",
+      "bunting",
+      "statue",
+      "planter"
+    ],
+    "terrain": [
+      "ground",
+      "patch",
+      "terrace",
+      "retaining",
+      "cliff",
+      "path"
+    ],
+    "workshop": [
+      "forge",
+      "anvil",
+      "workbench",
+      "rack",
+      "bellows",
+      "grindstone"
+    ],
+    "farm": [
+      "garden-bed",
+      "scarecrow",
+      "beehive",
+      "stable",
+      "barn",
+      "silo",
+      "coop"
+    ],
+    "ruin": [
+      "gravestone",
+      "crypt",
+      "pillar",
+      "statue",
+      "altar",
+      "sarcophagus",
+      "dungeon",
+      "cave",
+      "mine"
+    ]
+  },
+  "tiers": [
+    "hero",
+    "modular",
+    "dressing",
+    "scatter",
+    "tree"
+  ],
+  "tags": [
+    "interactable",
+    "blocking",
+    "moving",
+    "emissive",
+    "climbable",
+    "breakable",
+    "animated",
+    "instanced",
+    "seasonal",
+    "weather-ready",
+    "quest",
+    "shop",
+    "inn",
+    "outdoor",
+    "indoor"
+  ],
+  "placements": [
+    "ground",
+    "wall",
+    "roof",
+    "ceiling",
+    "hanging",
+    "water",
+    "path-edge",
+    "interior-floor"
+  ],
+  "contexts": [
+    "town",
+    "village",
+    "forest",
+    "field",
+    "coast",
+    "ruin",
+    "interior",
+    "dungeon",
+    "any"
+  ],
+  "statuses": [
+    "planned",
+    "candidate",
+    "qc-fail",
+    "qc-pass",
+    "locked",
+    "final",
+    "parked",
+    "rejected"
+  ],
+  "naming": "<category>_<subcategory>_<name>[_<variant>] lowercase snake_case; variant=seed/param/palette change only, new silhouette/function=new entry; legacy ids kept in aliases, never renamed silently",
+  "rules": [
+    "Every prop entry: id, category, subcategory, tier, tags[], placement, contexts[], status, kit, variants[]",
+    "Category answers what it is; tier budget; tags function; placement where; status gate. No axis duplicates another.",
+    "Scatter: no collision, no interactable/blocking tags. Interactable needs approach+collision declared in manifest.",
+    "qc-pass requires qc_visual>=85 and qc_style>=85; locked/final also owner_verdict=true. Candidate/qc-fail never shown as done.",
+    "One catalogue entry per parametric kit family; variants listed inside, not as separate props (anti-sprawl).",
+    "New category/subcategory/tag = taxonomy.json edit in same PR + validator test; no free-text categories.",
+    "interaction is a field, never a tag; scatter interaction=none.",
+    "Variant iff same generator/pivot/collision/interaction/sockets, footprint +-25%, same 64px silhouette; else new entry. Seed/tint/rotation/scale = instance, never catalogue entry.",
+    "Tags <=8, controlled registry only, no synonym/free tags, no misc category.",
+    "Locked immutable: change = version+1 + delta QC; deprecated needs replaced_by or zero placements; ids never deleted/reused.",
+    "Effect-data (lamp pool field, fog, shaft) is not a prop; catalogue the physical lamp/sign prop + socket."
+  ],
+  "interactions": [
+    "none",
+    "use",
+    "door",
+    "container",
+    "sign",
+    "mechanism",
+    "shop",
+    "inn"
+  ]
+}
