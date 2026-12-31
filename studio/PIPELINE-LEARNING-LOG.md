@@ -188,3 +188,36 @@ Current decisions/lessons, not hard rules that block a better way.
   ambient cap, hero/modular weather hooks required. Remaining
   audit gaps queued: measured proof fields/proof matrix, weather
   state parameters, POCO proof object replacing booleans.
+
+## 2026-12-31 — Elyra 3D-first test: ease PASS, art FAIL 68/64
+- Detail: studio/ELYRA-3D-FIRST-TEST.md (text only, base c65f1b63;
+  below QC85, no pictures/GLB/binary art in repo, candidates local).
+- Defect: independent QC FAIL 68 visual / 64 style vs bar 85+85;
+  anchor floors all FAIL — face 64, halo 66, silhouette 69,
+  palette 71 (floor >=80 each). Front 72/68, walk 63/60. Cape hard
+  rainbow bands (orange 842px + magenta 417px front), face tall
+  oval eyes/blank profile, halo side profile collapses to gold
+  stick with breaks invisible, stiff scissor walk, colours 36/35
+  over 34 gate. Cause: primitive geometry + pure render loses
+  sub-128px identity (face/halo breaks/trim); consistency is
+  geometric, look quality is not.
+- Ease/variant PASS (strongest part): parametric Blender script,
+  variant palette-only PARAMS edit, ~75s/7 frames + <5s pixelize,
+  zero manual touch, variant alpha pixel-identical (QC-verified),
+  new dir = 1 yaw, new pose = 1 joint dict, zero identity drift.
+- Research: adopt-conditional 3D backbone (8 dirs/320 frames/
+  variants/true normals as re-renders) + scripted anchor/mask
+  layer (material-ID mask, ID/depth outline, bone-projected
+  face/halo stamps); reject pure 2D conversion for full set and
+  runtime puppet. Ease is marginal-cost only — pays after front
+  gate passes, does not justify locking alone.
+- Fix: one fix round only — cape tongues/gradient offsets, face/
+  fringe/profile, halo-profile cheat (min ellipse height, gaps
+  >=3px every view), walk knee/lean/lag/damped blade arm — then
+  retest front+walk only, independent QC.
+- Kill rule: if anchors <80 after that round, primitive 3D is
+  consistency/blockout/variant base only; hybrid finish or owner
+  design-density decision, not more primitive tweaking.
+- Check: QC >=85+85 + anchors >=80 + owner verdict still gate art
+  lock/show; Chapter 1 NOT READY, Slice NOT PASSED, final 0,
+  POCO NOT RUN.
