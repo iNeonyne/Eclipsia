@@ -155,8 +155,30 @@ Current decisions/lessons, not hard rules that block a better way.
   layered tree-line horizon, recompose variants uncropped.
 - Check: validator + in-engine day/sunset/night/variants + IQC; POCO NOT RUN.
 
+## 2026-12-31 — Sunset style implemented into props/env pipeline
+- Owner: style = Sunset Steps feel; "Implement into the pipeline".
+- Defect: vision lived in chat/centre summary only; pipeline doc had
+  no voxel module, timber spec, pool data model, fog/DOF order,
+  density/depth rules, licence gate. House 70/64 + tree 69/66 passed
+  old validator mechanics and failed look.
+- Fix: PROPS-ENV-PIPELINE Sunset section (diorama module, depth/
+  height, timber, radial lamp-pool data + sprite tint, fog/fake
+  tilt-shift before real DOF, 5 detail layers, tiny-sprite floor,
+  own-implementation licence), env_pipeline style gate + measured
+  prop fields + tests, proof manifest style block, style bible and
+  centre docs reconciled (licence verified, not unverified).
+- Reporting: owner format prefs recorded in GITHUB-CENTER (headings/
+  bullets/bold result, widget graphs where useful, emoji backup).
+- Check: validator PASS on proof, unit tests PASS, independent QC
+  85+85 + owner verdict still gate art; POCO NOT RUN not blocking.
+- Addendum same lane: moving parts/pivots/weather ready -- every
+  prop declares pivot, moving_parts as data (door/sign/lantern/
+  crank/awning/canopy in proof), clear/rain/snow prepared with
+  particle guardrails + wet/snow-cap/wind hooks + readability cap,
+  live activation gated on POCO proof. Validator tests 24 PASS (incl. PR24 preset).
+
 ## 2026-12-31 — Sunset voxel diorama research (tricks/tools/water/lighting)
 - Defect: house 70/64 + tree 69/66, sunset wash, ball canopy, slab horizon, hard pools, unmerged draws; validator PASS != look PASS.
 - Research: Octopath/LAL system, Eastward split layers, Townscaper grammar, Crossy palette/AO, Touryst voxel, Short Hike calm/fog, CrossCode height; Mobile glow/DOF tile penalty, no volumetric/SSR.
-- Fix implemented: studio/research/sunset-voxel-diorama-2026-12-31.md options A/B/C, fake-first lighting/water, free tools table; env validator Sunset checks (sprite floor, omni cap, DOF/glow ab-test, water streaks/temporal, voxel unit, draws<=30) + Briarford preset + 7 tests PASS.
+- Fix implemented: studio/research/sunset-voxel-diorama-2026-12-31.md options A/B/C, fake-first lighting/water, free tools table; env validator Sunset checks (sprite floor, omni cap, DOF/glow ab-test, water streaks/temporal, voxel unit, draws<=30) + Briarford preset + tests PASS. Merged with style/weather/pivot gate in PR25.
 - Check: smallest diorama corner A/B/C/D toggles, IQC85+85 on fake variant B, POCO NOT RUN not blocking.

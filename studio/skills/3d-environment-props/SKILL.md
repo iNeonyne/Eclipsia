@@ -1,3 +1,5 @@
+> REBASED 2026-12-31: 1080p, QC85+85 below85 do not show owner unless asked, money excluded, GitHub centre PROPS-ENV-PIPELINE incl. Sunset style (voxel diorama, timber, warm radial lamp pools, fog/fake tilt-shift, dense detail, tiny sprite, own implementation) + env validator style gate. Parametric/no hand-drawn. 640 below = history.
+
 ---
 name: 3d-environment-props
 description: Eclipsia 3D environment and prop construction — hero/modular/dressing/scatter taxonomy, modular kit grid/sockets/pivots, prop silhouette recipes at 640, vegetation geometry vs alpha cards, ground/path blending, decals, variation, collision proxies, LOD/MultiMesh/visibility budgets on POCO. Use when making or placing buildings' parts, props, clutter, trees, rocks, fences, market dressing. Layout/terrain = 3d-pixel-world-building; mesh cleanup/UV/paint = topology-uv-texture; render/camera = 3d-pixel-art.

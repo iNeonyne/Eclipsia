@@ -83,7 +83,10 @@ text only unless owner asks. Chapter 1 NOT READY, Slice NOT PASSED, final 0.
   (`studio/tools/env-pipeline/env_pipeline.py`) + atlas/MultiMesh merge.
   Context-first plot/neighbours/elevation/door-path/collision still required;
   kit variation never overrides layout (map-planner, never grid/arena).
-  Silhouette first, render tricks second (tree lesson).
+  Silhouette first, render tricks second (tree lesson). Sunset style
+  (voxel diorama, timber, warm radial lamp pools, fog/fake tilt-shift,
+  dense detail, tiny sprite) is part of this pipeline: manifest style
+  block + validator gate, own implementation only.
 - **Stages, not new pipelines:** Combat (Design spec -> Coding frame data/
   hitbox/tells -> Character/Env art -> QC temporal + fresh-player),
   Quest (Design beat/flags -> Coding dialogue/save flags -> UI journal ->

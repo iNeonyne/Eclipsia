@@ -81,9 +81,14 @@ declined). Fake lamp pool kit = additive radial-gradient ground quad (5.6m) +
 emissive lamp head + emissive windows, all state-driven (day 0 / sunset 0.38 /
 night 0.55 pool alpha in proof). Coloured shadows always (ambient is a palette
 hue, never dead grey). Fog: light, state-coloured, depth cue only. Grade:
-filmic tonemap + per-state saturation/contrast/brightness; DOF/tilt-shift
-**out** until POCO proof says otherwise; bloom/vignette subtle-or-off, device
-decides. Rain/snow: prepared hooks only, post-slice. Temporal proof required
+filmic tonemap + per-state saturation/contrast/brightness; fake
+tilt-shift first, real DOF **out** until POCO proof says otherwise;
+bloom/vignette subtle-or-off, device decides. Sunset Steps feel
+(owner vision) is implemented as pipeline rules + validator style
+gate in `studio/PROPS-ENV-PIPELINE.md` -- own implementation only,
+no copied scene/geometry/brand. Rain/snow: prepared in every env kit (clear/rain/snow states,
+wet/snow-cap/wind hooks, particle guardrails in pipeline doc),
+activation post-slice + POCO proof. Temporal proof required
 for flicker/water/wind (contact sheet, not one still).
 
 ## 8. Briarford layout law
