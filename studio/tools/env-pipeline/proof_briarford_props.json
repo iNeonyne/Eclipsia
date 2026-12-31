@@ -37,7 +37,8 @@
           "range_deg": 100,
           "period_s": 1.2,
           "collision_follows": true,
-          "temporal_proof": true
+          "temporal_proof": true,
+          "phase_seed": 1
         },
         {
           "name": "sign",
@@ -58,7 +59,8 @@
           "range_deg": 12,
           "period_s": 2.4,
           "collision_follows": false,
-          "temporal_proof": true
+          "temporal_proof": true,
+          "phase_seed": 2
         }
       ],
       "weather": {
@@ -101,7 +103,8 @@
           "range_deg": 180,
           "period_s": 2.0,
           "collision_follows": false,
-          "temporal_proof": true
+          "temporal_proof": true,
+          "phase_seed": 3
         }
       ],
       "weather": {
@@ -145,7 +148,8 @@
           "range_deg": 6,
           "period_s": 1.8,
           "collision_follows": false,
-          "temporal_proof": true
+          "temporal_proof": true,
+          "phase_seed": 4
         }
       ],
       "weather": {
@@ -167,7 +171,8 @@
           0,
           3,
           0
-        ]
+        ],
+        "name": "lamp_pool_socket"
       },
       "moving_parts": [
         {
@@ -189,7 +194,8 @@
           "range_deg": 8,
           "period_s": 2.8,
           "collision_follows": false,
-          "temporal_proof": true
+          "temporal_proof": true,
+          "phase_seed": 5
         }
       ],
       "weather": {
@@ -285,7 +291,8 @@
           "range_deg": 3,
           "period_s": 3.2,
           "collision_follows": false,
-          "temporal_proof": true
+          "temporal_proof": true,
+          "phase_seed": 6
         }
       ],
       "weather": {
