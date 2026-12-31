@@ -46,7 +46,7 @@ satisfied for Elyra only. Every new NPC/enemy stops at this gate.
 - Tool-rich, integration-poor: bottleneck is unmerged addons/tests/device proof, not missing tools. Ch1 recommended spend $0.
 - Coding: integrate gdUnit4 + Dialogue Manager (MIT, staged); Phantom Camera/LimboAI only on measured failure. Exactly 1 test exists, no game3d/addons yet. CI designed, Actions NOT RUN (workflow scope) — owner decision.
 - Env/Art: Octopath tiered diorama recipe, Eastward split pieces, Live A Live fake pools; avoid Sea of Stars 5yr lighting and Eastward 6yr hand bump. Build layout-to-greybox importer; style bible first; update stale 640/Cainos skills, build only art-direction-style new.
-- Character/Design: Octopath Ikushima→Morimoto exaggerate signature; CrossCode/Sea of Stars/Hyper Light (verb rewards). MC 320 frames core, named NPC 144, background 96/base. Hand-redraw recommended, Marmor underlay, money tools excluded.
+- Character/Design: Octopath Ikushima→Morimoto exaggerate signature; CrossCode/Sea of Stars/Hyper Light (verb rewards). MC 320 frames core, named NPC 144, background 96/base. Generated/script concept simplification (no hand-drawn parametric variants), money excluded.
 - JRPG-with-action (owner-approved 2026-12-31, `studio/JRPG-ACTION-DESIGN.md`): JRPG heart + action body. Ch1 slice only: Nia companion follower mid-Ch1 (provisional), CrossCode-medium speed (provisional), combo/dodge/parry/shard-burst, Remnant tells/stagger/phases, Briarford hearth/shop/Ask/quests/NPC schedules, crystal slot, light weakness/status, portrait dialogue/banter, story-beat progression no grind. Provisional Reward1 Shard Dash-Strike, Reward2 Halo Parry-Counter — owner override. Party-of-3/element wheel/crafting/world-map parked. Space deleted, rebuild later — no Space updates.
 - Audio/UI: candidate sets exist (111 audio files, 113 UI sprites, re-QC PASS conditional 2026-12-26) but unwired — wire, don't remake. No audio skill, no general UI skill: build eclipsia-audio, rewrite 3d-pixel-ui→eclipsia-ui-ux. FMOD/Wwise not Ch1.
 - QC/Space: layered QA exists on paper, execution gaps POCO/playtest/CI. Stale studio/skills mirrors (independent-qc ≥90/Cainos, art-qc iso≥80, fresh-player Cainos, device-proof 640) labelled STALE MIRROR/SUPERSEDED 2026-12-31; operative custom-skills carry the 85+85 lock bar. Build smoke harness, proof preset, perf logger, Space revision guard. Play 12 testers×14d clock flagged.
@@ -63,3 +63,40 @@ Buy candidates researched only: Aseprite $19.99 (only human daily drawing), REAP
 1 Fix stale QC skills + calibration blind run. 2 gdUnit4+Dialogue Manager merge, smoke harness, local CI. 3 Style bible + Briarford proof street with Elyra S+walk. 4 Wire audio/UI candidate sets. 5 GitHub PR workflow ready (GITHUB-CENTER). 6 POCO proof + fresh-player round + owner verdicts. Then multiply character/env content.
 
 Open owner decisions batched in research docs: CI activation route, Reward1/2 identity, DOF in/out, Aseprite buy, EN vs EN+AR, listening verdict, UI family keep/re-skin, Play path timing.
+
+## Pipeline improvements 2026-12-31 (learning loop, PR15 merged e26259c3)
+Base SHA recorded per lane; pull latest GitHub centre first, no stale work,
+no forks/login sharing (option 2: Mue2/Mue3 send to Mue1, Mue1 PR review/merge).
+Money excluded, free/open/ours. QC bar 85+85 to lock/show owner; below-bar
+text only unless owner asks. Chapter 1 NOT READY, Slice NOT PASSED, final 0.
+
+- **Concept simplification stage (Character, before sprite build):**
+  concept -> measured landmark stack (heads, halo air-gap/breaks, scarf,
+  open-V + 3 spine cores, blade hand/view) -> anchor exaggeration for 128px
+  (halo breaks, red eye+lash only, irregular flame cape 5-7 tongues, no
+  stripes) -> pixel anchor test -> independent QC. Converter alone never
+  passes (face/halo/trim collapse measured). Generated/script route only:
+  **no hand-drawn parametric variants** — variants are parameter/seed/
+  palette/script changes so they repeat and scale.
+- **Parametric kits (Environment incl Props/Level):** one kit = parameters
+  (seed, palette ramp, scale, tint, rotation, tier tris budget) + validator
+  (`studio/tools/env-pipeline/env_pipeline.py`) + atlas/MultiMesh merge.
+  Context-first plot/neighbours/elevation/door-path/collision still required;
+  kit variation never overrides layout (map-planner, never grid/arena).
+  Silhouette first, render tricks second (tree lesson).
+- **Stages, not new pipelines:** Combat (Design spec -> Coding frame data/
+  hitbox/tells -> Character/Env art -> QC temporal + fresh-player),
+  Quest (Design beat/flags -> Coding dialogue/save flags -> UI journal ->
+  QC walkthrough), Save (Coding schema/version/migration -> UI slots ->
+  QC round-trip + corrupt-save), Audio (motif/stems -> buses/ducking/
+  limiter -> owner listen), UI (greybox -> Theme/HUD/touch/dialogue skin ->
+  readability QC). Each stage: input, owner, validator/test, QC gate.
+- **POCO non-blocking:** POCO/FPS/touch/thermal proof gates final lock,
+  Slice Proof pass and any release — it does NOT block docs, code, candidate
+  art, integration or QC. Label POCO NOT RUN honestly; never claim device
+  proof from desktop. Same for fresh-player playtest: gates slice verdict,
+  not candidate work.
+- **CI fix:** Actions `validate` failed on main/PR15/16/17 because workflow
+  calls missing `tools/studio/validate_studio.py`. Added lean validator +
+  unit test (centre docs, QC85/status strings, exclusion scan); workflow
+  file itself untouched (token has no workflow scope, excluded).

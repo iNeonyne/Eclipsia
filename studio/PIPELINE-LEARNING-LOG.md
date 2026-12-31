@@ -27,7 +27,7 @@ Current decisions/lessons, not hard rules that block a better way.
 - Cause: conversion averages/quantizes colour clusters; features thinner
   than a cluster (face, halo breaks, trim) vanish; similar dark values
   merge; outline eats interior detail at 128px.
-- Fix: concept simplification + hand cleanup/redraw is mandatory;
+- Fix: concept simplification mandatory (hand-cleanup wording superseded by no-hand-drawn rule below; generated/script route);
   converter output is only a base. Repaint hair in lavender shades,
   redraw face (eyes with highlight, brows, mouth), rebuild halo bright
   gold with real breaks and air gap, widen blade, rim-light dark masses,
@@ -77,6 +77,17 @@ Current decisions/lessons, not hard rules that block a better way.
   fix for props/env; character cleanup needs generated/script route.
 - Check: in-engine character-in-scene proof, orbit/zoom framing test,
   pool tint on sprite, draw/triangle count, independent QC, POCO NOT RUN.
+
+## 2026-12-31 — PR15 merge + pipeline improvements (lane A)
+- Defect: PR15 stale vs main (8f909f34, PR16/17/18 landed); CI validate
+  FAIL pre-existing (missing tools/studio/validate_studio.py); Elyra branch
+  QC doc said hand redraw, conflicting no-hand-drawn owner rule.
+- Fix: PR15 updated onto main, validator PASS, exclusions clean, merged
+  e26259c3. Elyra QC-fail docs merged as text only (no art final). Added
+  concept-simplification stage, parametric kits, combat/quest/save/audio/UI
+  stage map, POCO non-blocking rule, lean CI validator+test.
+- Check: env validator PASS, studio validator + unittest PASS locally,
+  exclusion scan clean, independent QC 85+85 still gates art lock/show.
 
 ## 2026-12-31 — Online workflow research cherry-picks
 - Study: studio/research/workflow-online-research-2026-12-31.md
