@@ -1,0 +1,5 @@
+project/models/
+project/.godot/
+*.apk
+*.idsig
+*.log
