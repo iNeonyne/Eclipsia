@@ -1,151 +1,90 @@
 ---
 name: fresh-player-playtest
-description: Fresh-player playtest protocol for Eclipsia Chapter 1 — first-5-minutes hook test, observe-don't-help rules, wayfinding/combat/touch/FPS measures, PASS/FAIL/NOT RUN reporting, and POCO X6 Pro device proof. Use before claiming Ch1 is playable, at gate reviews, after onboarding/wayfinding/combat changes, or when a build needs human proof. Owns the playtest protocol; game-design-loop owns design iteration, independent-qc owns QC method, blazium-visual-proof owns screenshots.
+description: Fresh-player playtest for Eclipsia Chapter 1 - one question, 5 fresh players, watch-don't-help, first-5-min hook, wayfinding/combat/touch measures, PASS/FAIL/NOT RUN. Use before any playable/ready claim. Protocol owner; independent-qc owns QC, android-device-proof owns POCO numbers.
 license: MIT
-metadata:
-  author: Muse for Eclipsia
-  version: "1.0"
-  type: playtest-protocol
-  domain: chapter-1-2d
+metadata: {author: Muse for Eclipsia, version: "2.0", updated: "2026-12-31"}
 ---
+# Fresh-Player Playtest (re-based 2026-12-31)
+Prove a stranger starts Ch1, hooks in 5 min, finds way, fights,
+uses touch on POCO unaided. Agent/bot/headless runs are checks,
+never fresh-player evidence. NOT RUN until run - today NOT RUN.
+## Current lock (2026-12-31, wins over history in this file)
+- Blazium 0.9.149 + GDScript, Android, POCO X6 Pro 5G (12 GB) class first.
+  Chapter 1 NOT READY, Slice Proof NOT PASSED (only gate), final art 0.
+  POCO/FPS/touch/thermal + fresh-player playtest NOT RUN until run.
+- Character: 128px hair-to-feet, 4 heads (head 32px), 160x160 cell,
+  anchor (80,144), 8 directions ALL DRAWN (no mirror/flip), walk 8,
+  full MC set 40/dir=320 (named NPC 144, background 96, same 128px),
+  24fps timeline holds, 64-colour GAME palette (~34/hero, ~24-34 NPC),
+  1px dark outline, normal map (+spec where needed), ellipse runtime
+  shadow, 1080p (1920x1080) internal/judging. Concept = reference only,
+  redraw simplified; never trace/convert the concept image as sprite.
+- QC: visual >=85 AND style >=85 = lock candidate; 70-84 usable for
+  integration/device only; <70 redo. Maker never self-QC. Owner look
+  verdict final both ways. Candidate != done (validator PASS + IQC
+  PASS + integration + owner verdict). Temporal proof for motion.
+  Specific measured defects + concrete fixes. Breaker max 3 rounds.
+- Roles: Mue1 orchestrator/code/pipeline/characters only; Mue2
+  art/environment, no characters; Mue3 research/QC/acquisition.
+- Money excluded (owner 2026-12-31): free/open/our-built only. Any
+  step needing money = parked, free alternative or NOT RUN
+  (blocked-money-excluded). No spend/publish/delete without owner.
+- Superseded, do not judge by: 75+75 lock bar (raised to 85+85,
+  owner 2026-12-31), Cainos/iso 64x32/48px, >=90 sendable,
+  iso >=80, 640x360 judging, pixel filter, selout, mirrored dirs,
+  150px/720p cast, Unity. History/variants kept, not authority.
+  Authority: Eclipsia/studio/CHARACTER-SPRITE-STANDARD.md,
+  CHARACTER-PIPELINES.md, STUDIO-PIPELINES.md.
 
-> STALE MIRROR — SUPERSEDED (2026-12-31): operative skill is
-> `~/workspace/custom-skills/fresh-player-playtest/SKILL.md`. QC lock bar is now
-> independent QC >=85 visual AND >=85 style (70-84 usable only,
-> <70 redo; owner verdict final; maker never self-QC), superseding
-> any 75/80/90 bar below. Kept as history, not authority.
-
-# Fresh-Player Playtest (Eclipsia)
-
-## Purpose
-Prove a stranger can start Chapter 1, get hooked in the first
-5 minutes, find their way, fight, and use touch controls — on the
-actual phone — without a developer standing over them explaining.
-Internal/agent playthroughs, bots, and headless runs are useful
-checks; they are not a fresh-player playtest and never reported as one.
-
-## When to use
-- Before any "Chapter 1 playable / ready" claim or gate sign-off.
-- After changes to spawn, onboarding, quest wiring, wayfinding,
-  combat, touch controls, or performance.
-- When deciding if the first-5-minutes hook works.
-- To convert "should be fine" into PASS / FAIL / NOT RUN evidence.
-
-## Owns / does not own
-- **Owns:** playtest protocol, session script, measures, thresholds,
-  report format, device-proof requirements.
-- **game-design-loop:** what to change after findings (design iteration).
-- **independent-qc:** QC method, scoring, maker != QC enforcement.
-- **blazium-visual-proof:** screenshot capture/compare method.
-- **blazium-performance / android-sdk-adb-jdk:** profiling + device
-  tooling; this skill defines what must be measured on device.
-
-## Eclipsia locks (non-negotiable)
-- Chapter 1 playable slice, hook first 5 minutes, device proof before
-  scale-up. A slice that only works with developer guidance fails.
-- Final game 2D high top-down, Cainos base style; RED telegraphs only.
-- Combat canon Ch1: one crystal blade, shards on attack only, no idle
-  floating crystals. Playtest checks the player reads this correctly.
-- Target device: POCO X6 Pro 5G, 12 GB RAM. Device proof means that
-  phone (or named equivalent), named in the report.
-- Candidate != done; maker != QC; QC >= 70 to show. Playtest PASS is
-  evidence for a gate, not "done" — user verdict still closes work.
-- **NOT RUN until run.** No device session = device NOT RUN. No fresh
-  player = fresh-player NOT RUN. Never blend NOT RUN into PASS.
-
-## Who counts as fresh
-- Has not seen this build/area, was not briefed on controls, route,
-  or quest solutions. Prior genre experience is fine; record it.
-- The maker, the QC agent who reviewed the build, and anyone who
-  watched development of the tested beat do not count as fresh.
-- One fresh player = one data point (report n=1 honestly); 3+ for a
-  gate claim where possible. Agent-simulated "fresh" runs are labelled
-  simulated, never counted as fresh-player evidence.
-
-## Session protocol (observe, don't help)
-1. **Setup:** fresh install/save (no dev flags, no cheats, release-like
-   build), device charged, screen recording + timer ready, observer
-   sheet printed/open. Note build id/version + device + date.
-2. **Brief (only this):** "Play as you normally would. Think aloud if
-   you like. I can't help or answer questions about the game."
-3. **Observe silently.** No hints, no pointing, no "try the button",
-   no facial steering. Log timestamps: first input, first movement,
-   first objective understood, first combat, first death/fail, each
-   stuck moment (>15 s no progress), each wrong turn, each question
-   the player asks (unanswered), quit point if any.
-4. **Stuck rule:** let them struggle. Intervene only for crash,
-   softlock, hardware issue, or >3 min total stuck — and log the
-   intervention as a FAIL for that beat, with timestamp.
-5. **After:** 5 questions max — What were you trying to do? Where did
-   you get lost/confused? What was fun? What felt unfair/broken?
-   Would you keep playing, why/why not? Record verbatim, don't argue.
-6. **No fixing mid-session.** Defects go to the report; fixes get a
-   new build and a new fresh player (the same player is no longer fresh).
-
-## Measures & thresholds (first 5 minutes + slice)
-Report each PASS / FAIL / NOT RUN with the measured number:
-- **Hook:** player reaches first meaningful action (move + interact or
-  first combat) <= 60 s; can state their goal in own words by 5 min;
-  "would keep playing" = yes (verbatim) for hook PASS.
-- **Wayfinding:** reaches first objective without help; wrong turns
-  and stuck moments counted; PASS = 0 interventions, <= 2 stuck
-  moments >15 s in first 5 min. Exit/path findable after combat.
-- **Combat:** first fight won or survived as designed; player notices
-  RED telegraph and reacts (dodges/moves) by 2nd telegraph; attack
-  input discovered without prompting; deaths counted with cause.
-- **Touch:** movement + attack + interact all performed via touch as
-  designed; mis-taps / thumb occlusion / accidental inputs counted;
-  PASS = no control the player never found, no repeated mis-tap on
-  the same control (>3 = FAIL that control).
-- **FPS / performance (device):** sustained FPS + worst frame time in
-  busiest Ch1 area, loading time to first playable frame, thermal/
-  stutter notes over >= 10 min. PASS = holds target FPS (state target)
-  with no >100 ms hitches in normal play. Desktop numbers don't count.
-- **Stability:** crashes, softlocks, save/load, resume-after-background:
-  any crash/softlock = FAIL, logged with repro steps.
-- **Comprehension:** quest text/objective understood (player paraphrase
-  matches intent); dialogue skipped vs read noted, not judged.
-
-## Device proof (POCO X6 Pro)
-- Install the actual build on the POCO X6 Pro 5G; record build id,
-  install method, Android version if known.
-- Play the full Ch1 slice start-to-current-end on device, touch only.
-- Capture FPS/frame-time (overlay or profiler), loading time, and at
-  least start / first-combat / busiest-area screenshots on device.
-- Until this has happened, every report says device: NOT RUN — even
-  if desktop/headless tests all pass. Device install/in-game update
-  download likewise NOT RUN until actually done on the phone.
-
+## Entry bar
+Playable slice build (named id/SHA) that passed mechanical+spec IQC;
+art shown to players should be >=70 usable (below = redo first,
+playtest would measure defects already known). Known-issue list
+attached. No scale-up/content multiply on failed round.
+## Who counts fresh
+Not seen build/area, not briefed controls/route/solutions; genre
+experience recorded. Maker/QC/watchers of the beat excluded.
+Gate round: 5 fresh, one written question (e.g. reach objective +
+win first RED-telegraph fight unaided?), >=4/5 unaided PASS, no
+severity-1 (crash/softlock/can't progress) open. n=1 reported as n=1.
+3 rounds of 5 with fixes between beats 15 at once.
+## Session (observe, don't help)
+1. Fresh install/save, no dev flags/cheats, recording+timer, build/
+   device/date logged. POCO X6 Pro named or device NOT RUN.
+2. Brief only: "Play as you normally would. Think aloud if you like.
+   I can't help or answer questions about the game."
+3. Silent observe; timestamp first input/move/objective understood/
+   combat/death, stuck >15s, wrong turns, questions asked, quit point.
+4. Intervene only crash/softlock/hardware/>3min stuck; intervention
+   = FAIL that beat, logged. No mid-session fixing.
+5. After, max 5 questions (trying to do? lost where? fun? unfair/
+   broken? keep playing why?) verbatim separate from interpretation.
+## Measures (each PASS/FAIL/NOT RUN + number)
+- Hook: meaningful action <=60s, goal in own words by 5min,
+  would-keep-playing verbatim.
+- Wayfinding: objective unaided, 0 interventions, <=2 stuck>15s/5min,
+  exit findable post-combat; landmark sightlines work.
+- Combat: A-114 one blade read correctly, shards attack-only noticed
+  not confusing, RED telegraph reacted by 2nd, attack found unaided,
+  deaths+cause counted.
+- Touch: move/attack/interact via touch, mis-taps/occlusion counted,
+  same control >3 mis-taps = FAIL control, none never-found.
+- Comprehension: objective paraphrase matches intent, dialogue
+  read/skipped noted; exactly-two-rewards progression understood.
+- Stability/perf: crash/softlock/save-load/background-resume;
+  FPS/thermal from android-device-proof, desktop numbers excluded.
 ## Workflow
-1. Maker declares build ready for playtest (claim stated so it can fail).
-2. Independent QC checks build identity + known-issue list first
-   (maker != QC; QC >= 70 to proceed to a fresh player).
-3. Run session per protocol; observer != maker where possible.
-4. Report within the cycle using the format below; defects graded
-   Blocker (crash/softlock/can't progress) / Major (beat FAIL) /
-   Minor / Note, each with timestamp + owner lane.
-5. Fixes -> new build -> new fresh player for changed beats +
-   regression check that previously passing beats still pass.
-6. Gate claim only with named evidence: n players, device, build id.
-
+Maker claim -> IQC build identity/known issues -> 5 sessions ->
+report same cycle -> fix top 1-3 only -> new build -> NEW fresh
+players for changed beats + regression beats. Defects Blocker/
+Major/Minor/Note with timestamp+owner. Raw quotes in
+studio/playtests/<date>-<question>.md, summary to Space.
 ## Pitfalls
-- Helping ("just tap there") then reporting PASS — intervention = FAIL
-  for that beat, always logged.
-- Testing with the maker/QC/friend-who-watched as "fresh".
-- Briefing controls/route before the session, then measuring discovery.
-- Reporting agent/bot/headless runs as playtest or device proof.
-- Averaging away a stuck player ("2 of 3 fine") without reporting the
-  stuck beat as a defect.
-- Fixing mid-session and continuing as if the run were clean.
-- FPS from desktop/editor; thermal throttling only shows on device.
-- Asking leading post-questions ("the combat was fun, right?").
-
-## Report format
-Build id + date · device (POCO X6 Pro named, or NOT RUN) · player
-freshness + genre experience, n= · session length, completed slice?
-Y/N, quit point · timeline (key timestamps) · measures table:
-hook / wayfinding / combat / touch / FPS / stability / comprehension,
-each PASS/FAIL/NOT RUN + measured number · interventions (count +
-timestamps) · defects graded with owner · verbatim answers (5 Qs) ·
-screenshots/recording paths · what was NOT tested, named ·
-recommendation: ship to next gate / fix-and-retest beats listed.
+Helping then PASS; maker as fresh; briefing route; agent run as
+playtest; averaging away stuck player; leading questions; FPS from
+desktop; testing before slice exists (measures absence, not design).
+## Report
+Build/SHA+date · device or NOT RUN · question · n+freshness ·
+timeline · measures table · interventions · defects+owner ·
+verbatim · recording paths · NOT tested named · fix-1-3/retest or
+gate recommendation. Slice Proof still needs POCO + owner verdict.

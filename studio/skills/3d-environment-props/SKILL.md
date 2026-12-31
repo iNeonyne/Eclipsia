@@ -1,4 +1,4 @@
-> REBASED 2026-12-31: 1080p, QC85+85 below85 do not show owner unless asked, money excluded, GitHub centre PROPS-ENV-PIPELINE incl. Sunset style (voxel diorama, timber, warm radial lamp pools, fog/fake tilt-shift, dense detail, tiny sprite, own implementation) + env validator style gate. Parametric/no hand-drawn. 640 below = history.
+> REBASED 2026-12-31: 1080p, QC85+85 below85 do not show owner, money excluded, GitHub centre PROPS-ENV-PIPELINE, Mue2 env stopped until restart. 640 below = history.
 
 ---
 name: 3d-environment-props

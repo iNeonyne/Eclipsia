@@ -5,12 +5,6 @@ license: MIT
 metadata: {author: Muse for Eclipsia, version: "1.0", created: "2026-12-30"}
 ---
 
-> REBASED 2026-12-31: Sunset style pipeline is authority
-> (studio/PROPS-ENV-PIPELINE.md): clear/rain/snow prepared in every
-> kit, pivots/moving parts as manifest data, fake radial lamp pools,
-> fog/fake tilt-shift, QC85+85, money excluded, POCO NOT RUN.
-> 640/iso budgets below are starting guardrails/history.
-
 # 3D Pixel VFX & Weather (Eclipsia, candidate)
 
 ## Renderer truth

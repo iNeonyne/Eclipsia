@@ -20,7 +20,7 @@ publish/spend/delete approvals.
 ## Current truth
 
 JRPG-with-action, Blazium + GDScript, Android POCO class first.
-Character sprite standard: 128px, 160 cell, 8 directions all drawn,
+Character sprite standard: 128px, 4 heads, 160 cell, 8 directions all drawn,
 full set, 64-colour game palette, dark outline, normal map, ellipse
 shadow, 1080p, NPC same 128 tier. Story → concept → independent QC at
 current bar → show owner → owner approval → character build. Concept art
@@ -45,6 +45,9 @@ style gate. Feel reference only: own implementation, no copied
 assets/code/geometry/brand. Licence verified at pinned commit
 `22120cf5`: content CC BY 4.0, original src/tools code MIT; retain
 notices + credit if ever adapted (see research source check).
+Camera: classic iso ortho ~35° elevation, fixed yaw 45°
+(owner go iso 2026-12-31, in `studio/STUDIO-PIPELINES.md`);
+all env/character proofs framed at 35/45, no Chapter 1 yaw rotation.
 
 Chapter 1 NOT READY · Slice Proof NOT PASSED · strictly-final art 0 ·
 POCO/fresh-player NOT RUN. Candidate ≠ done.
