@@ -88,3 +88,20 @@ Current decisions/lessons, not hard rules that block a better way.
   stage map, POCO non-blocking rule, lean CI validator+test.
 - Check: env validator PASS, studio validator + unittest PASS locally,
   exclusion scan clean, independent QC 85+85 still gates art lock/show.
+
+## 2026-12-31 — Online workflow research cherry-picks
+- Study: studio/research/workflow-online-research-2026-12-31.md
+  (games/tools/skills, free only, base 8f909f34, nothing installed).
+- Adopt gaps: per-map look preset + sprite readability floor,
+  parametric style-kit JSON, billboard/camera envelope contract,
+  fake tilt-shift before DOF/glow on Mali, data/height separation,
+  irritant pruning, defect-to-rule learning loop with blind A/B.
+- Tools: gdlint, actionlint, glTF-Validator, glTF-Transform inspect,
+  oxipng, SpritePacker no-trim characters, Material Maker; trials
+  Sprite Normals, ProtonScatter, godot-stagehand. Stock Godot CI
+  images wrong for Blazium pin, borrow shape only.
+- Skills: pixel-pass checks and tscn_check audit-first script-bearing,
+  localization parked until EN+AR, game-ai/tilemap only if triggered.
+  No whole packs, generic Godot skills duplicate blazium-*.
+- Check: licence re-verify + pin at install, audit scripts, POCO proof
+  for render/scatter/stagehand trials, independent QC.
