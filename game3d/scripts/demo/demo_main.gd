@@ -17,6 +17,7 @@ const STREET := [Vector2(-44, 8), Vector2(-34, 7), Vector2(-24, 5),
 		Vector2(-14, 7), Vector2(-4, 9), Vector2(6, 5), Vector2(14, 0),
 		Vector2(20, -4)]
 const SPAWN := Vector3(-28, 0.1, 7)
+const ENEMY_HOME := Vector3(-20, 0.1, 6)  # east street shardling
 const CAM_SIZE := 10.0
 const CAM_PITCH_DEG := -35.0  # classic iso elevation (owner go iso)
 const CAM_YAW_DEG := 45.0  # fixed yaw: 8 drawn facings stay truthful
@@ -54,7 +55,6 @@ var flags := {}
 var playtime := 0.0
 var anim_time := 0.0
 var cur_anim := ""
-var attack_t := 0.0
 var slash: MeshInstance3D
 var dialogue_id := ""
 var dialogue_state: DialogueState
@@ -71,6 +71,22 @@ var audio: Node  # EclipsiaAudio autoload (Lane 5)
 var pause_menu: CanvasLayer
 var step_timer := 0.0
 var near_prev := ""
+# Combat integration (Lane C): logic in CombatGreybox, actor illustrates,
+# CombatHud is display-only here (TouchControls owns the buttons).
+var combat: CombatGreybox
+var quest: QuestState
+var enemy: EnemyActor
+var combat_hud: CombatHud
+var enemy_aggro := false
+var enemy_cooldown_t := 0.0
+var enemy_move_elapsed := 0.0
+var hitstop_t := 0.0
+var slow_t := 0.0
+var blink_t := 0.0
+var time_scale := 1.0
+var dodge_vel := Vector3.ZERO
+var cur_wish_dir := Vector3.ZERO
+var pending_dodge_dir := Vector3(0, 0, 1)
 
 
 # ------------------------------------------------------------------ helpers
@@ -396,8 +412,7 @@ func _ready() -> void:
 	var qm := QuadMesh.new()
 	qm.size = Vector2(1.5, 0.28)
 	var sm2 := StandardMaterial3D.new()
-	sm2.albedo_color = Color(0.72, 0.4, 1.0, 0.85)
-	sm2.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	sm2.albedo_color = Color(0.72, 0.4, 1.0, 1.0)
 	sm2.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	sm2.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
 	qm.material = sm2
@@ -437,6 +452,7 @@ func _ready() -> void:
 	add_child(touch)
 	touch.attack_pressed.connect(_on_attack)
 	touch.interact_pressed.connect(_on_interact)
+	touch.dodge_pressed.connect(_on_dodge)
 	audio = get_node_or_null("/root/EclipsiaAudio")
 	saves = SaveSystem.new()
 	manager = UpdateManager.new()
@@ -473,6 +489,22 @@ func _ready() -> void:
 			player.position = SaveSystem.state_position(r.data)
 			flags = (r.data.get("flags", {}) as Dictionary).duplicate()
 			_set_status("Save loaded (slot 1).")
+	# Combat/quest share the SAME flags dict DialogueState writes and
+	# SaveSystem persists; created only after save-load flags are final.
+	combat = CombatGreybox.new(flags)
+	quest = QuestState.new(flags)
+	enemy = EnemyActor.new()
+	enemy.position = ENEMY_HOME
+	enemy.scale = Vector3.ONE * 1.3  # readability at iso 640
+	add_child(enemy)
+	enemy.setup(ENEMY_HOME)
+	if bool(flags.get("hook_shardling_down", false)):
+		combat.enemy_hp = 0
+		enemy.set_down()
+	combat_hud = CombatHud.new()
+	combat_hud.show_buttons = false  # before add_child: touch owns buttons
+	add_child(combat_hud)
+	combat_hud.update_from(combat, quest, _objective_override())
 	dialogue_state = DialogueState.new(flags)
 	dialogue_resource = load(DIALOGUE_PATH) as DialogueResource
 	if dialogue_resource == null:
@@ -493,7 +525,7 @@ func _build_hud() -> void:
 	EclipsiaTheme.apply(root)
 	layer.add_child(root)
 	hud_status = Label.new()
-	hud_status.position = Vector2(8, 6)
+	hud_status.position = Vector2(212, 40)  # clear of combat HUD panel
 	hud_status.add_theme_font_size_override("font_size", 13)
 	hud_status.add_theme_color_override("font_shadow_color", Color.BLACK)
 	hud_status.text = "Briarford — Market Green ahead"
@@ -600,15 +632,181 @@ func _on_update_available(vc: int, size_bytes: int, version: String) -> void:
 	update_btn.visible = true
 
 # ------------------------------------------------------------------ gameplay
-func _on_attack() -> void:
-	if dialogue_id != "" or attack_t > 0.0:
-		return
-	attack_t = 0.45
-	slash.visible = true
+func _objective_override() -> String:
+	if combat == null or enemy == null:
+		return ""
+	if combat.enemy_hp <= 0 or not enemy.alive:
+		return "Shardling cleansed — Market Green ahead"
+	if not enemy_aggro:
+		return "East street: corrupted shardling ahead — ATK to fight, DODGE the red telegraph"
+	return "Shardling — break its stagger"
+
+
+func _set_music(context: String) -> void:
 	if audio:
-		audio.play_sfx("swing")
-	_play_anim("Held_Pose", true)
-	_set_status("Crystal slash (placeholder, no hitbox yet).")
+		var state := CombatAudioMap.music_for(context)
+		if state != "":
+			audio.set_music_state(state)
+
+
+func _soft_lock() -> void:
+	if enemy == null or not enemy.alive:
+		return
+	var to := enemy.global_position - player.position
+	to.y = 0.0
+	if to.length() <= 3.5 and to.length() > 0.01:
+		player.rotation.y = atan2(to.x, to.z)
+
+
+func _press_combat(action: String) -> void:
+	if dialogue_id != "" or combat == null:
+		return
+	if action in ["atk", "heavy"]:
+		_soft_lock()
+	elif action == "dodge":
+		pending_dodge_dir = cur_wish_dir if cur_wish_dir.length() > 0.05 \
+				else Vector3(sin(player.rotation.y), 0,
+						cos(player.rotation.y))
+	_handle_combat_events(combat.press(action))
+
+
+func _on_attack() -> void:
+	_press_combat("atk")
+
+
+func _on_heavy() -> void:
+	_press_combat("heavy")
+
+
+func _on_dodge() -> void:
+	_press_combat("dodge")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if dialogue_id != "":
+		return
+	if event is InputEventKey:
+		var k := event as InputEventKey
+		if not k.pressed or k.echo:
+			return
+		match k.keycode:
+			KEY_J:
+				_on_attack()
+			KEY_L:
+				_on_heavy()
+			KEY_K, KEY_SHIFT:
+				_on_dodge()
+
+
+func _handle_combat_events(events: Array) -> void:
+	for e in events:
+		var ev := str(e)
+		var sfx := CombatAudioMap.sfx_for(ev)
+		if sfx != "" and audio:
+			audio.play_sfx(sfx)
+		if ev.begins_with("move_started:"):
+			var move := ev.trim_prefix("move_started:")
+			if move in ["light1", "light2", "light3", "heavy",
+					"shard_dash"]:
+				_play_anim("Held_Pose", true)
+			elif move == "dodge":
+				dodge_vel = pending_dodge_dir * 9.0
+		elif ev == "telegraph_started":
+			enemy_move_elapsed = 0.0
+		elif ev.begins_with("hitstop:"):
+			hitstop_t = maxf(hitstop_t,
+					float(ev.trim_prefix("hitstop:")))
+		elif ev == "slow_time":
+			slow_t = 0.6
+		elif ev.begins_with("hit:"):
+			if enemy:
+				enemy.flash_hit()
+		elif ev == "enemy_broken":
+			if enemy:
+				enemy.set_broken(true)
+			_set_status("Shardling broken — strike now!")
+		elif ev == "enemy_recovered":
+			if enemy:
+				enemy.set_broken(false)
+		elif ev == "enemy_down":
+			if enemy:
+				enemy.set_down()
+			enemy_aggro = false
+			flags["hook_shardling_down"] = true
+			_set_music("explore")
+			_set_status("Shardling cleansed — Market Green ahead")
+		elif ev.begins_with("player_hurt:"):
+			blink_t = 0.6
+			_set_status("Shardling hits Elyra — HP %d/%d" % [
+					combat.player_hp, combat.player_max_hp])
+		elif ev == "player_down":
+			_respawn_player()
+
+
+func _respawn_player() -> void:
+	player.position = SPAWN
+	player.velocity = Vector3.ZERO
+	dodge_vel = Vector3.ZERO
+	combat.reset_encounter(true)
+	if enemy:
+		enemy.reset_actor()
+	enemy_aggro = false
+	enemy_cooldown_t = 0.0
+	enemy_move_elapsed = 0.0
+	hitstop_t = 0.0
+	slow_t = 0.0
+	blink_t = 0.0
+	if model:
+		model.visible = true
+	slash.visible = false
+	_set_music("explore")
+	_set_status("Elyra wakes at the ford…")
+
+
+func _step_enemy(sdt: float) -> void:
+	if enemy == null or combat == null or not enemy.alive:
+		return
+	var to_player := player.position - enemy.global_position
+	to_player.y = 0.0
+	var dist := to_player.length()
+	if enemy_aggro and dist > 16.0:  # leash: deaggro, walk home
+		enemy_aggro = false
+		_set_music("explore")
+	if not enemy_aggro and dist <= 7.0 and combat.enemy_hp > 0:
+		enemy_aggro = true
+		_set_music("field_fight")
+	enemy_cooldown_t = maxf(0.0, enemy_cooldown_t - sdt)
+	var vel := Vector3.ZERO
+	if enemy_aggro:
+		enemy.face_toward(player.position, sdt)
+		if dist > 1.9 and dist > 0.01:
+			vel = to_player.normalized() * 2.2
+		if dist <= 2.3 and enemy_cooldown_t <= 0.0 \
+				and combat.enemy_phase() == "idle" \
+				and combat.enemy_broken_t <= 0.0:
+			var events := combat.enemy_attack()
+			if "telegraph_started" in events:
+				enemy_cooldown_t = 1.6
+			_handle_combat_events(events)
+	else:
+		var to_home := enemy.home_position - enemy.global_position
+		to_home.y = 0.0
+		if to_home.length() > 0.15:
+			enemy.face_toward(enemy.home_position, sdt)
+			vel = to_home.normalized() * 1.6
+	enemy.velocity.x = vel.x * time_scale
+	enemy.velocity.z = vel.z * time_scale
+	enemy.velocity.y = -9.8 if not enemy.is_on_floor() else -0.5
+	enemy.move_and_slide()
+	if combat.enemy_hp <= 0:
+		enemy.set_combat_phase("down")
+	elif combat.enemy_broken_t > 0.0:
+		enemy.set_combat_phase("broken", 0.0)
+	else:
+		var tele := float(CombatGreybox.FRAME_DATA["enemy_swipe"][
+				"telegraph"])
+		enemy.set_combat_phase(combat.enemy_phase(),
+				clampf(enemy_move_elapsed / tele, 0.0, 1.0))
 
 func _on_interact() -> void:
 	if dialogue_id != "":
@@ -715,7 +913,17 @@ func _physics_process(delta: float) -> void:
 
 func _step(delta: float) -> void:
 	playtime += delta
-	elapsed += delta
+	# Local timescale (never Engine.time_scale): hitstop 0.05 wins over
+	# slow-time 0.35; both timers run on real delta.
+	time_scale = 1.0
+	if slow_t > 0.0:
+		time_scale = 0.35
+		slow_t = maxf(0.0, slow_t - delta)
+	if hitstop_t > 0.0:
+		time_scale = 0.05
+		hitstop_t = maxf(0.0, hitstop_t - delta)
+	var sdt := delta * time_scale
+	elapsed += sdt
 	var mv: Vector2 = touch.move_vector
 	var kb := Vector2(
 			Input.get_axis("ui_left", "ui_right"),
@@ -732,43 +940,75 @@ func _step(delta: float) -> void:
 	fwd.y = 0
 	fwd = fwd.normalized()
 	var wish := (right * mv.x - fwd * mv.y)
+	cur_wish_dir = wish.normalized() if mv.length() > 0.05 else Vector3.ZERO
 	var speed := 4.4 * mv.length()
+	if combat != null and combat.phase() in ["startup", "active"] \
+			and combat.current_move() in ["light1", "light2", "light3",
+					"heavy", "shard_dash"]:
+		speed *= 0.5  # committed swing: move speed halved
 	if mv.length() > 0.25 and dialogue_id == "":
-		step_timer -= delta
+		step_timer -= sdt
 		if step_timer <= 0.0:
 			step_timer = 0.36
 			if audio:
 				audio.play_sfx("step_stone")
+	var base_vel := Vector3.ZERO
 	if mv.length() > 0.05:
 		var dir := wish.normalized()
-		player.velocity.x = dir.x * speed
-		player.velocity.z = dir.z * speed
+		base_vel = dir * speed
 		player.rotation.y = lerp_angle(player.rotation.y,
-				atan2(dir.x, dir.z), 1.0 - exp(-12.0 * delta))
-	else:
-		player.velocity.x = move_toward(player.velocity.x, 0, 30.0 * delta)
-		player.velocity.z = move_toward(player.velocity.z, 0, 30.0 * delta)
+				atan2(dir.x, dir.z), 1.0 - exp(-12.0 * sdt))
+	player.velocity.x = (base_vel.x + dodge_vel.x) * time_scale
+	player.velocity.z = (base_vel.z + dodge_vel.z) * time_scale
 	player.velocity.y = -9.8 if not player.is_on_floor() else -0.5
 	player.move_and_slide()
+	dodge_vel *= exp(-5.0 * sdt)
+	if dodge_vel.length() < 0.05:
+		dodge_vel = Vector3.ZERO
 	player.position.x = clampf(player.position.x, -47, 51)
 	player.position.z = clampf(player.position.z, -34, 34)
-	# animation: idle/walk/run, 12fps held frames
-	if attack_t > 0.0:
-		attack_t -= delta
-		if attack_t <= 0.0:
-			slash.visible = false
-			cur_anim = ""
-	else:
-		var sp := Vector2(player.velocity.x, player.velocity.z).length()
+	# combat logic + enemy AI (frozen during dialogue)
+	if dialogue_id == "" and combat != null and enemy != null:
+		var to_enemy := enemy.global_position - player.position
+		to_enemy.y = 0.0
+		var dist := to_enemy.length()
+		var facing := Vector3(sin(player.rotation.y), 0,
+				cos(player.rotation.y))
+		var dot := facing.dot(to_enemy.normalized()) if dist > 0.01 else 1.0
+		combat.enemy_in_range = enemy.alive and dist <= 2.4 \
+				and (dot > 0.2 or dist <= 1.2)
+		combat.enemy_can_hit = dist <= 2.6
+		if combat.enemy_phase() != "idle":
+			enemy_move_elapsed += sdt
+		_handle_combat_events(combat.tick(sdt))
+		if combat.enemy_phase() == "idle":
+			enemy_move_elapsed = 0.0
+		_step_enemy(sdt)
+	elif enemy != null:
+		enemy.velocity = Vector3.ZERO
+	slash.visible = combat != null and combat.shards_visible()
+	# player hurt blink (real delta, visual only)
+	if blink_t > 0.0:
+		blink_t = maxf(0.0, blink_t - delta)
+		if model:
+			model.visible = blink_t <= 0.0 \
+					or int(blink_t / 0.08) % 2 == 0
+	# animation: Held_Pose while an attack move runs, else idle/walk/run,
+	# 12fps held frames
+	var attacking: bool = combat != null and combat.current_move() in [
+			"light1", "light2", "light3", "heavy", "shard_dash"]
+	if not attacking:
+		var sp := Vector2(player.velocity.x,
+				player.velocity.z).length() / maxf(time_scale, 0.01)
 		_play_anim("Idle" if sp < 0.2 else ("Walk_Forward" if sp < 3.0
 				else "Run_Forward"))
 	if anim and cur_anim != "":
-		anim_time += delta
+		anim_time += sdt
 		var length := anim.get_animation(cur_anim).length
 		var held: float = floor(anim_time * 12.0) / 12.0
 		anim.seek(fmod(held, length), true)
 	halo.position.y = 2.2 + sin(elapsed * 2.2) * 0.045
-	halo.rotation.y += delta * 0.5
+	halo.rotation.y += sdt * 0.5
 	# interact proximity
 	near_point = ""
 	for id in POINTS:
@@ -782,6 +1022,8 @@ func _step(delta: float) -> void:
 		_set_status("USE: " + str(POINT_NAMES[near_point]))
 	elif dialogue_id == "" and hud_status.text.begins_with("USE:"):
 		_set_status("Briarford — Market Green ahead")
+	if combat_hud != null and combat != null:
+		combat_hud.update_from(combat, quest, _objective_override())
 	# cloud drift (shared toon materials)
 	var off := Vector2(1.7 + elapsed * 0.05, 0.6 + elapsed * 0.02)
 	for k in mats:
@@ -865,6 +1107,46 @@ func _proof_step() -> void:
 	_step(1.0 / 30.0)
 	await _capture(proof_dir + "/updater_ui_640x360.png")
 	update_panel.visible = false
+	# combat still: reset, stand 1.8m west facing the shardling, aggro +
+	# telegraph, ATK, 20 fixed steps; capture on frame 4 (shard blade
+	# active, RED telegraph up). Print BEFORE the capture await.
+	touch.demo_set(Vector2.ZERO)
+	combat.reset_encounter()
+	enemy.reset_actor()
+	enemy_aggro = false
+	enemy_cooldown_t = 0.0
+	enemy_move_elapsed = 0.0
+	hitstop_t = 0.0
+	slow_t = 0.0
+	dodge_vel = Vector3.ZERO
+	player.position = Vector3(ENEMY_HOME.x - 1.8, 0.1, ENEMY_HOME.z)
+	player.velocity = Vector3.ZERO
+	player.rotation.y = PI / 2.0  # face east, toward the enemy
+	_step(1.0 / 30.0)  # aggro + telegraph
+	if not combat.telegraph_active():
+		_handle_combat_events(combat.enemy_attack())
+	_on_attack()
+	for i in 20:
+		_step(1.0 / 30.0)
+		if i == 3:
+			print("COMBAT proof frame=4 player_hp=", combat.player_hp,
+					" enemy_hp=", combat.enemy_hp,
+					" phase=", combat.phase(),
+					" enemy_phase=", combat.enemy_phase(),
+					" telegraph=", combat.telegraph_active(),
+					" shards=", combat.shards_visible(),
+					" aggro=", enemy_aggro)
+			await _capture(proof_dir + "/combat_640x360.png")
+	combat.reset_encounter()
+	enemy.reset_actor()
+	enemy_aggro = false
+	enemy_cooldown_t = 0.0
+	enemy_move_elapsed = 0.0
+	hitstop_t = 0.0
+	slow_t = 0.0
+	dodge_vel = Vector3.ZERO
+	slash.visible = false
+	_set_music("explore")
 	# overview: widen camera over town
 	cam.size = 58.0
 	player.position = Vector3(2, 0.1, -2)

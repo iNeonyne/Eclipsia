@@ -295,6 +295,19 @@ Current decisions/lessons, not hard rules that block a better way.
   identity/rig, concept defaults 4 heads/64 colours.
 - Check: LOCKED still 0/45, Chapter 1 NOT READY, POCO NOT RUN.
 
+## 2026-12-31 — Combat hook wired; /tmp worktree + alpha decal lessons
+- Playable: combat greybox + 1 enemy (shardling) + HUD wired into
+  iso 35/45 demo; ATK combo/heavy, DODGE, RED telegraph, stagger/
+  break, down flag, respawn. Tests 34/34, proof combat still
+  (enemy_hp 84, telegraph+shards true), draws median 133.
+  Candidate greybox, QC85/POCO/owner NOT RUN, LOCKED 0/45.
+- Defect: uncommitted lane work in /tmp worktree wiped before
+  commit; alpha ground decals (telegraph/slash) invisible under
+  demo outline quad in gl_compatibility.
+- Fix: worktrees under ~/workspace/.worktrees, commit+push branch
+  before proof; telegraph/slash opaque, depth-write on.
+- Check: proof still shows RED sector + slash; roadmap hook
+  now/next updated, generator --check PASS.
 ## 2026-12-31 — Story writing: 3 writers + reviewers, no generic
 - Owner: 3 writers, reviewer team rates aspects, include best, deep
   unique characters, no generic designs/story; start beginning story;
