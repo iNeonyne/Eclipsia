@@ -307,3 +307,13 @@ Current decisions/lessons, not hard rules that block a better way.
   drafts A86/B68-S1/C84 character, C spine, composite QC 84/83/91/87
   FAIL gate, fixes applied, re-review + playable proof owed.
 - Check: candidate only, locked 0/45, Ch1 NOT READY, POCO NOT RUN.
+
+## 2026-12-31 — Game Design: playable translation layer
+- Defect: story/combat/quest existed as docs+logic, not playable;
+  fake choices (presence flags), quest without payoff/world change,
+  El/meal/Dawnbrand conflicts, 7 mystery hooks in 5 min.
+- Cause: no segment contract mapping beat->verb->flag->checkpoint->proof.
+- Fix: GAME-DESIGN-PIPELINE.md + ch1-hook segment contract + validator
+  (choice by value, quest payoff, exactly 2 rewards, RED telegraph
+  >=0.60s, mystery <=2, iso 35/45, maker!=QC); tests 7 PASS.
+- Check: validator PASS != playable; wiring lane next, LOCKED 0/45.
