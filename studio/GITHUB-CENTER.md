@@ -32,12 +32,19 @@ Money is excluded entirely (free/open/our-built only); tool bans are
 lifted and tools are judged on merit. Research similar games and how they
 solved the problem before inventing a solution. Space is deleted, rebuild
 later; chat reporting meanwhile. Detailed answers when needed.
+Reporting format (owner, 2026-12-31): formatted messages -- short
+headings, bullets one idea each, bold result/score only, pictures on
+separate lines, PASS/FAIL/NOT RUN clear. Use widget graphs/cards
+where useful (scores, status, choices); emoji bar is the backup.
 
 **World/env feel vision (owner, 2026-12-31):** Sunset Steps-like feel —
 voxel/pixel diorama town, timber houses, clocktower/steps/water, warm
-lamp pools, fog/DOF, tiny sprites in a dense detailed scene. Feel
-reference only: own implementation, no copied assets/code/geometry
-(licence unverified).
+lamp pools, fog/fake tilt-shift, tiny sprites in a dense detailed
+scene. Implemented in `studio/PROPS-ENV-PIPELINE.md` + env validator
+style gate. Feel reference only: own implementation, no copied
+assets/code/geometry/brand. Licence verified at pinned commit
+`22120cf5`: content CC BY 4.0, original src/tools code MIT; retain
+notices + credit if ever adapted (see research source check).
 
 Chapter 1 NOT READY · Slice Proof NOT PASSED · strictly-final art 0 ·
 POCO/fresh-player NOT RUN. Candidate ≠ done.

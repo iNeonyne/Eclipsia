@@ -1,13 +1,169 @@
-# Props + Environment method (inside Environment pipeline, not separate) (2026-12-31)
-Owner Mue2 env/art no characters, stopped until owner restart; Mue1 builds docs/tools only. GitHub centre read GITHUB-CENTER first, no forks, PR lane/mueX, Mue1 review/merge. QC lock >=85 visual+>=85 style, below85 do not show owner text only, money excluded, bans lifted merit, candidate!=done, POCO NOT RUN, Ch1 NOT READY Slice NOT PASSED final0.
+# Props + Environment method (inside Environment pipeline, not separate)
+Updated 2026-12-31: Sunset style implemented into this pipeline
+(owner: "Implement into the pipeline"). Mue2 owns env/art, no
+characters; Mue1 gate/GitHub. Read `studio/GITHUB-CENTER.md` first,
+record base SHA, no stale work. QC lock >=85 visual + >=85 style
+(owner may change bar); below bar no owner pictures unless owner
+explicitly asks, text scores/defects/fixes fine. Money excluded,
+free/open/ours only, bans lifted judged on merit. Candidate != done.
+Chapter 1 NOT READY, Slice NOT PASSED, final art 0, POCO NOT RUN
+(not blocking candidate work).
+
+## Sunset style (owner world/env feel vision, 2026-12-31)
+Feel: voxel/pixel diorama town, timber houses, clocktower/steps/
+water, warm window/lamp pools, fog + fake tilt-shift, tiny sprite
+in a dense detailed scene, dark houses against a sun shaft.
+**Feel reference only, own implementation:** never copy Sunset
+Steps scene layout, geometry, brand marks, preview images or prompt
+text into assets. Licence verified at pinned commit `22120cf5`
+(`studio/research/netaart-sunset-steps-source-check.md`): content
+CC BY 4.0, original `src/`+`tools/` code MIT, brand/third-party/
+hosted player excluded. If code/content is ever adapted, retain
+MIT/CC BY notices, credit "3D Skill Book — Neta", indicate changes,
+no implied endorsement. Constants are re-derived for Briarford
+metres/sprite scale, never lifted.
+
+Style rules every kit/proof must meet:
+- **Voxel/pixel diorama:** parametric/scripted geometry only
+  (seed/param/palette), no hand-drawn, no hand-placed one-offs;
+  variant = parameter set. Chunky block masses on a declared
+  module (manifest `voxel_module_m`, 0.25m reference), trim/
+  shadow-gap edges, no env shader outline. Vertex-palette colour,
+  texture only where pattern names material (roof bands, cobble,
+  planks) at env 64px/m vs sprite 80px/m.
+- **Depth + height:** foreground/subject/background layers modelled
+  separately (occlusion, fog, fake tilt-shift); tiered diorama
+  height mandatory (terraces/steps/bridges, back raised). Flat
+  slab horizon / foreground void is a defect. One shared profile
+  function (height + quantized stair row + street carve) is ground
+  truth for geometry, placement, collision and sprite Y-sort;
+  steps/parapets/bricks generated from it, bricks instanced along
+  treads, parapets follow tread height.
+- **Timber houses:** dark wood trim framing plaster one value step
+  below `hair-pale`, stone plinth, ridge/eave shadow line, cape-red
+  roof ramp reuse with per-tile offset/checker (flat stripes are a
+  defect). Shrunk-to-sprite scale: door 2.0m, lamp 3.0m, eaves
+  ~3.4m, ridge ~5m, hero eaves ~5m, tree top 4-6m. Doors face
+  paths, >=1.0m clear approach, riser <=0.24m.
+- **Warm lamp pools are data, not light nodes:** pool record
+  {position, radius, strength, colour}, radial-gradient/gaussian
+  falloff to ~0 at rim (hard rectangular pools are a defect), one
+  cue drives window pane + spill together per state (alpha
+  reference day 0 / sunset 0.38 / night 0.55), per-group timed
+  dips, never global flicker. Sprite/NPC tint sampled from the
+  same pool field; sunlight shaft is a world-space mask as data,
+  never a baked texture. No dynamic point-light showcase.
+- **Fog/DOF:** fog light and state-coloured (palette hue, never
+  grey), depth cue only. Fake tilt-shift first; real DOF/bloom
+  gated on POCO proof (NOT RUN). Sunset needs a sky gradient and
+  capped orange (manifest `orange_scale` <=0.6, the -40% wash fix).
+- **Dense detail:** 5 layers always (texture/trim/props/ground/
+  light-life), calm ground + busy objects, value order character >
+  interactive > dressing > ground. Context-first per plot:
+  neighbours/elevation/door-path/collision/scale/palette/light in
+  the brief. Lived-in small > large empty; plot slabs are
+  gallery-only, production export is plot-less.
+- **Tiny sprite:** tiny relative to diorama masses, never below
+  the 128px standard or the 0.85 luminance readability floor.
+  Character-in-scene proof at 1080p, day/sunset/night same
+  framing, greyscale check (sprite survives value-only), temporal
+  contact sheet for flicker/water/wind.
+
 ## Research first
-Octopath/Live A Live: sprite in lit 3D diorama, shrunk buildings, lamp pools, readability floor. Eastward/Sea of Stars: dense town detail, split pieces, normal light; reject multi-year hand scale/dynamic-light showcase. CrossCode/Chrono: town services, ledge secrets, calm ground busy objects. A Short Hike: flat masses pattern only where names material. Adopt context-first kits, fake pools, texel cohesion; reject grid arena, generic store kit final, alpha-blend foliage mass, per-prop hand normals.
+Octopath/Live A Live: sprite in lit 3D diorama, shrunk buildings,
+lamp pools, readability floor. Eastward/Sea of Stars: dense town
+detail, split pieces, normal light; reject multi-year hand scale/
+dynamic-light showcase. CrossCode/Chrono: town services, ledge
+secrets, calm ground busy objects. A Short Hike: flat masses,
+pattern only where it names material. Adopt context-first kits,
+fake pools, texel cohesion; reject grid arena, generic store kit
+final, alpha-blend foliage mass, per-prop hand normals.
+
 ## Inputs/gates
-Map-planner Watabou natural adapted canon/height never grid, Azgaar region only. Briarford west ford/bridge -> curved street -> Market Green -> Alba's Hearth, terrace/stairs. Style bible 64 palette env21+reuse ramps, sprite80px/m env64px/m ratio0.8, door2m lamp3m eaves3.4/hero5 tree4-6, value character>interactive>dressing>ground, trim/shadow-gap no env shader outline.
-Stages: 1 brief plot/neighbours/elevation/door-path/collision/scale/palette/light 2 layout greybox collision/nav/camera 3 taxonomy hero/modular/dressing/scatter budgets 4 block masses silhouette proof 1080 character-in-scene 5 detail 5 layers texture/trim/props/ground/light-life no noise 6 palette/atlas/merge MultiMesh chunk visibility LOD 7 day/sunset/night fake pools emissive windows temporal 8 validate tool + independent QC85 + owner + POCO.
+Map-planner Watabou natural layout adapted to canon/height, never
+grid/arena; Azgaar region only. Briarford west ford/bridge ->
+curved street -> Market Green -> Alba's Hearth, terrace/stairs.
+Style bible 64 palette (env 21 + ramp reuse), sprite 80px/m env
+64px/m ratio 0.8, value tiers above, trim/shadow-gap.
+Stages: 1 brief plot/context 2 layout greybox collision/nav/camera
+3 taxonomy hero/modular/dressing/scatter budgets 4 block masses,
+silhouette proof 1080p character-in-scene 5 detail 5 layers
+6 palette/atlas/merge MultiMesh chunk visibility LOD 7 day/sunset/
+night fake pools emissive windows temporal proof 8 validator +
+independent QC85 + owner + POCO when owner tests.
+Silhouette first, render tricks second (tree lesson: tricks on a
+blob canopy stayed FAIL).
+
 ## Prop rules
-Context-first exact plot, pivot ground-centre/hinge/socket, forward -Z 1unit1m, chunky silhouette naming detail, contact shadow embed no floating, interactable accent+approach, collision proxy simpler, scatter no collision exclusion paths/doors/water, variation seed/tint/rot scale. budgets dressing50-400 scatter20-200 modular100-800 hero500-2500 tree300-1500 tris guardrail device decides. One atlas/material per kit, merge/instance draw before decimate.
+Context-first exact plot, pivot ground-centre/hinge/socket,
+forward -Z, 1 unit = 1m, chunky silhouette + naming detail,
+contact shadow/embed, no floating, interactable accent + approach,
+collision proxy simpler than visual, scatter no collision and
+excluded from paths/doors/water, variation by seed/tint/rotation/
+scale. Budgets (guardrails, device decides): dressing 50-400,
+scatter 20-200, modular 100-800, hero 500-2500, tree 300-1500
+tris; <=30 draws per prop/variant after merge. One atlas/material
+per kit, merge/instance before decimating a readable silhouette.
+Tree fix order encoded: 18-30 canopy clusters r0.35-0.60m with sky
+gaps, recursive curved branches, tapered radial roots <=1.6x trunk,
+dapple 18-28%, smoke alpha <=0.25.
+
+## Moving parts, pivots, weather states (ready in every kit)
+- **Pivots declared, never implied:** every prop manifest entry has
+  `pivot` {type, axis, origin_m}. Types: `ground-centre` (props/
+  scatter stand on terrain, zero offset), `hinge` (door/gate/awning
+  edge), `socket` (lantern/sign attach point), `axle` (crank/
+  waterwheel/clock hands), `hang` (lantern/sign swing from bracket),
+  `sway-root` (tree/grass/laundry wind root). Forward -Z, 1 unit=1m.
+- **Moving parts are data:** `moving_parts[]` each with name, own
+  pivot, motion (`rotate/swing/slide/bob/spin/sway`), range
+  (deg <=180 or m <=2), period_s, phase seed, `collision_follows`
+  declared, temporal proof required. Examples ready in proof kit:
+  door swing, hanging sign/lantern, well crank, awning sway, canopy
+  sway. Motion stepped/quantised to the sprite timeline, phase
+  offsets per instance so a street never moves in sync; moving
+  parts merge/instance like static kit, pivots stay as nodes only
+  where motion needs them. Contact sheet proof, not one still.
+- **Weather states ready:** clear/rain/snow prepared in every kit
+  (manifest `style.weather`), activation `prepared` until slice +
+  POCO proof turns it live. Pixel-sized rain streaks/snow flakes,
+  starting particle guardrails rain <=700 / snow <=450 (device
+  decides), splash/ripple decals, wet darkening, snow caps on
+  roofs/ground/props, wind sway via reserved vertex channel,
+  cloud-shadow/godray modulation off in rain/night. Per-prop
+  `weather` hooks: wet mode, snow_cap 0-1, wind_sway 0-1.
+- **Readability in weather:** overlay alpha cap <=0.35, sprite
+  luminance floor and RED telegraphs survive rain/snow/fog;
+  lamp pools stay warm against wet ground, snow caps stay palette
+  (never pure white blow-out). Proof matrix: day/sunset/night
+  clear + rain + snow temporal sheets, character-in-scene.
+
+## Validator (mechanics + style manifest, never look PASS)
+`studio/tools/env-pipeline/env_pipeline.py <manifest.json>`
+(exit 1 on FAIL; tests `test_env_pipeline.py`). Manifest must carry
+a `style` block: preset `sunset-steps-feel`, own_implementation,
+attribution (empty = own; adapted source requires credit/notice),
+bible_version, parametric/no hand-drawn, voxel module, 5 detail
+layers, depth layers, lamp-pool data rules, fog/DOF rules, sunset
+gradient/orange cap, sprite 128px + readability floor + in-scene
+proof, day/sunset/night proof states, weather block (states,
+particle budgets, wet/snow/wind hooks, readability cap, activation
+gate). Every prop declares a pivot; moving parts and per-prop
+weather hooks are checked when declared. Optional measured prop
+fields (canopy clusters/radius, root ratio, dapple, smoke alpha,
+door width, riser, draws) are checked when declared; thresholds
+are candidate until QC confirms them on a passing proof.
+House (70/64) and tree (69/66) both passed old mechanics and
+failed look -- validator PASS never locks art; independent QC
+>=85+85 + owner verdict do.
+
 ## Tools free
-Marmor/Python, layout-to-greybox, env_pipeline validator, Pixelorama/Krita, LDtk/Tiled, Laigter/SpriteFusion selective, Blazium, odiff, oxipng, perf-logger. Paid excluded.
+Marmor/Python parametric kits, layout-to-greybox, env_pipeline
+validator, Pixelorama/Krita, LDtk/Tiled, Laigter/SpriteFusion
+selective, Blazium, odiff, oxipng, perf-logger. Paid excluded.
+
 ## Proof
-Briarford prop set manifest in studio/tools/env-pipeline/proof_briarford_props.json validate PASS mechanics, art scores text only below85, in-engine/POCO NOT RUN in this lane.
+Briarford prop manifest `studio/tools/env-pipeline/
+proof_briarford_props.json` validator PASS mechanics + style
+manifest; art scores text only below 85; in-engine/POCO NOT RUN
+in this lane.

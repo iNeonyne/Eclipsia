@@ -1,17 +1,293 @@
 #!/usr/bin/env python3
-import json,sys,pathlib
-TIERS={'hero':2500,'modular':800,'dressing':400,'scatter':200,'tree':1500}
+"""Props/env manifest validator, incl. Sunset Steps feel style gate.
+
+Owner style decision (2026-12-31): world/env should feel like Sunset
+Steps -- voxel/pixel diorama, timber houses, warm lamp pools, fog /
+fake tilt-shift, dense detail, tiny sprite in a big detailed scene.
+Feel reference only: own implementation, no copied scene/geometry/
+brand/assets. Licence notes: studio/research/
+netaart-sunset-steps-source-check.md (content CC BY 4.0, original
+src/tools code MIT at pinned commit; retain notices + credit if ever
+adapted, no implied endorsement).
+
+Validator PASS = mechanics/style-manifest only. It never implies look
+PASS: independent QC >=85 visual + >=85 style and owner verdict still
+gate lock/show. House/tree candidates passed mechanics and failed
+look (72/70, 69/66) -- that is why the style fields below are
+required, not optional decoration.
+"""
+import json
+import pathlib
+import sys
+
+TIERS = {'hero': 2500, 'modular': 800, 'dressing': 400,
+         'scatter': 200, 'tree': 1500}
+DETAIL_LAYERS = {'texture', 'trim', 'props', 'ground', 'light-life'}
+DEPTH_LAYERS = {'foreground', 'subject', 'background'}
+PROOF_STATES = {'day', 'sunset', 'night'}
+# Bible proof reference alphas; tolerance keeps state grading tunable.
+POOL_ALPHA = {'day': 0.0, 'sunset': 0.38, 'night': 0.55}
+POOL_ALPHA_TOL = 0.05
+PIVOT_TYPES = {'ground-centre', 'hinge', 'socket', 'axle', 'hang',
+               'sway-root'}
+MOTIONS = {'rotate', 'swing', 'slide', 'bob', 'spin', 'sway'}
+WEATHER_STATES = {'clear', 'rain', 'snow'}
+# Starting particle guardrails from weather skill; device proof decides.
+PARTICLE_BUDGET = {'rain': 700, 'snow': 450}
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _check_style(d, errs):
+    s = d.get('style')
+    if not isinstance(s, dict):
+        errs.append('style missing (sunset-steps-feel block required)')
+        return
+    if s.get('preset') != 'sunset-steps-feel':
+        errs.append('style.preset != sunset-steps-feel')
+    # Own implementation only; copied scene/assets/brand never ship.
+    if s.get('own_implementation') is not True:
+        errs.append('style.own_implementation must be true')
+    if s.get('copied_scene_assets'):
+        errs.append('style.copied_scene_assets forbidden')
+    if 'attribution' not in s:
+        errs.append('style.attribution missing (empty = own, no adaptation)')
+    if s.get('adapted_source') and not s.get('attribution'):
+        errs.append('style.adapted_source requires attribution/notice')
+    if not s.get('bible_version'):
+        errs.append('style.bible_version missing')
+    # Parametric variants, no hand-drawn one-offs (owner 2026-12-31).
+    if s.get('parametric') is not True:
+        errs.append('style.parametric must be true (seed/param variants)')
+    if s.get('hand_drawn'):
+        errs.append('style.hand_drawn forbidden')
+    # Voxel/pixel diorama module: chunky masses on a declared module.
+    mod = s.get('voxel_module_m')
+    if not _num(mod) or not 0.05 <= mod <= 0.5:
+        errs.append('style.voxel_module_m outside 0.05-0.5')
+    if set(s.get('detail_layers') or []) != DETAIL_LAYERS:
+        errs.append('style.detail_layers must be all 5 layers')
+    if not DEPTH_LAYERS.issubset(set(s.get('depth_layers') or [])):
+        errs.append('style.depth_layers needs foreground/subject/background')
+    if s.get('flat_horizon'):
+        errs.append('style.flat_horizon defect (layered horizon required)')
+    # Warm lamp pools are data + radial falloff, not light nodes.
+    pools = s.get('lamp_pools')
+    if not isinstance(pools, dict):
+        errs.append('style.lamp_pools missing')
+    else:
+        if pools.get('mode') != 'fake-radial':
+            errs.append('lamp_pools.mode != fake-radial (no light nodes)')
+        if pools.get('falloff') != 'radial-gradient':
+            errs.append('lamp_pools.falloff != radial-gradient '
+                        '(hard rectangular pools are a defect)')
+        rim = pools.get('rim_alpha')
+        if not _num(rim) or rim > 0.02:
+            errs.append('lamp_pools.rim_alpha must be <=0.02')
+        if pools.get('cue_shared_pane_spill') is not True:
+            errs.append('lamp_pools cue must drive pane+spill together')
+        if pools.get('sprite_tint_from_pool') is not True:
+            errs.append('lamp_pools.sprite_tint_from_pool must be true')
+        alpha = pools.get('alpha') or {}
+        for state, ref in POOL_ALPHA.items():
+            v = alpha.get(state)
+            if not _num(v) or abs(v - ref) > POOL_ALPHA_TOL:
+                errs.append('lamp_pools.alpha.%s off reference %.2f'
+                            % (state, ref))
+    # Fog state-coloured; fake tilt-shift before real DOF (POCO proof).
+    fog = s.get('fog') or {}
+    if fog.get('mode') != 'state-coloured' or fog.get('grey'):
+        errs.append('style.fog must be state-coloured, never grey')
+    dof = s.get('dof') or {}
+    if dof.get('mode') == 'real' and not dof.get('poco_proof'):
+        errs.append('style.dof real DOF gated on POCO proof (NOT RUN)')
+    elif dof.get('mode') not in ('fake-tilt-shift', 'real', 'off'):
+        errs.append('style.dof.mode must be fake-tilt-shift/real/off')
+    # Sunset wash defect: sky gradient + capped orange.
+    sunset = s.get('sunset') or {}
+    if sunset.get('sky_gradient') is not True:
+        errs.append('style.sunset.sky_gradient must be true')
+    orange = sunset.get('orange_scale')
+    if not _num(orange) or orange > 0.6:
+        errs.append('style.sunset.orange_scale must be <=0.6 (-40% wash fix)')
+    # Tiny sprite = tiny vs diorama masses, never below standard/floor.
+    sprite = s.get('sprite') or {}
+    if sprite.get('height_px') != 128:
+        errs.append('style.sprite.height_px must be 128 (standard)')
+    floor = sprite.get('readability_luminance_floor')
+    if not _num(floor) or floor < 0.85:
+        errs.append('style.sprite readability floor must be >=0.85')
+    if sprite.get('in_scene_proof') is not True:
+        errs.append('style.sprite.in_scene_proof must be true')
+    _check_weather(s, errs)
+    if set(s.get('proof_states') or []) != PROOF_STATES:
+        errs.append('style.proof_states must be day/sunset/night')
+
+
+def _check_weather(s, errs):
+    """Rain/snow/etc prepared in every kit, activation gated.
+
+    Kits ship weather-ready (wet/snow-cap/wind hooks + particle
+    budgets) so weather can switch on without reworking props;
+    turning rain/snow on in Chapter 1 still needs slice + POCO
+    proof. Weather never washes out sprite/telegraph readability.
+    """
+    w = s.get('weather')
+    if not isinstance(w, dict):
+        errs.append('style.weather missing (rain/snow ready required)')
+        return
+    if set(w.get('states') or []) != WEATHER_STATES:
+        errs.append('weather.states must be clear/rain/snow')
+    budgets = w.get('particle_budgets') or {}
+    for state, cap in PARTICLE_BUDGET.items():
+        v = budgets.get(state)
+        if not _num(v) or v <= 0 or v > cap:
+            errs.append('weather.particle_budgets.%s outside 1-%d'
+                        % (state, cap))
+    if w.get('pixel_sized_particles') is not True:
+        errs.append('weather particles must be pixel-sized')
+    if w.get('splash_ripples') is not True:
+        errs.append('weather.splash_ripples must be true (rain read)')
+    if w.get('wet_darkening') is not True:
+        errs.append('weather.wet_darkening must be true')
+    if w.get('snow_caps') is not True:
+        errs.append('weather.snow_caps must be true (roof/ground caps)')
+    if w.get('wind_sway') is not True:
+        errs.append('weather.wind_sway must be true (stepped sway)')
+    alpha = w.get('overlay_alpha_cap')
+    if not _num(alpha) or alpha > 0.35:
+        errs.append('weather.overlay_alpha_cap must be <=0.35 '
+                    '(readability floor)')
+    if w.get('temporal_proof') is not True:
+        errs.append('weather.temporal_proof must be true '
+                    '(contact sheet, not one still)')
+    if w.get('activation') not in ('prepared', 'slice', 'live'):
+        errs.append('weather.activation must be prepared/slice/live')
+    if w.get('activation') == 'live' and not w.get('poco_proof'):
+        errs.append('weather live gated on POCO proof (NOT RUN)')
+
+
+def _check_pivot(pid, pivot, errs, label='pivot'):
+    if not isinstance(pivot, dict):
+        errs.append(pid + ' ' + label + ' missing')
+        return
+    if pivot.get('type') not in PIVOT_TYPES:
+        errs.append(pid + ' ' + label + '.type invalid')
+    axis = pivot.get('axis')
+    if axis is not None:
+        if (not isinstance(axis, list) or len(axis) != 3
+                or not all(_num(a) for a in axis)
+                or all(a == 0 for a in axis)):
+            errs.append(pid + ' ' + label + '.axis must be non-zero xyz')
+    origin = pivot.get('origin_m')
+    if origin is not None:
+        if (not isinstance(origin, list) or len(origin) != 3
+                or not all(_num(a) for a in origin)):
+            errs.append(pid + ' ' + label + '.origin_m must be xyz metres')
+
+
+def _check_moving(pid, x, errs):
+    for part in x.get('moving_parts') or []:
+        name = pid + '.' + str(part.get('name', '?'))
+        _check_pivot(name, part.get('pivot'), errs, 'moving pivot')
+        motion = part.get('motion')
+        if motion not in MOTIONS:
+            errs.append(name + ' motion invalid')
+        period = part.get('period_s')
+        if not _num(period) or period <= 0:
+            errs.append(name + ' period_s must be >0')
+        if motion in ('swing', 'sway', 'rotate'):
+            rng = part.get('range_deg')
+            if not _num(rng) or not 0 < rng <= 180:
+                errs.append(name + ' range_deg outside 1-180')
+        if motion in ('slide', 'bob'):
+            rng = part.get('range_m')
+            if not _num(rng) or not 0 < rng <= 2:
+                errs.append(name + ' range_m outside 0-2')
+        if part.get('collision_follows') is None:
+            errs.append(name + ' collision_follows must be declared')
+        if part.get('temporal_proof') is not True:
+            errs.append(name + ' temporal_proof must be true')
+
+
+def _check_prop_weather(pid, x, errs):
+    w = x.get('weather')
+    if w is None:
+        return
+    if w.get('wet') not in ('darken', 'none', 'sheltered'):
+        errs.append(pid + ' weather.wet invalid')
+    cap = w.get('snow_cap')
+    if cap is not None and (not _num(cap) or not 0 <= cap <= 1):
+        errs.append(pid + ' weather.snow_cap outside 0-1')
+    sway = w.get('wind_sway')
+    if sway is not None and (not _num(sway) or not 0 <= sway <= 1):
+        errs.append(pid + ' weather.wind_sway outside 0-1')
+
+
+def _check_prop(x, errs):
+    pid = x.get('id', '?')
+    tier = x.get('tier')
+    if tier not in TIERS:
+        errs.append(pid + ' tier')
+    elif not _num(x.get('tris')) or x['tris'] > TIERS[tier]:
+        errs.append(pid + ' tris')
+    if x.get('floating'):
+        errs.append(pid + ' floating')
+    if x.get('blocks_path') or x.get('blocks_door'):
+        errs.append(pid + ' blocks')
+    if not x.get('palette64'):
+        errs.append(pid + ' palette')
+    if tier == 'scatter' and x.get('collision'):
+        errs.append(pid + ' scatter collision')
+    # Every prop declares its pivot; moving/weather hooks validated.
+    _check_pivot(pid, x.get('pivot'), errs)
+    _check_moving(pid, x, errs)
+    _check_prop_weather(pid, x, errs)
+    # Optional measured fields: validated when a kit declares them.
+    # Thresholds are the house/tree FAIL fix orders, candidate until
+    # independent QC confirms them on a passing proof.
+    if 'canopy_clusters' in x and not 18 <= x['canopy_clusters'] <= 30:
+        errs.append(pid + ' canopy_clusters outside 18-30 (blob defect)')
+    if 'cluster_radius_m' in x and not 0.35 <= x['cluster_radius_m'] <= 0.60:
+        errs.append(pid + ' cluster_radius_m outside 0.35-0.60')
+    if 'root_spread_ratio' in x and x['root_spread_ratio'] > 1.6:
+        errs.append(pid + ' root_spread_ratio >1.6 (root disc defect)')
+    if 'dapple_pct' in x and not 18 <= x['dapple_pct'] <= 28:
+        errs.append(pid + ' dapple_pct outside 18-28')
+    if 'smoke_alpha' in x and x['smoke_alpha'] > 0.25:
+        errs.append(pid + ' smoke_alpha >0.25 (grey rock defect)')
+    if 'door_clear_width_m' in x and x['door_clear_width_m'] < 1.0:
+        errs.append(pid + ' door_clear_width_m <1.0')
+    if 'riser_m' in x and x['riser_m'] > 0.24:
+        errs.append(pid + ' riser_m >0.24')
+    if 'draws' in x and x['draws'] > 30:
+        errs.append(pid + ' draws >30 (merge/MultiMesh first)')
+
+
+def validate_data(d):
+    errs = []
+    draws = 0
+    for x in d.get('props', []):
+        _check_prop(x, errs)
+        draws += 0 if x.get('instanced') else 1
+    if d.get('texel_env_px_m') != 64:
+        errs.append('texel')
+    if d.get('layout') != 'map-planner':
+        errs.append('layout')
+    _check_style(d, errs)
+    return {'pass': not errs, 'errors': errs,
+            'props': len(d.get('props', [])),
+            'draw_estimate': draws, 'qc_lock': 85, 'poco': 'NOT RUN',
+            'style_preset': (d.get('style') or {}).get('preset')}
+
+
 def validate(p):
- d=json.loads(pathlib.Path(p).read_text()); errs=[]; draws=0
- for x in d.get('props',[]):
-  if x['tier'] not in TIERS: errs.append(x['id']+' tier')
-  elif x['tris']>TIERS[x['tier']]: errs.append(x['id']+' tris')
-  if x.get('floating'): errs.append(x['id']+' floating')
-  if x.get('blocks_path') or x.get('blocks_door'): errs.append(x['id']+' blocks')
-  if not x.get('palette64'): errs.append(x['id']+' palette')
-  if x['tier']=='scatter' and x.get('collision'): errs.append(x['id']+' scatter collision')
-  draws+= 0 if x.get('instanced') else 1
- if d.get('texel_env_px_m')!=64: errs.append('texel')
- if d.get('layout')!='map-planner': errs.append('layout')
- return {'pass':not errs,'errors':errs,'props':len(d.get('props',[])),'draw_estimate':draws,'qc_lock':85,'poco':'NOT RUN'}
-if __name__=='__main__': print(json.dumps(validate(sys.argv[1]),indent=2))
+    return validate_data(json.loads(pathlib.Path(p).read_text()))
+
+
+if __name__ == '__main__':
+    result = validate(sys.argv[1])
+    print(json.dumps(result, indent=2))
+    sys.exit(0 if result['pass'] else 1)

@@ -1,1 +1,403 @@
-{"layout":"map-planner","props":[{"collision":true,"id":"alba_hearth_front","palette64":true,"tier":"hero","tris":2200},{"collision":true,"id":"well","palette64":true,"tier":"hero","tris":900},{"collision":true,"id":"stall_modular","instanced":true,"palette64":true,"tier":"modular","tris":650},{"collision":true,"id":"lamp_pool","instanced":true,"palette64":true,"tier":"modular","tris":300},{"collision":true,"id":"crate","instanced":true,"palette64":true,"tier":"dressing","tris":180},{"collision":true,"id":"barrel","instanced":true,"palette64":true,"tier":"dressing","tris":240},{"collision":true,"id":"tree","instanced":true,"palette64":true,"tier":"tree","tris":1100},{"collision":false,"id":"grass_tuft","instanced":true,"palette64":true,"tier":"scatter","tris":60}],"texel_env_px_m":64}
+{
+  "layout": "map-planner",
+  "props": [
+    {
+      "collision": true,
+      "id": "alba_hearth_front",
+      "palette64": true,
+      "tier": "hero",
+      "tris": 2200,
+      "door_clear_width_m": 1.02,
+      "riser_m": 0.24,
+      "pivot": {
+        "type": "ground-centre",
+        "origin_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "moving_parts": [
+        {
+          "name": "door",
+          "pivot": {
+            "type": "hinge",
+            "axis": [
+              0,
+              1,
+              0
+            ],
+            "origin_m": [
+              -0.5,
+              0,
+              0
+            ]
+          },
+          "motion": "swing",
+          "range_deg": 100,
+          "period_s": 1.2,
+          "collision_follows": true,
+          "temporal_proof": true
+        },
+        {
+          "name": "sign",
+          "pivot": {
+            "type": "hang",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "origin_m": [
+              1.2,
+              2.6,
+              0
+            ]
+          },
+          "motion": "swing",
+          "range_deg": 12,
+          "period_s": 2.4,
+          "collision_follows": false,
+          "temporal_proof": true
+        }
+      ],
+      "weather": {
+        "wet": "darken",
+        "snow_cap": 0.8,
+        "wind_sway": 0.1
+      }
+    },
+    {
+      "collision": true,
+      "id": "well",
+      "palette64": true,
+      "tier": "hero",
+      "tris": 900,
+      "pivot": {
+        "type": "ground-centre",
+        "origin_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "moving_parts": [
+        {
+          "name": "crank",
+          "pivot": {
+            "type": "axle",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "origin_m": [
+              0,
+              1.1,
+              0
+            ]
+          },
+          "motion": "rotate",
+          "range_deg": 180,
+          "period_s": 2.0,
+          "collision_follows": false,
+          "temporal_proof": true
+        }
+      ],
+      "weather": {
+        "wet": "darken",
+        "snow_cap": 0.5,
+        "wind_sway": 0
+      }
+    },
+    {
+      "collision": true,
+      "id": "stall_modular",
+      "instanced": true,
+      "palette64": true,
+      "tier": "modular",
+      "tris": 650,
+      "pivot": {
+        "type": "ground-centre",
+        "origin_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "moving_parts": [
+        {
+          "name": "awning",
+          "pivot": {
+            "type": "hinge",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "origin_m": [
+              0,
+              2.2,
+              0
+            ]
+          },
+          "motion": "sway",
+          "range_deg": 6,
+          "period_s": 1.8,
+          "collision_follows": false,
+          "temporal_proof": true
+        }
+      ],
+      "weather": {
+        "wet": "darken",
+        "snow_cap": 0.6,
+        "wind_sway": 0.4
+      }
+    },
+    {
+      "collision": true,
+      "id": "lamp_pool",
+      "instanced": true,
+      "palette64": true,
+      "tier": "modular",
+      "tris": 300,
+      "pivot": {
+        "type": "socket",
+        "origin_m": [
+          0,
+          3,
+          0
+        ]
+      },
+      "moving_parts": [
+        {
+          "name": "lantern",
+          "pivot": {
+            "type": "hang",
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "origin_m": [
+              0,
+              3,
+              0
+            ]
+          },
+          "motion": "swing",
+          "range_deg": 8,
+          "period_s": 2.8,
+          "collision_follows": false,
+          "temporal_proof": true
+        }
+      ],
+      "weather": {
+        "wet": "darken",
+        "snow_cap": 0.3,
+        "wind_sway": 0.3
+      }
+    },
+    {
+      "collision": true,
+      "id": "crate",
+      "instanced": true,
+      "palette64": true,
+      "tier": "dressing",
+      "tris": 180,
+      "pivot": {
+        "type": "ground-centre",
+        "origin_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "weather": {
+        "wet": "darken",
+        "snow_cap": 0.7,
+        "wind_sway": 0
+      }
+    },
+    {
+      "collision": true,
+      "id": "barrel",
+      "instanced": true,
+      "palette64": true,
+      "tier": "dressing",
+      "tris": 240,
+      "pivot": {
+        "type": "ground-centre",
+        "origin_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "weather": {
+        "wet": "darken",
+        "snow_cap": 0.7,
+        "wind_sway": 0
+      }
+    },
+    {
+      "collision": true,
+      "id": "tree",
+      "instanced": true,
+      "palette64": true,
+      "tier": "tree",
+      "tris": 1100,
+      "canopy_clusters": 24,
+      "cluster_radius_m": 0.45,
+      "root_spread_ratio": 1.4,
+      "dapple_pct": 22,
+      "draws": 22,
+      "pivot": {
+        "type": "sway-root",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "origin_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "moving_parts": [
+        {
+          "name": "canopy",
+          "pivot": {
+            "type": "sway-root",
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "origin_m": [
+              0,
+              2,
+              0
+            ]
+          },
+          "motion": "sway",
+          "range_deg": 3,
+          "period_s": 3.2,
+          "collision_follows": false,
+          "temporal_proof": true
+        }
+      ],
+      "weather": {
+        "wet": "darken",
+        "snow_cap": 0.6,
+        "wind_sway": 0.7
+      }
+    },
+    {
+      "collision": false,
+      "id": "grass_tuft",
+      "instanced": true,
+      "palette64": true,
+      "tier": "scatter",
+      "tris": 60,
+      "pivot": {
+        "type": "sway-root",
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "origin_m": [
+          0,
+          0,
+          0
+        ]
+      },
+      "weather": {
+        "wet": "darken",
+        "snow_cap": 0.4,
+        "wind_sway": 0.9
+      }
+    }
+  ],
+  "texel_env_px_m": 64,
+  "style": {
+    "preset": "sunset-steps-feel",
+    "own_implementation": true,
+    "copied_scene_assets": false,
+    "adapted_source": false,
+    "attribution": "",
+    "bible_version": "v1",
+    "parametric": true,
+    "hand_drawn": false,
+    "voxel_module_m": 0.25,
+    "detail_layers": [
+      "texture",
+      "trim",
+      "props",
+      "ground",
+      "light-life"
+    ],
+    "depth_layers": [
+      "foreground",
+      "subject",
+      "background"
+    ],
+    "flat_horizon": false,
+    "lamp_pools": {
+      "mode": "fake-radial",
+      "falloff": "radial-gradient",
+      "rim_alpha": 0.0,
+      "cue_shared_pane_spill": true,
+      "sprite_tint_from_pool": true,
+      "alpha": {
+        "day": 0,
+        "sunset": 0.38,
+        "night": 0.55
+      }
+    },
+    "fog": {
+      "mode": "state-coloured",
+      "grey": false
+    },
+    "dof": {
+      "mode": "fake-tilt-shift",
+      "poco_proof": false
+    },
+    "sunset": {
+      "sky_gradient": true,
+      "orange_scale": 0.6
+    },
+    "sprite": {
+      "height_px": 128,
+      "readability_luminance_floor": 0.85,
+      "in_scene_proof": true
+    },
+    "proof_states": [
+      "day",
+      "sunset",
+      "night"
+    ],
+    "weather": {
+      "states": [
+        "clear",
+        "rain",
+        "snow"
+      ],
+      "particle_budgets": {
+        "rain": 700,
+        "snow": 450
+      },
+      "pixel_sized_particles": true,
+      "splash_ripples": true,
+      "wet_darkening": true,
+      "snow_caps": true,
+      "wind_sway": true,
+      "overlay_alpha_cap": 0.3,
+      "temporal_proof": true,
+      "activation": "prepared",
+      "poco_proof": false
+    }
+  }
+}

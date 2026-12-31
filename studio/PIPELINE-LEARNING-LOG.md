@@ -154,3 +154,25 @@ Current decisions/lessons, not hard rules that block a better way.
   + dapple 18-28%, per-state figure tint, -40% sunset orange + sky gradient,
   layered tree-line horizon, recompose variants uncropped.
 - Check: validator + in-engine day/sunset/night/variants + IQC; POCO NOT RUN.
+
+## 2026-12-31 — Sunset style implemented into props/env pipeline
+- Owner: style = Sunset Steps feel; "Implement into the pipeline".
+- Defect: vision lived in chat/centre summary only; pipeline doc had
+  no voxel module, timber spec, pool data model, fog/DOF order,
+  density/depth rules, licence gate. House 70/64 + tree 69/66 passed
+  old validator mechanics and failed look.
+- Fix: PROPS-ENV-PIPELINE Sunset section (diorama module, depth/
+  height, timber, radial lamp-pool data + sprite tint, fog/fake
+  tilt-shift before real DOF, 5 detail layers, tiny-sprite floor,
+  own-implementation licence), env_pipeline style gate + measured
+  prop fields + tests, proof manifest style block, style bible and
+  centre docs reconciled (licence verified, not unverified).
+- Reporting: owner format prefs recorded in GITHUB-CENTER (headings/
+  bullets/bold result, widget graphs where useful, emoji backup).
+- Check: validator PASS on proof, unit tests PASS, independent QC
+  85+85 + owner verdict still gate art; POCO NOT RUN not blocking.
+- Addendum same lane: moving parts/pivots/weather ready -- every
+  prop declares pivot, moving_parts as data (door/sign/lantern/
+  crank/awning/canopy in proof), clear/rain/snow prepared with
+  particle guardrails + wet/snow-cap/wind hooks + readability cap,
+  live activation gated on POCO proof. Validator tests 17 PASS.
