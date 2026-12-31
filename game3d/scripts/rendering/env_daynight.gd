@@ -9,6 +9,9 @@ var world_env: WorldEnvironment
 var sky_material: ShaderMaterial
 var lut_material: ShaderMaterial
 var _materials: Array[ShaderMaterial] = []
+## Lamp field data: xyz = lamp head world pos, w = pool radius (m).
+## Shared by env_lamp_pool / env_toon / env_sprite_tint (one field).
+var _lamps: Array[Vector4] = []
 ## Noon sun yaw: camera-side so street fronts are lit, not shaded brown.
 ## Default -125 = street camera (rig yaw -135); other rigs set cam_yaw+10.
 var noon_yaw := -125.0
@@ -24,6 +27,21 @@ const AMB_NIGHT := Color(0.30, 0.36, 0.55)
 func register_material(m: ShaderMaterial) -> void:
 	if m != null and not _materials.has(m):
 		_materials.append(m)
+		_push_lamps(m)
+
+
+## Up to 4 lamps; extra lamps are dropped (field is fixed-size, mobile).
+func set_lamps(lamps: Array[Vector4]) -> void:
+	_lamps = lamps.slice(0, 4)
+	for m in _materials:
+		_push_lamps(m)
+
+
+func _push_lamps(m: ShaderMaterial) -> void:
+	var packed: Array[Vector4] = []
+	for i in 4:
+		packed.append(_lamps[i] if i < _lamps.size() else Vector4.ZERO)
+	m.set_shader_parameter("lamp_pos", packed)
 
 
 static func _tri(day: float, night: Variant, dusk: Variant, noon: Variant) -> Variant:

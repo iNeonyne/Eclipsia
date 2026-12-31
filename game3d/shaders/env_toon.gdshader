@@ -4,7 +4,7 @@ shader_type spatial;
 // shadows in world space, vertex-colour + texture albedo, day/night tint
 // driven by env_daynight.gd. No screen depth/normal buffers.
 
-#include "env_common.gdshaderinc"
+#include "env_lamp_field.gdshaderinc"
 
 uniform vec4 albedo : source_color = vec4(1.0);
 uniform sampler2D albedo_texture : source_color;
@@ -31,6 +31,9 @@ void fragment() {
 		ALBEDO *= vcolor.rgb;
 	}
 	ALBEDO *= day_tint.rgb;
+	// Same lamp field as pool + sprite: rock/ground warm near a lamp.
+	float warm = env_lamp_field(world_pos, TIME);
+	ALBEDO += ALBEDO * lamp_color.rgb * warm * 0.55;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
 }

@@ -356,3 +356,16 @@ Current decisions/lessons, not hard rules that block a better way.
   (cell/padding/centre/alpha/colours/palette/duplicates/48px), tests.
 - Check: remapped set validator 16/16 structural PASS; look QC 85+85,
   owner verdict, in-engine/POCO NOT RUN; candidate only, final 0.
+
+## 2026-12-31 — Lamp/fog/sprite-tint shader (rock full-engine test)
+- Owner: "Are we missing a shader or something? Make it."
+- Defect: lamp pool + fog existed, sprite did not share the lamp
+  field (flat character inside warm pool), rock/env never warmed.
+- Fix: env_lamp_field.gdshaderinc (<=4 lamps, quantised rings,
+  height falloff, stepped flicker) shared by env_lamp_pool,
+  env_toon (rock/env warm-up) and new env_sprite_tint (warm in pool,
+  cool ambient away, 0.35 floor, engine fog on, mist feet);
+  EnvDayNight.set_lamps() pushes data. No OmniLight/screen buffers.
+- Check: rock full-engine iso 35/45 day/sunset/night + sunset off
+  before/after, draws 49 on / 51 off; pool rings target-like and
+  moss colour shift remain; IQC85/owner/POCO NOT RUN, candidate.
